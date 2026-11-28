@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.231.0 (f8afc12) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.233.0 (782c52d) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -3489,6 +3489,73 @@ function attackGrunho(s, index, by = null) {
   return { ok: true, damage, dead: true, broken: w.broken, toolName: w.name, msg: `Grunho abatido${txt ? `: ${txt}` : ""}${broke ? `; ${broke}` : ""}` };
 }
 
+// src/titan/npc.ts
+var NPCS = {
+  bento: {
+    id: "bento",
+    name: "Bento Barrodoce",
+    role: "Fazendeiro",
+    width: 0.8,
+    height: 1.6,
+    walk: 1,
+    // do tamanho do Grunho (0,8 × 1,6 m)
+    lines: [
+      "Bom dia! A ab\xF3bora que batizei de Rei Greg\xF3rio est\xE1 quase pronta para a coroa\xE7\xE3o.",
+      "Toda colheita \xE9 uma coroa\xE7\xE3o, e eu sou o mestre de cerim\xF4nias.",
+      "Cuidado com os canteiros: cada broto aqui \xE9 s\xFAdito da coroa.",
+      "Se o trigo estiver dourado, \xE9 sinal de que o reino vai bem.",
+      "Minha Am\xE9lia diz que as ab\xF3boras-reis rendam a melhor sopa. Que trai\xE7\xE3o!",
+      "Quem planta com paci\xEAncia colhe com rever\xEAncia. Vossa Majestade, a Batata, agradece."
+    ]
+  }
+};
+var WALK_REF3 = 4.3;
+var STUCK_S = 6;
+var ARRIVE = 0.25;
+function newNpc(sp, seed) {
+  const def = NPCS[sp.def];
+  if (!def) throw new Error(`NPC desconhecido: ${sp.def}`);
+  const first = sp.route[0];
+  return { id: sp.id, def, body: newBody(sp.x, sp.y, sp.z), yaw: first ? faunaYaw(first.faceX - sp.x, first.faceZ - sp.z) : 0, phase: "walk", t: 0, route: sp.route, stop: 0, stuck: 0, clock: 0, seed: Math.floor(hash2(seed, sp.id.length * 131 + sp.id.charCodeAt(0), 61) * 4294967296) };
+}
+var newNpcsFromSpecs = (specs, seed) => specs.map((sp) => newNpc(sp, seed));
+var npcSpecs = (g) => [...g.npcs ?? []];
+function stepNpc(n, vol, dt) {
+  n.clock += dt;
+  n.t += dt;
+  const b = n.body, st = n.route[n.stop];
+  if (!st) {
+    stepBody(vol, b, { dirX: 0, dirZ: 0, jump: false }, dt);
+    return { moving: false };
+  }
+  let dirX = 0, dirZ = 0, speed = 0;
+  if (n.phase === "work") {
+    n.yaw = faunaYaw(st.faceX - b.x, st.faceZ - b.z);
+    if (n.t >= st.workS) {
+      n.stop = (n.stop + 1) % n.route.length;
+      n.phase = "walk";
+      n.t = 0;
+      n.stuck = 0;
+    }
+  } else {
+    const dx = st.x - b.x, dz = st.z - b.z, d = Math.hypot(dx, dz);
+    if (d < ARRIVE || n.stuck > STUCK_S) {
+      n.stuck = 0;
+      n.t = 0;
+      if (st.workS > 0 && d < ARRIVE + 0.5) n.phase = "work";
+      else n.stop = (n.stop + 1) % n.route.length;
+    } else {
+      dirX = dx / d;
+      dirZ = dz / d;
+      speed = n.def.walk / WALK_REF3;
+      n.yaw = faunaYaw(dirX, dirZ);
+      n.stuck += dt;
+    }
+  }
+  stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump: false }, dt);
+  return { moving: speed > 0 && Math.hypot(b.vx, b.vz) > 0.05 };
+}
+
 // src/titan/faunaFeed.ts
 function feedFaunaFromSlot(s, index) {
   const f = s.fauna[index], stack = s.inventory.get(s.selected);
@@ -4678,6 +4745,15 @@ var COSTA_WALL = new Set(COSTA_PLAN.muro.celulas.map(([x, z]) => cellKey(x, z)))
 var COSTA_FENCE = new Set(COSTA_PLAN.cercas.celulas.map(([x, z]) => cellKey(x, z)));
 var COSTA_GATES = new Map(COSTA_PLAN.cercados.map((c) => [cellKey(c.porteira[0], c.porteira[1]), c.porteira]));
 var COSTA_GATE_X = (x, z) => COSTA_FENCE.has(cellKey(x - 1, z)) || COSTA_FENCE.has(cellKey(x + 1, z));
+var BENTO_ROUTE = [
+  { x: -5.5, z: 5.5, faceX: -9, faceZ: 5.5, workS: 8 },
+  { x: -5.5, z: 9.5, faceX: -3, faceZ: 9.5, workS: 8 },
+  { x: -5.5, z: 13.5, faceX: -5.5, faceZ: 11, workS: 0 },
+  { x: -3.5, z: 13.5, faceX: -3.5, faceZ: 11, workS: 8 },
+  { x: -5.5, z: 13.5, faceX: -5.5, faceZ: 11, workS: 0 },
+  { x: -9.5, z: 13.5, faceX: -9.5, faceZ: 11, workS: 8 },
+  { x: -5.5, z: 13.5, faceX: -5.5, faceZ: 11, workS: 0 }
+];
 var COSTA_PLANTIO = [COSTA_PLAN.talhoes[0].caixa, COSTA_PLAN.talhoes[1].caixa];
 var COSTA_PENS = [{ pen: 0, kind: "galinha", n: 3 }, { pen: 0, kind: "porco", n: 1 }, { pen: 1, kind: "vaca", n: 2 }, { pen: 1, kind: "ovelha", n: 2 }];
 var CostaGenerator = class extends OrvalisGenerator {
@@ -4716,6 +4792,12 @@ var CostaGenerator = class extends OrvalisGenerator {
       });
     }
     return this.campList;
+  }
+  /** Os NPCs da aldeia (ADR 0152): o Bento Barrodoce na horta, a partir da v102 (não mexe nos blocos: sala já aberta na v102 ganha o Bento). */
+  get npcs() {
+    if (this.version < 102) return void 0;
+    const a = BENTO_ROUTE[0];
+    return [{ id: "npc:bento", def: "bento", x: a.x, y: this.column(Math.floor(a.x), Math.floor(a.z)).top + 1, z: a.z, route: BENTO_ROUTE.map((s) => ({ ...s })) }];
   }
   /** Chegada no portão da praia (vão do muro em Z = 35, X 5–9), de frente para a aldeia (norte). */
   findArrival() {
@@ -5623,7 +5705,7 @@ function fresh(gen) {
   const crops = /* @__PURE__ */ new Map();
   for (const c of gen.startCrops ?? []) crops.set(cropKey(c.x, c.y, c.z), { x: c.x, y: c.y, z: c.z, age: c.age, species: c.species });
   const grants = {};
-  const s = { seed: gen.seed, volume, body: newBody(a.x, a.y, a.z), yaw: a.yaw, pitch: -0.12, selected: 0, resumed: false, relocated: false, time: START_FRAC, days: 0, weather: newWeather(Math.random), inventory: Inventory.starting(), collected, collectedRev: 0, regrow, crops, furnaces: /* @__PURE__ */ new Map(), chests: /* @__PURE__ */ new Map(), spawn: null, respawn: /* @__PURE__ */ new Map(), creatures: creaturesFor(gen), fauna: faunaFor(gen), grunhos: newGrunhosFromSpecs(grunhoSpecs(gen), gen.seed), savedStateRev: -1, drops: /* @__PURE__ */ new Map(), dropFx: /* @__PURE__ */ new Map(), fishing: null, coralWatch: /* @__PURE__ */ new Map(), boats: [], boatRide: null, dropsRev: 0, vitals: newVitals(), known: /* @__PURE__ */ new Set(), grants, metaRev: 0, items: makeItems({ volume, collected, grants, regrow, crops }) };
+  const s = { seed: gen.seed, volume, body: newBody(a.x, a.y, a.z), yaw: a.yaw, pitch: -0.12, selected: 0, resumed: false, relocated: false, time: START_FRAC, days: 0, weather: newWeather(Math.random), inventory: Inventory.starting(), collected, collectedRev: 0, regrow, crops, furnaces: /* @__PURE__ */ new Map(), chests: /* @__PURE__ */ new Map(), spawn: null, respawn: /* @__PURE__ */ new Map(), creatures: creaturesFor(gen), fauna: faunaFor(gen), grunhos: newGrunhosFromSpecs(grunhoSpecs(gen), gen.seed), npcs: newNpcsFromSpecs(npcSpecs(gen), gen.seed), savedStateRev: -1, drops: /* @__PURE__ */ new Map(), dropFx: /* @__PURE__ */ new Map(), fishing: null, coralWatch: /* @__PURE__ */ new Map(), boats: [], boatRide: null, dropsRev: 0, vitals: newVitals(), known: /* @__PURE__ */ new Set(), grants, metaRev: 0, items: makeItems({ volume, collected, grants, regrow, crops }) };
   return s;
 }
 function resume(gen, save) {
@@ -5646,7 +5728,7 @@ function resume(gen, save) {
   const crops = validCrops(save.header.crops, volume, save.header.v);
   const respawn = validRespawn(save.header.respawn, new Set(creatureSpecs(gen).map((c) => c.id)));
   const known = new Set((save.header.recipes ?? []).filter((x) => typeof x === "string"));
-  const s = { seed: gen.seed, volume, body: newBody(safe.x, safe.y, safe.z), yaw: p.yaw, pitch: p.pitch, selected: Math.max(0, Math.min(HOTBAR - 1, save.header.selected | 0)), resumed: true, relocated: moved, time: validDay(save.header.time), days: Number.isInteger(save.header.days) && save.header.days >= 0 ? save.header.days : 0, weather: weatherFromData(save.header.weather, Math.random), inventory: inv, collected, collectedRev: 0, regrow, crops, furnaces: validFurnaces(save.header.furnaces, volume), chests: validChests(save.header.chests, volume), spawn: validSpawn(save.header.spawn, volume), respawn, creatures: creaturesFor(gen).filter((c) => !respawn.has(c.id)), fauna: faunaFromSave(save.header.fauna, gen, volume), grunhos: newGrunhosFromSpecs(grunhoSpecs(gen), gen.seed), savedStateRev: -1, drops: validDrops(save.header.drops, gen), dropFx: /* @__PURE__ */ new Map(), fishing: null, coralWatch: /* @__PURE__ */ new Map(), boats: boatsFromData(save.header.boats), boatRide: null, dropsRev: 0, known, grants, metaRev: 0, vitals: vitalsFromData(save.header.vitals), items: makeItems({ volume, collected, grants, regrow, crops }) };
+  const s = { seed: gen.seed, volume, body: newBody(safe.x, safe.y, safe.z), yaw: p.yaw, pitch: p.pitch, selected: Math.max(0, Math.min(HOTBAR - 1, save.header.selected | 0)), resumed: true, relocated: moved, time: validDay(save.header.time), days: Number.isInteger(save.header.days) && save.header.days >= 0 ? save.header.days : 0, weather: weatherFromData(save.header.weather, Math.random), inventory: inv, collected, collectedRev: 0, regrow, crops, furnaces: validFurnaces(save.header.furnaces, volume), chests: validChests(save.header.chests, volume), spawn: validSpawn(save.header.spawn, volume), respawn, creatures: creaturesFor(gen).filter((c) => !respawn.has(c.id)), fauna: faunaFromSave(save.header.fauna, gen, volume), grunhos: newGrunhosFromSpecs(grunhoSpecs(gen), gen.seed), npcs: newNpcsFromSpecs(npcSpecs(gen), gen.seed), savedStateRev: -1, drops: validDrops(save.header.drops, gen), dropFx: /* @__PURE__ */ new Map(), fishing: null, coralWatch: /* @__PURE__ */ new Map(), boats: boatsFromData(save.header.boats), boatRide: null, dropsRev: 0, known, grants, metaRev: 0, vitals: vitalsFromData(save.header.vitals), items: makeItems({ volume, collected, grants, regrow, crops }) };
   const granted = gen.version < 4 && !grants.ember ? grantEmber(s) : false;
   discoverRecipes(s);
   const clean = save.header.inventory && inv.rev === revBefore && !converted && !granted && save.header.v >= TITAN_SAVE_VERSION;
@@ -5758,7 +5840,7 @@ function headerOf(s) {
 }
 
 // src/net/titan/protocol.ts
-var TITAN_PROTOCOL_VERSION = 8;
+var TITAN_PROTOCOL_VERSION = 9;
 var TITAN_MAX_PLAYERS = 10;
 var TITAN_NAME_MIN = 2;
 var TITAN_NAME_MAX = 16;
@@ -5866,6 +5948,9 @@ var TITAN_SIM_RADIUS = 56;
 var TITAN_SHOW_RADIUS = 64;
 var TITAN_CREATURES_EVERY = 0.1;
 var TITAN_FURNACES_EVERY = 1;
+var TITAN_NPC_SIM_RADIUS = 48;
+var TITAN_NPC_SHOW_RADIUS = 64;
+var TITAN_NPC_EVERY = 0.15;
 var TITAN_GRUNHO_SIM_RADIUS = 48;
 var TITAN_GRUNHO_SHOW_RADIUS = 64;
 var TITAN_GRUNHO_SHOW_MAX = 40;
@@ -5922,6 +6007,8 @@ var TitanRoom = class {
   faunaMoving = /* @__PURE__ */ new Map();
   grunhoMoving = /* @__PURE__ */ new Map();
   sinceGrunhos = 0;
+  npcMoving = /* @__PURE__ */ new Map();
+  sinceNpcs = 0;
   faunaCounter = { n: 0 };
   hook() {
     this.world.volume.onSet = (x, y, z, id) => {
@@ -6173,6 +6260,10 @@ var TitanRoom = class {
     this.sinceGrunhos = TITAN_GRUNHO_EVERY;
     return { ok: r.ok, ...r.msg ? { msg: r.msg } : {} };
   }
+  wireNpc(n) {
+    const r22 = (v) => Math.round(v * 100) / 100;
+    return { id: n.id, def: n.def.id, x: r22(n.body.x), y: r22(n.body.y), z: r22(n.body.z), yaw: r22(n.yaw), ph: n.phase, t: r22(n.t), m: this.npcMoving.get(n.id) ? 1 : 0, c: r22(n.clock) };
+  }
   wireGrunho(g) {
     const r22 = (v) => Math.round(v * 100) / 100;
     return { id: g.id, x: r22(g.body.x), y: r22(g.body.y), z: r22(g.body.z), yaw: r22(g.yaw), ph: g.phase === "dead" ? "wander" : g.phase, hp: g.hp, sw: g.swing < 0 ? -1 : r22(g.swing), hu: Math.round(Math.min(g.hurt, 9) * 10) / 10, m: this.grunhoMoving.get(g.id) ? 1 : 0, c: r22(g.clock) };
@@ -6309,6 +6400,20 @@ var TitanRoom = class {
         const ev = stepGrunho(g, w.volume, dt, targets);
         this.grunhoMoving.set(g.id, ev.moving);
         for (const h of ev.hits) out.push({ to: Number(h.target), msg: { t: "hurt", damage: h.damage, kind: "grunho" } });
+      }
+    }
+    if (list.length && w.npcs.length) {
+      for (const n2 of w.npcs) {
+        if (!list.some((p) => Math.hypot(n2.body.x - p.view.body.x, n2.body.z - p.view.body.z) <= TITAN_NPC_SIM_RADIUS)) continue;
+        this.npcMoving.set(n2.id, stepNpc(n2, w.volume, dt).moving);
+      }
+    }
+    this.sinceNpcs += dt;
+    if (this.sinceNpcs >= TITAN_NPC_EVERY && list.length && w.npcs.length) {
+      this.sinceNpcs = 0;
+      for (const p of list) {
+        const near = w.npcs.filter((n2) => Math.hypot(n2.body.x - p.view.body.x, n2.body.z - p.view.body.z) <= TITAN_NPC_SHOW_RADIUS);
+        out.push({ to: p.id, msg: { t: "npcs", list: near.map((n2) => this.wireNpc(n2)) } });
       }
     }
     this.sinceGrunhos += dt;
