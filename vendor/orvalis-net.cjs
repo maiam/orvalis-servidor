@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.233.0 (782c52d) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.234.0 (0bdebef) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -166,8 +166,8 @@ var REGION_V6 = { min: -64, max: 64 };
 var regionFor = (generatorVersion) => generatorVersion >= 6 ? REGION_V6 : REGION_LEGACY;
 var REGION_MIN = REGION_LEGACY.min;
 var REGION_MAX = REGION_LEGACY.max;
-var T = { AIR: 0, SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, LAKE: 5, BEDROCK: 6, LANTERN: 7, VEIN_ROCK: 8, VEIN_FROST: 9, WORKBENCH: 10, EMBER: 11, SLAB: 12, WORKBENCH_90: 13, WORKBENCH_180: 14, WORKBENCH_270: 15, SLAB_TOP: 16, SLAB_DOUBLE: 17, MARCO: 18, MARCO_90: 19, MARCO_180: 20, MARCO_270: 21, PAINEL: 22, PAINEL_Z: 23, VEIN_COPPER: 24, BRAZIER: 25, BRAZIER_LIT: 26, CARAPACE: 27, EMBER_VEIN: 28, EMBER_BLOCK: 29, MAT: 30, LADDER: 31, LADDER_90: 32, LADDER_180: 33, LADDER_270: 34, CHEST: 35, CHEST_90: 36, CHEST_180: 37, CHEST_270: 38, BED: 39, BED_90: 40, BED_180: 41, BED_270: 42, BED_HEAD: 43, BED_HEAD_90: 44, BED_HEAD_180: 45, BED_HEAD_270: 46, REED_BLOCK: 47, REED_SLAB: 48, REED_SLAB_TOP: 49, REED_STAIR: 50, REED_STAIR_90: 51, REED_STAIR_180: 52, REED_STAIR_270: 53, REED_CHAIR: 54, REED_CHAIR_90: 55, REED_CHAIR_180: 56, REED_CHAIR_270: 57, DOOR: 58, DOOR_LAST: 89, GRASS: 90, DIRT: 91, STONE: 92, BEACH: 93, LOG_OAK: 94, LEAVES_OAK: 95, LOG_CHERRY: 96, LEAVES_CHERRY: 97, LOG_BIRCH: 98, LEAVES_BIRCH: 99, PLANKS_OAK: 100, PLANKS_CHERRY: 101, PLANKS_BIRCH: 102, CARPENTRY: 103, CARPENTRY_90: 104, CARPENTRY_180: 105, CARPENTRY_270: 106, STONE_SMOOTH: 107, STONE_BRICK: 108, STONE_SLAB: 109, STONE_SLAB_TOP: 110, STONE_STAIR: 111, STONE_STAIR_90: 112, STONE_STAIR_180: 113, STONE_STAIR_270: 114, STONE_WALL: 115, STONE_WALL_LAST: 130, FARMLAND_DRY: 131, FARMLAND_WET: 132, PATH: 133, DIRT_INFERTILE: 134, CLAY_BLOCK: 135, BRICK_BLOCK: 136, FURNACE: 137, FURNACE_90: 138, FURNACE_180: 139, FURNACE_270: 140, FURNACE_LIT: 141, FURNACE_LIT_90: 142, FURNACE_LIT_180: 143, FURNACE_LIT_270: 144, TORCH: 145, TORCH_WALL: 146, TORCH_WALL_90: 147, TORCH_WALL_180: 148, TORCH_WALL_270: 149, COAL_ORE: 150, COAL_BLOCK: 151, MELON: 152, PUMPKIN: 153, SEAGRASS: 154, SEAGRASS_TALL: 155, SEAGRASS_TALL_TOP: 156, KELP: 157, KELP_TOP: 158, DRIED_KELP_BLOCK: 159, CORAL: 160, CORAL_FAN: 170, CORAL_BLOCK: 180, SLAB_OAK: 190, SLAB_OAK_TOP: 191, SLAB_CHERRY: 192, SLAB_CHERRY_TOP: 193, SLAB_BIRCH: 194, SLAB_BIRCH_TOP: 195, STAIR_OAK: 196, STAIR_OAK_270: 199, STAIR_CHERRY: 200, STAIR_BIRCH: 204, STAIR_BIRCH_270: 207, FENCE_OAK: 208, FENCE_BIRCH_LAST: 255, GATE_OAK: 256, GATE_BIRCH_LAST: 279, DOOR_WOOD: 280, DOOR_WOOD_LAST: 375, TRAPDOOR: 376, TRAPDOOR_LAST: 423, CAMPFIRE: 424, GLASS: 425 };
-var T_MAX = T.GLASS;
+var T = { AIR: 0, SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, LAKE: 5, BEDROCK: 6, LANTERN: 7, VEIN_ROCK: 8, VEIN_FROST: 9, WORKBENCH: 10, EMBER: 11, SLAB: 12, WORKBENCH_90: 13, WORKBENCH_180: 14, WORKBENCH_270: 15, SLAB_TOP: 16, SLAB_DOUBLE: 17, MARCO: 18, MARCO_90: 19, MARCO_180: 20, MARCO_270: 21, PAINEL: 22, PAINEL_Z: 23, VEIN_COPPER: 24, BRAZIER: 25, BRAZIER_LIT: 26, CARAPACE: 27, EMBER_VEIN: 28, EMBER_BLOCK: 29, MAT: 30, LADDER: 31, LADDER_90: 32, LADDER_180: 33, LADDER_270: 34, CHEST: 35, CHEST_90: 36, CHEST_180: 37, CHEST_270: 38, BED: 39, BED_90: 40, BED_180: 41, BED_270: 42, BED_HEAD: 43, BED_HEAD_90: 44, BED_HEAD_180: 45, BED_HEAD_270: 46, REED_BLOCK: 47, REED_SLAB: 48, REED_SLAB_TOP: 49, REED_STAIR: 50, REED_STAIR_90: 51, REED_STAIR_180: 52, REED_STAIR_270: 53, REED_CHAIR: 54, REED_CHAIR_90: 55, REED_CHAIR_180: 56, REED_CHAIR_270: 57, DOOR: 58, DOOR_LAST: 89, GRASS: 90, DIRT: 91, STONE: 92, BEACH: 93, LOG_OAK: 94, LEAVES_OAK: 95, LOG_CHERRY: 96, LEAVES_CHERRY: 97, LOG_BIRCH: 98, LEAVES_BIRCH: 99, PLANKS_OAK: 100, PLANKS_CHERRY: 101, PLANKS_BIRCH: 102, CARPENTRY: 103, CARPENTRY_90: 104, CARPENTRY_180: 105, CARPENTRY_270: 106, STONE_SMOOTH: 107, STONE_BRICK: 108, STONE_SLAB: 109, STONE_SLAB_TOP: 110, STONE_STAIR: 111, STONE_STAIR_90: 112, STONE_STAIR_180: 113, STONE_STAIR_270: 114, STONE_WALL: 115, STONE_WALL_LAST: 130, FARMLAND_DRY: 131, FARMLAND_WET: 132, PATH: 133, DIRT_INFERTILE: 134, CLAY_BLOCK: 135, BRICK_BLOCK: 136, FURNACE: 137, FURNACE_90: 138, FURNACE_180: 139, FURNACE_270: 140, FURNACE_LIT: 141, FURNACE_LIT_90: 142, FURNACE_LIT_180: 143, FURNACE_LIT_270: 144, TORCH: 145, TORCH_WALL: 146, TORCH_WALL_90: 147, TORCH_WALL_180: 148, TORCH_WALL_270: 149, COAL_ORE: 150, COAL_BLOCK: 151, MELON: 152, PUMPKIN: 153, SEAGRASS: 154, SEAGRASS_TALL: 155, SEAGRASS_TALL_TOP: 156, KELP: 157, KELP_TOP: 158, DRIED_KELP_BLOCK: 159, CORAL: 160, CORAL_FAN: 170, CORAL_BLOCK: 180, SLAB_OAK: 190, SLAB_OAK_TOP: 191, SLAB_CHERRY: 192, SLAB_CHERRY_TOP: 193, SLAB_BIRCH: 194, SLAB_BIRCH_TOP: 195, STAIR_OAK: 196, STAIR_OAK_270: 199, STAIR_CHERRY: 200, STAIR_BIRCH: 204, STAIR_BIRCH_270: 207, FENCE_OAK: 208, FENCE_BIRCH_LAST: 255, GATE_OAK: 256, GATE_BIRCH_LAST: 279, DOOR_WOOD: 280, DOOR_WOOD_LAST: 375, TRAPDOOR: 376, TRAPDOOR_LAST: 423, CAMPFIRE: 424, GLASS: 425, OBED: 426, OBED_LAST: 441 };
+var T_MAX = T.OBED_LAST;
 var BLOCK_NAMES = { 1: "Areia ocre", 2: "Areia \xFAmida", 3: "Rocha escura", 4: "Gelo fosco", 5: "Lago escuro", 6: "Rocha-m\xE3e", 7: "Lanterna da margem", 8: "Rocha com veio", 9: "Gelo com veio", 10: "Mesa de Trabalho", 11: "Brasa de \xE2mbar", 12: "Laje de rocha", 13: "Mesa de Trabalho", 14: "Mesa de Trabalho", 15: "Mesa de Trabalho", 16: "Laje de rocha", 17: "Laje dupla de rocha", 18: "Marco de Margem", 19: "Marco de Margem", 20: "Marco de Margem", 21: "Marco de Margem", 22: "Painel de Junco", 23: "Painel de Junco", 24: "Veio de Cobre de Duna", 25: "Braseiro de Rocha", 26: "Braseiro de Rocha (aceso)", 27: "Revestimento de Carapa\xE7a", 28: "Veio de \xC2mbar", 29: "Bloco de \xC2mbar Compactado", 30: "Esteira de Junco", 31: "Escada de Junco", 32: "Escada de Junco", 33: "Escada de Junco", 34: "Escada de Junco", 35: "Ba\xFA de Rocha e Junco", 36: "Ba\xFA de Rocha e Junco", 37: "Ba\xFA de Rocha e Junco", 38: "Ba\xFA de Rocha e Junco", 39: "Cama de Junco", 40: "Cama de Junco", 41: "Cama de Junco", 42: "Cama de Junco", 43: "Cama de Junco", 44: "Cama de Junco", 45: "Cama de Junco", 46: "Cama de Junco", 47: "Bloco de Junco", 48: "Laje de Junco", 49: "Laje de Junco", 50: "Degrau de Junco", 51: "Degrau de Junco", 52: "Degrau de Junco", 53: "Degrau de Junco", 54: "Cadeira de Junco", 55: "Cadeira de Junco", 56: "Cadeira de Junco", 57: "Cadeira de Junco" };
 for (let id = T.DOOR; id <= T.DOOR_LAST; id++) BLOCK_NAMES[id] = "Porta de Junco";
 for (let t = 0; t < 4; t++) {
@@ -177,6 +177,7 @@ for (let t = 0; t < 4; t++) {
 for (let id = T.TORCH; id <= T.TORCH_WALL_270; id++) BLOCK_NAMES[id] = "Tocha";
 BLOCK_NAMES[T.CAMPFIRE] = "Fogueira";
 BLOCK_NAMES[T.GLASS] = "Vidro";
+for (let b = 0; b < 16; b++) BLOCK_NAMES[T.OBED + b] = b < 8 ? "Cama de Palha" : "Cama Branca";
 BLOCK_NAMES[T.COAL_ORE] = "Min\xE9rio de Carv\xE3o";
 BLOCK_NAMES[T.COAL_BLOCK] = "Bloco de Carv\xE3o";
 BLOCK_NAMES[T.SEAGRASS] = "Erva Marinha";
@@ -410,12 +411,15 @@ var chestTurn = (id) => isChest(id) ? id - T.CHEST : 0;
 var chestId = (turn) => T.CHEST + (turn % 4 + 4) % 4;
 var chestTurnFacing = (yaw) => (Math.round(yaw / (Math.PI / 2)) % 4 + 4) % 4;
 var BED_HEIGHT = 0.4527;
-var isBedFoot = (id) => id >= T.BED && id <= T.BED_270;
-var isBedHead = (id) => id >= T.BED_HEAD && id <= T.BED_HEAD_270;
-var isBed = (id) => id >= T.BED && id <= T.BED_HEAD_270;
-var bedTurn = (id) => isBedFoot(id) ? id - T.BED : isBedHead(id) ? id - T.BED_HEAD : 0;
-var bedFootId = (turn) => T.BED + (turn % 4 + 4) % 4;
-var bedHeadId = (turn) => T.BED_HEAD + (turn % 4 + 4) % 4;
+var isOrvalisBed = (id) => id >= T.OBED && id <= T.OBED_LAST;
+var isBedFoot = (id) => id >= T.BED && id <= T.BED_270 || isOrvalisBed(id) && (id - T.OBED & 4) === 0;
+var isBedHead = (id) => id >= T.BED_HEAD && id <= T.BED_HEAD_270 || isOrvalisBed(id) && (id - T.OBED & 4) !== 0;
+var isBed = (id) => id >= T.BED && id <= T.BED_HEAD_270 || isOrvalisBed(id);
+var bedTurn = (id) => isOrvalisBed(id) ? id - T.OBED & 3 : isBedFoot(id) ? id - T.BED : isBedHead(id) ? id - T.BED_HEAD : 0;
+var bedColor = (id) => isOrvalisBed(id) ? id - T.OBED >> 3 : -1;
+var ORVALIS_BED_KINDS = ["camaPalha", "camaBranca"];
+var bedFootId = (turn, color = -1) => (color < 0 ? T.BED : T.OBED + color * 8) + (turn % 4 + 4) % 4;
+var bedHeadId = (turn, color = -1) => (color < 0 ? T.BED_HEAD : T.OBED + color * 8 + 4) + (turn % 4 + 4) % 4;
 var bedTurnFacing = (yaw) => ((Math.round(yaw / (Math.PI / 2)) + 2) % 4 + 4) % 4;
 function bedPartnerOffset(id) {
   const [fx, fz] = ladderFacing(bedTurn(id));
@@ -436,7 +440,7 @@ function modelOf(id) {
   if (isCampfire(id)) return { kind: "fogueira", turn: 0 };
   if (isTorch(id)) return id === T.TORCH ? { kind: "tocha", turn: 0 } : { kind: "tochaParede", turn: wallTorchTurn(id) };
   if (isChest(id)) return { kind: "bau", turn: chestTurn(id) };
-  if (isBedFoot(id)) return { kind: "cama", turn: bedTurn(id) };
+  if (isBedFoot(id)) return { kind: isOrvalisBed(id) ? ORVALIS_BED_KINDS[bedColor(id)] : "cama", turn: bedTurn(id) };
   if (isReedStair(id)) return { kind: "degrau", turn: stairTurn(id) };
   if (isWall(id)) return { kind: MURETA_KINDS[wallMask(id)], turn: 0 };
   if (isStoneStair(id)) return { kind: "degrauPedra", turn: stairTurn(id) };
@@ -558,7 +562,7 @@ function hoeResult(v, block, x, y, z) {
 var shovelResult = (block) => block === T.GRASS || block === T.DIRT ? T.PATH : null;
 
 // src/titan/items.ts
-var Item = { SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, ROCK_SHARD: 5, FROST_SHARD: 6, CAPSULE: 7, LANTERN: 8, WORKBENCH: 9, ICE_LENS: 10, EMBER: 11, GLASS_REED: 12, SLAB: 13, MARCO: 14, PAINEL: 15, NOZ: 16, COPPER_SHARD: 17, COPPER_INGOT: 18, DRY_REED: 19, STONE_PICK: 20, BRAZIER: 21, STONE_DAGGER: 22, COPPER_PICK: 23, COPPER_DAGGER: 24, PLATE: 25, CARAPACE: 26, RAW_MEAT: 27, COOKED_MEAT: 28, EMBER_BLOCK: 29, NOZ_TORRADA: 30, ESTEIRA: 31, ESCADA: 32, BAU: 33, CAMA: 34, BALDE: 35, BALDE_CHEIO: 36, BLOCO_JUNCO: 37, LAJE_JUNCO: 38, DEGRAU_JUNCO: 39, CADEIRA_JUNCO: 40, PORTA_JUNCO: 41, GRASS: 42, DIRT: 43, STONE: 44, BEACH: 45, LOG_OAK: 46, LEAVES_OAK: 47, LOG_CHERRY: 48, LEAVES_CHERRY: 49, LOG_BIRCH: 50, LEAVES_BIRCH: 51, TABUA_CARVALHO: 52, TABUA_CEREJEIRA: 53, TABUA_BETULA: 54, HASTE: 55, MESA_CARPINTARIA: 56, PEDRA_LISA: 57, TIJOLO_PEDRA: 58, LAJE_PEDRA: 59, DEGRAU_PEDRA: 60, MURETA_PEDRA: 61, TERRA_ARADA_SECA: 62, TERRA_ARADA_UMIDA: 63, CAMINHO_TERRA: 64, TERRA_INFERTIL: 65, BLOCO_ARGILA: 66, BLOCO_TIJOLOS: 67, BOLA_ARGILA: 68, TIJOLO: 69, PICARETA_MADEIRA: 70, PICARETA_PEDRA: 71, MACHADO_MADEIRA: 72, MACHADO_PEDRA: 73, PA_MADEIRA: 74, PA_PEDRA: 75, ENXADA_MADEIRA: 76, ENXADA_PEDRA: 77, SEMENTE_TRIGO: 78, TRIGO: 79, CENOURA: 80, BATATA: 81, TOMATE: 82, FORNALHA: 83, CARVAO_VEGETAL: 84, TOCHA: 85, CARVAO: 87, BLOCO_CARVAO: 88, COURO: 89, LA: 90, PENA: 91, PORCO_CRU: 92, PORCO_ASSADO: 93, BOVINA_CRUA: 94, BIFE: 95, CARNEIRO_CRU: 96, CARNEIRO_ASSADO: 97, FRANGO_CRU: 98, FRANGO_ASSADO: 99, BETERRABA: 100, SEMENTE_BETERRABA: 101, SEMENTE_ABOBORA: 102, SEMENTE_MELANCIA: 103, FATIA_MELANCIA: 104, BLOCO_ABOBORA: 105, VARA_PESCA: 106, BACALHAU_CRU: 107, SALMAO_CRU: 108, BAIACU: 109, PEIXE_TROPICAL: 110, BACALHAU_ASSADO: 111, SALMAO_ASSADO: 112, BOIA: 113, LINHA: 114, ERVA_MARINHA: 115, ALGA: 116, ALGA_SECA: 117, BLOCO_ALGA_SECA: 118, CORAL_VIVO: 123, CORAL_MORTO: 128, GORGONIA_VIVA: 133, GORGONIA_MORTA: 138, BLOCO_CORAL_VIVO: 143, BLOCO_CORAL_MORTO: 148, BOTE_CARVALHO: 153, BOTE_BETULA: 154, BOTE_CEREJEIRA: 155, LAJE_CARVALHO: 156, LAJE_CEREJEIRA: 157, LAJE_BETULA: 158, DEGRAU_CARVALHO: 159, DEGRAU_CEREJEIRA: 160, DEGRAU_BETULA: 161, CERCA_CARVALHO: 162, CERCA_CEREJEIRA: 163, CERCA_BETULA: 164, PORTAO_CARVALHO: 165, PORTAO_CEREJEIRA: 166, PORTAO_BETULA: 167, PORTA_CARVALHO: 168, PORTA_CEREJEIRA: 169, PORTA_BETULA: 170, ALCAPAO_CARVALHO: 171, ALCAPAO_CEREJEIRA: 172, ALCAPAO_BETULA: 173, ESPADA_MADEIRA: 174, ESPADA_PEDRA: 175, FOGUEIRA: 176, CLAVA_MADEIRA: 177, VIDRO: 178 };
+var Item = { SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, ROCK_SHARD: 5, FROST_SHARD: 6, CAPSULE: 7, LANTERN: 8, WORKBENCH: 9, ICE_LENS: 10, EMBER: 11, GLASS_REED: 12, SLAB: 13, MARCO: 14, PAINEL: 15, NOZ: 16, COPPER_SHARD: 17, COPPER_INGOT: 18, DRY_REED: 19, STONE_PICK: 20, BRAZIER: 21, STONE_DAGGER: 22, COPPER_PICK: 23, COPPER_DAGGER: 24, PLATE: 25, CARAPACE: 26, RAW_MEAT: 27, COOKED_MEAT: 28, EMBER_BLOCK: 29, NOZ_TORRADA: 30, ESTEIRA: 31, ESCADA: 32, BAU: 33, CAMA: 34, BALDE: 35, BALDE_CHEIO: 36, BLOCO_JUNCO: 37, LAJE_JUNCO: 38, DEGRAU_JUNCO: 39, CADEIRA_JUNCO: 40, PORTA_JUNCO: 41, GRASS: 42, DIRT: 43, STONE: 44, BEACH: 45, LOG_OAK: 46, LEAVES_OAK: 47, LOG_CHERRY: 48, LEAVES_CHERRY: 49, LOG_BIRCH: 50, LEAVES_BIRCH: 51, TABUA_CARVALHO: 52, TABUA_CEREJEIRA: 53, TABUA_BETULA: 54, HASTE: 55, MESA_CARPINTARIA: 56, PEDRA_LISA: 57, TIJOLO_PEDRA: 58, LAJE_PEDRA: 59, DEGRAU_PEDRA: 60, MURETA_PEDRA: 61, TERRA_ARADA_SECA: 62, TERRA_ARADA_UMIDA: 63, CAMINHO_TERRA: 64, TERRA_INFERTIL: 65, BLOCO_ARGILA: 66, BLOCO_TIJOLOS: 67, BOLA_ARGILA: 68, TIJOLO: 69, PICARETA_MADEIRA: 70, PICARETA_PEDRA: 71, MACHADO_MADEIRA: 72, MACHADO_PEDRA: 73, PA_MADEIRA: 74, PA_PEDRA: 75, ENXADA_MADEIRA: 76, ENXADA_PEDRA: 77, SEMENTE_TRIGO: 78, TRIGO: 79, CENOURA: 80, BATATA: 81, TOMATE: 82, FORNALHA: 83, CARVAO_VEGETAL: 84, TOCHA: 85, CARVAO: 87, BLOCO_CARVAO: 88, COURO: 89, LA: 90, PENA: 91, PORCO_CRU: 92, PORCO_ASSADO: 93, BOVINA_CRUA: 94, BIFE: 95, CARNEIRO_CRU: 96, CARNEIRO_ASSADO: 97, FRANGO_CRU: 98, FRANGO_ASSADO: 99, BETERRABA: 100, SEMENTE_BETERRABA: 101, SEMENTE_ABOBORA: 102, SEMENTE_MELANCIA: 103, FATIA_MELANCIA: 104, BLOCO_ABOBORA: 105, VARA_PESCA: 106, BACALHAU_CRU: 107, SALMAO_CRU: 108, BAIACU: 109, PEIXE_TROPICAL: 110, BACALHAU_ASSADO: 111, SALMAO_ASSADO: 112, BOIA: 113, LINHA: 114, ERVA_MARINHA: 115, ALGA: 116, ALGA_SECA: 117, BLOCO_ALGA_SECA: 118, CORAL_VIVO: 123, CORAL_MORTO: 128, GORGONIA_VIVA: 133, GORGONIA_MORTA: 138, BLOCO_CORAL_VIVO: 143, BLOCO_CORAL_MORTO: 148, BOTE_CARVALHO: 153, BOTE_BETULA: 154, BOTE_CEREJEIRA: 155, LAJE_CARVALHO: 156, LAJE_CEREJEIRA: 157, LAJE_BETULA: 158, DEGRAU_CARVALHO: 159, DEGRAU_CEREJEIRA: 160, DEGRAU_BETULA: 161, CERCA_CARVALHO: 162, CERCA_CEREJEIRA: 163, CERCA_BETULA: 164, PORTAO_CARVALHO: 165, PORTAO_CEREJEIRA: 166, PORTAO_BETULA: 167, PORTA_CARVALHO: 168, PORTA_CEREJEIRA: 169, PORTA_BETULA: 170, ALCAPAO_CARVALHO: 171, ALCAPAO_CEREJEIRA: 172, ALCAPAO_BETULA: 173, ESPADA_MADEIRA: 174, ESPADA_PEDRA: 175, FOGUEIRA: 176, CLAVA_MADEIRA: 177, VIDRO: 178, CAMA_PALHA: 179, CAMA_BRANCA: 180 };
 var ITEM_NAMES = {
   1: "Areia ocre",
   2: "Areia \xFAmida",
@@ -603,7 +607,7 @@ var ITEM_NAMES = {
   41: "Porta de Junco"
 };
 var CORAL_ITEM_BLOCKS = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [123 + i, [T.CORAL, T.CORAL_FAN, T.CORAL_BLOCK][Math.floor(i / 10)] + i % 10]));
-var ORVALIS_ITEM_BLOCKS = { ...CORAL_ITEM_BLOCKS, [Item.GRASS]: T.GRASS, [Item.DIRT]: T.DIRT, [Item.STONE]: T.STONE, [Item.BEACH]: T.BEACH, [Item.LOG_OAK]: T.LOG_OAK, [Item.LEAVES_OAK]: T.LEAVES_OAK, [Item.LOG_CHERRY]: T.LOG_CHERRY, [Item.LEAVES_CHERRY]: T.LEAVES_CHERRY, [Item.LOG_BIRCH]: T.LOG_BIRCH, [Item.LEAVES_BIRCH]: T.LEAVES_BIRCH, [Item.TABUA_CARVALHO]: T.PLANKS_OAK, [Item.TABUA_CEREJEIRA]: T.PLANKS_CHERRY, [Item.TABUA_BETULA]: T.PLANKS_BIRCH, [Item.MESA_CARPINTARIA]: T.CARPENTRY, [Item.PEDRA_LISA]: T.STONE_SMOOTH, [Item.TIJOLO_PEDRA]: T.STONE_BRICK, [Item.LAJE_PEDRA]: T.STONE_SLAB, [Item.TERRA_ARADA_SECA]: T.FARMLAND_DRY, [Item.TERRA_ARADA_UMIDA]: T.FARMLAND_WET, [Item.CAMINHO_TERRA]: T.PATH, [Item.TERRA_INFERTIL]: T.DIRT_INFERTILE, [Item.BLOCO_ARGILA]: T.CLAY_BLOCK, [Item.BLOCO_TIJOLOS]: T.BRICK_BLOCK, [Item.FORNALHA]: T.FURNACE, [Item.TOCHA]: T.TORCH, [Item.FOGUEIRA]: T.CAMPFIRE, [Item.VIDRO]: T.GLASS, [Item.BLOCO_CARVAO]: T.COAL_BLOCK, [Item.BLOCO_ABOBORA]: T.PUMPKIN, [Item.ERVA_MARINHA]: T.SEAGRASS, [Item.LAJE_CARVALHO]: T.SLAB_OAK, [Item.LAJE_CEREJEIRA]: T.SLAB_CHERRY, [Item.LAJE_BETULA]: T.SLAB_BIRCH, [Item.ALGA]: T.KELP, [Item.BLOCO_ALGA_SECA]: T.DRIED_KELP_BLOCK };
+var ORVALIS_ITEM_BLOCKS = { ...CORAL_ITEM_BLOCKS, [Item.GRASS]: T.GRASS, [Item.DIRT]: T.DIRT, [Item.STONE]: T.STONE, [Item.BEACH]: T.BEACH, [Item.LOG_OAK]: T.LOG_OAK, [Item.LEAVES_OAK]: T.LEAVES_OAK, [Item.LOG_CHERRY]: T.LOG_CHERRY, [Item.LEAVES_CHERRY]: T.LEAVES_CHERRY, [Item.LOG_BIRCH]: T.LOG_BIRCH, [Item.LEAVES_BIRCH]: T.LEAVES_BIRCH, [Item.TABUA_CARVALHO]: T.PLANKS_OAK, [Item.TABUA_CEREJEIRA]: T.PLANKS_CHERRY, [Item.TABUA_BETULA]: T.PLANKS_BIRCH, [Item.MESA_CARPINTARIA]: T.CARPENTRY, [Item.PEDRA_LISA]: T.STONE_SMOOTH, [Item.TIJOLO_PEDRA]: T.STONE_BRICK, [Item.LAJE_PEDRA]: T.STONE_SLAB, [Item.TERRA_ARADA_SECA]: T.FARMLAND_DRY, [Item.TERRA_ARADA_UMIDA]: T.FARMLAND_WET, [Item.CAMINHO_TERRA]: T.PATH, [Item.TERRA_INFERTIL]: T.DIRT_INFERTILE, [Item.BLOCO_ARGILA]: T.CLAY_BLOCK, [Item.BLOCO_TIJOLOS]: T.BRICK_BLOCK, [Item.FORNALHA]: T.FURNACE, [Item.TOCHA]: T.TORCH, [Item.FOGUEIRA]: T.CAMPFIRE, [Item.VIDRO]: T.GLASS, [Item.CAMA_PALHA]: T.OBED, [Item.CAMA_BRANCA]: T.OBED + 8, [Item.BLOCO_CARVAO]: T.COAL_BLOCK, [Item.BLOCO_ABOBORA]: T.PUMPKIN, [Item.ERVA_MARINHA]: T.SEAGRASS, [Item.LAJE_CARVALHO]: T.SLAB_OAK, [Item.LAJE_CEREJEIRA]: T.SLAB_CHERRY, [Item.LAJE_BETULA]: T.SLAB_BIRCH, [Item.ALGA]: T.KELP, [Item.BLOCO_ALGA_SECA]: T.DRIED_KELP_BLOCK };
 var ORVALIS_BLOCK_ITEMS = { ...Object.fromEntries(Object.entries(ORVALIS_ITEM_BLOCKS).map(([item, block]) => [block, Number(item)])), ...Object.fromEntries(Array.from({ length: 8 }, (_, t) => [T.FURNACE + t, Item.FORNALHA])), ...Object.fromEntries(Array.from({ length: 5 }, (_, t) => [T.TORCH + t, Item.TOCHA])), [T.COAL_ORE]: Item.CARVAO, [T.MELON]: Item.FATIA_MELANCIA, [T.SEAGRASS_TALL]: Item.ERVA_MARINHA, [T.SEAGRASS_TALL_TOP]: Item.ERVA_MARINHA, [T.KELP_TOP]: Item.ALGA };
 for (const [item, block] of Object.entries(ORVALIS_ITEM_BLOCKS)) ITEM_NAMES[Number(item)] = BLOCK_NAMES[block];
 Object.assign(ITEM_NAMES, { 70: "Picareta de Madeira", 71: "Picareta de Pedra", 72: "Machado de Madeira", 73: "Machado de Pedra", 74: "P\xE1 de Madeira", 75: "P\xE1 de Pedra", 76: "Enxada de Madeira", 77: "Enxada de Pedra" });
@@ -615,13 +619,13 @@ ITEM_NAMES[Item.BOLA_ARGILA] = "Bola de Argila";
 ITEM_NAMES[Item.TIJOLO] = "Tijolo";
 ITEM_NAMES[Item.MURETA_PEDRA] = "Mureta de Pedra";
 Object.assign(ITEM_NAMES, { 153: "Bote de Carvalho", 154: "Bote de B\xE9tula", 155: "Bote de Cerejeira" });
-Object.assign(ITEM_NAMES, { 168: "Porta de Carvalho", 169: "Porta de Cerejeira", 170: "Porta de B\xE9tula", 171: "Al\xE7ap\xE3o de Carvalho", 172: "Al\xE7ap\xE3o de Cerejeira", 173: "Al\xE7ap\xE3o de B\xE9tula", 174: "Espada de Madeira", 175: "Espada de Pedra", 176: "Fogueira", 177: "Clava de Madeira", 178: "Vidro" });
+Object.assign(ITEM_NAMES, { 168: "Porta de Carvalho", 169: "Porta de Cerejeira", 170: "Porta de B\xE9tula", 171: "Al\xE7ap\xE3o de Carvalho", 172: "Al\xE7ap\xE3o de Cerejeira", 173: "Al\xE7ap\xE3o de B\xE9tula", 174: "Espada de Madeira", 175: "Espada de Pedra", 176: "Fogueira", 177: "Clava de Madeira", 178: "Vidro", 179: "Cama de Palha", 180: "Cama Branca" });
 Object.assign(ITEM_NAMES, { 162: "Cerca de Carvalho", 163: "Cerca de Cerejeira", 164: "Cerca de B\xE9tula", 165: "Port\xE3o de Carvalho", 166: "Port\xE3o de Cerejeira", 167: "Port\xE3o de B\xE9tula" });
 Object.assign(ITEM_NAMES, { 159: "Degrau de Carvalho", 160: "Degrau de Cerejeira", 161: "Degrau de B\xE9tula" });
 ITEM_NAMES[Item.DEGRAU_PEDRA] = "Degrau de Pedra";
 ITEM_NAMES[Item.HASTE] = "Haste de Madeira";
 var maxStack = (item) => item === Item.CAPSULE || item === Item.LANTERN || item === Item.WORKBENCH || isBucket(item) || isTool(item) ? 1 : 64;
-var isItem = (n) => Number.isInteger(n) && n >= 1 && (n <= 118 || n >= 123 && n <= 178) && n !== 86 && n !== 113;
+var isItem = (n) => Number.isInteger(n) && n >= 1 && (n <= 118 || n >= 123 && n <= 180) && n !== 86 && n !== 113;
 var isBoatItem = (item) => item === Item.BOTE_CARVALHO || item === Item.BOTE_BETULA || item === Item.BOTE_CEREJEIRA;
 var isBucket = (item) => item === Item.BALDE || item === Item.BALDE_CHEIO;
 function blockOfItem(item) {
@@ -678,6 +682,7 @@ function itemOfBlock(block) {
   if (block === T.MAT) return Item.ESTEIRA;
   if (block >= T.LADDER && block <= T.LADDER_270) return Item.ESCADA;
   if (block >= T.CHEST && block <= T.CHEST_270) return Item.BAU;
+  if (block >= T.OBED && block <= T.OBED_LAST) return Item.CAMA_PALHA + (block - T.OBED >> 3);
   if (block >= T.BED && block <= T.BED_HEAD_270) return Item.CAMA;
   if (block === T.BRAZIER || block === T.BRAZIER_LIT) return Item.BRAZIER;
   if (block >= T.REED_STAIR && block <= T.REED_STAIR_270) return Item.DEGRAU_JUNCO;
@@ -952,6 +957,10 @@ var RECIPES = [
   // Solo e cerâmica do Orvalis em voxel (ADR 0111): receitas PROVISÓRIAS até existirem a água do cultivo (E5), a argila no terreno e a fundição; terra arada e caminho agora vêm da enxada e da pá (ADR 0112)
   { id: "terra-infertil", name: "Terra Inf\xE9rtil", group: "construcao", result: { item: Item.TERRA_INFERTIL, count: 2 }, ingredients: [{ item: Item.DIRT, count: 1 }, { item: Item.BEACH, count: 1 }], station: "workbench", world: "orvalis" },
   { id: "bola-argila", name: "Bola de Argila", group: "materiais", result: { item: Item.BOLA_ARGILA, count: 2 }, ingredients: [{ item: Item.DIRT, count: 2 }, { item: Item.BEACH, count: 1 }], station: "workbench", world: "orvalis" },
+  { id: "cama-branca", name: "Cama Branca", group: "utilidades", result: { item: Item.CAMA_BRANCA, count: 1 }, ingredients: [{ item: Item.LA, count: 3 }, { item: Item.TABUA_CARVALHO, count: 3 }], station: "workbench", world: "orvalis" },
+  // Wiki (espelhos): 3 lãs + 3 tábuas (ADR 0153)
+  { id: "cama-palha", name: "Cama de Palha", group: "utilidades", result: { item: Item.CAMA_PALHA, count: 1 }, ingredients: [{ item: Item.TRIGO, count: 3 }, { item: Item.TABUA_CARVALHO, count: 3 }], station: "workbench", world: "orvalis" },
+  // a palha não tem lã: 3 trigos no lugar (ADR 0153)
   { id: "vidro", name: "Vidro", group: "construcao", result: { item: Item.VIDRO, count: 1 }, ingredients: [{ item: Item.BEACH, count: 1 }], station: "furnace", world: "orvalis" },
   // Wiki (espelhos): fundir Areia na fornalha, 10 s (ADR 0150)
   { id: "tijolo", name: "Tijolo", group: "materiais", result: { item: Item.TIJOLO, count: 1 }, ingredients: [{ item: Item.BOLA_ARGILA, count: 1 }], station: "furnace", world: "orvalis" },
@@ -1524,6 +1533,403 @@ function safePosition(v, p, fallback) {
   for (let y = Math.ceil(p.y); y <= Y_MAX - 3; y++) if (!collides(v, p.x, y, p.z)) return { x: p.x, y, z: p.z };
   return { x: fallback.x, y: fallback.y, z: fallback.z };
 }
+
+// src/titan/fauna.ts
+var FAUNA_KINDS = {
+  porco: { name: "Porco", hp: 10, width: 0.9, height: 0.9, walk: 1.3, panic: 1.25, weight: 10 },
+  vaca: { name: "Vaca", hp: 10, width: 0.9, height: 1.4, walk: 1.1, panic: 1.25, weight: 8 },
+  ovelha: { name: "Ovelha", hp: 8, width: 0.9, height: 1.3, walk: 1.2, panic: 1.25, weight: 12 },
+  galinha: { name: "Galinha", hp: 4, width: 0.4, height: 0.7, walk: 1.3, panic: 1.4, weight: 10 }
+};
+var FAUNA_ORDER = ["ovelha", "galinha", "porco", "vaca"];
+var GROUP_SIZE = 4;
+var GROUP_SPREAD = 4;
+var GROUP_CHANCE = 0.1;
+var GROUP_CHANCE_V3 = 0.4;
+var groupChanceFor = (version) => version >= 4 ? GROUP_CHANCE : GROUP_CHANCE_V3;
+var PANIC_S = 5;
+var WALK_REF = 4.3;
+var WANDER_RADIUS = 6;
+var SPAWN_MIN_Y = 64;
+var LOVE_S = 30;
+var BREED_COOLDOWN_S = 300;
+var GROW_S = 1200;
+var GROW_FEED = 0.1;
+var MATE_RANGE = 8;
+var MATE_TOUCH = 1.2;
+var MAX_FAUNA = 200;
+var BREED_FOOD = {
+  porco: [Item.CENOURA, Item.BATATA, Item.BETERRABA],
+  vaca: [Item.TRIGO],
+  ovelha: [Item.TRIGO],
+  galinha: [Item.SEMENTE_TRIGO]
+};
+var isBreedFood = (kind, item) => !!item && BREED_FOOD[kind].includes(item);
+var hasFauna = (g) => g.world === "orvalis" && g.version >= 3;
+function faunaSpecs(g) {
+  if (!hasFauna(g)) return [];
+  const chance = groupChanceFor(g.version), out = [], total = FAUNA_ORDER.reduce((a, k) => a + FAUNA_KINDS[k].weight, 0);
+  for (let cx = Math.floor(g.region.min / 16); cx < Math.ceil(g.region.max / 16); cx++) for (let cz = Math.floor(g.region.min / 16); cz < Math.ceil(g.region.max / 16); cz++) {
+    const key2 = Math.imul(cx + 64, 4093) + (cz + 64);
+    for (let n = 0; n < 3 && hash2(g.seed, key2, 9100 + n * 17) < chance; n++) {
+      let pick = hash2(g.seed, key2, 9101 + n * 17) * total, kind = FAUNA_ORDER[0];
+      for (const k of FAUNA_ORDER) {
+        pick -= FAUNA_KINDS[k].weight;
+        if (pick < 0) {
+          kind = k;
+          break;
+        }
+      }
+      const ox = cx * 16 + Math.floor(hash2(g.seed, key2, 9102 + n * 17) * 16), oz = cz * 16 + Math.floor(hash2(g.seed, key2, 9103 + n * 17) * 16);
+      for (let m = 0; m < GROUP_SIZE; m++) {
+        const x = ox + Math.floor(hash2(g.seed, key2, 9200 + n * 31 + m * 2) * (2 * GROUP_SPREAD + 1)) - GROUP_SPREAD, z = oz + Math.floor(hash2(g.seed, key2, 9201 + n * 31 + m * 2) * (2 * GROUP_SPREAD + 1)) - GROUP_SPREAD;
+        if (!g.inRegion(x, z)) continue;
+        const top = g.column(x, z).top;
+        if (top < SPAWN_MIN_Y || g.blockAt(x, top, z) !== T.GRASS || g.blockAt(x, top + 1, z) !== T.AIR || g.blockAt(x, top + 2, z) !== T.AIR) continue;
+        out.push({ id: `f${cx}_${cz}_${n}_${m}`, kind, x, y: top + 1, z });
+      }
+    }
+  }
+  for (const f of g.farmFauna ?? []) out.push({ id: f.id, kind: f.kind, x: f.x, y: f.y, z: f.z });
+  return out;
+}
+var faunaYaw = (dx, dz) => Math.atan2(-dx, -dz);
+function newFauna(sp, seed) {
+  const hx = sp.x + 0.5, hz = sp.z + 0.5, salt = [...sp.id].reduce((a, ch) => Math.imul(a, 31) + ch.charCodeAt(0) >>> 0, 7);
+  return { id: sp.id, kind: sp.kind, body: newBody(hx, sp.y, hz), yaw: hash2(seed, salt, 3) * Math.PI * 2, phase: "wander", t: 0, home: { x: hx, z: hz }, goal: { x: hx, z: hz }, pause: 0.5 + 2 * hash2(seed, salt, 4), stuck: 0, hp: FAUNA_KINDS[sp.kind].hp, hurt: 99, from: { x: hx, z: hz }, clock: 0, seed: (seed >>> 0) + salt >>> 0, baby: false, grow: 0, love: 0, rest: 0 };
+}
+var newFaunaFromSpecs = (specs, seed) => specs.map((sp) => newFauna(sp, seed));
+function pickGoal(f, vol) {
+  const k0 = Math.floor(f.clock * 0.37) + 1, y = Math.floor(f.body.y + 0.01);
+  for (let i = 0; i < 8; i++) {
+    const a = hash2(f.seed, k0 + i * 31, 11) * Math.PI * 2, r = WANDER_RADIUS * (0.3 + 0.7 * hash2(f.seed, k0 + i * 31, 23));
+    const x = f.home.x + Math.cos(a) * r, z = f.home.z + Math.sin(a) * r, cx = Math.floor(x), cz = Math.floor(z);
+    if (isSolid(vol.get(cx, y - 1, cz)) && vol.get(cx, y - 1, cz) !== T.LAKE && vol.get(cx, y, cz) === T.AIR && vol.get(cx, y + 1, cz) === T.AIR) return { x, z };
+  }
+  return { x: f.body.x, z: f.body.z };
+}
+function stepFauna(f, vol, dt) {
+  const K = FAUNA_KINDS[f.kind];
+  f.clock += dt;
+  f.t += dt;
+  f.hurt += dt;
+  if (f.love > 0) f.love = Math.max(0, f.love - dt);
+  if (f.rest > 0) f.rest = Math.max(0, f.rest - dt);
+  if (f.baby) {
+    f.grow -= dt;
+    if (f.grow <= 0) {
+      f.baby = false;
+      f.grow = 0;
+      f.hp = FAUNA_KINDS[f.kind].hp;
+    }
+  }
+  const b = f.body;
+  let dirX = 0, dirZ = 0, speed = 0;
+  const walkTo = (tx, tz, mps) => {
+    const dx = tx - b.x, dz = tz - b.z, d = Math.hypot(dx, dz);
+    if (d < 1e-6) return;
+    dirX = dx / d;
+    dirZ = dz / d;
+    speed = mps / WALK_REF;
+    f.yaw = faunaYaw(dirX, dirZ);
+  };
+  if (f.phase === "panic") {
+    if (f.t >= PANIC_S) {
+      f.home = { x: b.x, z: b.z };
+      f.pause = 0.8;
+      f.phase = "wander";
+      f.t = 0;
+    } else {
+      const away = Math.atan2(b.z - f.from.z, b.x - f.from.x) + (hash2(f.seed, Math.floor(f.clock * 1.4), 41) - 0.5) * 1.2;
+      walkTo(b.x + Math.cos(away) * 4, b.z + Math.sin(away) * 4, K.walk * K.panic);
+    }
+  } else if (f.pause > 0) {
+    f.pause -= dt;
+    f.stuck = 0;
+  } else if (Math.hypot(b.x - f.goal.x, b.z - f.goal.z) < 0.4 || f.stuck > 5) {
+    f.pause = 1.5 + 3 * hash2(f.seed, Math.floor(f.clock), 5);
+    f.goal = pickGoal(f, vol);
+    f.stuck = 0;
+  } else {
+    walkTo(f.goal.x, f.goal.z, K.walk);
+    f.stuck += dt;
+  }
+  stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump: false }, dt);
+  return { moving: speed > 0 && Math.hypot(b.vx, b.vz) > 0.05 };
+}
+function hurtFauna(f, damage, fromX, fromZ) {
+  f.hp = Math.max(0, f.hp - Math.max(0, damage));
+  f.hurt = 0;
+  f.phase = "panic";
+  f.t = 0;
+  f.from = { x: fromX, z: fromZ };
+  return { dead: f.hp <= 0 };
+}
+function faunaLoot(kind, seed, roll2, baby = false) {
+  if (baby) return [];
+  const r = (i, lo, hi) => lo + Math.floor(hash2(seed, roll2, 700 + i) * (hi - lo + 1));
+  const out = [];
+  const add = (item, count) => {
+    if (count > 0) out.push({ item, count });
+  };
+  if (kind === "porco") add(Item.PORCO_CRU, r(0, 1, 3));
+  else if (kind === "vaca") {
+    add(Item.COURO, r(0, 0, 2));
+    add(Item.BOVINA_CRUA, r(1, 1, 3));
+  } else if (kind === "ovelha") {
+    add(Item.LA, 1);
+    add(Item.CARNEIRO_CRU, r(0, 1, 2));
+  } else {
+    add(Item.PENA, r(0, 0, 2));
+    add(Item.FRANGO_CRU, 1);
+  }
+  return out;
+}
+var maxHp = (f) => f.baby ? Math.ceil(FAUNA_KINDS[f.kind].hp / 2) : FAUNA_KINDS[f.kind].hp;
+function newBaby(a, b, n) {
+  const x = (a.body.x + b.body.x) / 2, z = (a.body.z + b.body.z) / 2;
+  const f = newFauna({ id: `${a.id}~${n}`, kind: a.kind, x: Math.floor(x), y: a.body.y, z: Math.floor(z) }, a.seed);
+  f.body.x = x;
+  f.body.z = z;
+  f.body.y = Math.max(a.body.y, b.body.y);
+  f.baby = true;
+  f.grow = GROW_S;
+  f.hp = maxHp(f);
+  return f;
+}
+function feedFauna(f, item) {
+  if (!isBreedFood(f.kind, item)) return { ok: false, reason: "food" };
+  if (f.baby) {
+    f.grow = Math.max(0, f.grow * (1 - GROW_FEED));
+    return { ok: true, effect: "grow" };
+  }
+  if (f.love > 0) return { ok: false, reason: "love" };
+  if (f.rest > 0) return { ok: false, reason: "rest" };
+  f.love = LOVE_S;
+  return { ok: true, effect: "love" };
+}
+function tickBreeding(list, counter) {
+  const born = [];
+  const dist3 = (a, b) => Math.hypot(a.body.x - b.body.x, a.body.z - b.body.z);
+  for (const a of list) {
+    if (a.baby || a.love <= 0 || a.phase === "panic") continue;
+    let mate = null;
+    for (const b of list) if (b !== a && !b.baby && b.kind === a.kind && b.love > 0 && b.phase !== "panic" && Math.abs(b.body.y - a.body.y) < 2 && (!mate || dist3(a, b) < dist3(a, mate))) mate = b;
+    if (!mate || dist3(a, mate) > MATE_RANGE) continue;
+    if (dist3(a, mate) <= MATE_TOUCH) {
+      if (list.length + born.length >= MAX_FAUNA) continue;
+      const baby = newBaby(a, mate, counter.n++);
+      a.love = 0;
+      mate.love = 0;
+      a.rest = BREED_COOLDOWN_S;
+      mate.rest = BREED_COOLDOWN_S;
+      born.push(baby);
+    } else {
+      a.goal = { x: mate.body.x, z: mate.body.z };
+      a.pause = 0;
+      a.stuck = 0;
+    }
+  }
+  for (const f of list) {
+    if (!f.baby) continue;
+    let adult = null;
+    for (const b of list) if (!b.baby && b.kind === f.kind && dist3(f, b) <= 12 && (!adult || dist3(f, b) < dist3(f, adult))) adult = b;
+    if (adult && dist3(f, adult) > 2.5) {
+      f.goal = { x: adult.body.x, z: adult.body.z };
+      f.pause = 0;
+      f.stuck = 0;
+    }
+  }
+  list.push(...born);
+  return born;
+}
+var r2 = (n) => Math.round(n * 100) / 100;
+var faunaToData = (list) => list.map((f) => ({ id: f.id, k: f.kind, x: r2(f.body.x), y: r2(f.body.y), z: r2(f.body.z), hp: f.hp, ...f.baby ? { b: 1, g: r2(f.grow) } : {}, ...f.rest > 0 ? { r: r2(f.rest) } : {} }));
+function faunaFromData(raw, seed, inRegion2) {
+  if (!Array.isArray(raw)) return null;
+  const out = [], ids = /* @__PURE__ */ new Set(), num3 = (v) => typeof v === "number" && Number.isFinite(v);
+  for (const d of raw) {
+    if (out.length >= MAX_FAUNA) break;
+    if (!d || typeof d.id !== "string" || d.id.length > 64 || ids.has(d.id) || !(d.k && d.k in FAUNA_KINDS) || !num3(d.x) || !num3(d.y) || !num3(d.z) || !inRegion2(Math.floor(d.x), Math.floor(d.z))) continue;
+    const f = newFauna({ id: d.id, kind: d.k, x: Math.floor(d.x), y: Math.floor(d.y), z: Math.floor(d.z) }, seed);
+    f.body.x = d.x;
+    f.body.y = d.y;
+    f.body.z = d.z;
+    if (d.b === 1) {
+      f.baby = true;
+      f.grow = num3(d.g) ? Math.min(GROW_S, Math.max(1, d.g)) : GROW_S;
+    }
+    f.hp = num3(d.hp) ? Math.min(maxHp(f), Math.max(1, Math.round(d.hp))) : maxHp(f);
+    if (num3(d.r)) f.rest = Math.min(BREED_COOLDOWN_S, Math.max(0, d.r));
+    ids.add(d.id);
+    out.push(f);
+  }
+  return out;
+}
+
+// src/titan/grunho.ts
+var GRUNHO = {
+  hp: 20,
+  damage: 3,
+  /** Pausa mínima entre o início de um golpe e o seguinte (s). */
+  hitIntervalS: 1.5,
+  /** Duração do gesto do golpe (s) e o instante em que a clava acerta. */
+  swingS: 0.5,
+  hitAtS: 0.3,
+  /** Alcance para começar o golpe e para ele ainda acertar (m, entre os pés). */
+  reach: 1.6,
+  hitReach: 2,
+  /** Avisa o viajante a este raio (m) e não persegue além deste raio **da fogueira**. */
+  alertRadius: 12,
+  chaseRadius: 25,
+  /** Passeio em volta do lugar dele na roda (m) e as velocidades (m/s): o jogador anda 4,3 e corre 5,6, então dá para fugir. */
+  wanderRadius: 1.5,
+  walk: 1,
+  run: 3,
+  /** Caixa de acerto (m): largura × altura. */
+  width: 0.8,
+  height: 1.6,
+  // caixa de golpe do corpo Guardião (ADR 0151; era 0,7 × 1,4)
+  /** Depois de abatido, volta em tantos segundos. */
+  respawnS: 600,
+  /** Chance de soltar a Clava de Madeira ao ser abatido (ADR 0148; o sorteio é da seed, do goblin e do instante). */
+  dropChance: 0.25
+};
+var WALK_REF2 = 4.3;
+function newGrunho(sp, seed) {
+  const hx = sp.x + 0.5, hz = sp.z + 0.5, cx = sp.campX + 0.5, cz = sp.campZ + 0.5;
+  const salt = [...sp.id].reduce((a, ch) => Math.imul(a, 31) + ch.charCodeAt(0) >>> 0, 7);
+  return { id: sp.id, camp: { x: cx, z: cz }, body: newBody(hx, sp.y, hz), yaw: faunaYaw(cx - hx, cz - hz), phase: "wander", t: 0, home: { x: hx, z: hz }, goal: { x: hx, z: hz }, pause: 0.5 + 2 * hash2(seed, salt, 7), stuck: 0, hp: GRUNHO.hp, hurt: 99, cooldown: 0, swing: -1, hitDone: false, target: null, deadFor: 0, clock: hash2(seed, salt, 5) * 10, seed: salt };
+}
+var grunhoSpecs = (g) => (g.camps ?? []).flatMap((c) => c.slots.map((s, i) => ({ id: `g:${c.id}:${i}`, x: s.x, y: s.y, z: s.z, campX: c.x, campZ: c.z })));
+var newGrunhosFromSpecs = (specs, seed) => specs.map((sp) => newGrunho(sp, seed));
+var dist2 = (ax, az, bx, bz) => Math.hypot(ax - bx, az - bz);
+function stepGrunho(g, vol, dt, targets) {
+  const hits = [];
+  g.clock += dt;
+  g.t += dt;
+  g.hurt += dt;
+  if (g.phase === "dead") {
+    g.deadFor += dt;
+    if (g.deadFor >= GRUNHO.respawnS) {
+      g.phase = "wander";
+      g.t = 0;
+      g.hp = GRUNHO.hp;
+      g.deadFor = 0;
+      g.target = null;
+      g.swing = -1;
+      g.cooldown = 0;
+      g.body.x = g.home.x;
+      g.body.z = g.home.z;
+      g.body.vx = g.body.vz = 0;
+      g.goal = { x: g.home.x, z: g.home.z };
+      g.pause = 1;
+    }
+    return { hits, moving: false };
+  }
+  if (g.cooldown > 0) g.cooldown = Math.max(0, g.cooldown - dt);
+  const b = g.body;
+  let dirX = 0, dirZ = 0, speed = 0;
+  const walkTo = (tx, tz, mps) => {
+    const dx = tx - b.x, dz = tz - b.z, d = Math.hypot(dx, dz);
+    if (d < 1e-6) return;
+    dirX = dx / d;
+    dirZ = dz / d;
+    speed = mps / WALK_REF2;
+    g.yaw = faunaYaw(dirX, dirZ);
+  };
+  const face = (tx, tz) => {
+    if (Math.hypot(tx - b.x, tz - b.z) > 1e-6) g.yaw = faunaYaw(tx - b.x, tz - b.z);
+  };
+  if (g.swing >= 0) {
+    g.swing += dt;
+    if (!g.hitDone && g.swing >= GRUNHO.hitAtS) {
+      g.hitDone = true;
+      const tg = targets.find((t) => t.id === g.target);
+      if (tg && dist2(tg.x, tg.z, b.x, b.z) <= GRUNHO.hitReach && Math.abs(tg.y - b.y) < 1.6) hits.push({ target: tg.id, damage: GRUNHO.damage, dx: tg.x - b.x, dz: tg.z - b.z });
+    }
+    if (g.swing >= GRUNHO.swingS) g.swing = -1;
+  }
+  const radius = g.phase === "chase" ? GRUNHO.chaseRadius : GRUNHO.alertRadius;
+  let best = null, bestD = Infinity;
+  for (const t of targets) {
+    const d = dist2(t.x, t.z, b.x, b.z);
+    if (d <= radius && dist2(t.x, t.z, g.camp.x, g.camp.z) <= GRUNHO.chaseRadius && Math.abs(t.y - b.y) < 6 && d < bestD) {
+      best = t;
+      bestD = d;
+    }
+  }
+  const leashed = dist2(b.x, b.z, g.camp.x, g.camp.z) > GRUNHO.chaseRadius;
+  if (best && !leashed && g.phase !== "return") {
+    if (g.phase !== "chase") {
+      g.phase = "chase";
+      g.t = 0;
+    }
+    g.target = best.id;
+  } else if (g.phase === "chase") {
+    g.phase = "return";
+    g.t = 0;
+    g.target = null;
+    g.swing = -1;
+  }
+  if (g.phase === "chase" && best) {
+    if (g.swing >= 0) face(best.x, best.z);
+    else if (bestD <= GRUNHO.reach) {
+      face(best.x, best.z);
+      if (g.cooldown === 0) {
+        g.swing = 0;
+        g.hitDone = false;
+        g.cooldown = GRUNHO.hitIntervalS;
+      }
+    } else walkTo(best.x, best.z, GRUNHO.run);
+  } else if (g.phase === "return") {
+    if (dist2(b.x, b.z, g.home.x, g.home.z) < 0.6) {
+      g.phase = "wander";
+      g.t = 0;
+      g.hp = GRUNHO.hp;
+      g.pause = 1;
+      g.goal = { x: g.home.x, z: g.home.z };
+    } else walkTo(g.home.x, g.home.z, GRUNHO.run);
+  } else if (g.pause > 0) {
+    g.pause -= dt;
+    g.stuck = 0;
+    face(g.camp.x, g.camp.z);
+  } else if (dist2(b.x, b.z, g.goal.x, g.goal.z) < 0.3 || g.stuck > 4) {
+    g.pause = 2 + 4 * hash2(g.seed, Math.floor(g.clock), 5);
+    g.stuck = 0;
+    const a = hash2(g.seed, Math.floor(g.clock * 0.5), 11) * Math.PI * 2, r = GRUNHO.wanderRadius * (0.3 + 0.7 * hash2(g.seed, Math.floor(g.clock * 0.5), 23));
+    g.goal = { x: g.home.x + Math.cos(a) * r, z: g.home.z + Math.sin(a) * r };
+  } else {
+    walkTo(g.goal.x, g.goal.z, GRUNHO.walk);
+    g.stuck += dt;
+  }
+  stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump: false }, dt);
+  return { hits, moving: speed > 0 && Math.hypot(b.vx, b.vz) > 0.05 };
+}
+function hurtGrunho(g, damage, by = null) {
+  if (g.phase === "dead") return { dead: false };
+  g.hp = Math.max(0, g.hp - Math.max(0, damage));
+  g.hurt = 0;
+  if (g.hp <= 0) {
+    g.phase = "dead";
+    g.deadFor = 0;
+    g.swing = -1;
+    g.target = null;
+    g.t = 0;
+    return { dead: true };
+  }
+  if (by) {
+    g.target = by;
+    if (g.phase !== "chase") {
+      g.phase = "chase";
+      g.t = 0;
+    }
+  }
+  return { dead: false };
+}
+var grunhoDrops = (g, seed) => hash2(seed, g.seed, Math.floor(g.clock * 10) + 17) < GRUNHO.dropChance ? [{ item: Item.CLAVA_MADEIRA, count: 1 }] : [];
+var grunhoAlive = (g) => g.phase !== "dead";
+var grunhoNearBed = (list, x, y, z) => list.some((g) => grunhoAlive(g) && Math.abs(g.body.x - (x + 0.5)) <= 8 && Math.abs(g.body.z - (z + 0.5)) <= 8 && Math.abs(g.body.y - y) <= 5);
 
 // src/titan/vitals.ts
 var MAX_HEALTH = 20;
@@ -2277,7 +2683,7 @@ function releaseMat(s, x, y, z) {
   if (!isMat(s.volume.get(x, y, z)) || !s.volume.remove(x, y, z)) return;
   spillBlock(s, Item.ESTEIRA, 1, x, y, z);
 }
-function placeBed(s, hit, slot) {
+function placeBed(s, hit, slot, color = -1) {
   const x = hit.x + hit.nx, y = hit.y + hit.ny, z = hit.z + hit.nz, turn = bedTurnFacing(s.yaw), [fx, fz] = ladderFacing(turn), hx = x + fx, hz = z + fz;
   const occupied = s.items;
   for (const [cx, cz] of [[x, z], [hx, hz]]) {
@@ -2286,8 +2692,8 @@ function placeBed(s, hit, slot) {
   }
   const plan = planDisplace(s, [[x, y, z], [hx, y, hz]]);
   if (!plan) return { ok: false, msg: "H\xE1 um item no local e n\xE3o h\xE1 espa\xE7o ao lado para ele" };
-  if (!s.volume.place(x, y, z, bedFootId(turn))) return { ok: false };
-  if (!s.volume.place(hx, y, hz, bedHeadId(turn))) {
+  if (!s.volume.place(x, y, z, bedFootId(turn, color))) return { ok: false };
+  if (!s.volume.place(hx, y, hz, bedHeadId(turn, color))) {
     s.volume.remove(x, y, z);
     return { ok: false };
   }
@@ -2298,11 +2704,11 @@ function placeBed(s, hit, slot) {
 function breakBed(s, x, y, z) {
   const id = s.volume.get(x, y, z);
   if (!isBed(id) || !s.volume.breakable(x, y, z)) return { ok: false };
-  const [dx, dz] = bedPartnerOffset(id), px = x + dx, pz = z + dz;
+  const [dx, dz] = bedPartnerOffset(id), px = x + dx, pz = z + dz, color = bedColor(id);
   s.volume.remove(x, y, z);
   if (isBed(s.volume.get(px, y, pz)) && bedTurn(s.volume.get(px, y, pz)) === bedTurn(id)) s.volume.remove(px, y, pz);
   const fx = isBedFoot(id) ? x : px, fz = isBedFoot(id) ? z : pz;
-  spillBlock(s, Item.CAMA, 1, fx, y, fz);
+  spillBlock(s, color < 0 ? Item.CAMA : Item.CAMA_PALHA + color, 1, fx, y, fz);
   return { ok: true };
 }
 function doorHingeFor(v, x, y, z, turn) {
@@ -2385,6 +2791,7 @@ function useBed(s, x, y, z, sleep = true) {
   s.spawn = { x: footX, y, z: footZ };
   s.metaRev++;
   if (!canSleep(s.time, s.weather.raining && hasWeather(s.volume.gen.world))) return { ok: true, msg: "Ponto de retorno marcado. S\xF3 se dorme \xE0 noite." };
+  if (grunhoNearBed(s.grunhos, x, y, z)) return { ok: true, msg: "Ponto de retorno marcado. N\xE3o d\xE1 para dormir: h\xE1 um Grunho por perto." };
   if (!sleep) return { ok: true, msg: "Ponto de retorno marcado." };
   const wake = tickFrac(WAKE_TICKS);
   if (s.time > wake) s.days++;
@@ -2784,7 +3191,7 @@ function placeFromSlotCore(s, hit, slot) {
   let block = blockOfItem(stack.item);
   if (block === null) return { ok: false, msg: "Este item n\xE3o se coloca" };
   if (isDoor(block)) return placeDoor(s, hit, slot, doorFamily(block));
-  if (block === T.BED) return placeBed(s, hit, slot);
+  if (isBedFoot(block)) return placeBed(s, hit, slot, bedColor(block));
   if (block === T.LADDER) {
     if (hit.ny !== 0 || hit.item) return { ok: false, msg: "A escada se prende \xE0 lateral de um bloco" };
     if (!isFull(s.volume.get(hit.x, hit.y, hit.z))) return { ok: false, msg: "A escada precisa de um bloco inteiro atr\xE1s" };
@@ -2917,7 +3324,7 @@ function creatureSpecs(g) {
 var newFromSpec = (sp, seed) => newFarejador(sp.kind, sp, seed, sp.id);
 var dist = (ax, az, bx, bz) => Math.hypot(ax - bx, az - bz);
 var facingYaw = (dx, dz) => Math.atan2(dz, -dx);
-function pickGoal(f, vol) {
+function pickGoal2(f, vol) {
   const k0 = Math.floor(f.clock * 0.37) + 1, y = Math.floor(f.body.y + 0.01);
   for (let i = 0; i < 8; i++) {
     const a = hash2(f.seed, k0 + i * 31, 11) * Math.PI * 2, r = FAREJADOR.wanderRadius * (0.3 + 0.7 * hash2(f.seed, k0 + i * 31, 23));
@@ -2964,7 +3371,7 @@ function stepFarejador(f, vol, player, dt) {
       f.stuck = 0;
     } else if (dist(b.x, b.z, f.goal.x, f.goal.z) < 0.4 || f.stuck > 5) {
       f.pause = 1 + 2 * hash2(f.seed, Math.floor(f.clock), 5);
-      f.goal = pickGoal(f, vol);
+      f.goal = pickGoal2(f, vol);
       f.stuck = 0;
     } else {
       walkTo(f.goal.x, f.goal.z, K.walk);
@@ -2997,402 +3404,6 @@ function hurtFarejador(f, damage) {
   f.cooldown = 0;
   return { dead: f.hp <= 0 };
 }
-
-// src/titan/fauna.ts
-var FAUNA_KINDS = {
-  porco: { name: "Porco", hp: 10, width: 0.9, height: 0.9, walk: 1.3, panic: 1.25, weight: 10 },
-  vaca: { name: "Vaca", hp: 10, width: 0.9, height: 1.4, walk: 1.1, panic: 1.25, weight: 8 },
-  ovelha: { name: "Ovelha", hp: 8, width: 0.9, height: 1.3, walk: 1.2, panic: 1.25, weight: 12 },
-  galinha: { name: "Galinha", hp: 4, width: 0.4, height: 0.7, walk: 1.3, panic: 1.4, weight: 10 }
-};
-var FAUNA_ORDER = ["ovelha", "galinha", "porco", "vaca"];
-var GROUP_SIZE = 4;
-var GROUP_SPREAD = 4;
-var GROUP_CHANCE = 0.1;
-var GROUP_CHANCE_V3 = 0.4;
-var groupChanceFor = (version) => version >= 4 ? GROUP_CHANCE : GROUP_CHANCE_V3;
-var PANIC_S = 5;
-var WALK_REF = 4.3;
-var WANDER_RADIUS = 6;
-var SPAWN_MIN_Y = 64;
-var LOVE_S = 30;
-var BREED_COOLDOWN_S = 300;
-var GROW_S = 1200;
-var GROW_FEED = 0.1;
-var MATE_RANGE = 8;
-var MATE_TOUCH = 1.2;
-var MAX_FAUNA = 200;
-var BREED_FOOD = {
-  porco: [Item.CENOURA, Item.BATATA, Item.BETERRABA],
-  vaca: [Item.TRIGO],
-  ovelha: [Item.TRIGO],
-  galinha: [Item.SEMENTE_TRIGO]
-};
-var isBreedFood = (kind, item) => !!item && BREED_FOOD[kind].includes(item);
-var hasFauna = (g) => g.world === "orvalis" && g.version >= 3;
-function faunaSpecs(g) {
-  if (!hasFauna(g)) return [];
-  const chance = groupChanceFor(g.version), out = [], total = FAUNA_ORDER.reduce((a, k) => a + FAUNA_KINDS[k].weight, 0);
-  for (let cx = Math.floor(g.region.min / 16); cx < Math.ceil(g.region.max / 16); cx++) for (let cz = Math.floor(g.region.min / 16); cz < Math.ceil(g.region.max / 16); cz++) {
-    const key2 = Math.imul(cx + 64, 4093) + (cz + 64);
-    for (let n = 0; n < 3 && hash2(g.seed, key2, 9100 + n * 17) < chance; n++) {
-      let pick = hash2(g.seed, key2, 9101 + n * 17) * total, kind = FAUNA_ORDER[0];
-      for (const k of FAUNA_ORDER) {
-        pick -= FAUNA_KINDS[k].weight;
-        if (pick < 0) {
-          kind = k;
-          break;
-        }
-      }
-      const ox = cx * 16 + Math.floor(hash2(g.seed, key2, 9102 + n * 17) * 16), oz = cz * 16 + Math.floor(hash2(g.seed, key2, 9103 + n * 17) * 16);
-      for (let m = 0; m < GROUP_SIZE; m++) {
-        const x = ox + Math.floor(hash2(g.seed, key2, 9200 + n * 31 + m * 2) * (2 * GROUP_SPREAD + 1)) - GROUP_SPREAD, z = oz + Math.floor(hash2(g.seed, key2, 9201 + n * 31 + m * 2) * (2 * GROUP_SPREAD + 1)) - GROUP_SPREAD;
-        if (!g.inRegion(x, z)) continue;
-        const top = g.column(x, z).top;
-        if (top < SPAWN_MIN_Y || g.blockAt(x, top, z) !== T.GRASS || g.blockAt(x, top + 1, z) !== T.AIR || g.blockAt(x, top + 2, z) !== T.AIR) continue;
-        out.push({ id: `f${cx}_${cz}_${n}_${m}`, kind, x, y: top + 1, z });
-      }
-    }
-  }
-  for (const f of g.farmFauna ?? []) out.push({ id: f.id, kind: f.kind, x: f.x, y: f.y, z: f.z });
-  return out;
-}
-var faunaYaw = (dx, dz) => Math.atan2(-dx, -dz);
-function newFauna(sp, seed) {
-  const hx = sp.x + 0.5, hz = sp.z + 0.5, salt = [...sp.id].reduce((a, ch) => Math.imul(a, 31) + ch.charCodeAt(0) >>> 0, 7);
-  return { id: sp.id, kind: sp.kind, body: newBody(hx, sp.y, hz), yaw: hash2(seed, salt, 3) * Math.PI * 2, phase: "wander", t: 0, home: { x: hx, z: hz }, goal: { x: hx, z: hz }, pause: 0.5 + 2 * hash2(seed, salt, 4), stuck: 0, hp: FAUNA_KINDS[sp.kind].hp, hurt: 99, from: { x: hx, z: hz }, clock: 0, seed: (seed >>> 0) + salt >>> 0, baby: false, grow: 0, love: 0, rest: 0 };
-}
-var newFaunaFromSpecs = (specs, seed) => specs.map((sp) => newFauna(sp, seed));
-function pickGoal2(f, vol) {
-  const k0 = Math.floor(f.clock * 0.37) + 1, y = Math.floor(f.body.y + 0.01);
-  for (let i = 0; i < 8; i++) {
-    const a = hash2(f.seed, k0 + i * 31, 11) * Math.PI * 2, r = WANDER_RADIUS * (0.3 + 0.7 * hash2(f.seed, k0 + i * 31, 23));
-    const x = f.home.x + Math.cos(a) * r, z = f.home.z + Math.sin(a) * r, cx = Math.floor(x), cz = Math.floor(z);
-    if (isSolid(vol.get(cx, y - 1, cz)) && vol.get(cx, y - 1, cz) !== T.LAKE && vol.get(cx, y, cz) === T.AIR && vol.get(cx, y + 1, cz) === T.AIR) return { x, z };
-  }
-  return { x: f.body.x, z: f.body.z };
-}
-function stepFauna(f, vol, dt) {
-  const K = FAUNA_KINDS[f.kind];
-  f.clock += dt;
-  f.t += dt;
-  f.hurt += dt;
-  if (f.love > 0) f.love = Math.max(0, f.love - dt);
-  if (f.rest > 0) f.rest = Math.max(0, f.rest - dt);
-  if (f.baby) {
-    f.grow -= dt;
-    if (f.grow <= 0) {
-      f.baby = false;
-      f.grow = 0;
-      f.hp = FAUNA_KINDS[f.kind].hp;
-    }
-  }
-  const b = f.body;
-  let dirX = 0, dirZ = 0, speed = 0;
-  const walkTo = (tx, tz, mps) => {
-    const dx = tx - b.x, dz = tz - b.z, d = Math.hypot(dx, dz);
-    if (d < 1e-6) return;
-    dirX = dx / d;
-    dirZ = dz / d;
-    speed = mps / WALK_REF;
-    f.yaw = faunaYaw(dirX, dirZ);
-  };
-  if (f.phase === "panic") {
-    if (f.t >= PANIC_S) {
-      f.home = { x: b.x, z: b.z };
-      f.pause = 0.8;
-      f.phase = "wander";
-      f.t = 0;
-    } else {
-      const away = Math.atan2(b.z - f.from.z, b.x - f.from.x) + (hash2(f.seed, Math.floor(f.clock * 1.4), 41) - 0.5) * 1.2;
-      walkTo(b.x + Math.cos(away) * 4, b.z + Math.sin(away) * 4, K.walk * K.panic);
-    }
-  } else if (f.pause > 0) {
-    f.pause -= dt;
-    f.stuck = 0;
-  } else if (Math.hypot(b.x - f.goal.x, b.z - f.goal.z) < 0.4 || f.stuck > 5) {
-    f.pause = 1.5 + 3 * hash2(f.seed, Math.floor(f.clock), 5);
-    f.goal = pickGoal2(f, vol);
-    f.stuck = 0;
-  } else {
-    walkTo(f.goal.x, f.goal.z, K.walk);
-    f.stuck += dt;
-  }
-  stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump: false }, dt);
-  return { moving: speed > 0 && Math.hypot(b.vx, b.vz) > 0.05 };
-}
-function hurtFauna(f, damage, fromX, fromZ) {
-  f.hp = Math.max(0, f.hp - Math.max(0, damage));
-  f.hurt = 0;
-  f.phase = "panic";
-  f.t = 0;
-  f.from = { x: fromX, z: fromZ };
-  return { dead: f.hp <= 0 };
-}
-function faunaLoot(kind, seed, roll2, baby = false) {
-  if (baby) return [];
-  const r = (i, lo, hi) => lo + Math.floor(hash2(seed, roll2, 700 + i) * (hi - lo + 1));
-  const out = [];
-  const add = (item, count) => {
-    if (count > 0) out.push({ item, count });
-  };
-  if (kind === "porco") add(Item.PORCO_CRU, r(0, 1, 3));
-  else if (kind === "vaca") {
-    add(Item.COURO, r(0, 0, 2));
-    add(Item.BOVINA_CRUA, r(1, 1, 3));
-  } else if (kind === "ovelha") {
-    add(Item.LA, 1);
-    add(Item.CARNEIRO_CRU, r(0, 1, 2));
-  } else {
-    add(Item.PENA, r(0, 0, 2));
-    add(Item.FRANGO_CRU, 1);
-  }
-  return out;
-}
-var maxHp = (f) => f.baby ? Math.ceil(FAUNA_KINDS[f.kind].hp / 2) : FAUNA_KINDS[f.kind].hp;
-function newBaby(a, b, n) {
-  const x = (a.body.x + b.body.x) / 2, z = (a.body.z + b.body.z) / 2;
-  const f = newFauna({ id: `${a.id}~${n}`, kind: a.kind, x: Math.floor(x), y: a.body.y, z: Math.floor(z) }, a.seed);
-  f.body.x = x;
-  f.body.z = z;
-  f.body.y = Math.max(a.body.y, b.body.y);
-  f.baby = true;
-  f.grow = GROW_S;
-  f.hp = maxHp(f);
-  return f;
-}
-function feedFauna(f, item) {
-  if (!isBreedFood(f.kind, item)) return { ok: false, reason: "food" };
-  if (f.baby) {
-    f.grow = Math.max(0, f.grow * (1 - GROW_FEED));
-    return { ok: true, effect: "grow" };
-  }
-  if (f.love > 0) return { ok: false, reason: "love" };
-  if (f.rest > 0) return { ok: false, reason: "rest" };
-  f.love = LOVE_S;
-  return { ok: true, effect: "love" };
-}
-function tickBreeding(list, counter) {
-  const born = [];
-  const dist3 = (a, b) => Math.hypot(a.body.x - b.body.x, a.body.z - b.body.z);
-  for (const a of list) {
-    if (a.baby || a.love <= 0 || a.phase === "panic") continue;
-    let mate = null;
-    for (const b of list) if (b !== a && !b.baby && b.kind === a.kind && b.love > 0 && b.phase !== "panic" && Math.abs(b.body.y - a.body.y) < 2 && (!mate || dist3(a, b) < dist3(a, mate))) mate = b;
-    if (!mate || dist3(a, mate) > MATE_RANGE) continue;
-    if (dist3(a, mate) <= MATE_TOUCH) {
-      if (list.length + born.length >= MAX_FAUNA) continue;
-      const baby = newBaby(a, mate, counter.n++);
-      a.love = 0;
-      mate.love = 0;
-      a.rest = BREED_COOLDOWN_S;
-      mate.rest = BREED_COOLDOWN_S;
-      born.push(baby);
-    } else {
-      a.goal = { x: mate.body.x, z: mate.body.z };
-      a.pause = 0;
-      a.stuck = 0;
-    }
-  }
-  for (const f of list) {
-    if (!f.baby) continue;
-    let adult = null;
-    for (const b of list) if (!b.baby && b.kind === f.kind && dist3(f, b) <= 12 && (!adult || dist3(f, b) < dist3(f, adult))) adult = b;
-    if (adult && dist3(f, adult) > 2.5) {
-      f.goal = { x: adult.body.x, z: adult.body.z };
-      f.pause = 0;
-      f.stuck = 0;
-    }
-  }
-  list.push(...born);
-  return born;
-}
-var r2 = (n) => Math.round(n * 100) / 100;
-var faunaToData = (list) => list.map((f) => ({ id: f.id, k: f.kind, x: r2(f.body.x), y: r2(f.body.y), z: r2(f.body.z), hp: f.hp, ...f.baby ? { b: 1, g: r2(f.grow) } : {}, ...f.rest > 0 ? { r: r2(f.rest) } : {} }));
-function faunaFromData(raw, seed, inRegion2) {
-  if (!Array.isArray(raw)) return null;
-  const out = [], ids = /* @__PURE__ */ new Set(), num3 = (v) => typeof v === "number" && Number.isFinite(v);
-  for (const d of raw) {
-    if (out.length >= MAX_FAUNA) break;
-    if (!d || typeof d.id !== "string" || d.id.length > 64 || ids.has(d.id) || !(d.k && d.k in FAUNA_KINDS) || !num3(d.x) || !num3(d.y) || !num3(d.z) || !inRegion2(Math.floor(d.x), Math.floor(d.z))) continue;
-    const f = newFauna({ id: d.id, kind: d.k, x: Math.floor(d.x), y: Math.floor(d.y), z: Math.floor(d.z) }, seed);
-    f.body.x = d.x;
-    f.body.y = d.y;
-    f.body.z = d.z;
-    if (d.b === 1) {
-      f.baby = true;
-      f.grow = num3(d.g) ? Math.min(GROW_S, Math.max(1, d.g)) : GROW_S;
-    }
-    f.hp = num3(d.hp) ? Math.min(maxHp(f), Math.max(1, Math.round(d.hp))) : maxHp(f);
-    if (num3(d.r)) f.rest = Math.min(BREED_COOLDOWN_S, Math.max(0, d.r));
-    ids.add(d.id);
-    out.push(f);
-  }
-  return out;
-}
-
-// src/titan/grunho.ts
-var GRUNHO = {
-  hp: 20,
-  damage: 3,
-  /** Pausa mínima entre o início de um golpe e o seguinte (s). */
-  hitIntervalS: 1.5,
-  /** Duração do gesto do golpe (s) e o instante em que a clava acerta. */
-  swingS: 0.5,
-  hitAtS: 0.3,
-  /** Alcance para começar o golpe e para ele ainda acertar (m, entre os pés). */
-  reach: 1.6,
-  hitReach: 2,
-  /** Avisa o viajante a este raio (m) e não persegue além deste raio **da fogueira**. */
-  alertRadius: 12,
-  chaseRadius: 25,
-  /** Passeio em volta do lugar dele na roda (m) e as velocidades (m/s): o jogador anda 4,3 e corre 5,6, então dá para fugir. */
-  wanderRadius: 1.5,
-  walk: 1,
-  run: 3,
-  /** Caixa de acerto (m): largura × altura. */
-  width: 0.8,
-  height: 1.6,
-  // caixa de golpe do corpo Guardião (ADR 0151; era 0,7 × 1,4)
-  /** Depois de abatido, volta em tantos segundos. */
-  respawnS: 600,
-  /** Chance de soltar a Clava de Madeira ao ser abatido (ADR 0148; o sorteio é da seed, do goblin e do instante). */
-  dropChance: 0.25
-};
-var WALK_REF2 = 4.3;
-function newGrunho(sp, seed) {
-  const hx = sp.x + 0.5, hz = sp.z + 0.5, cx = sp.campX + 0.5, cz = sp.campZ + 0.5;
-  const salt = [...sp.id].reduce((a, ch) => Math.imul(a, 31) + ch.charCodeAt(0) >>> 0, 7);
-  return { id: sp.id, camp: { x: cx, z: cz }, body: newBody(hx, sp.y, hz), yaw: faunaYaw(cx - hx, cz - hz), phase: "wander", t: 0, home: { x: hx, z: hz }, goal: { x: hx, z: hz }, pause: 0.5 + 2 * hash2(seed, salt, 7), stuck: 0, hp: GRUNHO.hp, hurt: 99, cooldown: 0, swing: -1, hitDone: false, target: null, deadFor: 0, clock: hash2(seed, salt, 5) * 10, seed: salt };
-}
-var grunhoSpecs = (g) => (g.camps ?? []).flatMap((c) => c.slots.map((s, i) => ({ id: `g:${c.id}:${i}`, x: s.x, y: s.y, z: s.z, campX: c.x, campZ: c.z })));
-var newGrunhosFromSpecs = (specs, seed) => specs.map((sp) => newGrunho(sp, seed));
-var dist2 = (ax, az, bx, bz) => Math.hypot(ax - bx, az - bz);
-function stepGrunho(g, vol, dt, targets) {
-  const hits = [];
-  g.clock += dt;
-  g.t += dt;
-  g.hurt += dt;
-  if (g.phase === "dead") {
-    g.deadFor += dt;
-    if (g.deadFor >= GRUNHO.respawnS) {
-      g.phase = "wander";
-      g.t = 0;
-      g.hp = GRUNHO.hp;
-      g.deadFor = 0;
-      g.target = null;
-      g.swing = -1;
-      g.cooldown = 0;
-      g.body.x = g.home.x;
-      g.body.z = g.home.z;
-      g.body.vx = g.body.vz = 0;
-      g.goal = { x: g.home.x, z: g.home.z };
-      g.pause = 1;
-    }
-    return { hits, moving: false };
-  }
-  if (g.cooldown > 0) g.cooldown = Math.max(0, g.cooldown - dt);
-  const b = g.body;
-  let dirX = 0, dirZ = 0, speed = 0;
-  const walkTo = (tx, tz, mps) => {
-    const dx = tx - b.x, dz = tz - b.z, d = Math.hypot(dx, dz);
-    if (d < 1e-6) return;
-    dirX = dx / d;
-    dirZ = dz / d;
-    speed = mps / WALK_REF2;
-    g.yaw = faunaYaw(dirX, dirZ);
-  };
-  const face = (tx, tz) => {
-    if (Math.hypot(tx - b.x, tz - b.z) > 1e-6) g.yaw = faunaYaw(tx - b.x, tz - b.z);
-  };
-  if (g.swing >= 0) {
-    g.swing += dt;
-    if (!g.hitDone && g.swing >= GRUNHO.hitAtS) {
-      g.hitDone = true;
-      const tg = targets.find((t) => t.id === g.target);
-      if (tg && dist2(tg.x, tg.z, b.x, b.z) <= GRUNHO.hitReach && Math.abs(tg.y - b.y) < 1.6) hits.push({ target: tg.id, damage: GRUNHO.damage, dx: tg.x - b.x, dz: tg.z - b.z });
-    }
-    if (g.swing >= GRUNHO.swingS) g.swing = -1;
-  }
-  const radius = g.phase === "chase" ? GRUNHO.chaseRadius : GRUNHO.alertRadius;
-  let best = null, bestD = Infinity;
-  for (const t of targets) {
-    const d = dist2(t.x, t.z, b.x, b.z);
-    if (d <= radius && dist2(t.x, t.z, g.camp.x, g.camp.z) <= GRUNHO.chaseRadius && Math.abs(t.y - b.y) < 6 && d < bestD) {
-      best = t;
-      bestD = d;
-    }
-  }
-  const leashed = dist2(b.x, b.z, g.camp.x, g.camp.z) > GRUNHO.chaseRadius;
-  if (best && !leashed && g.phase !== "return") {
-    if (g.phase !== "chase") {
-      g.phase = "chase";
-      g.t = 0;
-    }
-    g.target = best.id;
-  } else if (g.phase === "chase") {
-    g.phase = "return";
-    g.t = 0;
-    g.target = null;
-    g.swing = -1;
-  }
-  if (g.phase === "chase" && best) {
-    if (g.swing >= 0) face(best.x, best.z);
-    else if (bestD <= GRUNHO.reach) {
-      face(best.x, best.z);
-      if (g.cooldown === 0) {
-        g.swing = 0;
-        g.hitDone = false;
-        g.cooldown = GRUNHO.hitIntervalS;
-      }
-    } else walkTo(best.x, best.z, GRUNHO.run);
-  } else if (g.phase === "return") {
-    if (dist2(b.x, b.z, g.home.x, g.home.z) < 0.6) {
-      g.phase = "wander";
-      g.t = 0;
-      g.hp = GRUNHO.hp;
-      g.pause = 1;
-      g.goal = { x: g.home.x, z: g.home.z };
-    } else walkTo(g.home.x, g.home.z, GRUNHO.run);
-  } else if (g.pause > 0) {
-    g.pause -= dt;
-    g.stuck = 0;
-    face(g.camp.x, g.camp.z);
-  } else if (dist2(b.x, b.z, g.goal.x, g.goal.z) < 0.3 || g.stuck > 4) {
-    g.pause = 2 + 4 * hash2(g.seed, Math.floor(g.clock), 5);
-    g.stuck = 0;
-    const a = hash2(g.seed, Math.floor(g.clock * 0.5), 11) * Math.PI * 2, r = GRUNHO.wanderRadius * (0.3 + 0.7 * hash2(g.seed, Math.floor(g.clock * 0.5), 23));
-    g.goal = { x: g.home.x + Math.cos(a) * r, z: g.home.z + Math.sin(a) * r };
-  } else {
-    walkTo(g.goal.x, g.goal.z, GRUNHO.walk);
-    g.stuck += dt;
-  }
-  stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump: false }, dt);
-  return { hits, moving: speed > 0 && Math.hypot(b.vx, b.vz) > 0.05 };
-}
-function hurtGrunho(g, damage, by = null) {
-  if (g.phase === "dead") return { dead: false };
-  g.hp = Math.max(0, g.hp - Math.max(0, damage));
-  g.hurt = 0;
-  if (g.hp <= 0) {
-    g.phase = "dead";
-    g.deadFor = 0;
-    g.swing = -1;
-    g.target = null;
-    g.t = 0;
-    return { dead: true };
-  }
-  if (by) {
-    g.target = by;
-    if (g.phase !== "chase") {
-      g.phase = "chase";
-      g.t = 0;
-    }
-  }
-  return { dead: false };
-}
-var grunhoDrops = (g, seed) => hash2(seed, g.seed, Math.floor(g.clock * 10) + 17) < GRUNHO.dropChance ? [{ item: Item.CLAVA_MADEIRA, count: 1 }] : [];
-var grunhoAlive = (g) => g.phase !== "dead";
 
 // src/titan/combat.ts
 var ATTACK_REACH = 3;
@@ -5417,7 +5428,7 @@ var TitanVolume = class _TitanVolume {
   }
   // ---- Luz de lanterna ----
   /** Modelos 3D colocados (mesa, Marco de Margem, Painel de Junco): o renderer desenha uma instância por célula; `modelVersion` muda a cada peça posta, retirada ou carregada. */
-  models = { workbench: /* @__PURE__ */ new Map(), marco: /* @__PURE__ */ new Map(), painel: /* @__PURE__ */ new Map(), escada: /* @__PURE__ */ new Map(), bau: /* @__PURE__ */ new Map(), cama: /* @__PURE__ */ new Map(), braseiro: /* @__PURE__ */ new Map(), braseiroAceso: /* @__PURE__ */ new Map(), degrau: /* @__PURE__ */ new Map(), degrauPedra: /* @__PURE__ */ new Map(), cadeira: /* @__PURE__ */ new Map(), porta: /* @__PURE__ */ new Map(), tocha: /* @__PURE__ */ new Map(), tochaParede: /* @__PURE__ */ new Map(), fogueira: /* @__PURE__ */ new Map(), ervaMarinha: /* @__PURE__ */ new Map(), ervaAlta: /* @__PURE__ */ new Map(), ervaAltaTopo: /* @__PURE__ */ new Map(), alga: /* @__PURE__ */ new Map(), algaTopo: /* @__PURE__ */ new Map(), ...Object.fromEntries(CORAL_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_STAIR_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])), ...Object.fromEntries(FENCE_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_DOOR_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])), ...Object.fromEntries(TRAPDOOR_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])), ...Object.fromEntries(GATE_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])), ...Object.fromEntries(MURETA_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])) };
+  models = { workbench: /* @__PURE__ */ new Map(), marco: /* @__PURE__ */ new Map(), painel: /* @__PURE__ */ new Map(), escada: /* @__PURE__ */ new Map(), bau: /* @__PURE__ */ new Map(), cama: /* @__PURE__ */ new Map(), camaPalha: /* @__PURE__ */ new Map(), camaBranca: /* @__PURE__ */ new Map(), braseiro: /* @__PURE__ */ new Map(), braseiroAceso: /* @__PURE__ */ new Map(), degrau: /* @__PURE__ */ new Map(), degrauPedra: /* @__PURE__ */ new Map(), cadeira: /* @__PURE__ */ new Map(), porta: /* @__PURE__ */ new Map(), tocha: /* @__PURE__ */ new Map(), tochaParede: /* @__PURE__ */ new Map(), fogueira: /* @__PURE__ */ new Map(), ervaMarinha: /* @__PURE__ */ new Map(), ervaAlta: /* @__PURE__ */ new Map(), ervaAltaTopo: /* @__PURE__ */ new Map(), alga: /* @__PURE__ */ new Map(), algaTopo: /* @__PURE__ */ new Map(), ...Object.fromEntries(CORAL_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_STAIR_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])), ...Object.fromEntries(FENCE_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_DOOR_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])), ...Object.fromEntries(TRAPDOOR_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])), ...Object.fromEntries(GATE_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])), ...Object.fromEntries(MURETA_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])) };
   modelVersion = 0;
   /** Cada peça: `[x, y, z, giro]` (giro 0–3 em quartos de volta ao redor de Y; o painel usa 0 = ao longo de X e 1 = ao longo de Z). */
   /** Registra um modelo que vem do **gerador** (a flora marinha, ADR 0135), descoberto quando a seção é malhada: os modelos editados entram por `set` e pelo carregamento; os da base, só aqui. Idempotente. */
@@ -6209,6 +6220,7 @@ var TitanRoom = class {
     if (!isBed(id)) return { ok: false };
     const r = useBed(p.view, x, y, z, false);
     if (!canSleep(this.world.time, isRaining(this.world))) return r;
+    if (grunhoNearBed(this.world.grunhos, x, y, z)) return { ok: true, msg: "Ponto de retorno marcado. N\xE3o d\xE1 para dormir: h\xE1 um Grunho por perto." };
     p.bed = { x, y, z };
     const asleep = [...this.players.values()].filter((o) => o.bed).length, total = this.players.size;
     if (asleep < total) return { ok: true, msg: `Na cama: ${asleep} de ${total}. A noite passa quando todos dormirem.` };
