@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.234.0 (0bdebef) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.236.0 (525d2ef) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -3509,6 +3509,7 @@ var NPCS = {
     width: 0.8,
     height: 1.6,
     walk: 1,
+    work: "hoe",
     // do tamanho do Grunho (0,8 × 1,6 m)
     lines: [
       "Bom dia! A ab\xF3bora que batizei de Rei Greg\xF3rio est\xE1 quase pronta para a coroa\xE7\xE3o.",
@@ -3517,50 +3518,213 @@ var NPCS = {
       "Se o trigo estiver dourado, \xE9 sinal de que o reino vai bem.",
       "Minha Am\xE9lia diz que as ab\xF3boras-reis rendam a melhor sopa. Que trai\xE7\xE3o!",
       "Quem planta com paci\xEAncia colhe com rever\xEAncia. Vossa Majestade, a Batata, agradece."
-    ]
+    ],
+    chatter: ["Am\xE9lia, a ab\xF3bora Rei Greg\xF3rio ser\xE1 coroada amanh\xE3. J\xE1 ensaiei o discurso!", "O trigo est\xE1 t\xE3o dourado hoje que merece t\xEDtulo de duque.", "Sopa de rei? S\xF3 depois da cerim\xF4nia, minha querida."]
+  },
+  amelia: {
+    id: "amelia",
+    name: "Am\xE9lia Barrodoce",
+    role: "Pomareira",
+    width: 0.8,
+    height: 1.6,
+    walk: 1,
+    work: "feed",
+    // do tamanho do Bento e do Grunho
+    lines: [
+      "Bom dia! Se for para a horta, n\xE3o deixe o Bento batizar mais ab\xF3boras: j\xE1 s\xE3o reis demais.",
+      "As galinhas comem melhor do que muita gente do reino.",
+      "Ma\xE7\xE3 boa \xE9 a que ainda est\xE1 na \xE1rvore. A do cesto j\xE1 \xE9 conversa de sopa.",
+      "Rei de ab\xF3bora n\xE3o paga imposto, mas rende uma sopa de primeira.",
+      "O Bento diz que a colheita \xE9 uma coroa\xE7\xE3o. Eu digo que \xE9 segunda-feira.",
+      "Se sobrar ra\xE7\xE3o, deixe no cocho. Galinha agradecida bota o dobro."
+    ],
+    chatter: ["Bento, rei de ab\xF3bora n\xE3o paga imposto, mas rende uma sopa e tanto.", "As galinhas j\xE1 comeram duas vezes e ainda pedem mais.", "Se for coroar mais um legume, avisa antes: eu quero o cetro de colher."]
   }
 };
 var WALK_REF3 = 4.3;
 var STUCK_S = 6;
 var ARRIVE = 0.25;
-function newNpc(sp, seed) {
+var NPC_SCHEDULE = { wake: 500, meet: 8e3, afternoon: 1e4, home: 12e3, day: 24e3 };
+var TALK_NEAR = 3.5;
+var TALK_FAR = 5;
+function npcBlock(frac) {
+  const t = (frac % 1 + 1) % 1 * NPC_SCHEDULE.day;
+  return t < NPC_SCHEDULE.wake ? "sleep" : t < NPC_SCHEDULE.meet ? "work" : t < NPC_SCHEDULE.afternoon ? "meet" : t < NPC_SCHEDULE.home ? "work" : "sleep";
+}
+function newNpc(sp, seed, frac) {
   const def = NPCS[sp.def];
   if (!def) throw new Error(`NPC desconhecido: ${sp.def}`);
   const first = sp.route[0];
-  return { id: sp.id, def, body: newBody(sp.x, sp.y, sp.z), yaw: first ? faunaYaw(first.faceX - sp.x, first.faceZ - sp.z) : 0, phase: "walk", t: 0, route: sp.route, stop: 0, stuck: 0, clock: 0, seed: Math.floor(hash2(seed, sp.id.length * 131 + sp.id.charCodeAt(0), 61) * 4294967296) };
+  const n = { id: sp.id, def, body: newBody(sp.x, sp.y, sp.z), yaw: first ? faunaYaw(first.faceX - sp.x, first.faceZ - sp.z) : 0, phase: "walk", t: 0, route: sp.route, stop: 0, stuck: 0, clock: 0, seed: Math.floor(hash2(seed, sp.id.length * 131 + sp.id.charCodeAt(0), 61) * 4294967296), mode: "work", at: sp.workVia ?? "", path: [], workVia: sp.workVia, graph: sp.graph, meet: sp.meet, home: sp.home, prevPhase: "walk", doorOpen: false };
+  if (frac !== void 0 && sp.home && npcBlock(frac) === "sleep") lieDown(n);
+  return n;
 }
-var newNpcsFromSpecs = (specs, seed) => specs.map((sp) => newNpc(sp, seed));
+var newNpcsFromSpecs = (specs, seed, frac) => specs.map((sp) => newNpc(sp, seed, frac));
 var npcSpecs = (g) => [...g.npcs ?? []];
-function stepNpc(n, vol, dt) {
+function graphPath(g, from, to) {
+  if (from === to) return [from];
+  const next = /* @__PURE__ */ new Map();
+  for (const [a, b] of g.edges) {
+    (next.get(a) ?? next.set(a, []).get(a)).push(b);
+    (next.get(b) ?? next.set(b, []).get(b)).push(a);
+  }
+  const prev = /* @__PURE__ */ new Map([[from, ""]]), queue = [from];
+  while (queue.length) {
+    const cur = queue.shift();
+    for (const nb of next.get(cur) ?? []) if (!prev.has(nb)) {
+      prev.set(nb, cur);
+      if (nb === to) {
+        const out = [to];
+        let c = cur;
+        while (c) {
+          out.unshift(c);
+          c = prev.get(c) ?? "";
+        }
+        return out;
+      }
+      queue.push(nb);
+    }
+  }
+  return [];
+}
+function lieDown(n) {
+  const bed = n.home.bed;
+  n.phase = "sleep";
+  n.mode = "sleep";
+  n.path = [];
+  n.t = 0;
+  n.at = n.home.via;
+  n.body.x = bed.x;
+  n.body.y = bed.y;
+  n.body.z = bed.z;
+  n.body.vx = n.body.vz = n.body.vy = 0;
+  n.yaw = bed.yaw;
+}
+function startMode(n, want) {
+  if (n.phase === "sleep" && n.home) {
+    const ap = n.home.bed.approach;
+    n.body.x = ap.x;
+    n.body.z = ap.z;
+    n.body.y = n.home.bed.floorY;
+    n.body.vx = n.body.vz = n.body.vy = 0;
+  }
+  n.mode = want;
+  n.stuck = 0;
+  n.t = 0;
+  n.stop = 0;
+  n.phase = "walk";
+  n.path = [];
+  if (!n.graph) return;
+  const via = want === "work" ? n.workVia : want === "meet" ? n.meet?.via : n.home?.via;
+  if (!via) return;
+  n.path = graphPath(n.graph, n.at, via).map((id) => ({ x: n.graph.nodes[id].x, z: n.graph.nodes[id].z, node: id }));
+  if (want === "meet" && n.meet) n.path.push({ x: n.meet.x, z: n.meet.z });
+  if (want === "sleep" && n.home) n.path.push({ x: n.home.bed.approach.x, z: n.home.bed.approach.z });
+}
+var angleDiff = (a, b) => {
+  let d = (b - a) % (Math.PI * 2);
+  if (d > Math.PI) d -= Math.PI * 2;
+  if (d < -Math.PI) d += Math.PI * 2;
+  return d;
+};
+var turnToward = (n, target, dt) => {
+  const d = angleDiff(n.yaw, target), step = 5 * dt;
+  n.yaw += Math.abs(d) <= step ? d : Math.sign(d) * step;
+};
+function stepNpc(n, vol, dt, ctx = {}) {
   n.clock += dt;
   n.t += dt;
-  const b = n.body, st = n.route[n.stop];
-  if (!st) {
-    stepBody(vol, b, { dirX: 0, dirZ: 0, jump: false }, dt);
-    return { moving: false };
+  const b = n.body, want = ctx.frac === void 0 ? "work" : ((m) => m === "sleep" ? n.home ? "sleep" : "work" : m === "meet" ? n.meet ? "meet" : "work" : "work")(npcBlock(ctx.frac));
+  if (want !== n.mode) startMode(n, want);
+  if (n.phase === "sleep") return { moving: false };
+  if (ctx.door && n.graph) for (const d of n.graph.doors) {
+    const dist3 = Math.hypot(b.x - (d.x + 0.5), b.z - (d.z + 0.5)), involved = n.at === d.a || n.at === d.b || n.path.some((p) => p.node === d.a || p.node === d.b);
+    const held = (ctx.npcs ?? []).some((o) => o !== n && o.phase !== "sleep" && Math.hypot(o.body.x - (d.x + 0.5), o.body.z - (d.z + 0.5)) < 2.2);
+    if (involved && dist3 < 1.9) {
+      ctx.door(d.x, d.y, d.z, true);
+      n.doorOpen = true;
+    } else if (n.doorOpen && dist3 > 2.6 && !held) {
+      ctx.door(d.x, d.y, d.z, false);
+      n.doorOpen = false;
+    }
+  }
+  let near = null, nearD = Infinity;
+  for (const p of ctx.players ?? []) {
+    const d = Math.hypot(p.x - b.x, p.z - b.z);
+    if (d < nearD && Math.abs(p.y - b.y) < 3) {
+      near = p;
+      nearD = d;
+    }
+  }
+  if (n.phase === "talk") {
+    if (!near || nearD > TALK_FAR) {
+      n.phase = n.prevPhase;
+      n.t = 0;
+    } else {
+      n.t -= dt;
+      turnToward(n, faunaYaw(near.x - b.x, near.z - b.z), dt);
+      stepBody(vol, b, { dirX: 0, dirZ: 0, jump: false }, dt);
+      return { moving: false };
+    }
+  } else if (near && nearD <= TALK_NEAR && (n.phase === "work" || n.phase === "meet")) {
+    n.prevPhase = n.phase;
+    n.phase = "talk";
   }
   let dirX = 0, dirZ = 0, speed = 0;
-  if (n.phase === "work") {
-    n.yaw = faunaYaw(st.faceX - b.x, st.faceZ - b.z);
-    if (n.t >= st.workS) {
-      n.stop = (n.stop + 1) % n.route.length;
-      n.phase = "walk";
-      n.t = 0;
-      n.stuck = 0;
-    }
-  } else {
-    const dx = st.x - b.x, dz = st.z - b.z, d = Math.hypot(dx, dz);
-    if (d < ARRIVE || n.stuck > STUCK_S) {
-      n.stuck = 0;
-      n.t = 0;
-      if (st.workS > 0 && d < ARRIVE + 0.5) n.phase = "work";
-      else n.stop = (n.stop + 1) % n.route.length;
-    } else {
+  const blocked = Math.hypot(b.vx, b.vz) < 0.05;
+  const go = (tx, tz) => {
+    const dx = tx - b.x, dz = tz - b.z, d = Math.hypot(dx, dz);
+    if (d >= ARRIVE) {
       dirX = dx / d;
       dirZ = dz / d;
       speed = n.def.walk / WALK_REF3;
       n.yaw = faunaYaw(dirX, dirZ);
-      n.stuck += dt;
+    }
+    return d;
+  };
+  if (n.path.length) {
+    const p = n.path[0], d = go(p.x, p.z);
+    n.stuck = blocked ? n.stuck + dt : 0;
+    if (d < ARRIVE || n.stuck > STUCK_S) {
+      n.path.shift();
+      n.stuck = 0;
+      if (p.node) n.at = p.node;
+      if (!n.path.length) {
+        if (n.mode === "sleep" && n.home) {
+          lieDown(n);
+          return { moving: false };
+        }
+        if (n.mode === "meet") {
+          n.phase = "meet";
+          n.t = 0;
+        }
+      }
+    }
+  } else if (n.mode === "meet" && n.meet) {
+    n.phase = n.phase === "talk" ? "talk" : "meet";
+    turnToward(n, faunaYaw(n.meet.faceX - b.x, n.meet.faceZ - b.z), dt);
+  } else {
+    const st = n.route[n.stop];
+    if (!st) {
+      stepBody(vol, b, { dirX: 0, dirZ: 0, jump: false }, dt);
+      return { moving: false };
+    }
+    if (n.phase === "work") {
+      n.yaw = faunaYaw(st.faceX - b.x, st.faceZ - b.z);
+      if (n.t >= st.workS) {
+        n.stop = (n.stop + 1) % n.route.length;
+        n.phase = "walk";
+        n.t = 0;
+        n.stuck = 0;
+      }
+    } else if (n.phase !== "talk") {
+      const d = go(st.x, st.z);
+      if (d < ARRIVE || n.stuck > STUCK_S) {
+        n.stuck = 0;
+        n.t = 0;
+        if (st.workS > 0 && d < ARRIVE + 0.5) n.phase = "work";
+        else n.stop = (n.stop + 1) % n.route.length;
+      } else n.stuck = blocked ? n.stuck + dt : 0;
     }
   }
   stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump: false }, dt);
@@ -4437,6 +4601,15 @@ function buildingBlockAt(b, x, y, z) {
   if (gable && dist3 > k) return T.PLANKS_OAK;
   return 0;
 }
+function furnishingBlockAt(b, x, y, z) {
+  if (b.nome !== "Casa 2" || y !== FLOOR_Y + 1 || x !== b.caixa[0] + 1) return 0;
+  const lz = z - b.caixa[1];
+  if (lz === 7) return bedFootId(2, 0);
+  if (lz === 6) return bedHeadId(2, 0);
+  if (lz === 1) return bedFootId(0, 1);
+  if (lz === 2) return bedHeadId(0, 1);
+  return 0;
+}
 
 // src/titan/orvalis/costaData.ts
 var COSTA_HEIGHT_B64 = "IiIiIiIiIiIiIiIiIiMkJSYnKSoqKysrKyssLC0uMDEyMjM0NDQ0NDQ1NTU1NTU0NDQ0NDQ0NDMzNDQ0NTU1NDQ0NDQ0NDQ0MzIyMTAwMDAwMC8vLy8vLy8uLSwqKSkoKCcmJSQjIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIjJCUmJygqKyssLCwsLC0uLzAxMjM0NDU1NTY2NjY2NzY2NjU1NTU1NTU1NTU1NTU2NjY2NjU1NTY2NTU0MzMyMjExMTExMDAwMDAwMC8uLCsqKikpKCcmJSQjIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIyQlJicoKSorLC0tLS0uLy8wMTIzNDU2Njc3Nzc3Nzg4ODc3NjY2NjY2NjY2NjY2Nzc3Nzc3Nzc3Nzc3NzY1NDMzMjIyMjIxMTExMTExMC4tLCsqKikoKCcmJSQjIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiMkJSYnKCkqKywtLi4uLy8wMTIzNDU2Njc3ODg4ODk5OTk5ODg4Nzc3Nzc3Nzc3Nzc4ODg4ODg4ODg4ODg4NzY2NTQ0MzMzMjIyMjIyMTEwLy4tLCsqKikoJyYmJSQjIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIjJCUmJygpKissLS4uLzAwMTEyMzQ1NjY3ODg5OTk6Ojo6Ojo5OTk4ODg4OTk4ODg5OTk5OTk5OTk5OTo6Ojk5ODc2NjU1NDQzMzMzMjIyMTEwLy4tLCsqKSgoJyYmJSQjIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIyQlJicoKSoqKywtLi8wMTEyMzM0NTY2Nzg5OTo6Ojs7Ozs7Ozo6Ojk5OTo6Ojo6Ojo6Ojo6Ojo6Ojo7Ozs7Ojo5ODg3NzY2NTU0NDMzMzIyMTAvLi0sKysqKSkoJyYmJSQjIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiMkJSYmJygpKissLS4vMDEyMjM0NDU2Nzc4OTk6Ozs7Ozw8PDw8Ozs7Ojo6Ozs8PDw8PDw8PDs7Ozs7PDw8PDw7Ozo6OTk4Nzc2NTU1NDQ0MzMyMTAvLi0sLCsqKSkoJycmJSQjIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIyUmJicoKSorLC0uLzAxMjMzNDQ1Njc4ODk5Ojs7PDw8PT09PT08PDw7Ozw8PT0+Pj4+Pj09PTw8PD09PT09PTw8Ozs6Ojk4ODc2NjU1NTQ0MzMyMTAvLi0tLCsqKikoJycmJSQjIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiMkJSYnKCkqKywtLzAwMTIzNDQ1NTY3ODk5Ojo7PDw9PT09Pj4+Pj09PT09PT0+PkBAQEBAPj4+Pj0+Pj4+Pj4+PT08PDw7Ojo5ODc3NjY2NTU0NDMyMTAvLy4tLCwrKikoKCcmJSQiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIyUmJygpKSosLS4wMTEyMzQ1NjY2Nzg5Ojo7Ozw8PT0+Pj4+Pj4+Pj4+Pj4+PkBBQUFBQUFBQEA+Pj5AQEBAPj4+Pj49PTw8Ozo5ODg3NzY2NjY1NTQzMTEwLy4tLSwrKikoKCcmJSMiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiMkJScoKSoqLC0uMDEyMzM0NTY3Nzc4OTo7Ozw8PT0+Pj4+QEBAQEBAQEBAQEFBQUJCQkJCQkJBQUFBQUFBQUFBQUBAPj4+PT08Ozo5OTg4Nzc3Nzc2NTQzMjEwLy4tLSwrKikoJyYlJCMiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIyUmJykqKywtLi8xMjM0NDU2Nzg4ODk6Ozs8PT0+Pj4+QEFBQUFBQUFBQUFBQkJDQ0NEQ0NDQkJCQkJCQkJCQkJBQUFBQEA+Pj08PDs6Ojk5ODg4ODc2NTQzMjEwLy4tLCsrKikoJyYkIyIiIiIiIiIiIiIiIiIiIiIiIiIiIiMkJSYoKSssLS4vMDIzNDU1Njc4ODk5Ojs8PD0+Pj5AQEFBQUFCQkJCQkJCQkNDRERFRUVERERDQ0NDQ0NDQ0NDQ0JCQkFBQUBAPj49PTw7Ozo6OTk5ODc2NTQzMjEwLy4tLCsqKSgnJiUkIyIiIiIiIiIiIiIiIiIiIiIiIiIiIyQlJygqKy0uLzAxMjM0NTY3ODg5Ojo7PD09Pj5AQUFBQkJCQkNDQ0NDQ0NDRERFRUZGRkVFRUVERERERERERERERENDQkJCQUFBQD4+Pj09PDs7Ojo5ODc2NTQzMjIxLy4tLCsqKSgnJiUjIiIiIiIiIiIiIiIiIiIiIiIiIiIjJCYnKCosLS4vMDIzNDU2Nzg4OTo6Ozw9Pj5AQUFCQkNDQ0NERERERERERUVFRkZHR0dHRkZGRkZGRUVFRUVFRUVFRUREQ0NDQkJCQUFAPj4+PTw7Ozo5ODc2NTQzMzIxLy4tLCsqKSgmJSQjIiIiIiIiIiIiIiIiIiIiIiIiIyQlJicpKiwtLzAxMjM0NTY3ODk6Ojs8PT4+QUFCQ0NERERFRUVFRUZGRkZGR0dHR0dISEdHR0dHR0dHRkZGRkdHR0dHRkVFRERERENDQ0JBQUA+PT08Ozo5ODc2NTQ0MzIxLy4tLCsqKCcmJSQjIiIiIiIiIiIiIiIiIiIiIiIjJCUmKCkqLC0vMDEyMzQ1Njc4OTo7PD0+QEFCQ0NERUVGRkZGR0dHSEhISEhISEhISEhISEhISUlJSUlISEhISElJSUlIR0dGRkVFRUVERENCQUE+Pj08Ozo5ODc2NTU0MzIwLy4tLCopKCcmJSQjIiIiIiIiIiIiIiIiIiIiIiMkJicoKSssLi8wMTIzNDY3ODk6Ozw9PkBBQkNERUZGR0dISEhJSkpKSkpKSkpJSUlJSUlJSUlJSkpKSkpJSUlKSkpLSkpKSUhHR0dHR0ZFRENCQkE+Pj08Ojk4Nzc2NTU0MjEwLy4sKyooJyYlJCMjIiIiIiIiIiIiIiIiIiIiIyUmKCkqKywuLzAxMjM1Njc4OTo7PT4+QUJDREVGR0hJSUlKS0xMTExMTExLS0pKSkpKSklJSkpLS0tLS0tLS0tMTExMTEtKSklJSUlJSUdGRURCQUA+PTw7Ojk4Nzc2NTQzMjAvLi0sKikoJyYlJCMjIiIiIiIiIiIiIiIiIiIkJScoKSssLS4vMDEyNDU2ODk6Ozw9PkFCREVGR0hJSktLTE1NTk9PT05OTU1MTEtLS0pKSkpLS0xMTE1NTU1NTU1NTk1NTEtLSkpLTExLSkhGRUNCQUA+PTw7Ojk4NzY2NDMyMTAvLiwrKSgnJiUlJCMiIiIiIiIiIiIiIiIiIyQmJygqKywtLi8wMTI0NTc4Ojs8PT5AQkNFRkhJSktMTU1OT1BRUlJRUFBPT05NTUxMS0tLS0xMTU1OTk5OT09PT09PT09OTUxMTExNTU1MSkhGRENCQUA+Pj08Ojk4NzY1NDMxMC8uLSsqKSgnJiUlJCMiIiIiIiIiIiIiIiIjJSYnKSosLS4uLzAyMzQ2Nzk6Ozw9PkFDRUdISktNTk5PT1BRU1RVVFRTUlFQUE9OTk1NTExMTU1OTk9PUFBQUFBQUFBQUE9OTk1OTk9PT05MSkdGRENCQUE+Pj08Ojk4NjU0MzIxMC8uLCspKCgnJiUkIyIiIiIiIiIiIiIiIiQlJygpKywtLi8wMTIzNTY4OTs8PT5AQkRGSEpMTk9QUFFSU1RWV1dXVlVUU1NSUVBPT05OTk1OTk9PUFFRUVJSUVFRUVFRUVBQUFBQUVFQT05LSUdGRENDQkFAPj07Ojk3NjU0MzIxMC4tLCsqKSgnJiUkIyIiIiIiIiIiIiIjJCYnKSorLC0uLzAyMzQ2Nzg6Ozw9PkFDRUdJTE5QUVJTU1RWWFlaWllYV1dWVVRTUlJRUFBPT09QUFFSUlNTU1NTU1NSUlJSUlJTU1NTUlJQT01LSUdGRURDQkE+Pjw7OTg3NjU0MzIxLy4tLCsqKSgnJSQjIiIiIiIiIiIiIiMlJigpKistLi8wMTI0NTY4OTo8PT5AQkRGSEtOUFJTVFVWV1lbXF1dXFtaWVlYV1ZVVFNTUlJSUVJSU1NUVFRUVFRUVFNTU1RUVVVVVVVUU1FQTk1LSUhGRUVDQkE+PTw6OTg3NjU0MzIxLy4tLCsqKScmJSQjIiIiIiIiIiIiIyUnKCorLC0uLzEyMzQ2Nzk6Ozw9PkFDRUhKTVBSVFVWV1laXF5fYF9fXl1cXFxbWlhXVlZVVVVUVFRVVVVWVVVVVVVVVFRUVVZXV1hXV1ZUU1FPTk1LSkhHRkVDQkA+PDs6OTg3NjU0MzIwLy4tLCspKCcmJSMiIiIiIiIiIiIkJScoKissLS4wMTI0NTc4OTs8PT5AQkRHSk1QUlRWV1haW11fYWJjYmJhYF9fX15dXFtaWVlYWFhXV1dXV1dXV1dWVlZVVVZWV1hZWVlYV1VUUlFQT01MSklHRkRDQT49PDs6OTg3NjU0MzEwLy4tKyopKCclJCMiIiIiIiIiIiQlJygqKywtLjAxMzQ2Nzk6Ozw+PkFDRkhMT1JUVlhZW1xeYGJkZWZmZWRjYmJiYWBfXl1dXFxbWlpZWVlZWFhYWFdXV1dXWFhZWlpaWllYVlVTUlFRUE5NS0lIRkRCQT49PDs6OTg3NjU0MjEwLy0sKyopJyYlIyIiIiIiIiIjJCUnKSorLC0vMDIzNTY4OTo8PT5AQkRHSk5RU1VXWVtdX2FjZmhpamppZ2ZlZWVkY2FgYF9eXVxcW1taWlpZWVhYWFhYWVpaW1tbW1tbWllYVlVUU1NSUE9NTEpIRUNCQD49PDs6OTg3NjQzMjEvLiwrKikoJyUkIyIiIiIiIiMkJicpKissLi8wMjM1Nzg6Ozw+PkFDRUhMT1JVV1lbXV9hY2Zpa21ubm1ramloZ2VkY2JhYGBfXl1cXFtbWlpZWVhYWVpbXF1dXVxcXFxcWllXVlVVVFNSUVBOTEpHRUNBQD49PDs6OTg2NTQyMTAuLSwrKiknJiUkIyIiIiIiIyQmJykqKy0uLzEyNDU3OTo7PT5AQkNGSU1RU1ZYWlxeYGNmaWxvcXFwb21samloZ2VkY2NiYWBfXl1dXFxbWlpZWVlaW1xdXl9fXl5dXV1cWllYV1ZWVVNSUVBOTElGREJBPj49PDs5ODc2NDMyMC8tLCsqKSgnJiUjIiIiIiIjJSYnKSosLS4wMTM0Njc5Ojw9PkFCREdKTlJUV1lbXmBiZWhsb3JzcnJwb25sa2poZ2ZlZGNiYWBfXl1dXFtbWlpaWlpcXV5fYGBgYF9fX15cW1lYWFdWVVRTUlBOSkdFQ0JBPj08Ozo5ODY1NDIxMC4tLCsqKSgnJiQjIiIiIiMlJigpKywtLzAyMzU2ODk6PD0+QUNFSEtPUlVYWl1fYWRna25ydHR0c3Jxb25tbGppZ2ZlY2JhYF9eXl1cXFtaWlpbW1xdX2BhYWFhYWFhX15dW1pZWFdWVVRSUU9LSEZEQkE+Pj08Ozo4NzY1MzIwLy4tLCsqKSgmJSQjIiIiJCUnKCkrLC4vMDIzNTY4OTo8PT5BQ0ZJTFBTVllbXmBjZmltcXR1dXV1dHJxcG5tbGppZ2ZkY2JgX15eXVxcW1tbW1tcXV5fYGFhYWJiYmJhYF5dXFpZWFdVVFNRT0xJRkRDQkA+Pj08Ojk4NzU0MzEwLy4tLCsqKCcmJSQjIiIkJicpKiwtLjAxMjM1Njg5Ojs9PkFERklMUFNWWVxfYmRna25ydHV2dnZ1dHJxcG9tbGpoZmVjYmBfXl5dXFxbW1tcXF1dXl9gYWFiYmJjY2NiYF9dXFpZV1ZUUlFOTElHRUNCQT4+PTw7Ojg3NjU0MzEwLi0sKyopKCclJCMiIiUnKCorLC4vMDEyNDU2Nzk6Oz0+QURGSUxQU1ZZXWBiZWhsb3R1dnZ2dnV0c3Jxb25sa2lnZWRiYF9eXl1dXFxbW1xcXV1eX2BhYWJiYmNjY2NiYV9dXFpYVlRSUE5MSUdFQ0JBPj49PDs6OTg3NjU0MjEvLi0sKyooJyYlJCMiJigpKywtLjAxMjM0NTY3ODo7PD5BREZJTE9SVVlcYGNmaWxwdHV2dnd2dnV0cnFwbm1raWdlZGJhX19eXV1cXFtbXFxdXV5fX2BgYWFiY2NjY2NjYV9dWlhVU1FPTktJR0VEQkE+Pj08Ozo6OTg3NjUzMjAvLi0rKikoJyYlJCMnKSosLS4vMDEyMzQ1Njc4Ojs8PkFDRkhLTlFUV1tfYmZpbHBzdXZ2dnZ2dXNycG9ubGpoZ2VkYmFgX15eXVxbW1tbW1xdXV5fX2BgYWJiY2NkZGNjYF1aWFVTUU9OS0lHRkRCQT4+PTw7Ozo5ODg3NjQzMTAvLSwrKSgnJiUkIygpKywuLzAwMTIzNDU2Nzk6Ozw9QEJFR0lMT1JWWl5iZWhrb3N0dXZ2dnV0c3Fwbm1raWdmZGNiYWBgX15dXFtaWlpbW1xdXl5eX19gYWJiY2NkY2NhXlpXVVNRT05LSUdGREJBPj49PDw7Ojo5ODc2NTQyMS8uLSsqKSgnJiUkKSosLS4vMDExMjM0NTY4OTo7PD0+QUNFSEpNUVRYXGBkZ2pucnN0dXV1dHNycW9ubGpoZmVjY2JiYWBfXl1cW1pZWVpbXFxdXV1eXl9gYWFiY2NjYmFeWldVU1FQTktJR0ZEQ0E+Pj08PDs7Ojk4ODc1NDMxMC8tLCspKCcmJSQpKiwtLi8wMTEyMzQ1Nzg5Ojs7PT5AQkRGSUxPUlZbX2NmaW1wcnN0dHRzcnFwbm1raWdlZGNiYmJhYF9eXVxbWVlZWVpbW1xcXF1dXl9fYGFiY2JiYF1aV1VTUVBOTElHRkRDQUA+PT08PDs6OTk4NzY1MzIxLy4tKyopKCcmJSkrLC0vLzAxMjM0NTY3ODk6Ojs8PT5BQ0ZIS05RVVldYWVobG9wcnNzc3JxcG9ubGppZ2VjYmJiYWFgX15cW1pZWVhZWVpaWltbXFxdXV5fYGFiYmFgXVpXVFNRUE5MSUhGRUNCQD4+PT08Ozs6OTg3NjU0MjEwLy0sKyooJyYlKissLi8wMDEyMzQ1Njc4OTo7Ozw9PkFDRUhLTlFUV1tfY2dqbm9wcXJxcXBvbm1ramhnZWNiYWFhYF9fXVxbWllYWFhYWVlZWVpaW1tcXV5fYGBhYF9dWVZUUlFPTUxKSEZFREJBQD4+Pj08Ozs6OTg3NTQzMjAvLi0sKikoJyYqKy0uLzAwMTIzNDU2Nzg5Ojs8PD0+QUNFSEtNUFNWWl5iZmlsbW9vcHBvb25tbGtpaGdlY2JhYGBgX15cW1pZWFhYWFhYV1dXWFlZWltcXV1eX19fXlxZVlNRUE9NTEpJR0VEQ0JBQEA+Pj08PDs6ODc2NTMyMTAvLiwrKikoJyosLS4vMDEyMzQ1Njc4OTo6Ozw9Pj5BQ0VIS05QU1ZZXWFkaGpsbW1ubm1tbGtqaWhnZmVjYWBgX19eXVtaWVhYWFdXV1dWVlZWV1hZWlpbXF1eXl1cW1hVUlFPTk1MSklIRkVEQ0JBQUA+Pj08PDo5ODc1NDMyMC8uLSsqKSgnKywtLi8wMTIzNDU2Nzg5Ojs7PD0+QEJERkhLTlBSVVhcX2NmaWpqa2xsa2tqaWhnZ2ZlZGJgX19eXV1bWllYV1dXV1dXVlVVVVVWV1hYWVpaW1xcW1taWFRSUE9OTUtKSUhHRkVEQ0JBQUA+Pj08Ozo5NzY1MzIxMC4tLCopKScrLC0vMDAxMjM0NTY3ODk6Ozw8PT5BQkRGSEtOUFJVWFteYWRnaGhpampqaWhnZmVlZGNiYV9eXV1cW1pZV1dXV1dXVlZVVVRTVFVWV1dYWFhZWVpaWVhWU1FQTk1MS0pJSUhHRkVDQ0JBQUA+Pj08Ozo4NzU0MzEwLy0sKyopKCssLS8wMTEyMzQ1Njc4OTo7PD0+PkFDRUZIS05QUlVXWl1gY2VmZmdoaGhnZmVkZGNjYmFfXl1cW1pZWFdWVlZWVlZWVVRTU1JTVFVWVlZWVldXV1dWVVRSUU9OTUxLSklJSEhGRURDQ0JBQUA+Pj08Ozk4NjUzMjEvLi0rKyopKywtLzAxMTIzNDU2Nzg5Ojs8PT5AQkNFR0lLTlBSVVdaXF9iZGRlZWZmZmVkY2NiYmFgX15cW1pZWFdWVlVVVVVVVVRUU1JSUVJTVFRVVVRUVFRUVFRTUlFQT05NTEtKSUlISEdGRUREQ0JBQUA+Pj08Ojk3NTQzMTAuLSwsKyoqLC0uMDEyMjM0Njc4ODk6Ozw9PkFCREVHSUtOUFJUV1lbXmBiY2NkZGRkZGNiYmFhYF5dXFtaWVhXVlVUVFRUVFNTU1JRUVFRUVJSU1NTU1NSUlJSUVFQT05OTUxLS0pJSUhISEdGRUREQ0JBQUA+Pj07Ojg2NTMyMC8uLSwsKyorLS4vMTIzNDU2Nzg4OTo7PD4+QUNERkdJS01PUVRWWFpcX2FhYWJiY2NiYWFhYF9eXVxbWllYVlVUU1NSUlJSUlJRUVBQUFBQUVFRUlJRUVFRUFBPT05OTU1MTEtKSklJSEhIR0dHRkRDQ0JCQUA+Pjw7OTc2NDIxMC8uLS0sKissLi8wMjM0NTY3ODk6Ojw9PkBCQ0RGSElLTU9RU1VXWVtdX2BgYGFhYWBgX19fXl1cW1pZWFZVVFNSUlFRUVFRUFBQT09PT09PUFBQUFBQUE9PTk5NTUxMTEtLSkpJSUlISEhISEhHRkREQ0JCQUA+PTw6ODY1MzIxMC8uLi0qKywuLzEyNDU2Nzg4OTo7PD0+QUJDRUZISkxNT1BTVVZYWlxeXl5fX19fX15eXV1cW1paWVhWVVRTUlFQUFBQUE9PT09PT05OTk5PT09PT09PTk5NTUxLS0tKSkpKSUlJSUhISEhISEhHRkREQ0JCQUA+PTs5NzY0MzIxMDAvLiorLS4vMTM0NTY3ODk6Ozw9PkBBQkNFRkhKTE1OUFJUVlhZW1xdXV1dXl5dXVxcXFtaWllYVlVUU1JRUE9PTk5OTk5OTk5OTk1NTk5PT09OTk5NTUxMS0pKSklJSUlJSUlJSUlJSUlJSEhHRUREQ0NCQT49PDo4NzY0MzMyMTAvKywtLjAyMzU2Nzg5Ojs8PT4+QUFCQ0VGSEpLTU5QUlNVV1laW1tbW1tbW1taWlpZWVlYV1ZVU1JRUE9OTU1NTExMTE1NTU1NTExNTU5OTU1NTExMS0tKSUlJSEhISEhJSUlJSUlJSUlJSEdGRUREQ0NCQT48Ozk4NzY1NDMyMTAsLS4vMTI0NTc4OTo7PD0+QEFBQkNERUdISktMTk9RU1VWWFpaWlpaWVdXV1dWVlZWVlVUU1JRUE9OTUxLS0tKSkpLS0tMTEtLS0tMTExMS0tLSkpJSUlISEhHR0dHSElJSUlISEhJSUlIR0dGRUVEQ0JBPj08Ojk4NzY1NDMyMS0uLzAyMzU2ODk6Ozw9PkBBQUJCQ0RFR0lKS0xNT1FTVFZXWFlZWVlYVlNTU1JSUlJSUVFQT05NTEtLSklJSUlJSUlJSkpKSkpKSkpKSkpKSUlISEhHR0dHR0dHR0dISElISEhISElJSEhHR0ZGRUVEQ0JAPj07Ojk4NzY1NDMyLi8wMTM0Njc5Ojs8PT5AQUJCQ0NERUZHSUpLTE1PUFJUVVdYWFhYWVhWU09PTk5OTk5OTUxMS0tKSklISEhHR0dISEhISEhISEhJSUhISEhIR0dHR0ZGRkZGRkZHR0dHSEhHR0hISEhISEdHR0ZGRURDQkE+PTw7Ojk3NjU1MzIuMDEyNDU3ODk7PD0+QEFCQ0NDREVGR0hJSktMTU5QUlRVVldXWFhYWFZST0tLS0tLS0pKSklJSUhISEdHR0dHR0dHR0dHR0dHR0dHR0dHR0ZGRkZGRkZGRkZGRkZGR0dHR0dHR0hISEhIR0dHRkZFRENCQUA+PTw7OTg3NjU0My8wMjM1Njc5Ojs9Pj5BQkJDRERFRkdISUpKS0xNTlBSU1VWVldXWFhYVlJPS0hISEhISEhIR0dHR0dHR0ZGRkZGRkZGRkZGR0dHRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGR0dHSEhISEhHR0ZGRkVEQ0JBQT4+PTs6OTg3NjQzLzEyNDU3ODk6PD0+QEFCQ0RERUZHSElJSkpLTE1OUFJTVFVVVldXWFhWUk9LSEdHR0dGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZHR0dISEhISEhHRkZFRURDQkJBQD49PDs5ODc2NTMwMTI0NTc4Ojs8PT5AQUJDREVGR0hJSkpKS0tMTU9QUVNTVFVVVldYV1ZST0tJR0ZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkdHR0hISEhISEdHRkVFRENDQkFAPj08Ozo5NzY1NDAxMzQ2Nzk6Ozw9PkFCQ0NERUZISUpKSktLTE1OT1BRUlNTVFVWV1dXVVJPS0lHRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGR0dHSEhISUhIR0dGRkVEQ0NCQUE+Pj07Ojk4NzU0MDIzNDY3OTo7PD4+QUJDREVGR0hJSkpLS0xNTU5OT1BRUlJTVFZWV1dVUk9LSUdGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZHR0dISEhJSUhHR0ZGRURDQ0JCQUA+PTw7OTg3NjQwMjM0Njg5Ozw9PkBBQ0RFRUZHSEpKS0tMTE1OTk5PUFFRUlNUVVZXVlRSTktIR0ZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkdHR0hISElISEdHRkZFRERDQkJBQD49PDs6OTc2NTEyMzU2ODo7PD0+QUJDREVGR0hJSkpLS0xNTU5OTk9QUVFSU1RVVlZWVFFOS0hHRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGR0dHSEhISEhIR0dGRkVERENDQkFBPj08Ozo5ODY1MTIzNTY4Ojs9Pj5BQkRFRkdISUpKSktMTU1OTk5OT1BQUVJTVFVWVlVTUU5LSEdGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGR0dHSEhISEdHRkZGRUREQ0NCQkE+Pjw7Ojk4NzYxMjQ1Nzg6PD0+QEFDREVGR0hJSkpLS0xNTU5OTk9PUFBRUlNVVVZWVVNQTUpIR0ZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZHR0dHR0dHR0dGRkVFRERDQ0JCQT4+PDs6OTg3NjEyNDU3OTo8PT5AQUNERUdISUpKSktLTE1NTk5OT09PUFFSVFVWVlZVU1BNSkhGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZHR0dHR0dHRkZGRUVERENDQkJBPj49Ozo5ODc2MTI0NTc5Ojw9PkFCQ0RGR0hJSkpKS0tMTE1NTk9PT09QUVNUVVZWVlVTUE1KSEZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZFRUREQ0NCQUE+Pj08Ozk4NzYxMzQ2Nzk7PD0+QUJDREZHSElJSkpLS0xMTU1OTk9PUFFSU1RWVlZWVVNQTUpIRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZFRUVGRkZGRkZFRERDQkJBQT4+PTw7Ojk3NjIzNDY4OTs8PT5BQkNERkdISElJSktLTExNTU5PT09QUVJTVVZWVlZVUk9MSkhGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkVFRUVGRkZGRkZFRENCQkFAPj49PDs6OTc2MjM1Njg5Ozw9PkFCQ0RFRkdISUlKS0tMTExNTk9PUFFSU1RVVlZWVVRST0xKSEZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZFRUZGRkZGRkVEQ0JBQUA+Pj08Ozo4NzUyNDU2ODk6PD0+QUJDREVGR0hJSUpLS0xMTU1OT1BRUlJTVFVVVlVVU1FPTEpIRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGR0dHRkZGRkZGRkZGRURDQkFBQD4+PTw6OTg2NTM0NTY4OTo7PT5BQkNERUZHSUlKSktMTE1NTk9QUVJSU1NUVFVVVVRTUU5MSkhGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkdHSEhHR0ZGRkZGRkZFRENCQUFAPj48Ozo4NzU0MzQ1Njc5Ojs9PkFCQ0RFRkhJSkpLTExNTU5OT1FSUlNTU1NTVFRUU1NRTkxKSEZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGR0hISEhHR0dHR0dGRkVEQ0JBQD4+PTw7OTg2NTMzNDU2Nzg6Oz0+QUJDREVHSElKS0tMTU1NTk9QUVJSU1JSUlNTU1NTUlFPTEpIRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZHSEhJSUhHR0dHR0dGRkRDQkFAPj49PDo5NzY0MzIzNTY3ODk7PT5BQkNERkdISUpLTExNTU1OT1BRUlJSUlJSUlJSUlJSUU5MSkhGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkdISElJSEhIR0dHR0dGRUNCQUA+Pj07Ojg2NTQyMjM0NTc4OTs9PkFCQ0VGSElKSktMTE1NTU5OUFFRUVFRUVFSUlJSUlJRTkxKSEZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGR0dISUlJSEhIR0dHR0ZFQ0JBQD4+PDs5ODY1MzIxMzQ1Njg5Ozw+QUJDRUZISUpKS0xMTE1NTU5PUFFRUVFRUVFSUlJSUlFOTEpIRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZHR0hISUlISEdHR0dHR0VEQkFAPj48Ozk3NjQzMTEyMzU2ODk7PD5BQkNFR0hJSkpLS0xMTExNTk9QUFBQUFBRUVFSUlJSUU5MSkhGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGR0dHSEhISEhIR0dHR0dGRURCQUE+Pjw6OTc1MzIxMDIzNDY3OTs8PkBCQ0VGSElKSkpLS0tMTExNTk9QUFBQUFBQUVFRUlFQTkxKSEZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZHR0dISEhISEdHR0dHR0ZFREJBQT49PDo4NjUzMjAwMTM0Njc5Ozw+QEJDREZHSElKSktLS0tMTE1OTk9PT09PT1BQUFBRUVBOTElIRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkdHR0hISEhIR0dGRkZGRURDQkFBPj08Ojg2NDMxMDAxMzQ2Nzk7PD5AQUJERUZISUlKSktLS0xMTU1OTk5OTk5OT09PUFBQT01LSUhGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGR0dHSElJSEhHR0ZGRkZFRENCQUA+PTs5NzU0MjEvMDEzNDY3OTo8PT5BQkNERkdISUpLS0tLTExMTU1NTU1NTU1OTk5PT09OTUtJR0ZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGR0hISUlISEdGRkZGRURDQ0JBQD48Ozk3NTMyMS8wMjM0Njc5Ojw9PkFCQ0RFRkhJSktLTExMTExMTExMTExMTE1NTk5PT05MS0lHRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZHSEhJSUhHR0ZGRkVFRENCQUE+PTw6ODY1MzEwLzEyMzQ2Nzg6Oz0+QEFCQ0VGR0lKS0xMTExMTExMTExMS0tLTExNTk9PTkxLSUdGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkdHSEhISEdGRkZGRURDQkJBQD49Ozk4NjQyMTAuMTIzNDU3ODo7PD0+QUJDREVHSUpLS0tLS0tLS0xMTEtLS0tLTE1OT09OTUtJR0ZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGR0dISEhHR0ZGRkVERENCQUA+PTw6OTc1MzIwLy4xMjM0NTY4OTo8PT4+QUJDREZISUpLS0tLS0tLS0tLS0pKSktLTE1PT05NS0lHRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZHR0dISEdHRkZFRERDQkJBQD48Ozo4NjQyMS8uLTAxMjM0Njc5Ojs8PT5AQUJDRUdISUpKS0tLS0pKS0pKSkpKSktMTU9PTkxLSUdGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkdHR0dHR0dGRUREQ0JCQUA+PTw6OTc1MzEwLi0sMDEyMzQ1Nzg5Ojs8PT5AQUNERkdJSUpKSkpKSkpKSkpKSkpKS0xNTk9OTEtJR0ZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGR0dHR0dHR0ZFRENCQkFBQD49Ozo4NjQyMC8tLCsvMDEyMzQ2Nzg5Ojs8Pj5BQkRFRkdJSUpKSkpKSkpKSkpKSkpLS0xNTk1MSklHRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZHR0dHR0dHRkVEQ0JCQUA+PTw6OTc1MzEvLiwrKi4vMDIzNDU2ODk6Ozw9PkFCQ0RFRkdISUpKSkpKSkpKSkpKSktLTE1NTEtKSUdGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkdHR0dHR0dGRENCQkFAPj08Ozk4NjQyMC4tKyopLS4wMTIzNDY3ODk6Ozw+QEFDREVFRkdISUlJSUlJSkpKSkpKS0tLTExLSklIR0ZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGR0dHR0dHRkVEQ0JBQT4+PDs6ODc1MzEvLSwqKSgsLi8wMTI0NTY3ODk6PD0+QUJDRERFRkdISElJSUlKSkpKSkpLS0tLS0pJSUhHRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZHR0dHR0dGRENCQkFAPj07Ojk3NjQyMC4tKyooJystLi8xMjM0NTY3ODk7PD5AQUJDQ0RFRkdHSEhJSUlKSkpKSkpKSkpKSklIR0dGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkdHR0dHRkVEQ0JBQD49Ozo5NzY0MzEvLiwrKScmKywtLzAxMjMzNDY3ODo7PT5AQUJCQ0RFRUZHR0hJSUlJSkpKSkpKSkpJSUhHR0ZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkdHR0ZFRENCQUE+PTw6OTc2NTMyMC8tLCooJyYqKywuLzAxMjM0NTY3OTo7PT4+QUFCQ0NERUZGR0dISUlJSUlJSUlJSUlISEdGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGR0dGRURDQkFBPj08Ojk3NjUzMjEvLiwrKSgmJSkqKy0uLzAxMjM0NTY4OTo7PD0+QEFCQkNERUVGRkZHR0hISEhISEhISEhIR0ZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZHRkZFRENCQT49PDo5NzY1MzIxMC4tLCopJyYkKSorLC0uLzAxMjM0NTc4OTo7PD0+PkBBQkNERERFRUVGRkdHR0hISEhISEdHRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRURDQkFAPjw7OTc2NTMyMTAvLSwrKignJSQoKSorLS4vMDAxMjM0NTY3OTo7PD09PkBBQkJDQ0NERERFRUZGRkdHSEhIR0dGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRUVEQ0JBQD49Ozo4NjU0MjEwLy4sKyopKCYlIygpKissLS4vMDAxMjM0NTY3OTo6Ozw9Pj5BQUJCQkJDQ0RERUVFRUZHR0dHR0ZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkVFRUVFRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRUVFRENCQUA+PTw6OTc1NDIxMC8uLSsqKSgnJiQjKCkqKywtLi4vMDAxMjM0NTY3ODk6Ozw8PT4+QEFBQUJCQ0NDRERERUZGR0dGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRUVFRUVGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZFRURDQkE+Pj08Ojk3NjQzMTAvLi0sKikoJyYlJCMnKCkqKywtLi4vMDEyMjM0NTY3ODk6Ojs8PT0+Pj5AQUFBQkJDQ0RERUVGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZFRERERUZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkVEQ0JBPj49Ozo5ODY0MzEwLy4tLCspKCgnJSQjIicoKSoqKywtLi4vMDEyMzM0NTY3ODk5Ojs7PDw9Pj4+QEBBQUJCQ0NEREVFRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkVERERFRkZGRkZGRkZGRkZGRkVFRUVFRUVFRUVFRURDQT4+PDs6OTg2NTMxMC8uLSwrKSgnJiYkIyIiJicoKSorLCwtLi8vMDEyMzM0NTY3ODg5Ojo6Ozw8PT0+Pj5AQUFCQkNEREVFRUVGRkZGRkZGRkZGRkZGRkZGRkZGRkZFRENDQ0RGRkdGRkZGRkZGRkVFRUVFRERERERERERDQz4+Pjw7Ojk4NjUzMjAvLi0sKyooJyYlJCMiIiIlJigpKSorLC0tLi8wMDEyMzM0NTY3Nzg4OTk6Ojs8PDw8PT4+QEFCQkNERERERUVFRUVGRkZGRkZGRkZGRkZGRkZGRkVEQ0NDREVGRkZGRkZGRkZFRUREREREQ0NDQ0JCPj4+Pj48Ozo5ODY1MzIxLy4tLCsqKCcmJSQjIiIiIiUmJygpKissLC0tLi8wMDEyMzM0NTY2Nzc4ODk5Ojo7Ozs7PD0+QEBBQkJCQ0NERERERUVFRUZGRkZGRkVFRUZGRkZGRUNCQkJDREVFRUVFRUVFRUREQ0NDQkJCQkE+Pj4+Pj49PTs5ODc2NTQyMS8uLSwrKiknJiUkIyIiIiIiJCUmKCkqKissLC0tLi8vMDEyMzM0NDU2Njc3Nzg4OTk5Ojo7PD09Pj5AQUFBQkJDQ0NDRERERUVFRUVFRERERUVFRkZFQ0JCQkNEREREREREREREQ0NCQkFBQUA+Pj09PDw7Ozo6OTg3NjUzMjEwLi0sKyopKCYlJCMiIiIiIiIjJSYnKCkqKyssLCwtLi4vMDEyMjMzNDQ1NTY2Njc3ODg5OTo6Ozw8PT0+PkBBQUJCQkNDQ0RERERERERDQ0NDRERFRURCQUFBQkJDQ0NDQ0NDQ0JCQUFAQD4+PTw8Ozo6OTk4ODc3NjU0MzIxMC8tLCsrKiknJiQjIiIiIiIiIiMkJSYnKCkqKisrKywtLi8vMDExMjIzMzQ0NTU1NjY3Nzc4ODk6Ojs7PD09Pj5AQUFBQkJCQ0NDQ0NDQ0JCQkJDQ0REQ0JBQUFBQkJCQkJCQkJBQUFAPj49PTw7Ojo5ODg4Nzc2NjU0MzIxMTAvLSwrKiopKCYlIyIiIiIiIiIiIiIkJSYnKCkpKiorKywtLi8vMDAxMTIyMzM0NDQ1NTY2Njc3ODg5OTo6Ozw9Pj4+QEFBQUJCQkJCQkJCQUFBQUFCQkJCQUBAQEBBQUFAQEBAQEA+Pj49PDs7Ojk4ODc3NjY1NTQ0MzIyMTAvLi0sKyopKSgnJiQjIiIiIiIiIiIiIiIjJSYnKCgpKSoqKywtLi4vLzAwMTEyMjMzNDQ1NTU1NjY2Nzc4ODk5Ojs8PT4+PkBAQUFBQUFBQUBAQEBAQEFBQUFAQEBAQEA+Pj4+Pj4+Pj08PDs6Ojk4Nzc2NjU0NDMzMjIxMDAvLi0tLCsqKSgoJyYlIyIiIiIiIiIiIiIiIiIjJSYnJygoKSoqKywtLS4uLy8wMDExMjMzNDQ0NDU1NTU2NjY3Nzg5Ojs8PD09Pj4+Pj4+Pj4+Pj09Pj4+Pj5AQEBAQD4+Pj09PTw8PDw8Ozo6OTg4NzY2NTQ0MzMyMTEwMC8vLi0tLCsrKikoJyYmJSMiIiIiIiIiIiIiIiIiIiMkJSYmJygoKSkqKywsLS4uLi8vMDAxMjIzMzQ0NDQ0NDU1NTY2Nzg4OTo7PDw8PT09PT09PDw8PDw8PD09PT4+Pj4+Pj09PDw7Ozs7Ojo5ODg3NjY1NTQzMzIyMTAvLy8uLi0sLCsqKikoJyYmJSQjIiIiIiIiIiIiIiIiIiIiIiMkJSUmJycoKSkqKissLS0uLi4vLzAxMTIyMzMzNDQ0NDQ0NTU2Njc4OTo6Ozs7Ozs7Ozs7Ozs7Ozs7PDw8PDw9PT09PDs7Ojo6OTk5ODc3NjU0NDMzMjIxMTAvLi4tLSwsKysqKSkoJycmJSQjIyIiIiIiIiIiIiIiIiIiIiIiIiMkJCUmJicoKCkpKissLC0tLS4vLzAwMTEyMjMzMzMzMzM0NDU1Njc4ODk5OTo6Ojo6Ojo6Ojo6Ojo6Ozs7Ozs7Ozs7Ojo5OTg4ODc3NjU0MzMyMjExMDAvLi4tLCwrKyoqKSgoJyYlJSQjIyIiIiIiIiIiIiIiIiIiIiIiIiIiIiMjJCUlJicnKCgpKisrLCwtLS4uLy8wMDEyMjIyMjIyMjMzNDQ1NTY3Nzg4ODg5OTk5OTk5OTk5OTk5OTk6Ojo6Ojk5ODg3Nzc2NjU1NDMyMTEwLy8vLi4tLCsrKiopKSgnJiYlJCMjIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIjJCQlJiYnJygpKiorKywsLS0uLi8vMDExMjIyMjIyMjIzMzQ0NTY2Njc3Nzc4ODg4ODg4ODg4ODg4ODg4ODg4ODc3NzY2NTU1NDMzMjEwLy4uLS0tLCsrKikpKCcnJiUkIyMiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIjIyQlJSYmJygpKSoqKyssLC0tLi8vMDExMTExMTExMTIyMzM0NDU1NTY2Njc3Nzc3NjY2Njc3NzY2NjY2NjY2NjU1NTQ0MzMzMjEwMC8uLSwsKysrKikpKCcmJiUkIyIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIyQkJSUmJycoKSkpKiorLCwtLi4vMDAxMTAwMDAxMTIyMzMzNDQ0NTU1NTY2NjU1NTU1NTU1NTU0NTU0NDQ0NDQzMzIyMTExMC8uLSwsKyoqKiopKCcnJiUkIyIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiMkJCUlJicnKCgpKSorKywtLS4vMDAwMDAvMDAwMTEyMjMzMzM0NDQ0NDQ0NDQ0NDQ0NDQzMzMzMzMyMjIyMjIxMTAwLy8uLi0sKyoqKSkpKSgnJiUkJCIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiMjJCQlJSYmJygoKSoqKywsLS4vLy8vLy8vLzAwMTExMjIyMjMzMzMzMzMzMzIyMjIyMjExMTExMTEwMDAwMC8vLi4uLS0sKyoqKSkoKCgoJyYlJCMiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIyQkJSUmJygoKSoqKywsLS4uLi4uLi4vLy8wMDExMTExMTIyMjIyMjExMTExMDAwMC8vLy8vLy8uLi4uLi0tLCwsKyoqKSkoKCcnJycmJSQjIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiMjJCUmJygoKSkqKyssLS0tLS0tLS4uLi8vMDAwMDAwMDExMTEwMDAvLy8vLi4uLS0tLS0tLS0tLCwsLCsrKioqKSgoJycnJycmJiUkIyIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIjJCUmJicoKCkqKissLCwsLCwsLC0tLS4uLy8vLy8vLzAwLy8vLi4tLS0tLCwsLCwsKysrKysrKysqKiopKSgoJycmJiYmJiUlJCMiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIjJCQlJiYnKCkpKisrKysrKysrKywsLS0uLi4uLi4uLi4uLi0tLCsrKysrKioqKioqKSkpKSkpKSkpKCgnJyYmJSUlJCQkJCMjIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIyQlJSYnJygpKioqKioqKioqKisrLCwtLS0tLS0tLS0tLCsrKioqKikpKSkpKCgoKCgoKCgoKCgnJiYlJSQkJCMjIyMjIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIg==";
@@ -4720,7 +4893,7 @@ var OrvalisGenerator = class {
     });
   }
 };
-var COSTA_GENERATOR_VERSION = 102;
+var COSTA_GENERATOR_VERSION = 103;
 var COSTA_LEGACY_VERSION = 100;
 var COSTA_BUILDS = COSTA_PLAN.bases.map((b, i) => ({ ...COSTA_BUILDINGS[i], caixa: b.caixa }));
 var COSTA_CAMP_SITES = [{ id: "oeste", x: -38, z: 4 }, { id: "sudoeste", x: -32, z: 28 }, { id: "nordeste", x: 35, z: -10 }, { id: "sudeste", x: 37, z: 26 }];
@@ -4765,6 +4938,21 @@ var BENTO_ROUTE = [
   { x: -9.5, z: 13.5, faceX: -9.5, faceZ: 11, workS: 8 },
   { x: -5.5, z: 13.5, faceX: -5.5, faceZ: 11, workS: 0 }
 ];
+var AMELIA_ROUTE = [
+  { x: 13.5, z: 24.5, faceX: 13.5, faceZ: 27, workS: 8 },
+  { x: 15.5, z: 24.5, faceX: 15.5, faceZ: 27.5, workS: 8 },
+  { x: 17.5, z: 24.5, faceX: 17.5, faceZ: 27, workS: 8 },
+  { x: 15.5, z: 24.5, faceX: 15.5, faceZ: 27.5, workS: 0 }
+];
+var COSTA_NPC_GRAPH = {
+  nodes: { R: { x: 7.5, z: 16.5 }, H: { x: -5.5, z: 16.5 }, C: { x: -5.5, z: 13.5 }, E: { x: 18.5, z: 16.5 }, P2: { x: 18.5, z: 24.5 }, S: { x: 7.5, z: 26.5 }, Dout: { x: 4.5, z: 26.5 }, Din: { x: 2.5, z: 26.5 } },
+  edges: [["R", "H"], ["H", "C"], ["R", "E"], ["E", "P2"], ["R", "S"], ["S", "Dout"], ["Dout", "Din"]],
+  doors: [{ a: "Dout", b: "Din", x: 3, y: 71, z: 26 }]
+};
+var BENTO_MEET = { via: "R", x: 6.5, z: 16.5, faceX: 8.5, faceZ: 16.5 };
+var AMELIA_MEET = { via: "R", x: 8.5, z: 16.5, faceX: 6.5, faceZ: 16.5 };
+var BENTO_HOME = { via: "Din", bed: { x: 0.5, y: 71.4527, z: 29.75, yaw: Math.PI, floorY: 71, approach: { x: 1.5, z: 28.5 } } };
+var AMELIA_HOME = { via: "Din", bed: { x: 0.5, y: 71.4527, z: 23.25, yaw: 0, floorY: 71, approach: { x: 1.5, z: 23.5 } } };
 var COSTA_PLANTIO = [COSTA_PLAN.talhoes[0].caixa, COSTA_PLAN.talhoes[1].caixa];
 var COSTA_PENS = [{ pen: 0, kind: "galinha", n: 3 }, { pen: 0, kind: "porco", n: 1 }, { pen: 1, kind: "vaca", n: 2 }, { pen: 1, kind: "ovelha", n: 2 }];
 var CostaGenerator = class extends OrvalisGenerator {
@@ -4804,11 +4992,12 @@ var CostaGenerator = class extends OrvalisGenerator {
     }
     return this.campList;
   }
-  /** Os NPCs da aldeia (ADR 0152): o Bento Barrodoce na horta, a partir da v102 (não mexe nos blocos: sala já aberta na v102 ganha o Bento). */
+  /** Os NPCs da aldeia (ADR 0152 e 0154): o Bento Barrodoce na horta e a Amélia Barrodoce no cercado das galinhas, a partir da v102 (não mexe nos blocos: sala já aberta na v102 ganha o Bento). */
   get npcs() {
     if (this.version < 102) return void 0;
-    const a = BENTO_ROUTE[0];
-    return [{ id: "npc:bento", def: "bento", x: a.x, y: this.column(Math.floor(a.x), Math.floor(a.z)).top + 1, z: a.z, route: BENTO_ROUTE.map((s) => ({ ...s })) }];
+    const full = this.version >= 103;
+    const at = (id, def, route, via, meet, home) => ({ id, def, x: route[0].x, y: this.column(Math.floor(route[0].x), Math.floor(route[0].z)).top + 1, z: route[0].z, route: route.map((s) => ({ ...s })), ...full ? { workVia: via, graph: COSTA_NPC_GRAPH, meet, home } : {} });
+    return [at("npc:bento", "bento", BENTO_ROUTE, "C", BENTO_MEET, BENTO_HOME), at("npc:amelia", "amelia", AMELIA_ROUTE, "P2", AMELIA_MEET, AMELIA_HOME)];
   }
   /** Chegada no portão da praia (vão do muro em Z = 35, X 5–9), de frente para a aldeia (norte). */
   findArrival() {
@@ -4865,7 +5054,7 @@ var CostaGenerator = class extends OrvalisGenerator {
     const k = cellKey(x, z);
     if (this.hasCamps && COSTA_CAMP_SITES.some((c) => c.x === x && c.z === z) && y === this.column(x, z).top + 1) return T.CAMPFIRE;
     if (this.version >= 102 && y > COSTA_PLAN.soloY) for (const b of COSTA_BUILDS) {
-      const id = buildingBlockAt(b, x, y, z);
+      const id = buildingBlockAt(b, x, y, z) || (this.version >= 103 ? furnishingBlockAt(b, x, y, z) : 0);
       if (id) return id;
     }
     if (y >= COSTA_PLAN.muro.y[0] && y <= COSTA_PLAN.muro.y[1] && COSTA_WALL.has(k)) return T.STONE_SMOOTH;
@@ -4906,7 +5095,7 @@ var CostaGenerator = class extends OrvalisGenerator {
     return out;
   }
 };
-var orvalisGeneratorFor = (seed, version) => version === COSTA_GENERATOR_VERSION || version === COSTA_LEGACY_VERSION || version === 101 ? new CostaGenerator(seed, version) : Number.isInteger(version) && version >= 1 && version <= ORVALIS_GENERATOR_VERSION ? new OrvalisGenerator(seed, version) : null;
+var orvalisGeneratorFor = (seed, version) => version === COSTA_GENERATOR_VERSION || version === COSTA_LEGACY_VERSION || version === 101 || version === 102 ? new CostaGenerator(seed, version) : Number.isInteger(version) && version >= 1 && version <= ORVALIS_GENERATOR_VERSION ? new OrvalisGenerator(seed, version) : null;
 
 // src/titan/save.ts
 var TITAN_SAVE_VERSION = 8;
@@ -5716,7 +5905,7 @@ function fresh(gen) {
   const crops = /* @__PURE__ */ new Map();
   for (const c of gen.startCrops ?? []) crops.set(cropKey(c.x, c.y, c.z), { x: c.x, y: c.y, z: c.z, age: c.age, species: c.species });
   const grants = {};
-  const s = { seed: gen.seed, volume, body: newBody(a.x, a.y, a.z), yaw: a.yaw, pitch: -0.12, selected: 0, resumed: false, relocated: false, time: START_FRAC, days: 0, weather: newWeather(Math.random), inventory: Inventory.starting(), collected, collectedRev: 0, regrow, crops, furnaces: /* @__PURE__ */ new Map(), chests: /* @__PURE__ */ new Map(), spawn: null, respawn: /* @__PURE__ */ new Map(), creatures: creaturesFor(gen), fauna: faunaFor(gen), grunhos: newGrunhosFromSpecs(grunhoSpecs(gen), gen.seed), npcs: newNpcsFromSpecs(npcSpecs(gen), gen.seed), savedStateRev: -1, drops: /* @__PURE__ */ new Map(), dropFx: /* @__PURE__ */ new Map(), fishing: null, coralWatch: /* @__PURE__ */ new Map(), boats: [], boatRide: null, dropsRev: 0, vitals: newVitals(), known: /* @__PURE__ */ new Set(), grants, metaRev: 0, items: makeItems({ volume, collected, grants, regrow, crops }) };
+  const s = { seed: gen.seed, volume, body: newBody(a.x, a.y, a.z), yaw: a.yaw, pitch: -0.12, selected: 0, resumed: false, relocated: false, time: START_FRAC, days: 0, weather: newWeather(Math.random), inventory: Inventory.starting(), collected, collectedRev: 0, regrow, crops, furnaces: /* @__PURE__ */ new Map(), chests: /* @__PURE__ */ new Map(), spawn: null, respawn: /* @__PURE__ */ new Map(), creatures: creaturesFor(gen), fauna: faunaFor(gen), grunhos: newGrunhosFromSpecs(grunhoSpecs(gen), gen.seed), npcs: newNpcsFromSpecs(npcSpecs(gen), gen.seed, START_FRAC), savedStateRev: -1, drops: /* @__PURE__ */ new Map(), dropFx: /* @__PURE__ */ new Map(), fishing: null, coralWatch: /* @__PURE__ */ new Map(), boats: [], boatRide: null, dropsRev: 0, vitals: newVitals(), known: /* @__PURE__ */ new Set(), grants, metaRev: 0, items: makeItems({ volume, collected, grants, regrow, crops }) };
   return s;
 }
 function resume(gen, save) {
@@ -5739,7 +5928,7 @@ function resume(gen, save) {
   const crops = validCrops(save.header.crops, volume, save.header.v);
   const respawn = validRespawn(save.header.respawn, new Set(creatureSpecs(gen).map((c) => c.id)));
   const known = new Set((save.header.recipes ?? []).filter((x) => typeof x === "string"));
-  const s = { seed: gen.seed, volume, body: newBody(safe.x, safe.y, safe.z), yaw: p.yaw, pitch: p.pitch, selected: Math.max(0, Math.min(HOTBAR - 1, save.header.selected | 0)), resumed: true, relocated: moved, time: validDay(save.header.time), days: Number.isInteger(save.header.days) && save.header.days >= 0 ? save.header.days : 0, weather: weatherFromData(save.header.weather, Math.random), inventory: inv, collected, collectedRev: 0, regrow, crops, furnaces: validFurnaces(save.header.furnaces, volume), chests: validChests(save.header.chests, volume), spawn: validSpawn(save.header.spawn, volume), respawn, creatures: creaturesFor(gen).filter((c) => !respawn.has(c.id)), fauna: faunaFromSave(save.header.fauna, gen, volume), grunhos: newGrunhosFromSpecs(grunhoSpecs(gen), gen.seed), npcs: newNpcsFromSpecs(npcSpecs(gen), gen.seed), savedStateRev: -1, drops: validDrops(save.header.drops, gen), dropFx: /* @__PURE__ */ new Map(), fishing: null, coralWatch: /* @__PURE__ */ new Map(), boats: boatsFromData(save.header.boats), boatRide: null, dropsRev: 0, known, grants, metaRev: 0, vitals: vitalsFromData(save.header.vitals), items: makeItems({ volume, collected, grants, regrow, crops }) };
+  const s = { seed: gen.seed, volume, body: newBody(safe.x, safe.y, safe.z), yaw: p.yaw, pitch: p.pitch, selected: Math.max(0, Math.min(HOTBAR - 1, save.header.selected | 0)), resumed: true, relocated: moved, time: validDay(save.header.time), days: Number.isInteger(save.header.days) && save.header.days >= 0 ? save.header.days : 0, weather: weatherFromData(save.header.weather, Math.random), inventory: inv, collected, collectedRev: 0, regrow, crops, furnaces: validFurnaces(save.header.furnaces, volume), chests: validChests(save.header.chests, volume), spawn: validSpawn(save.header.spawn, volume), respawn, creatures: creaturesFor(gen).filter((c) => !respawn.has(c.id)), fauna: faunaFromSave(save.header.fauna, gen, volume), grunhos: newGrunhosFromSpecs(grunhoSpecs(gen), gen.seed), npcs: newNpcsFromSpecs(npcSpecs(gen), gen.seed, validDay(save.header.time)), savedStateRev: -1, drops: validDrops(save.header.drops, gen), dropFx: /* @__PURE__ */ new Map(), fishing: null, coralWatch: /* @__PURE__ */ new Map(), boats: boatsFromData(save.header.boats), boatRide: null, dropsRev: 0, known, grants, metaRev: 0, vitals: vitalsFromData(save.header.vitals), items: makeItems({ volume, collected, grants, regrow, crops }) };
   const granted = gen.version < 4 && !grants.ember ? grantEmber(s) : false;
   discoverRecipes(s);
   const clean = save.header.inventory && inv.rev === revBefore && !converted && !granted && save.header.v >= TITAN_SAVE_VERSION;
@@ -5851,7 +6040,7 @@ function headerOf(s) {
 }
 
 // src/net/titan/protocol.ts
-var TITAN_PROTOCOL_VERSION = 9;
+var TITAN_PROTOCOL_VERSION = 10;
 var TITAN_MAX_PLAYERS = 10;
 var TITAN_NAME_MIN = 2;
 var TITAN_NAME_MAX = 16;
@@ -6415,9 +6604,16 @@ var TitanRoom = class {
       }
     }
     if (list.length && w.npcs.length) {
+      const players = list.map((p) => ({ x: p.view.body.x, y: p.view.body.y, z: p.view.body.z }));
       for (const n2 of w.npcs) {
         if (!list.some((p) => Math.hypot(n2.body.x - p.view.body.x, n2.body.z - p.view.body.z) <= TITAN_NPC_SIM_RADIUS)) continue;
-        this.npcMoving.set(n2.id, stepNpc(n2, w.volume, dt).moving);
+        this.npcMoving.set(n2.id, stepNpc(n2, w.volume, dt, { frac: w.time, players, npcs: w.npcs, door: (x, y, z, open) => {
+          const id = w.volume.get(x, y, z);
+          if (isDoor(id) && isDoorOpen(id) !== open) {
+            useDoor(w, x, y, z);
+            this.dirty = true;
+          }
+        } }).moving);
       }
     }
     this.sinceNpcs += dt;
@@ -6483,7 +6679,7 @@ var TitanRoom = class {
   restore(snap) {
     if (!snap || snap.v !== TITAN_SNAPSHOT_VERSION || !snap.header || snap.header.seed !== this.seed || this.players.size) return false;
     if ((snap.header.world ?? "titan") !== this.kind) return false;
-    if (this.kind === "orvalis" && snap.header.generatorVersion === COSTA_GENERATOR_VERSION !== (this.terrain === "costa")) return false;
+    if (this.kind === "orvalis" && (snap.header.generatorVersion === COSTA_GENERATOR_VERSION || snap.header.generatorVersion === 102) !== (this.terrain === "costa")) return false;
     const gen = this.kind === "orvalis" ? orvalisGeneratorFor(snap.header.seed, snap.header.generatorVersion) : generatorFor(snap.header.seed, snap.header.generatorVersion);
     if (!gen) return false;
     this.world = resume(gen, { header: snap.header, chunks: snap.chunks });
