@@ -45,18 +45,27 @@ function startServer(port = Number(process.env.PORT) || 3000, options = {}) {
   const store = createStore(options.dataDir);
   /** Salas fixas, abertas desde o início e nunca fechadas: número → { room, sockets: Map<id, ws> }. */
   const rooms = new Map();
-  const loaded = {};
   // Salas fixas (ADR 0104 e 0138 do jogo): motor voxel, uma por mundo (101 Titã, 102 Orvalis); regras de rede, relógio e disco daqui.
   for (const def of net.TITAN_ROOMS) {
     const room = new net.TitanRoom(def.id, def.name, def.seed, undefined, def.world, def.terrain); // o mundo da sala (Titã ou Orvalis) escolhe o gerador (ADR 0138 do jogo); `terrain: 'costa'` = o mapa feito à mão da Aldeia da Costa na sala 102 (ADR 0142)
-    const snap = store.load(def.id);
-    loaded[def.id] = !!snap && room.restore(snap);
-    rooms.set(def.id, { room, sockets: new Map() });
+    let loaded = false;
+    let blocked = false;
+    try {
+      const snap = store.load(def.id);
+      if (snap !== undefined) {
+        loaded = room.restore(snap);
+        if (!loaded) throw new Error('snapshot incompatível');
+      }
+    } catch (e) {
+      blocked = true;
+      console.error(`sala ${def.id}: salvamento preservado; sala indisponível`, e.message);
+    }
+    rooms.set(def.id, { room, loaded, blocked, sockets: new Map() });
   }
   let lastSave = null;
   const saveAll = (force = false) => {
     for (const [id, entry] of rooms) {
-      if (!force && !entry.room.dirty) continue;
+      if (entry.blocked || (!force && !entry.room.dirty)) continue;
       try {
         store.save(id, entry.room.snapshot(), PACKAGE_TAG);
         lastSave = new Date().toISOString();
@@ -78,17 +87,17 @@ function startServer(port = Number(process.env.PORT) || 3000, options = {}) {
       let jogadores = 0;
       for (const r of rooms.values()) jogadores += r.room.size;
       json({
-        ok: true, protocolo: net.TITAN_PROTOCOL_VERSION, pacote: PACKAGE, salas: rooms.size, jogadores,
+        ok: [...rooms.values()].every((entry) => !entry.blocked), protocolo: net.TITAN_PROTOCOL_VERSION, pacote: PACKAGE, salas: rooms.size, jogadores,
         segundosNoAr: Math.round((Date.now() - started) / 1000),
         dados: {
           pasta: store.dir, ultimaGravacao: lastSave,
-          salas: Object.fromEntries([...rooms.keys()].map((id) => [id, { carregadaDoDisco: loaded[id], bytes: store.size(id) }])),
+          salas: Object.fromEntries([...rooms].map(([id, entry]) => [id, { carregadaDoDisco: entry.loaded, bloqueada: entry.blocked, bytes: store.size(id) }])),
         },
       });
       return;
     }
     if (url.pathname === '/salas') {
-      json([...rooms.values()].map(({ room }) => ({ numero: room.id, nome: room.name, jogadores: room.size, maximo: net.TITAN_MAX_PLAYERS })));
+      json([...rooms.values()].filter(({ blocked }) => !blocked).map(({ room }) => ({ numero: room.id, nome: room.name, jogadores: room.size, maximo: net.TITAN_MAX_PLAYERS })));
       return;
     }
     if (url.pathname === '/' || url.pathname === '/teste.html') {
@@ -137,6 +146,7 @@ function startServer(port = Number(process.env.PORT) || 3000, options = {}) {
         if (m.t !== 'hello') return;
         const target = rooms.get(m.room);
         if (!target) { sendTo(ws, { t: 'error', code: 'room', message: 'Sala não encontrada.' }); return; }
+        if (target.blocked) { sendTo(ws, { t: 'error', code: 'room', message: 'Sala indisponível: salvamento em recuperação.' }); return; }
         const r = target.room.join(m);
         if (r.id === null) { route(target, ws, r.out); return; }
         entry = target;
@@ -162,7 +172,9 @@ function startServer(port = Number(process.env.PORT) || 3000, options = {}) {
     const now = Date.now();
     const dt = Math.min(5, (now - last) / 1000); // servidor pausado/atrasado: não pula dias de uma vez
     last = now;
-    for (const entry of rooms.values()) route(entry, null, entry.room.tick(Math.min(dt, 0.25))); // o Titã não dá saltos de tempo (bichos e braseiros): servidor atrasado perde o tempo parado
+    for (const entry of rooms.values()) {
+      if (!entry.blocked) route(entry, null, entry.room.tick(Math.min(dt, 0.25)));
+    } // o Titã não dá saltos de tempo (bichos e braseiros): servidor atrasado perde o tempo parado
   }, TICK_MS);
   // Disco: grava as salas que mudaram de tempos em tempos e ao desligar.
   const saver = setInterval(() => saveAll(), SAVE_EVERY_MS);
