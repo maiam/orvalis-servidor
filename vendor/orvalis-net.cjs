@@ -1,5 +1,4 @@
-// Gerado por mundoblocos-2d v0.239.0 (cf9e240) — npm run build:net. NÃO EDITE: atualize pelo jogo.
-"use strict";
+// Gerado por mundoblocos-2d v0.240.3 (aa79daa) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -408,7 +407,7 @@ var ladderFacing = (turn) => [[0, 1], [1, 0], [0, -1], [-1, 0]][(turn % 4 + 4) %
 var ladderTurnOf = (nx, nz) => nz > 0 ? 0 : nx > 0 ? 1 : nz < 0 ? 2 : nx < 0 ? 3 : 0;
 var CHEST_HEIGHT = 0.7305;
 var isOrvalisChest = (id) => id >= T.OCHEST && id <= T.OCHEST_LAST;
-var ORVALIS_CHEST_HEIGHT = 0.6875;
+var ORVALIS_CHEST_HEIGHT = 0.875;
 var chestHeightOf = (id) => isOrvalisChest(id) ? ORVALIS_CHEST_HEIGHT : CHEST_HEIGHT;
 var isChest = (id) => id >= T.CHEST && id <= T.CHEST_270 || isOrvalisChest(id);
 var chestTurn = (id) => isOrvalisChest(id) ? id - T.OCHEST : id >= T.CHEST && id <= T.CHEST_270 ? id - T.CHEST : 0;
@@ -6155,7 +6154,7 @@ function parseTitanAction(v) {
   const xyz = { x: a.x, y: a.y, z: a.z };
   if (a.k === "chest" && cell) {
     if (o.op === "in" && int(o.slot, 35) && o.slot >= 0) return { k: "chest", ...xyz, op: "in", slot: o.slot };
-    if (o.op === "out" && int(o.i, 17) && o.i >= 0) return { k: "chest", ...xyz, op: "out", i: o.i };
+    if (o.op === "out" && int(o.i, ORVALIS_CHEST_SLOTS - 1) && o.i >= 0) return { k: "chest", ...xyz, op: "out", i: o.i };
     return null;
   }
   if (a.k === "furnace" && cell) {
