@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.240.3 (aa79daa) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.241.0 (529928c) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -225,6 +225,7 @@ var wallTorchId = (turn) => T.TORCH_WALL + (turn % 4 + 4) % 4;
 var TORCH_LIGHT = 14;
 var carpentryId = (turn) => T.CARPENTRY + (turn % 4 + 4) % 4;
 var carpentryTurnFacing = (yaw) => (Math.round(yaw / (Math.PI / 2)) % 4 + 4) % 4;
+var isCraftingTable = (id) => isWorkbench(id) || isCarpentry(id);
 Object.assign(BLOCK_NAMES, { 107: "Pedra Lisa", 108: "Tijolo de Pedra", 109: "Laje de Pedra", 110: "Laje de Pedra", 111: "Degrau de Pedra", 112: "Degrau de Pedra", 113: "Degrau de Pedra", 114: "Degrau de Pedra" });
 for (let m = 0; m < 16; m++) BLOCK_NAMES[115 + m] = "Mureta de Pedra";
 Object.assign(BLOCK_NAMES, { 131: "Terra Arada Seca", 132: "Terra Arada \xDAmida", 133: "Caminho de Terra", 134: "Terra Inf\xE9rtil", 135: "Bloco de Argila", 136: "Bloco de Tijolos" });
@@ -1048,7 +1049,18 @@ var RECIPES = [
   { id: "alcapao-betula", name: "Al\xE7ap\xE3o de B\xE9tula", group: "construcao", result: { item: Item.ALCAPAO_BETULA, count: 2 }, ingredients: [{ item: Item.TABUA_BETULA, count: 6 }], station: "workbench", world: "orvalis" }
   // Wiki: porta 6 tábuas → 3; alçapão 6 → 2 (ADR 0141)
 ];
+var recipeById = (id) => RECIPES.find((r) => r.id === id);
+var CRAFT_MESSAGES = {
+  station: "Precisa da Mesa de Trabalho",
+  missing: "Faltam ingredientes",
+  full: "Mochila cheia: libere espa\xE7o para o resultado"
+};
 var stationMet = (r, at) => r.station === "personal" || r.station === at;
+function craft(inv, r, at) {
+  if (!stationMet(r, at)) return { ok: false, reason: "station" };
+  const res = inv.tryCraft(r.ingredients, r.result);
+  return { ok: res === "ok", reason: res };
+}
 function matchBench(totals) {
   for (const r of RECIPES) {
     if (r.ingredients.length === totals.size && r.ingredients.every((g) => totals.get(g.item) === g.count)) return r;
@@ -6104,7 +6116,7 @@ function headerOf(s) {
 }
 
 // src/net/titan/protocol.ts
-var TITAN_PROTOCOL_VERSION = 10;
+var TITAN_PROTOCOL_VERSION = 11;
 var TITAN_MAX_PLAYERS = 10;
 var TITAN_NAME_MIN = 2;
 var TITAN_NAME_MAX = 16;
@@ -6167,7 +6179,18 @@ function parseTitanAction(v) {
   if (a.k === "dismountBoat") return { k: "dismountBoat" };
   if (a.k === "mountBoat") return typeof o.id === "string" && o.id.length > 0 && o.id.length <= 20 ? { k: "mountBoat", id: o.id } : null;
   if (a.k === "strikeFauna" || a.k === "feedFauna" || a.k === "strikeGrunho") return typeof o.id === "string" && o.id.length > 0 && o.id.length <= 40 ? { k: a.k, id: o.id } : null;
-  if (a.k === "die") return { k: "die" };
+  if (a.k === "die" || a.k === "closeCraft") return { k: a.k };
+  const inv = v;
+  const slot = (i) => int(i, BENCH_OUT - 1) && i >= 0 && i !== OUTPUT;
+  if (a.k === "moveItem") return slot(inv.from) && slot(inv.to) ? { k: "moveItem", from: inv.from, to: inv.to } : null;
+  if (a.k === "eat") return slot(a.slot) && a.slot < HOTBAR ? { k: "eat", slot: a.slot } : null;
+  if (a.k === "craft" || a.k === "takeBench") {
+    const s = inv.station;
+    if (s !== void 0 && (!s || !int(s.x) || !int(s.y, 1e3) || !int(s.z))) return null;
+    const at = s === void 0 ? {} : { station: { x: s.x, y: s.y, z: s.z } };
+    if (a.k === "takeBench") return { k: "takeBench", ...at };
+    return typeof inv.recipe === "string" && inv.recipe.length <= 80 ? { k: "craft", recipe: inv.recipe, ...at } : null;
+  }
   return null;
 }
 function parseTitanClientMessage(text) {
@@ -6196,8 +6219,6 @@ function parseTitanClientMessage(text) {
       const a = parseTitanAction(m.a);
       return a && int(m.seq, 1e9) ? { t: "act", seq: m.seq, a } : null;
     }
-    case "bag":
-      return m.bag && typeof m.bag === "object" ? { t: "bag", bag: m.bag } : null;
     default:
       return null;
   }
@@ -6396,11 +6417,6 @@ var TitanRoom = class {
         p.moved = true;
         return [];
       }
-      case "bag": {
-        p.view.inventory = Inventory.fromData(m.bag);
-        this.dirty = true;
-        return [];
-      }
       case "act":
         return this.act(p, m.seq, m.a);
       default:
@@ -6409,7 +6425,7 @@ var TitanRoom = class {
   }
   act(p, seq, a) {
     const v = p.view, b = v.body, out = [];
-    const cell = "hit" in a ? a.hit : "x" in a ? a : null;
+    const cell = "hit" in a ? a.hit : "x" in a ? a : "station" in a ? a.station : null;
     let r = { ok: false, msg: "Longe demais" };
     const fishBefore = v.fishing ? { ...v.fishing } : null;
     const near = !cell || Math.hypot(cell.x + 0.5 - b.x, cell.y + 0.5 - (b.y + EYE_HEIGHT), cell.z + 0.5 - b.z) <= TITAN_ROOM_REACH;
@@ -6460,11 +6476,40 @@ var TitanRoom = class {
         case "die":
           r = this.die(p, out);
           break;
+        case "moveItem":
+          r = { ok: v.inventory.move(a.from, a.to), msg: void 0 };
+          break;
+        case "closeCraft": {
+          v.inventory.returnCraft();
+          const left = v.inventory.returnBench();
+          r = { ok: true, ...left ? { msg: "Sem espa\xE7o: os itens ficam na grade 3 \xD7 3" } : {} };
+          break;
+        }
+        case "eat":
+          r = eatFromSlot(v, a.slot);
+          break;
+        case "craft":
+        case "takeBench": {
+          const block = cell ? v.volume.get(cell.x, cell.y, cell.z) : 0;
+          const at = isCraftingTable(block) ? "workbench" : isBrazier(block) ? "brazier" : isFurnace(block) ? "furnace" : null;
+          if (cell && !at) {
+            r = { ok: false, msg: "A esta\xE7\xE3o sumiu" };
+            break;
+          }
+          const recipe = a.k === "craft" ? recipeById(a.recipe) : v.inventory.benchRecipe();
+          if (!recipe || (recipe.world ?? "titan") !== v.volume.gen.world) {
+            r = { ok: false, msg: "Receita indispon\xEDvel" };
+            break;
+          }
+          const result = a.k === "craft" ? craft(v.inventory, recipe, at).reason : v.inventory.takeBenchResult(at);
+          r = result === "ok" ? { ok: true } : { ok: false, msg: result === "full" ? CRAFT_MESSAGES.full : result === "station" ? CRAFT_MESSAGES.station : CRAFT_MESSAGES.missing };
+          break;
+        }
       }
     }
     if (!!v.fishing !== !!fishBefore || v.fishing?.phase !== fishBefore?.phase) out.push(this.bobberMsg(p));
     this.dirty = true;
-    return [{ to: p.id, msg: { t: "applied", seq, ok: r.ok, ...r.msg ? { msg: r.msg } : {}, ...r.open !== void 0 ? { open: r.open } : {}, bag: v.inventory.toData() } }, ...out, ...this.flush()];
+    return [{ to: p.id, msg: { t: "applied", seq, ok: r.ok, ...r.ok && a.k === "eat" ? { fed: { hunger: v.vitals.hunger, saturation: v.vitals.saturation } } : {}, ...r.msg ? { msg: r.msg } : {}, ...r.open !== void 0 ? { open: r.open } : {}, bag: v.inventory.toData() } }, ...out, ...this.flush()];
   }
   /** Porta abre/fecha; cama marca o ponto de retorno e, à noite, a noite só passa quando **todos** da sala estão na cama (o relógio é de todos). */
   useCell(p, x, y, z) {
