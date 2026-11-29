@@ -61,6 +61,8 @@ function startServer(port = Number(process.env.PORT) || 3000, options = {}) {
         store.save(id, entry.room.snapshot(), PACKAGE_TAG);
         lastSave = new Date().toISOString();
       } catch (e) {
+        // snapshot() limpa dirty antes da escrita. Uma falha precisa voltar à fila de gravação.
+        entry.room.dirty = true;
         console.error(`sala ${id}: não foi possível gravar`, e.message);
       }
     }
