@@ -15,15 +15,16 @@ function createStore(dir = dataDir()) {
   const file = (id) => join(dir, `sala-${id}.json`);
   return {
     dir,
-    /** Lê a fotografia da sala (null se não há ou se o arquivo está estragado). */
+    /** Lê a sala. Apenas um arquivo ausente permite iniciar uma sala nova. */
     load(id) {
+      let raw;
       try {
-        if (!existsSync(file(id))) return null;
-        return JSON.parse(readFileSync(file(id), 'utf8'));
+        raw = readFileSync(file(id), 'utf8');
       } catch (e) {
-        console.error(`sala ${id}: arquivo ilegível, começando do zero`, e.message);
-        return null;
+        if (e.code === 'ENOENT') return undefined;
+        throw e;
       }
+      return JSON.parse(raw);
     },
     /**
      * Grava a sala. Antes da primeira regravação feita por um pacote novo do jogo (`tag`, ex.: `0.93.58-c6c2569`), guarda uma cópia do
