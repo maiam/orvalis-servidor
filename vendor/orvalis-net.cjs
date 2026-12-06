@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.245.0 (c53a41b) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.246.0 (50ddd59) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -1582,7 +1582,8 @@ var BREED_FOOD = {
   porco: [Item.CENOURA, Item.BATATA, Item.BETERRABA],
   vaca: [Item.TRIGO],
   ovelha: [Item.TRIGO],
-  galinha: [Item.SEMENTE_TRIGO]
+  galinha: [Item.SEMENTE_TRIGO, Item.SEMENTE_BETERRABA, Item.SEMENTE_ABOBORA, Item.SEMENTE_MELANCIA]
+  // Wiki: sementes de trigo, beterraba, abóbora e melancia (ADR 0160, Fase 4)
 };
 var isBreedFood = (kind, item) => !!item && BREED_FOOD[kind].includes(item);
 var hasFauna = (g) => g.world === "orvalis" && g.version >= 3;
@@ -3659,7 +3660,7 @@ function newNpc(sp, seed, frac) {
   const def = NPCS[sp.def];
   if (!def) throw new Error(`NPC desconhecido: ${sp.def}`);
   const first = sp.route[0];
-  const n = { id: sp.id, def, body: newBody(sp.x, sp.y, sp.z), yaw: first ? faunaYaw(first.faceX - sp.x, first.faceZ - sp.z) : 0, phase: "walk", t: 0, route: sp.route, stop: 0, stuck: 0, clock: 0, seed: Math.floor(hash2(seed, sp.id.length * 131 + sp.id.charCodeAt(0), 61) * 4294967296), mode: "work", at: sp.workVia ?? "", path: [], workVia: sp.workVia, graph: sp.graph, meet: sp.meet, home: sp.home, prevPhase: "walk", doorOpen: false, bag: kitBag(def), farm: sp.farm };
+  const n = { id: sp.id, def, body: newBody(sp.x, sp.y, sp.z), yaw: first ? faunaYaw(first.faceX - sp.x, first.faceZ - sp.z) : 0, phase: "walk", t: 0, route: sp.route, stop: 0, stuck: 0, clock: 0, seed: Math.floor(hash2(seed, sp.id.length * 131 + sp.id.charCodeAt(0), 61) * 4294967296), mode: "work", at: sp.workVia ?? "", path: [], workVia: sp.workVia, graph: sp.graph, meet: sp.meet, home: sp.home, prevPhase: "walk", doorOpen: false, bag: kitBag(def), farm: sp.farm, feed: sp.feed };
   if (frac !== void 0 && sp.home && npcBlock(frac) === "sleep") lieDown(n);
   return n;
 }
@@ -3820,7 +3821,7 @@ function stepNpc(n, vol, dt, ctx = {}) {
     n.phase = n.phase === "talk" ? "talk" : "meet";
     turnToward(n, faunaYaw(n.meet.faceX - b.x, n.meet.faceZ - b.z), dt);
   } else {
-    if (n.mode === "work" && n.farm && ctx.farm) {
+    if (n.mode === "work" && (n.farm || n.feed) && ctx.farm) {
       const r = ctx.farm(n, dt);
       if (r) return r;
     }
@@ -3851,6 +3852,190 @@ function stepNpc(n, vol, dt, ctx = {}) {
   return { moving: speed > 0 && Math.hypot(b.vx, b.vz) > 0.05 };
 }
 
+// src/titan/goapFeed.ts
+var FEED_SPECIES = ["galinha", "porco", "vaca", "ovelha"];
+var REACH_WORK = 1.3;
+var IDLE_S = 3;
+var MAX_WALK_S = 45;
+var TAKE = 6;
+var inBox = (b, x, z, pad = 0.5) => x >= b[0] - pad && x <= b[2] + 1 + pad && z >= b[1] - pad && z <= b[3] + 1 + pad;
+var foodTotal = (src, kind) => BREED_FOOD[kind].reduce((n, item) => n + src.total(item), 0);
+var chestTotals = (w, feed) => {
+  const c = chestAt(w, feed.chest.x, feed.chest.y, feed.chest.z);
+  return { total: (item) => (c ?? []).reduce((n, st) => n + (st?.item === item ? st.count : 0), 0) };
+};
+var reachableFrom = (feed, f) => {
+  let best = null, bd = feed.reach;
+  for (const s of feed.stands) {
+    const d = Math.hypot(s.x - f.body.x, s.z - f.body.z);
+    if (d <= bd) {
+      bd = d;
+      best = s;
+    }
+  }
+  return best;
+};
+function senseFeed(w, n, feed) {
+  const f = {}, ready = {}, chest2 = chestTotals(w, feed);
+  for (const k of FEED_SPECIES) {
+    f[`n_${k}`] = 0;
+    f[`e_${k}`] = 0;
+    f[`l_${k}`] = 0;
+    f[`b_${k}`] = foodTotal(n.bag, k);
+    f[`c_${k}`] = foodTotal(chest2, k);
+    ready[k] = [];
+  }
+  for (const a of w.fauna) {
+    if (a.hp <= 0 || !FEED_SPECIES.includes(a.kind) || !feed.pens.some((p) => inBox(p, a.body.x, a.body.z))) continue;
+    f[`n_${a.kind}`]++;
+    if (a.baby) continue;
+    if (a.love > 0) f[`l_${a.kind}`]++;
+    else if (a.rest <= 0 && a.phase !== "panic" && reachableFrom(feed, a)) {
+      f[`e_${a.kind}`]++;
+      ready[a.kind].push(a);
+    }
+  }
+  return { facts: f, ready };
+}
+var FEED_ACTIONS = FEED_SPECIES.flatMap((k) => [
+  { id: `alimentar:${k}`, cost: 3, pre: [{ key: `b_${k}`, op: ">=", value: 1 }, { key: `e_${k}`, op: ">=", value: 1 }], effects: [{ key: `b_${k}`, op: "add", value: -1 }, { key: `e_${k}`, op: "add", value: -1 }, { key: `l_${k}`, op: "add", value: 1 }], data: { kind: "alimentar", sp: k } },
+  { id: `pegar:${k}`, cost: 6, pre: [{ key: `c_${k}`, op: ">=", value: 1 }], effects: [{ key: `b_${k}`, op: "add", value: TAKE }, { key: `c_${k}`, op: "add", value: -TAKE }], data: { kind: "pegar", sp: k } }
+]);
+function feedGoals(f, target) {
+  const goals = [];
+  for (const k of FEED_SPECIES) {
+    const n = f[`n_${k}`] ?? 0, l = f[`l_${k}`] ?? 0;
+    if (n < target && n >= 2 && l < 2) goals.push({ id: `alimentar:${k}`, priority: 100 + (target - n) * 10, want: [{ key: `l_${k}`, op: ">=", value: l + 1 }] });
+  }
+  return goals;
+}
+var idle = (w, n, dt) => {
+  stepBody(w.volume, n.body, { dirX: 0, dirZ: 0, jump: false }, dt);
+  return { moving: false };
+};
+var pathTo = (n, node) => {
+  if (!n.graph || !n.graph.nodes[node] || n.at === node) return false;
+  const ids = graphPath(n.graph, n.at, node);
+  if (ids.length < 2) return false;
+  n.path = ids.map((id) => ({ x: n.graph.nodes[id].x, z: n.graph.nodes[id].z, node: id }));
+  return true;
+};
+function takeFood(w, n, feed, kind) {
+  const c = chestAt(w, feed.chest.x, feed.chest.y, feed.chest.z);
+  if (!c) return 0;
+  let got = 0;
+  for (let i = 0; i < c.length && got < TAKE; i++) {
+    const st = c[i];
+    if (!st || !BREED_FOOD[kind].includes(st.item)) continue;
+    const t = Math.min(st.count, TAKE - got);
+    if (!n.bag.canAdd(st.item, t)) continue;
+    n.bag.add(st.item, t);
+    st.count -= t;
+    got += t;
+    if (st.count <= 0) c[i] = null;
+  }
+  if (got) w.metaRev++;
+  return got;
+}
+var spend = (n, kind) => {
+  for (const item of BREED_FOOD[kind]) for (let i = 0; i < SLOTS; i++) if (n.bag.get(i)?.item === item) return i;
+  return null;
+};
+function stepFeed(w, n, dt, touch) {
+  const feed = n.feed;
+  if (!feed) return null;
+  const run = n.fm ??= { mind: null, act: null, idle: 0 };
+  if (!run.act) {
+    run.idle -= dt;
+    if (run.idle > 0) return null;
+    const view = senseFeed(w, n, feed), choice = chooseGoal(view.facts, feedGoals(view.facts, feed.target), FEED_ACTIONS, n.seed);
+    if (!choice) {
+      run.idle = IDLE_S;
+      run.mind = null;
+      return null;
+    }
+    run.mind = newMind(choice);
+    const kind = choice.plan[0].data.kind, sp = String(choice.plan[0].data.sp);
+    if (kind === "pegar") run.act = { kind, sp, tx: feed.chest.x + 0.5, tz: feed.chest.z + 0.5, t: 0, phase: "ir" };
+    else {
+      const list = view.ready[sp].map((a2) => ({ a: a2, s: reachableFrom(feed, a2) })).sort((p, q) => Math.hypot(p.s.x - n.body.x, p.s.z - n.body.z) - Math.hypot(q.s.x - n.body.x, q.s.z - n.body.z) || (p.a.id < q.a.id ? -1 : 1));
+      if (!list.length) {
+        run.idle = IDLE_S;
+        return null;
+      }
+      run.act = { kind, sp, tx: list[0].s.x, tz: list[0].s.z, t: 0, phase: "ir", via: list[0].s.via, fi: w.fauna.indexOf(list[0].a) };
+    }
+  }
+  const a = run.act, b = n.body;
+  if (a.kind === "pegar") {
+    if (a.phase === "ir") {
+      if (n.at !== feed.chest.node) {
+        if (!pathTo(n, feed.chest.node)) {
+          run.act = null;
+          run.idle = IDLE_S;
+          return null;
+        }
+        return idle(w, n, dt);
+      }
+      a.phase = "fazer";
+      a.t = 0;
+    }
+    if (a.phase === "fazer") {
+      n.phase = "work";
+      a.t += dt;
+      if (a.t < REACH_WORK) return idle(w, n, dt);
+      if (takeFood(w, n, feed, a.sp)) touch();
+      a.phase = "voltar";
+    }
+    if (pathTo(n, "P2")) return idle(w, n, dt);
+    run.act = null;
+    run.idle = 0;
+    n.phase = "walk";
+    return idle(w, n, dt);
+  }
+  if (a.phase === "ir" && a.via && n.at !== a.via && pathTo(n, a.via)) return idle(w, n, dt);
+  const dx = a.tx - b.x, dz = a.tz - b.z, d = Math.hypot(dx, dz);
+  if (a.phase === "ir") {
+    a.t += dt;
+    if (d <= 0.4) {
+      a.phase = "fazer";
+      a.t = 0;
+      n.t = 0;
+    } else if (a.t > MAX_WALK_S) {
+      run.act = null;
+      run.idle = IDLE_S;
+      return null;
+    } else {
+      n.phase = "walk";
+      n.yaw = faunaYaw(dx / d, dz / d);
+      const sp = n.def.walk / WALK_REF3;
+      stepBody(w.volume, b, { dirX: dx / d * sp, dirZ: dz / d * sp, jump: false }, dt);
+      return { moving: Math.hypot(b.vx, b.vz) > 0.05 };
+    }
+  }
+  const f = a.fi !== void 0 ? w.fauna[a.fi] : void 0;
+  n.phase = "work";
+  a.t += dt;
+  if (f) n.yaw = faunaYaw(f.body.x - b.x, f.body.z - b.z);
+  if (a.t < REACH_WORK) return idle(w, n, dt);
+  let ok = false;
+  if (f && f.kind === a.sp && Math.hypot(f.body.x - b.x, f.body.z - b.z) <= feed.reach + 1) {
+    const slot = spend(n, f.kind), item = slot === null ? void 0 : n.bag.get(slot)?.item;
+    if (slot !== null && item !== void 0 && feedFauna(f, item).ok) {
+      n.bag.consume(slot);
+      ok = true;
+    }
+  }
+  if (ok) {
+    touch();
+    w.metaRev++;
+  }
+  run.act = null;
+  run.idle = ok ? 0 : IDLE_S;
+  n.phase = "walk";
+  return idle(w, n, dt);
+}
+
 // src/titan/goapFarm.ts
 var FARM_SPECIES = ["trigo", "cenoura", "batata", "beterraba"];
 var SEED_ITEM = { trigo: GARDEN_SEED.trigo, cenoura: GARDEN_SEED.cenoura, batata: GARDEN_SEED.batata, beterraba: GARDEN_SEED.beterraba };
@@ -3860,8 +4045,8 @@ var speciesOfItem = (item) => FARM_SPECIES.find((sp) => SEED_ITEM[sp] === item |
 var FARM_SURPLUS_TRIP = 6;
 var REACH = 1.5;
 var WORK_S = 1.3;
-var IDLE_S = 3;
-var MAX_WALK_S = 45;
+var IDLE_S2 = 3;
+var MAX_WALK_S2 = 45;
 var FREE_CAP = 10;
 var inPlots = (farm, x, z, pad = 0) => farm.plots.some(([x0, z0, x1, z1]) => x >= x0 - pad && x <= x1 + pad && z >= z0 - pad && z <= z1 + pad);
 function senseFarm(w, n, farm) {
@@ -3958,11 +4143,11 @@ function pickupNear(w, n) {
   }
   return got;
 }
-var idle = (w, n, dt) => {
+var idle2 = (w, n, dt) => {
   stepBody(w.volume, n.body, { dirX: 0, dirZ: 0, jump: false }, dt);
   return { moving: false };
 };
-var pathTo = (n, node) => {
+var pathTo2 = (n, node) => {
   if (!n.graph || !n.graph.nodes[node]) return false;
   const ids = graphPath(n.graph, n.at, node);
   if (ids.length < 2) return false;
@@ -3978,7 +4163,7 @@ function stepFarm(w, n, dt, touch) {
     if (run.idle > 0) return null;
     const view = senseFarm(w, n, farm), choice = chooseGoal(view.facts, farmGoals(view.facts, farm.target, !!n.graph?.nodes[farm.chest.node]), FARM_ACTIONS, n.seed);
     if (!choice) {
-      run.idle = IDLE_S;
+      run.idle = IDLE_S2;
       run.mind = null;
       return null;
     }
@@ -3986,7 +4171,7 @@ function stepFarm(w, n, dt, touch) {
     const kind = choice.plan[0].data.kind, sp = String(choice.plan[0].data.sp);
     const target = kind === "plantar" ? nearest(n, view.free) : kind === "colher" ? nearest(n, view.ripe[sp]) : kind === "recolher" ? nearest(n, view.ground[sp]) : { x: farm.chest.x, z: farm.chest.z };
     if (!target) {
-      run.idle = IDLE_S;
+      run.idle = IDLE_S2;
       return null;
     }
     run.act = { kind, sp, tx: target.x + 0.5, tz: target.z + 0.5, t: 0, phase: "ir" };
@@ -3995,12 +4180,12 @@ function stepFarm(w, n, dt, touch) {
   if (a.kind === "guardar") {
     if (a.phase === "ir") {
       if (n.at !== farm.chest.node) {
-        if (!pathTo(n, farm.chest.node)) {
+        if (!pathTo2(n, farm.chest.node)) {
           run.act = null;
-          run.idle = IDLE_S;
+          run.idle = IDLE_S2;
           return null;
         }
-        return idle(w, n, dt);
+        return idle2(w, n, dt);
       }
       a.phase = "fazer";
       a.t = 0;
@@ -4008,17 +4193,17 @@ function stepFarm(w, n, dt, touch) {
     if (a.phase === "fazer") {
       n.phase = "work";
       a.t += dt;
-      if (a.t < WORK_S) return idle(w, n, dt);
+      if (a.t < WORK_S) return idle2(w, n, dt);
       if (depositSurplus(w, n, farm)) touch();
       a.phase = "voltar";
     }
-    if (n.at !== farm.via && pathTo(n, farm.via)) return idle(w, n, dt);
+    if (n.at !== farm.via && pathTo2(n, farm.via)) return idle2(w, n, dt);
     run.act = null;
     run.idle = 0;
     n.phase = "walk";
-    return idle(w, n, dt);
+    return idle2(w, n, dt);
   }
-  if (n.at !== farm.via && a.phase === "ir" && pathTo(n, farm.via)) return idle(w, n, dt);
+  if (n.at !== farm.via && a.phase === "ir" && pathTo2(n, farm.via)) return idle2(w, n, dt);
   const dx = a.tx - b.x, dz = a.tz - b.z, d = Math.hypot(dx, dz);
   if (a.phase === "ir") {
     a.t += dt;
@@ -4026,9 +4211,9 @@ function stepFarm(w, n, dt, touch) {
       a.phase = "fazer";
       a.t = 0;
       n.t = 0;
-    } else if (a.t > MAX_WALK_S) {
+    } else if (a.t > MAX_WALK_S2) {
       run.act = null;
-      run.idle = IDLE_S;
+      run.idle = IDLE_S2;
       return null;
     } else {
       n.phase = "walk";
@@ -4041,7 +4226,7 @@ function stepFarm(w, n, dt, touch) {
   n.phase = "work";
   n.yaw = faunaYaw(dx, dz);
   a.t += dt;
-  if (a.t < WORK_S) return idle(w, n, dt);
+  if (a.t < WORK_S) return idle2(w, n, dt);
   const x = Math.floor(a.tx), z = Math.floor(a.tz);
   let ok = false;
   if (a.kind === "plantar") ok = plantGardenAt(w, n.bag, x, farm.y, z, a.sp);
@@ -4049,9 +4234,9 @@ function stepFarm(w, n, dt, touch) {
   else ok = pickupNear(w, n) > 0;
   if (ok) touch();
   run.act = null;
-  run.idle = ok ? 0 : IDLE_S;
+  run.idle = ok ? 0 : IDLE_S2;
   n.phase = "walk";
-  return idle(w, n, dt);
+  return idle2(w, n, dt);
 }
 
 // src/titan/faunaFeed.ts
@@ -5263,7 +5448,7 @@ var OrvalisGenerator = class {
     });
   }
 };
-var COSTA_GENERATOR_VERSION = 106;
+var COSTA_GENERATOR_VERSION = 107;
 var COSTA_LEGACY_VERSION = 100;
 var COSTA_BUILDS = COSTA_PLAN.bases.map((b, i) => ({ ...COSTA_BUILDINGS[i], caixa: b.caixa }));
 var COSTA_CAMP_SITES = [{ id: "oeste", x: -38, z: 4 }, { id: "sudoeste", x: -32, z: 28 }, { id: "nordeste", x: 35, z: -10 }, { id: "sudeste", x: 37, z: 26 }];
@@ -5320,10 +5505,30 @@ var COSTA_NPC_GRAPH = {
   // `Bau` (ADR 0160, v106): onde o Bento alcança o baú da Casa 2
   doors: [{ a: "Dout", b: "Din", x: 3, y: 71, z: 26 }]
 };
+var COSTA_NPC_GRAPH_107 = {
+  nodes: { ...COSTA_NPC_GRAPH.nodes, Cm: { x: 19.5, z: 16.5 }, Cn: { x: 19.5, z: 19.5 }, Co: { x: 19.5, z: 24.5 } },
+  edges: [...COSTA_NPC_GRAPH.edges, ["E", "Cm"], ["Cm", "Cn"], ["Cn", "Co"], ["P2", "Co"]],
+  doors: COSTA_NPC_GRAPH.doors
+};
 var BENTO_MEET = { via: "R", x: 6.5, z: 16.5, faceX: 8.5, faceZ: 16.5 };
 var AMELIA_MEET = { via: "R", x: 8.5, z: 16.5, faceX: 6.5, faceZ: 16.5 };
 var BENTO_HOME = { via: "Din", bed: { x: 0.5, y: 71.4527, z: 29.75, yaw: Math.PI, floorY: 71, approach: { x: 1.5, z: 28.5 } } };
 var AMELIA_HOME = { via: "Din", bed: { x: 0.5, y: 71.4527, z: 23.25, yaw: 0, floorY: 71, approach: { x: 1.5, z: 23.5 } } };
+var AMELIA_FEED = {
+  pens: [COSTA_PLAN.cercados[0].caixa, COSTA_PLAN.cercados[1].caixa],
+  reach: 4.5,
+  target: 6,
+  chest: { x: 2, y: 71, z: 29, node: "Bau" },
+  stands: [
+    { x: 13.5, z: 24.5, via: "P2" },
+    { x: 15.5, z: 24.5, via: "P2" },
+    { x: 17.5, z: 24.5, via: "P2" },
+    { x: 22.5, z: 19.5, via: "Cn" },
+    { x: 24.5, z: 19.5, via: "Cn" },
+    { x: 26.5, z: 19.5, via: "Cn" },
+    ...[22.5, 25.5, 28.5, 31.5].map((z) => ({ x: 19.5, z, via: "Co" }))
+  ]
+};
 var BENTO_FARM = { plots: [COSTA_PLAN.talhoes[0].caixa, COSTA_PLAN.talhoes[1].caixa], y: 71, target: 6, via: "C", chest: { x: 2, y: 71, z: 29, node: "Bau" } };
 var COSTA_PLANTIO = [COSTA_PLAN.talhoes[0].caixa, COSTA_PLAN.talhoes[1].caixa];
 var COSTA_PENS = [{ pen: 0, kind: "galinha", n: 3 }, { pen: 0, kind: "porco", n: 1 }, { pen: 1, kind: "vaca", n: 2 }, { pen: 1, kind: "ovelha", n: 2 }];
@@ -5375,7 +5580,13 @@ var CostaGenerator = class extends OrvalisGenerator {
     const at = (id, def, route, via, meet, home) => ({ id, def, x: route[0].x, y: this.column(Math.floor(route[0].x), Math.floor(route[0].z)).top + 1, z: route[0].z, route: route.map((s) => ({ ...s })), ...full ? { workVia: via, graph: COSTA_NPC_GRAPH, meet, home } : {} });
     const bento = at("npc:bento", "bento", BENTO_ROUTE, "C", BENTO_MEET, BENTO_HOME);
     if (this.version >= 106) bento.farm = BENTO_FARM;
-    return [bento, at("npc:amelia", "amelia", AMELIA_ROUTE, "P2", AMELIA_MEET, AMELIA_HOME)];
+    const amelia = at("npc:amelia", "amelia", AMELIA_ROUTE, "P2", AMELIA_MEET, AMELIA_HOME);
+    if (this.version >= 107) {
+      amelia.feed = AMELIA_FEED;
+      amelia.graph = COSTA_NPC_GRAPH_107;
+      bento.graph = COSTA_NPC_GRAPH_107;
+    }
+    return [bento, amelia];
   }
   /** Chegada no portão da praia (vão do muro em Z = 35, X 5–9), de frente para a aldeia (norte). */
   findArrival() {
@@ -5473,7 +5684,7 @@ var CostaGenerator = class extends OrvalisGenerator {
     return out;
   }
 };
-var orvalisGeneratorFor = (seed, version) => version === COSTA_GENERATOR_VERSION || version === COSTA_LEGACY_VERSION || version === 101 || version === 102 || version === 103 || version === 104 || version === 105 ? new CostaGenerator(seed, version) : Number.isInteger(version) && version >= 1 && version <= ORVALIS_GENERATOR_VERSION ? new OrvalisGenerator(seed, version) : null;
+var orvalisGeneratorFor = (seed, version) => version === COSTA_GENERATOR_VERSION || version === COSTA_LEGACY_VERSION || version === 101 || version === 102 || version === 103 || version === 104 || version === 105 || version === 106 ? new CostaGenerator(seed, version) : Number.isInteger(version) && version >= 1 && version <= ORVALIS_GENERATOR_VERSION ? new OrvalisGenerator(seed, version) : null;
 
 // src/titan/save.ts
 var TITAN_SAVE_VERSION = 8;
@@ -7025,7 +7236,7 @@ var TitanRoom = class {
       const players = list.map((p) => ({ x: p.view.body.x, y: p.view.body.y, z: p.view.body.z }));
       for (const n2 of w.npcs) {
         if (!list.some((p) => Math.hypot(n2.body.x - p.view.body.x, n2.body.z - p.view.body.z) <= TITAN_NPC_SIM_RADIUS)) continue;
-        this.npcMoving.set(n2.id, stepNpc(n2, w.volume, dt, { frac: w.time, players, npcs: w.npcs, farm: (nn, d) => stepFarm(w, nn, d, () => {
+        this.npcMoving.set(n2.id, stepNpc(n2, w.volume, dt, { frac: w.time, players, npcs: w.npcs, farm: (nn, d) => (nn.farm ? stepFarm : stepFeed)(w, nn, d, () => {
           this.dirty = true;
         }), door: (x, y, z, open) => {
           const id = w.volume.get(x, y, z);
@@ -7106,7 +7317,7 @@ var TitanRoom = class {
   restore(snap) {
     if (!snap || snap.v !== TITAN_SNAPSHOT_VERSION || !snap.header || snap.header.seed !== this.seed || this.players.size) return false;
     if ((snap.header.world ?? "titan") !== this.kind) return false;
-    if (this.kind === "orvalis" && (snap.header.generatorVersion === COSTA_GENERATOR_VERSION || snap.header.generatorVersion === 105 || snap.header.generatorVersion === 104 || snap.header.generatorVersion === 103 || snap.header.generatorVersion === 102) !== (this.terrain === "costa")) return false;
+    if (this.kind === "orvalis" && (snap.header.generatorVersion === COSTA_GENERATOR_VERSION || snap.header.generatorVersion === 106 || snap.header.generatorVersion === 105 || snap.header.generatorVersion === 104 || snap.header.generatorVersion === 103 || snap.header.generatorVersion === 102) !== (this.terrain === "costa")) return false;
     const gen = this.kind === "orvalis" ? orvalisGeneratorFor(snap.header.seed, snap.header.generatorVersion) : generatorFor(snap.header.seed, snap.header.generatorVersion);
     if (!gen) return false;
     this.world = resume(gen, { header: snap.header, chunks: snap.chunks });
