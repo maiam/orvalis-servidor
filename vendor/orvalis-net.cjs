@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.250.1 (b30f09f) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.251.0 (7161b6a) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -3641,8 +3641,8 @@ var NPCS = {
       "O Bento diz que a colheita \xE9 uma coroa\xE7\xE3o. Eu digo que \xE9 segunda-feira.",
       "Se sobrar ra\xE7\xE3o, deixe no cocho. Galinha agradecida bota o dobro."
     ],
-    kit: [[Item.TRIGO, 4], [Item.CENOURA, 2], [Item.BATATA, 2], [Item.SEMENTE_TRIGO, 4]],
-    // comida para a primeira rodada dos cercados (ADR 0160, provisório)
+    kit: [[Item.TRIGO, 12], [Item.CENOURA, 4], [Item.BATATA, 4], [Item.SEMENTE_TRIGO, 8]],
+    // estoque da casa calibrado por simulação (ADR 0160, v0.251.0): leva vacas, galinhas e ovelhas a 6 sem esperar o trigo do Bento (~2 dias)
     chatter: ["Bento, rei de ab\xF3bora n\xE3o paga imposto, mas rende uma sopa e tanto.", "As galinhas j\xE1 comeram duas vezes e ainda pedem mais.", "Se for coroar mais um legume, avisa antes: eu quero o cetro de colher."]
   }
 };
