@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.244.0 (1d478c4) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.245.0 (c53a41b) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -2385,7 +2385,7 @@ var hashId = (id) => {
   return h >>> 0;
 };
 function planDisplace(s, cells) {
-  const taken = new Set(cells.map(([x, y, z]) => `${x},${y},${z}`)), plan = /* @__PURE__ */ new Map();
+  const taken = new Set(cells.map(([x, y, z]) => `${x},${y},${z}`)), plan2 = /* @__PURE__ */ new Map();
   const free = (x, y, z) => y > Y_MIN && s.volume.gen.inRegion(x, z) && !taken.has(`${x},${y},${z}`) && !isSolid(s.volume.get(x, y, z));
   for (const [x, y, z] of cells) {
     for (const d of s.drops.values()) {
@@ -2398,13 +2398,13 @@ function planDisplace(s, cells) {
       }
       for (let up = 1; up <= 2 && !spot; up++) if (free(x, y + up, z)) spot = { x, y: y + up, z };
       if (!spot) return null;
-      plan.set(d.id, spot);
+      plan2.set(d.id, spot);
     }
   }
-  return plan;
+  return plan2;
 }
-function applyDisplace(s, plan) {
-  for (const [id, to] of plan) {
+function applyDisplace(s, plan2) {
+  for (const [id, to] of plan2) {
     const d = s.drops.get(id);
     if (!d) continue;
     s.drops.set(id, { ...d, x: to.x, y: to.y, z: to.z });
@@ -2414,7 +2414,7 @@ function applyDisplace(s, plan) {
       delete fx.vy;
     }
   }
-  if (plan.size) s.dropsRev++;
+  if (plan2.size) s.dropsRev++;
 }
 
 // src/titan/chest.ts
@@ -2606,6 +2606,14 @@ function plantCrop(s, hit, slot, species) {
   s.metaRev++;
   return { ok: true };
 }
+function plantGardenAt(s, inv, x, y, z, species) {
+  if (!isGarden(species) || !plantableSoil(species, s.volume.get(x, y - 1, z)) || !plantSpotFree(s, { x, y: y - 1, z, nx: 0, ny: 1, nz: 0 })) return false;
+  const seed = seedOf(species), slot = [...Array(SLOTS).keys()].find((i) => inv.get(i)?.item === seed);
+  if (slot === void 0 || !inv.consume(slot)) return false;
+  s.crops.set(cropKey(x, y, z), { x, y, z, age: 0, species });
+  s.metaRev++;
+  return true;
+}
 var matSupported = (s, x, y, z) => isSolid(s.volume.get(x, y - 1, z)) && blockSpan(s.volume.get(x, y - 1, z))[1] >= 1;
 function releaseLadders(s, x, y, z) {
   for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
@@ -2710,14 +2718,14 @@ function placeBed(s, hit, slot, color = -1) {
     if (!matSupported(s, cx, y, cz)) return { ok: false, msg: "A cama precisa de piso firme nas duas c\xE9lulas" };
     if (!canPlaceAt(s.volume, s.body, cx, y, cz, occupied, [0, BED_HEIGHT])) return { ok: false };
   }
-  const plan = planDisplace(s, [[x, y, z], [hx, y, hz]]);
-  if (!plan) return { ok: false, msg: "H\xE1 um item no local e n\xE3o h\xE1 espa\xE7o ao lado para ele" };
+  const plan2 = planDisplace(s, [[x, y, z], [hx, y, hz]]);
+  if (!plan2) return { ok: false, msg: "H\xE1 um item no local e n\xE3o h\xE1 espa\xE7o ao lado para ele" };
   if (!s.volume.place(x, y, z, bedFootId(turn, color))) return { ok: false };
   if (!s.volume.place(hx, y, hz, bedHeadId(turn, color))) {
     s.volume.remove(x, y, z);
     return { ok: false };
   }
-  applyDisplace(s, plan);
+  applyDisplace(s, plan2);
   s.inventory.consume(slot);
   return { ok: true };
 }
@@ -2740,15 +2748,15 @@ function placeDoor(s, hit, slot, family = 0) {
   if (!matSupported(s, x, y, z)) return { ok: false, msg: "A porta precisa de piso firme" };
   if (!canPlaceAt(s.volume, s.body, x, y, z, s.items, [0, 1])) return { ok: false };
   if (!canPlaceAt(s.volume, s.body, x, y + 1, z, s.items, [0, 1])) return { ok: false, msg: "Falta espa\xE7o em cima para a porta" };
-  const plan = planDisplace(s, [[x, y, z], [x, y + 1, z]]);
-  if (!plan) return { ok: false, msg: "H\xE1 um item no local e n\xE3o h\xE1 espa\xE7o ao lado para ele" };
+  const plan2 = planDisplace(s, [[x, y, z], [x, y + 1, z]]);
+  if (!plan2) return { ok: false, msg: "H\xE1 um item no local e n\xE3o h\xE1 espa\xE7o ao lado para ele" };
   const hinge = doorHingeFor(s.volume, x, y, z, turn);
   if (!s.volume.place(x, y, z, doorId(turn, hinge, false, false, family))) return { ok: false };
   if (!s.volume.place(x, y + 1, z, doorId(turn, hinge, false, true, family))) {
     s.volume.remove(x, y, z);
     return { ok: false };
   }
-  applyDisplace(s, plan);
+  applyDisplace(s, plan2);
   s.inventory.consume(slot);
   return { ok: true };
 }
@@ -3257,10 +3265,10 @@ function placeFromSlotCore(s, hit, slot) {
   if (block === T.MAT && !matSupported(s, x, y, z)) return { ok: false, msg: "A esteira precisa de piso firme" };
   const occupied = s.items;
   if (!canPlaceAt(s.volume, s.body, x, y, z, occupied, blockSpan(block))) return { ok: false };
-  const plan = planDisplace(s, [[x, y, z]]);
-  if (!plan) return { ok: false, msg: "H\xE1 um item no local e n\xE3o h\xE1 espa\xE7o ao lado para ele" };
+  const plan2 = planDisplace(s, [[x, y, z]]);
+  if (!plan2) return { ok: false, msg: "H\xE1 um item no local e n\xE3o h\xE1 espa\xE7o ao lado para ele" };
   if (!s.volume.place(x, y, z, block)) return { ok: false };
-  applyDisplace(s, plan);
+  applyDisplace(s, plan2);
   s.inventory.consume(slot);
   return { ok: true };
 }
@@ -3522,6 +3530,76 @@ function attackGrunho(s, index, by = null) {
   return { ok: true, damage, dead: true, broken: w.broken, toolName: w.name, msg: `Grunho abatido${txt ? `: ${txt}` : ""}${broke ? `; ${broke}` : ""}` };
 }
 
+// src/titan/goap.ts
+var PLAN_MAX_DEPTH = 10;
+var PLAN_MAX_NODES = 4e3;
+var val = (f, k) => f[k] ?? 0;
+function holds(c, f) {
+  const v = val(f, c.key);
+  switch (c.op) {
+    case ">=":
+      return v >= c.value;
+    case "<=":
+      return v <= c.value;
+    case ">":
+      return v > c.value;
+    case "<":
+      return v < c.value;
+    case "==":
+      return v === c.value;
+    default:
+      return v !== c.value;
+  }
+}
+var satisfied = (conds, f) => conds.every((c) => holds(c, f));
+function applyAction(a, f) {
+  const out = { ...f };
+  for (const e of a.effects) out[e.key] = e.op === "set" ? e.value : val(out, e.key) + e.value;
+  return out;
+}
+function plan(facts, want, actions, seed = 0) {
+  if (satisfied(want, facts)) return [];
+  if (!actions.length) return null;
+  const keys = [.../* @__PURE__ */ new Set([...want.map((c) => c.key), ...actions.flatMap((a) => [...a.pre.map((c) => c.key), ...a.effects.map((e) => e.key)])])].sort();
+  const sig = (f) => keys.map((k) => val(f, k)).join(",");
+  const minCost = Math.min(...actions.map((a) => a.cost));
+  const h = (f) => satisfied(want, f) ? 0 : minCost;
+  const nodes = [{ f: facts, g: 0, h: h(facts), parent: -1, action: null, depth: 0, order: 0 }];
+  const best = /* @__PURE__ */ new Map([[sig(facts), 0]]);
+  const open = [0];
+  const tie = (idx) => hash2(seed, idx, 17);
+  let expanded = 0;
+  while (open.length && expanded < PLAN_MAX_NODES) {
+    open.sort((a, b) => nodes[a].g + nodes[a].h - (nodes[b].g + nodes[b].h) || nodes[a].g - nodes[b].g || nodes[a].order - nodes[b].order || tie(a) - tie(b));
+    const idx = open.shift(), n = nodes[idx];
+    if (satisfied(want, n.f)) {
+      const out = [];
+      for (let i = idx; nodes[i].action; i = nodes[i].parent) out.unshift(nodes[i].action);
+      return out;
+    }
+    if (n.depth >= PLAN_MAX_DEPTH) continue;
+    expanded++;
+    actions.forEach((a, ai) => {
+      if (!satisfied(a.pre, n.f)) return;
+      const f = applyAction(a, n.f), g = n.g + a.cost, s = sig(f);
+      if ((best.get(s) ?? Infinity) <= g) return;
+      best.set(s, g);
+      nodes.push({ f, g, h: h(f), parent: idx, action: a, depth: n.depth + 1, order: n.order * 64 + ai + 1 });
+      open.push(nodes.length - 1);
+    });
+  }
+  return null;
+}
+function chooseGoal(facts, goals, actions, seed = 0) {
+  const order = goals.map((g, i) => ({ g, i })).filter(({ g }) => g.priority > 0 && !satisfied(g.want, facts)).sort((a, b) => b.g.priority - a.g.priority || a.i - b.i);
+  for (const { g } of order) {
+    const p = plan(facts, g.want, actions, seed);
+    if (p && p.length) return { goal: g, plan: p };
+  }
+  return null;
+}
+var newMind = (c) => ({ goal: c.goal.id, steps: c.plan, at: 0, age: 0 });
+
 // src/titan/npc.ts
 var NPCS = {
   bento: {
@@ -3581,7 +3659,7 @@ function newNpc(sp, seed, frac) {
   const def = NPCS[sp.def];
   if (!def) throw new Error(`NPC desconhecido: ${sp.def}`);
   const first = sp.route[0];
-  const n = { id: sp.id, def, body: newBody(sp.x, sp.y, sp.z), yaw: first ? faunaYaw(first.faceX - sp.x, first.faceZ - sp.z) : 0, phase: "walk", t: 0, route: sp.route, stop: 0, stuck: 0, clock: 0, seed: Math.floor(hash2(seed, sp.id.length * 131 + sp.id.charCodeAt(0), 61) * 4294967296), mode: "work", at: sp.workVia ?? "", path: [], workVia: sp.workVia, graph: sp.graph, meet: sp.meet, home: sp.home, prevPhase: "walk", doorOpen: false, bag: kitBag(def) };
+  const n = { id: sp.id, def, body: newBody(sp.x, sp.y, sp.z), yaw: first ? faunaYaw(first.faceX - sp.x, first.faceZ - sp.z) : 0, phase: "walk", t: 0, route: sp.route, stop: 0, stuck: 0, clock: 0, seed: Math.floor(hash2(seed, sp.id.length * 131 + sp.id.charCodeAt(0), 61) * 4294967296), mode: "work", at: sp.workVia ?? "", path: [], workVia: sp.workVia, graph: sp.graph, meet: sp.meet, home: sp.home, prevPhase: "walk", doorOpen: false, bag: kitBag(def), farm: sp.farm };
   if (frac !== void 0 && sp.home && npcBlock(frac) === "sleep") lieDown(n);
   return n;
 }
@@ -3651,6 +3729,7 @@ function startMode(n, want) {
   n.stop = 0;
   n.phase = "walk";
   n.path = [];
+  n.fm = void 0;
   if (!n.graph) return;
   const via = want === "work" ? n.workVia : want === "meet" ? n.meet?.via : n.home?.via;
   if (!via) return;
@@ -3741,6 +3820,10 @@ function stepNpc(n, vol, dt, ctx = {}) {
     n.phase = n.phase === "talk" ? "talk" : "meet";
     turnToward(n, faunaYaw(n.meet.faceX - b.x, n.meet.faceZ - b.z), dt);
   } else {
+    if (n.mode === "work" && n.farm && ctx.farm) {
+      const r = ctx.farm(n, dt);
+      if (r) return r;
+    }
     const st = n.route[n.stop];
     if (!st) {
       stepBody(vol, b, { dirX: 0, dirZ: 0, jump: false }, dt);
@@ -3766,6 +3849,209 @@ function stepNpc(n, vol, dt, ctx = {}) {
   }
   stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump: false }, dt);
   return { moving: speed > 0 && Math.hypot(b.vx, b.vz) > 0.05 };
+}
+
+// src/titan/goapFarm.ts
+var FARM_SPECIES = ["trigo", "cenoura", "batata", "beterraba"];
+var SEED_ITEM = { trigo: GARDEN_SEED.trigo, cenoura: GARDEN_SEED.cenoura, batata: GARDEN_SEED.batata, beterraba: GARDEN_SEED.beterraba };
+var PRODUCT_ITEM = { trigo: Item.TRIGO, cenoura: Item.CENOURA, batata: Item.BATATA, beterraba: Item.BETERRABA };
+var FARM_RESERVE = /* @__PURE__ */ new Map([[Item.SEMENTE_TRIGO, 6], [Item.SEMENTE_BETERRABA, 6], [Item.CENOURA, 6], [Item.BATATA, 6], [Item.TRIGO, 0], [Item.BETERRABA, 0]]);
+var speciesOfItem = (item) => FARM_SPECIES.find((sp) => SEED_ITEM[sp] === item || PRODUCT_ITEM[sp] === item) ?? null;
+var FARM_SURPLUS_TRIP = 6;
+var REACH = 1.5;
+var WORK_S = 1.3;
+var IDLE_S = 3;
+var MAX_WALK_S = 45;
+var FREE_CAP = 10;
+var inPlots = (farm, x, z, pad = 0) => farm.plots.some(([x0, z0, x1, z1]) => x >= x0 - pad && x <= x1 + pad && z >= z0 - pad && z <= z1 + pad);
+function senseFarm(w, n, farm) {
+  const f = { f: 0, x: 0 }, ripe = {}, ground = {}, free = [];
+  for (const sp of FARM_SPECIES) {
+    f[`p_${sp}`] = 0;
+    f[`m_${sp}`] = 0;
+    f[`g_${sp}`] = 0;
+    f[`s_${sp}`] = n.bag.total(SEED_ITEM[sp]);
+    ripe[sp] = [];
+    ground[sp] = [];
+  }
+  for (const c of w.crops.values()) {
+    if (!FARM_SPECIES.includes(c.species) || !inPlots(farm, c.x, c.z)) continue;
+    f[`p_${c.species}`]++;
+    const kind = soilKindFor(c.species, w.volume.get(c.x, c.y - 1, c.z));
+    if (kind && isRipe(c.species, kind, c.age)) {
+      f[`m_${c.species}`]++;
+      ripe[c.species].push(c);
+    }
+  }
+  for (const d of w.drops.values()) {
+    const sp = speciesOfItem(d.item);
+    if (sp && inPlots(farm, d.x, d.z, 2)) {
+      f[`g_${sp}`] += d.count ?? 1;
+      ground[sp].push(d);
+    }
+  }
+  const hasDrop = (x, z) => [...w.drops.values()].some((d) => d.x === x && d.z === z);
+  for (const [x0, z0, x1, z1] of farm.plots) for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) {
+    if (free.length >= FREE_CAP) break;
+    if (isFarmland(w.volume.get(x, farm.y - 1, z)) && w.volume.get(x, farm.y, z) === T.AIR && !w.crops.has(cropKey(x, farm.y, z)) && !hasDrop(x, z)) free.push({ x, z });
+  }
+  f.f = free.length;
+  for (const [item, reserve] of FARM_RESERVE) f.x += Math.max(0, n.bag.total(item) - reserve);
+  return { facts: f, ripe, ground, free };
+}
+var FARM_ACTIONS = [
+  ...FARM_SPECIES.flatMap((sp) => [
+    { id: `plantar:${sp}`, cost: 3, pre: [{ key: `s_${sp}`, op: ">=", value: 1 }, { key: "f", op: ">=", value: 1 }], effects: [{ key: `s_${sp}`, op: "add", value: -1 }, { key: `p_${sp}`, op: "add", value: 1 }, { key: "f", op: "add", value: -1 }], data: { kind: "plantar", sp } },
+    { id: `colher:${sp}`, cost: 3, pre: [{ key: `m_${sp}`, op: ">=", value: 1 }], effects: [{ key: `m_${sp}`, op: "add", value: -1 }, { key: `p_${sp}`, op: "add", value: -1 }, { key: `g_${sp}`, op: "add", value: 1 }, { key: "f", op: "add", value: 1 }], data: { kind: "colher", sp } },
+    { id: `recolher:${sp}`, cost: 2, pre: [{ key: `g_${sp}`, op: ">=", value: 1 }], effects: [{ key: `g_${sp}`, op: "add", value: -1 }, { key: `s_${sp}`, op: "add", value: 1 }], data: { kind: "recolher", sp } }
+  ]),
+  { id: "guardar", cost: 10, pre: [{ key: "x", op: ">=", value: 1 }], effects: [{ key: "x", op: "set", value: 0 }], data: { kind: "guardar", sp: "" } }
+];
+function farmGoals(f, target, canStore) {
+  const goals = [];
+  for (const sp of FARM_SPECIES) {
+    const g = f[`g_${sp}`] ?? 0, p = f[`p_${sp}`] ?? 0, m = f[`m_${sp}`] ?? 0;
+    if (g > 0) goals.push({ id: `recolher:${sp}`, priority: 200, want: [{ key: `g_${sp}`, op: "<=", value: g - 1 }] });
+    if (p < target) goals.push({ id: `plantar:${sp}`, priority: 100 + (target - p) * 10, want: [{ key: `p_${sp}`, op: ">=", value: p + 1 }] });
+    if (m > 0) goals.push({ id: `colher:${sp}`, priority: 50, want: [{ key: `m_${sp}`, op: "<=", value: m - 1 }] });
+  }
+  if (canStore && (f.x ?? 0) >= FARM_SURPLUS_TRIP) goals.push({ id: "guardar", priority: 30, want: [{ key: "x", op: "<=", value: 0 }] });
+  return goals;
+}
+var dist22 = (n, x, z) => (x + 0.5 - n.body.x) ** 2 + (z + 0.5 - n.body.z) ** 2;
+var nearest = (n, list) => list.reduce((best, c) => !best || dist22(n, c.x, c.z) < dist22(n, best.x, best.z) || dist22(n, c.x, c.z) === dist22(n, best.x, best.z) && (c.x < best.x || c.x === best.x && c.z < best.z) ? c : best, null);
+function takeFromBag(n, item, count) {
+  let left = count;
+  for (let i = 0; i < SLOTS && left > 0; i++) {
+    const st = n.bag.get(i);
+    if (!st || st.item !== item) continue;
+    const t = Math.min(left, st.count);
+    n.bag.take(i);
+    if (st.count > t) n.bag.add(item, st.count - t);
+    left -= t;
+  }
+  return count - left;
+}
+function depositSurplus(w, n, farm) {
+  const c = chestAt(w, farm.chest.x, farm.chest.y, farm.chest.z);
+  if (!c) return 0;
+  let moved = 0;
+  for (const [item, reserve] of FARM_RESERVE) {
+    const extra = n.bag.total(item) - reserve;
+    if (extra <= 0) continue;
+    const got = takeFromBag(n, item, extra);
+    if (got > 0 && !chestPut(c, { item, count: got })) n.bag.add(item, got);
+    else moved += got;
+  }
+  if (moved) w.metaRev++;
+  return moved;
+}
+function pickupNear(w, n) {
+  let got = 0;
+  for (const d of [...w.drops.values()]) {
+    if (!speciesOfItem(d.item) || Math.hypot(d.x + 0.5 - n.body.x, d.z + 0.5 - n.body.z) > REACH + 0.6 || !n.bag.canAdd(d.item, d.count ?? 1)) continue;
+    n.bag.add(d.item, d.count ?? 1);
+    w.drops.delete(d.id);
+    w.dropFx.delete(d.id);
+    w.dropsRev++;
+    got++;
+  }
+  return got;
+}
+var idle = (w, n, dt) => {
+  stepBody(w.volume, n.body, { dirX: 0, dirZ: 0, jump: false }, dt);
+  return { moving: false };
+};
+var pathTo = (n, node) => {
+  if (!n.graph || !n.graph.nodes[node]) return false;
+  const ids = graphPath(n.graph, n.at, node);
+  if (ids.length < 2) return false;
+  n.path = ids.map((id) => ({ x: n.graph.nodes[id].x, z: n.graph.nodes[id].z, node: id }));
+  return true;
+};
+function stepFarm(w, n, dt, touch) {
+  const farm = n.farm;
+  if (!farm) return null;
+  const run = n.fm ??= { mind: null, act: null, idle: 0 };
+  if (!run.act) {
+    run.idle -= dt;
+    if (run.idle > 0) return null;
+    const view = senseFarm(w, n, farm), choice = chooseGoal(view.facts, farmGoals(view.facts, farm.target, !!n.graph?.nodes[farm.chest.node]), FARM_ACTIONS, n.seed);
+    if (!choice) {
+      run.idle = IDLE_S;
+      run.mind = null;
+      return null;
+    }
+    run.mind = newMind(choice);
+    const kind = choice.plan[0].data.kind, sp = String(choice.plan[0].data.sp);
+    const target = kind === "plantar" ? nearest(n, view.free) : kind === "colher" ? nearest(n, view.ripe[sp]) : kind === "recolher" ? nearest(n, view.ground[sp]) : { x: farm.chest.x, z: farm.chest.z };
+    if (!target) {
+      run.idle = IDLE_S;
+      return null;
+    }
+    run.act = { kind, sp, tx: target.x + 0.5, tz: target.z + 0.5, t: 0, phase: "ir" };
+  }
+  const a = run.act, b = n.body;
+  if (a.kind === "guardar") {
+    if (a.phase === "ir") {
+      if (n.at !== farm.chest.node) {
+        if (!pathTo(n, farm.chest.node)) {
+          run.act = null;
+          run.idle = IDLE_S;
+          return null;
+        }
+        return idle(w, n, dt);
+      }
+      a.phase = "fazer";
+      a.t = 0;
+    }
+    if (a.phase === "fazer") {
+      n.phase = "work";
+      a.t += dt;
+      if (a.t < WORK_S) return idle(w, n, dt);
+      if (depositSurplus(w, n, farm)) touch();
+      a.phase = "voltar";
+    }
+    if (n.at !== farm.via && pathTo(n, farm.via)) return idle(w, n, dt);
+    run.act = null;
+    run.idle = 0;
+    n.phase = "walk";
+    return idle(w, n, dt);
+  }
+  if (n.at !== farm.via && a.phase === "ir" && pathTo(n, farm.via)) return idle(w, n, dt);
+  const dx = a.tx - b.x, dz = a.tz - b.z, d = Math.hypot(dx, dz);
+  if (a.phase === "ir") {
+    a.t += dt;
+    if (d <= REACH) {
+      a.phase = "fazer";
+      a.t = 0;
+      n.t = 0;
+    } else if (a.t > MAX_WALK_S) {
+      run.act = null;
+      run.idle = IDLE_S;
+      return null;
+    } else {
+      n.phase = "walk";
+      n.yaw = faunaYaw(dx / d, dz / d);
+      const sp = n.def.walk / WALK_REF3;
+      stepBody(w.volume, b, { dirX: dx / d * sp, dirZ: dz / d * sp, jump: false }, dt);
+      return { moving: Math.hypot(b.vx, b.vz) > 0.05 };
+    }
+  }
+  n.phase = "work";
+  n.yaw = faunaYaw(dx, dz);
+  a.t += dt;
+  if (a.t < WORK_S) return idle(w, n, dt);
+  const x = Math.floor(a.tx), z = Math.floor(a.tz);
+  let ok = false;
+  if (a.kind === "plantar") ok = plantGardenAt(w, n.bag, x, farm.y, z, a.sp);
+  else if (a.kind === "colher") ok = collectItem(w, cropId(x, farm.y, z)).ok;
+  else ok = pickupNear(w, n) > 0;
+  if (ok) touch();
+  run.act = null;
+  run.idle = ok ? 0 : IDLE_S;
+  n.phase = "walk";
+  return idle(w, n, dt);
 }
 
 // src/titan/faunaFeed.ts
@@ -4977,7 +5263,7 @@ var OrvalisGenerator = class {
     });
   }
 };
-var COSTA_GENERATOR_VERSION = 105;
+var COSTA_GENERATOR_VERSION = 106;
 var COSTA_LEGACY_VERSION = 100;
 var COSTA_BUILDS = COSTA_PLAN.bases.map((b, i) => ({ ...COSTA_BUILDINGS[i], caixa: b.caixa }));
 var COSTA_CAMP_SITES = [{ id: "oeste", x: -38, z: 4 }, { id: "sudoeste", x: -32, z: 28 }, { id: "nordeste", x: 35, z: -10 }, { id: "sudeste", x: 37, z: 26 }];
@@ -5029,14 +5315,16 @@ var AMELIA_ROUTE = [
   { x: 15.5, z: 24.5, faceX: 15.5, faceZ: 27.5, workS: 0 }
 ];
 var COSTA_NPC_GRAPH = {
-  nodes: { R: { x: 7.5, z: 16.5 }, H: { x: -5.5, z: 16.5 }, C: { x: -5.5, z: 13.5 }, E: { x: 18.5, z: 16.5 }, P2: { x: 18.5, z: 24.5 }, S: { x: 7.5, z: 26.5 }, Dout: { x: 4.5, z: 26.5 }, Din: { x: 2.5, z: 26.5 } },
-  edges: [["R", "H"], ["H", "C"], ["R", "E"], ["E", "P2"], ["R", "S"], ["S", "Dout"], ["Dout", "Din"]],
+  nodes: { R: { x: 7.5, z: 16.5 }, H: { x: -5.5, z: 16.5 }, C: { x: -5.5, z: 13.5 }, E: { x: 18.5, z: 16.5 }, P2: { x: 18.5, z: 24.5 }, S: { x: 7.5, z: 26.5 }, Dout: { x: 4.5, z: 26.5 }, Din: { x: 2.5, z: 26.5 }, Bau: { x: 2.5, z: 27.5 } },
+  edges: [["R", "H"], ["H", "C"], ["R", "E"], ["E", "P2"], ["R", "S"], ["S", "Dout"], ["Dout", "Din"], ["Din", "Bau"]],
+  // `Bau` (ADR 0160, v106): onde o Bento alcança o baú da Casa 2
   doors: [{ a: "Dout", b: "Din", x: 3, y: 71, z: 26 }]
 };
 var BENTO_MEET = { via: "R", x: 6.5, z: 16.5, faceX: 8.5, faceZ: 16.5 };
 var AMELIA_MEET = { via: "R", x: 8.5, z: 16.5, faceX: 6.5, faceZ: 16.5 };
 var BENTO_HOME = { via: "Din", bed: { x: 0.5, y: 71.4527, z: 29.75, yaw: Math.PI, floorY: 71, approach: { x: 1.5, z: 28.5 } } };
 var AMELIA_HOME = { via: "Din", bed: { x: 0.5, y: 71.4527, z: 23.25, yaw: 0, floorY: 71, approach: { x: 1.5, z: 23.5 } } };
+var BENTO_FARM = { plots: [COSTA_PLAN.talhoes[0].caixa, COSTA_PLAN.talhoes[1].caixa], y: 71, target: 6, via: "C", chest: { x: 2, y: 71, z: 29, node: "Bau" } };
 var COSTA_PLANTIO = [COSTA_PLAN.talhoes[0].caixa, COSTA_PLAN.talhoes[1].caixa];
 var COSTA_PENS = [{ pen: 0, kind: "galinha", n: 3 }, { pen: 0, kind: "porco", n: 1 }, { pen: 1, kind: "vaca", n: 2 }, { pen: 1, kind: "ovelha", n: 2 }];
 var CostaGenerator = class extends OrvalisGenerator {
@@ -5085,7 +5373,9 @@ var CostaGenerator = class extends OrvalisGenerator {
     if (this.version < 102) return void 0;
     const full = this.version >= 103;
     const at = (id, def, route, via, meet, home) => ({ id, def, x: route[0].x, y: this.column(Math.floor(route[0].x), Math.floor(route[0].z)).top + 1, z: route[0].z, route: route.map((s) => ({ ...s })), ...full ? { workVia: via, graph: COSTA_NPC_GRAPH, meet, home } : {} });
-    return [at("npc:bento", "bento", BENTO_ROUTE, "C", BENTO_MEET, BENTO_HOME), at("npc:amelia", "amelia", AMELIA_ROUTE, "P2", AMELIA_MEET, AMELIA_HOME)];
+    const bento = at("npc:bento", "bento", BENTO_ROUTE, "C", BENTO_MEET, BENTO_HOME);
+    if (this.version >= 106) bento.farm = BENTO_FARM;
+    return [bento, at("npc:amelia", "amelia", AMELIA_ROUTE, "P2", AMELIA_MEET, AMELIA_HOME)];
   }
   /** Chegada no portão da praia (vão do muro em Z = 35, X 5–9), de frente para a aldeia (norte). */
   findArrival() {
@@ -5175,7 +5465,7 @@ var CostaGenerator = class extends OrvalisGenerator {
     const out = [];
     for (const { pen, kind, n } of COSTA_PENS) {
       const [x0, z0, x1, z1] = COSTA_PLAN.cercados[pen].caixa, w = x1 - x0 - 1, d = z1 - z0 - 1;
-      for (let i = 0; i < n; i++) {
+      for (let i = 0; i < (this.version >= 106 ? Math.max(n, 2) : n); i++) {
         const x = x0 + 1 + Math.floor(hash2(this.seed, pen * 97 + i, 41 + kind.length) * w), z = z0 + 1 + Math.floor(hash2(this.seed, pen * 97 + i, 43 + kind.length) * d);
         out.push({ id: `fc${pen}_${kind}_${i}`, kind, x, y: this.column(x, z).top + 1, z });
       }
@@ -5183,7 +5473,7 @@ var CostaGenerator = class extends OrvalisGenerator {
     return out;
   }
 };
-var orvalisGeneratorFor = (seed, version) => version === COSTA_GENERATOR_VERSION || version === COSTA_LEGACY_VERSION || version === 101 || version === 102 || version === 103 || version === 104 ? new CostaGenerator(seed, version) : Number.isInteger(version) && version >= 1 && version <= ORVALIS_GENERATOR_VERSION ? new OrvalisGenerator(seed, version) : null;
+var orvalisGeneratorFor = (seed, version) => version === COSTA_GENERATOR_VERSION || version === COSTA_LEGACY_VERSION || version === 101 || version === 102 || version === 103 || version === 104 || version === 105 ? new CostaGenerator(seed, version) : Number.isInteger(version) && version >= 1 && version <= ORVALIS_GENERATOR_VERSION ? new OrvalisGenerator(seed, version) : null;
 
 // src/titan/save.ts
 var TITAN_SAVE_VERSION = 8;
@@ -5329,7 +5619,7 @@ var LightEngine = class {
 // src/titan/skylight.ts
 var SKY_MAX = 15;
 var SCAN_MARGIN = 24;
-var REACH = 16;
+var REACH2 = 16;
 var SkyLight = class {
   constructor(w) {
     this.w = w;
@@ -5437,7 +5727,7 @@ var SkyLight = class {
       below = yy;
       break;
     }
-    const box = { x0: Math.max(this.w.x0, x - REACH), x1: Math.min(this.w.x1, x + REACH + 1), z0: Math.max(this.w.z0, z - REACH), z1: Math.min(this.w.z1, z + REACH + 1), y0: Math.max(this.w.yMin, below - REACH), y1: this.w.yMax };
+    const box = { x0: Math.max(this.w.x0, x - REACH2), x1: Math.min(this.w.x1, x + REACH2 + 1), z0: Math.max(this.w.z0, z - REACH2), z1: Math.min(this.w.z1, z + REACH2 + 1), y0: Math.max(this.w.yMin, below - REACH2), y1: this.w.yMax };
     const before = onChange ? this.snapshot(box) : null;
     for (let yy = this.w.yMin; yy <= this.scanTop[c]; yy++) this.base[this.cell(x, yy, z)] = 0;
     this.sweep(x, z, this.w.yMin, []);
@@ -6735,7 +7025,9 @@ var TitanRoom = class {
       const players = list.map((p) => ({ x: p.view.body.x, y: p.view.body.y, z: p.view.body.z }));
       for (const n2 of w.npcs) {
         if (!list.some((p) => Math.hypot(n2.body.x - p.view.body.x, n2.body.z - p.view.body.z) <= TITAN_NPC_SIM_RADIUS)) continue;
-        this.npcMoving.set(n2.id, stepNpc(n2, w.volume, dt, { frac: w.time, players, npcs: w.npcs, door: (x, y, z, open) => {
+        this.npcMoving.set(n2.id, stepNpc(n2, w.volume, dt, { frac: w.time, players, npcs: w.npcs, farm: (nn, d) => stepFarm(w, nn, d, () => {
+          this.dirty = true;
+        }), door: (x, y, z, open) => {
           const id = w.volume.get(x, y, z);
           if (isDoor(id) && isDoorOpen(id) !== open) {
             useDoor(w, x, y, z);
@@ -6814,7 +7106,7 @@ var TitanRoom = class {
   restore(snap) {
     if (!snap || snap.v !== TITAN_SNAPSHOT_VERSION || !snap.header || snap.header.seed !== this.seed || this.players.size) return false;
     if ((snap.header.world ?? "titan") !== this.kind) return false;
-    if (this.kind === "orvalis" && (snap.header.generatorVersion === COSTA_GENERATOR_VERSION || snap.header.generatorVersion === 104 || snap.header.generatorVersion === 103 || snap.header.generatorVersion === 102) !== (this.terrain === "costa")) return false;
+    if (this.kind === "orvalis" && (snap.header.generatorVersion === COSTA_GENERATOR_VERSION || snap.header.generatorVersion === 105 || snap.header.generatorVersion === 104 || snap.header.generatorVersion === 103 || snap.header.generatorVersion === 102) !== (this.terrain === "costa")) return false;
     const gen = this.kind === "orvalis" ? orvalisGeneratorFor(snap.header.seed, snap.header.generatorVersion) : generatorFor(snap.header.seed, snap.header.generatorVersion);
     if (!gen) return false;
     this.world = resume(gen, { header: snap.header, chunks: snap.chunks });
