@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.246.0 (50ddd59) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.247.0 (0e9d87b) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -3649,6 +3649,8 @@ var NPCS = {
 var WALK_REF3 = 4.3;
 var STUCK_S = 6;
 var ARRIVE = 0.25;
+var HOE_CYCLE_S = 1.6;
+var FEED_CYCLE_S = 2.2;
 var NPC_SCHEDULE = { wake: 500, meet: 8e3, afternoon: 1e4, home: 12e3, day: 24e3 };
 var TALK_NEAR = 3.5;
 var TALK_FAR = 5;
@@ -3854,7 +3856,7 @@ function stepNpc(n, vol, dt, ctx = {}) {
 
 // src/titan/goapFeed.ts
 var FEED_SPECIES = ["galinha", "porco", "vaca", "ovelha"];
-var REACH_WORK = 1.3;
+var REACH_WORK = FEED_CYCLE_S;
 var IDLE_S = 3;
 var MAX_WALK_S = 45;
 var TAKE = 6;
@@ -3979,6 +3981,7 @@ function stepFeed(w, n, dt, touch) {
       }
       a.phase = "fazer";
       a.t = 0;
+      n.t = 0;
     }
     if (a.phase === "fazer") {
       n.phase = "work";
@@ -4043,15 +4046,19 @@ var PRODUCT_ITEM = { trigo: Item.TRIGO, cenoura: Item.CENOURA, batata: Item.BATA
 var FARM_RESERVE = /* @__PURE__ */ new Map([[Item.SEMENTE_TRIGO, 6], [Item.SEMENTE_BETERRABA, 6], [Item.CENOURA, 6], [Item.BATATA, 6], [Item.TRIGO, 0], [Item.BETERRABA, 0]]);
 var speciesOfItem = (item) => FARM_SPECIES.find((sp) => SEED_ITEM[sp] === item || PRODUCT_ITEM[sp] === item) ?? null;
 var FARM_SURPLUS_TRIP = 6;
+var SEED_TAKE = 6;
 var REACH = 1.5;
-var WORK_S = 1.3;
+var WORK_S = HOE_CYCLE_S;
 var IDLE_S2 = 3;
 var MAX_WALK_S2 = 45;
 var FREE_CAP = 10;
 var inPlots = (farm, x, z, pad = 0) => farm.plots.some(([x0, z0, x1, z1]) => x >= x0 - pad && x <= x1 + pad && z >= z0 - pad && z <= z1 + pad);
 function senseFarm(w, n, farm) {
   const f = { f: 0, x: 0 }, ripe = {}, ground = {}, free = [];
+  const chest2 = chestAt(w, farm.chest.x, farm.chest.y, farm.chest.z);
+  const inChest = (item) => (chest2 ?? []).reduce((n2, st) => n2 + (st?.item === item ? st.count : 0), 0);
   for (const sp of FARM_SPECIES) {
+    f[`c_${sp}`] = inChest(SEED_ITEM[sp]);
     f[`p_${sp}`] = 0;
     f[`m_${sp}`] = 0;
     f[`g_${sp}`] = 0;
@@ -4090,6 +4097,7 @@ var FARM_ACTIONS = [
     { id: `colher:${sp}`, cost: 3, pre: [{ key: `m_${sp}`, op: ">=", value: 1 }], effects: [{ key: `m_${sp}`, op: "add", value: -1 }, { key: `p_${sp}`, op: "add", value: -1 }, { key: `g_${sp}`, op: "add", value: 1 }, { key: "f", op: "add", value: 1 }], data: { kind: "colher", sp } },
     { id: `recolher:${sp}`, cost: 2, pre: [{ key: `g_${sp}`, op: ">=", value: 1 }], effects: [{ key: `g_${sp}`, op: "add", value: -1 }, { key: `s_${sp}`, op: "add", value: 1 }], data: { kind: "recolher", sp } }
   ]),
+  ...FARM_SPECIES.map((sp) => ({ id: `pegar:${sp}`, cost: 8, pre: [{ key: `c_${sp}`, op: ">=", value: 1 }], effects: [{ key: `s_${sp}`, op: "add", value: SEED_TAKE }, { key: `c_${sp}`, op: "add", value: -SEED_TAKE }], data: { kind: "pegar", sp } })),
   { id: "guardar", cost: 10, pre: [{ key: "x", op: ">=", value: 1 }], effects: [{ key: "x", op: "set", value: 0 }], data: { kind: "guardar", sp: "" } }
 ];
 function farmGoals(f, target, canStore) {
@@ -4097,6 +4105,7 @@ function farmGoals(f, target, canStore) {
   for (const sp of FARM_SPECIES) {
     const g = f[`g_${sp}`] ?? 0, p = f[`p_${sp}`] ?? 0, m = f[`m_${sp}`] ?? 0;
     if (g > 0) goals.push({ id: `recolher:${sp}`, priority: 200, want: [{ key: `g_${sp}`, op: "<=", value: g - 1 }] });
+    if (p < target && (f[`s_${sp}`] ?? 0) < 1 && (f[`c_${sp}`] ?? 0) > 0 && canStore) goals.push({ id: `pegar:${sp}`, priority: 90 + (target - p) * 10, want: [{ key: `s_${sp}`, op: ">=", value: 1 }] });
     if (p < target) goals.push({ id: `plantar:${sp}`, priority: 100 + (target - p) * 10, want: [{ key: `p_${sp}`, op: ">=", value: p + 1 }] });
     if (m > 0) goals.push({ id: `colher:${sp}`, priority: 50, want: [{ key: `m_${sp}`, op: "<=", value: m - 1 }] });
   }
@@ -4116,6 +4125,23 @@ function takeFromBag(n, item, count) {
     left -= t;
   }
   return count - left;
+}
+function takeSeeds(w, n, farm, sp) {
+  const c = chestAt(w, farm.chest.x, farm.chest.y, farm.chest.z), item = SEED_ITEM[sp];
+  if (!c || item === void 0) return 0;
+  let got = 0;
+  for (let i = 0; i < c.length && got < SEED_TAKE; i++) {
+    const st = c[i];
+    if (!st || st.item !== item) continue;
+    const t = Math.min(st.count, SEED_TAKE - got);
+    if (!n.bag.canAdd(item, t)) continue;
+    n.bag.add(item, t);
+    st.count -= t;
+    got += t;
+    if (st.count <= 0) c[i] = null;
+  }
+  if (got) w.metaRev++;
+  return got;
 }
 function depositSurplus(w, n, farm) {
   const c = chestAt(w, farm.chest.x, farm.chest.y, farm.chest.z);
@@ -4177,7 +4203,7 @@ function stepFarm(w, n, dt, touch) {
     run.act = { kind, sp, tx: target.x + 0.5, tz: target.z + 0.5, t: 0, phase: "ir" };
   }
   const a = run.act, b = n.body;
-  if (a.kind === "guardar") {
+  if (a.kind === "guardar" || a.kind === "pegar") {
     if (a.phase === "ir") {
       if (n.at !== farm.chest.node) {
         if (!pathTo2(n, farm.chest.node)) {
@@ -4189,12 +4215,13 @@ function stepFarm(w, n, dt, touch) {
       }
       a.phase = "fazer";
       a.t = 0;
+      n.t = 0;
     }
     if (a.phase === "fazer") {
       n.phase = "work";
       a.t += dt;
       if (a.t < WORK_S) return idle2(w, n, dt);
-      if (depositSurplus(w, n, farm)) touch();
+      if (a.kind === "guardar" ? depositSurplus(w, n, farm) : takeSeeds(w, n, farm, a.sp)) touch();
       a.phase = "voltar";
     }
     if (n.at !== farm.via && pathTo2(n, farm.via)) return idle2(w, n, dt);
@@ -7092,7 +7119,7 @@ var TitanRoom = class {
   }
   wireNpc(n) {
     const r22 = (v) => Math.round(v * 100) / 100;
-    return { id: n.id, def: n.def.id, x: r22(n.body.x), y: r22(n.body.y), z: r22(n.body.z), yaw: r22(n.yaw), ph: n.phase, t: r22(n.t), m: this.npcMoving.get(n.id) ? 1 : 0, c: r22(n.clock) };
+    return { id: n.id, def: n.def.id, x: r22(n.body.x), y: r22(n.body.y), z: r22(n.body.z), yaw: r22(n.yaw), ph: n.phase, t: r22(n.t), m: this.npcMoving.get(n.id) ? 1 : 0, c: r22(n.clock), ...n.fm?.act ? { g: `${n.fm.act.kind}:${n.fm.act.sp} (${n.fm.act.phase})` } : {} };
   }
   wireGrunho(g) {
     const r22 = (v) => Math.round(v * 100) / 100;
