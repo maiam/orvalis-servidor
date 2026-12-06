@@ -1,4 +1,5 @@
-// Gerado por mundoblocos-2d v0.241.0 (529928c) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.243.0 (e349658) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+"use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -2488,7 +2489,7 @@ function harvestOf(species, soil) {
   if (isStem(species)) return { item: seedOf(species), count: 0, backTo: STEM_MAX_AGE, label: "" };
   if (species === "beterraba") return { item: Item.BETERRABA, count: 1, backTo: 0, label: "beterraba", extra: { item: Item.SEMENTE_BETERRABA, ...BEET_SEEDS } };
   if (species === "trigo") return { item: Item.TRIGO, count: 1, backTo: 0, label: "trigo", extra: { item: Item.SEMENTE_TRIGO, min: 1, max: 4 } };
-  if (species === "cenoura" || species === "batata") return { item: GARDEN_HARVEST[species].item, count: 2, countMax: 5, backTo: 0, label: GARDEN_HARVEST[species].label };
+  if (species === "cenoura" || species === "batata") return { item: GARDEN_HARVEST[species].item, count: 1, countMax: 4, backTo: 0, label: GARDEN_HARVEST[species].label };
   if (isGarden(species)) {
     const g = GARDEN_HARVEST[species];
     return { item: g.item, count: GARDEN_YIELD, backTo: 0, label: g.label };
@@ -2579,18 +2580,16 @@ function collectCrop(s, id) {
   const h = harvestOf(crop.species, kind);
   const cell = Math.imul(crop.x, 73856093) ^ Math.imul(crop.z, 83492791) | 0, salt = crop.y + s.days * 1009 + Math.floor(s.time * 1e3);
   const count = h.countMax ? h.count + Math.floor(hash2(s.seed, cell, salt + 77) * (h.countMax - h.count + 1)) : h.count;
-  if (!s.inventory.canAdd(h.item, count)) return FULL;
-  s.inventory.add(h.item, count);
-  crop.age = h.backTo;
-  s.metaRev++;
-  let extra = "";
+  const key2 = `${crop.x},${crop.y},${crop.z}:s${s.days}:${Math.floor(s.time * 1e3)}`;
+  s.crops.delete(cropKey(crop.x, crop.y, crop.z));
+  restDrop(s, `colheita:${key2}`, h.item, crop.x, crop.y, crop.z, count);
+  let extraN = 0;
   if (h.extra) {
-    const n = h.extra.min + Math.floor(hash2(s.seed, cell, salt) * (h.extra.max - h.extra.min + 1));
-    if (s.inventory.canAdd(h.extra.item, n)) s.inventory.add(h.extra.item, n);
-    else restDrop(s, `seed:${crop.x},${crop.y},${crop.z}:s${s.days}:${Math.floor(s.time * 1e3)}`, h.extra.item, crop.x, crop.y, crop.z, n);
-    extra = ` e ${n} ${n > 1 ? "sementes" : "semente"}`;
+    extraN = h.extra.min + Math.floor(hash2(s.seed, cell, salt) * (h.extra.max - h.extra.min + 1));
+    restDrop(s, `colheita-semente:${key2}`, h.extra.item, crop.x, crop.y, crop.z, extraN);
   }
-  return { ok: true, msg: `${count} ${h.label}${extra}` };
+  s.metaRev++;
+  return { ok: true, msg: `${count} ${h.label}${extraN ? ` e ${extraN} ${extraN > 1 ? "sementes" : "semente"}` : ""} no ch\xE3o` };
 }
 function plantSpotFree(s, hit) {
   const x = hit.x, y = hit.y + 1, z = hit.z;
@@ -3542,6 +3541,8 @@ var NPCS = {
       "Minha Am\xE9lia diz que as ab\xF3boras-reis rendam a melhor sopa. Que trai\xE7\xE3o!",
       "Quem planta com paci\xEAncia colhe com rever\xEAncia. Vossa Majestade, a Batata, agradece."
     ],
+    kit: [[Item.SEMENTE_TRIGO, 6], [Item.CENOURA, 6], [Item.BATATA, 6], [Item.SEMENTE_BETERRABA, 6]],
+    // 6 de cada para plantar (ADR 0160, provisório)
     chatter: ["Am\xE9lia, a ab\xF3bora Rei Greg\xF3rio ser\xE1 coroada amanh\xE3. J\xE1 ensaiei o discurso!", "O trigo est\xE1 t\xE3o dourado hoje que merece t\xEDtulo de duque.", "Sopa de rei? S\xF3 depois da cerim\xF4nia, minha querida."]
   },
   amelia: {
@@ -3561,6 +3562,8 @@ var NPCS = {
       "O Bento diz que a colheita \xE9 uma coroa\xE7\xE3o. Eu digo que \xE9 segunda-feira.",
       "Se sobrar ra\xE7\xE3o, deixe no cocho. Galinha agradecida bota o dobro."
     ],
+    kit: [[Item.TRIGO, 4], [Item.CENOURA, 2], [Item.BATATA, 2], [Item.SEMENTE_TRIGO, 4]],
+    // comida para a primeira rodada dos cercados (ADR 0160, provisório)
     chatter: ["Bento, rei de ab\xF3bora n\xE3o paga imposto, mas rende uma sopa e tanto.", "As galinhas j\xE1 comeram duas vezes e ainda pedem mais.", "Se for coroar mais um legume, avisa antes: eu quero o cetro de colher."]
   }
 };
@@ -3578,9 +3581,20 @@ function newNpc(sp, seed, frac) {
   const def = NPCS[sp.def];
   if (!def) throw new Error(`NPC desconhecido: ${sp.def}`);
   const first = sp.route[0];
-  const n = { id: sp.id, def, body: newBody(sp.x, sp.y, sp.z), yaw: first ? faunaYaw(first.faceX - sp.x, first.faceZ - sp.z) : 0, phase: "walk", t: 0, route: sp.route, stop: 0, stuck: 0, clock: 0, seed: Math.floor(hash2(seed, sp.id.length * 131 + sp.id.charCodeAt(0), 61) * 4294967296), mode: "work", at: sp.workVia ?? "", path: [], workVia: sp.workVia, graph: sp.graph, meet: sp.meet, home: sp.home, prevPhase: "walk", doorOpen: false };
+  const n = { id: sp.id, def, body: newBody(sp.x, sp.y, sp.z), yaw: first ? faunaYaw(first.faceX - sp.x, first.faceZ - sp.z) : 0, phase: "walk", t: 0, route: sp.route, stop: 0, stuck: 0, clock: 0, seed: Math.floor(hash2(seed, sp.id.length * 131 + sp.id.charCodeAt(0), 61) * 4294967296), mode: "work", at: sp.workVia ?? "", path: [], workVia: sp.workVia, graph: sp.graph, meet: sp.meet, home: sp.home, prevPhase: "walk", doorOpen: false, bag: kitBag(def) };
   if (frac !== void 0 && sp.home && npcBlock(frac) === "sleep") lieDown(n);
   return n;
+}
+function kitBag(def) {
+  const bag = Inventory.starting();
+  for (const [item, count] of def.kit) bag.add(item, count);
+  return bag;
+}
+var npcBagsToData = (list) => Object.fromEntries(list.map((n) => [n.id, n.bag.toData()]));
+function npcBagsFromData(list, data) {
+  if (!data || typeof data !== "object") return;
+  const rec = data;
+  for (const n of list) if (Object.prototype.hasOwnProperty.call(rec, n.id)) n.bag = Inventory.fromData(rec[n.id]);
 }
 var newNpcsFromSpecs = (specs, seed, frac) => specs.map((sp) => newNpc(sp, seed, frac));
 var npcSpecs = (g) => [...g.npcs ?? []];
@@ -6782,7 +6796,7 @@ var TitanRoom = class {
   snapshot() {
     this.dirty = false;
     for (const p of this.players.values()) this.keep(p);
-    return { v: TITAN_SNAPSHOT_VERSION, fauna: 1, header: headerOf(this.world), chunks: this.world.volume.dirtyChunks().map(({ cx, cz, edits }) => ({ cx, cz, edits })), players: Object.fromEntries(this.saved) };
+    return { v: TITAN_SNAPSHOT_VERSION, fauna: 1, header: headerOf(this.world), chunks: this.world.volume.dirtyChunks().map(({ cx, cz, edits }) => ({ cx, cz, edits })), players: Object.fromEntries(this.saved), ...this.world.npcs.length ? { npcBags: npcBagsToData(this.world.npcs) } : {} };
   }
   /** Restaura uma sala vazia a partir de um `snapshot`; devolve `false` (sem mudar nada) se a seed ou o gerador não batem. */
   restore(snap) {
@@ -6793,6 +6807,7 @@ var TitanRoom = class {
     if (!gen) return false;
     this.world = resume(gen, { header: snap.header, chunks: snap.chunks });
     if (this.kind === "orvalis" && !snap.fauna) this.world.fauna = fresh(gen).fauna;
+    npcBagsFromData(this.world.npcs, snap.npcBags);
     this.saved.clear();
     for (const [k, v] of Object.entries(snap.players ?? {})) this.saved.set(k, v);
     this.pending = [];
