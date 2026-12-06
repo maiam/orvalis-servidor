@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.251.0 (7161b6a) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.252.0 (df93e23) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -3856,6 +3856,7 @@ function stepNpc(n, vol, dt, ctx = {}) {
 
 // src/titan/goapFeed.ts
 var FEED_SPECIES = ["galinha", "porco", "vaca", "ovelha"];
+var PAIR_BONUS = 500;
 var REACH_WORK = FEED_CYCLE_S;
 var IDLE_S = 3;
 var MAX_WALK_S = 45;
@@ -3897,6 +3898,12 @@ function senseFeed(w, n, feed) {
       ready[a.kind].push(a);
     }
   }
+  for (const k of FEED_SPECIES) {
+    const d = (a, b) => Math.hypot(a.body.x - b.body.x, a.body.z - b.body.z), near = MATE_RANGE - 1;
+    const lover = w.fauna.find((a) => a.kind === k && !a.baby && a.love > 0 && a.hp > 0 && feed.pens.some((p) => inBox(p, a.body.x, a.body.z)));
+    ready[k] = lover ? ready[k].filter((a) => d(a, lover) <= near) : ready[k].filter((a) => ready[k].some((b) => b !== a && d(a, b) <= near));
+    f[`e_${k}`] = ready[k].length;
+  }
   return { facts: f, ready };
 }
 var AMELIA_HANDS = /* @__PURE__ */ new Set([78, 79, 80, 81, 100, 101, 102, 103]);
@@ -3914,7 +3921,7 @@ function feedGoals(f, target) {
   const goals = [];
   for (const k of FEED_SPECIES) {
     const n = f[`n_${k}`] ?? 0, l = f[`l_${k}`] ?? 0;
-    if (n < target && n >= 2 && l < 2) goals.push({ id: `alimentar:${k}`, priority: 100 + (target - n) * 10, want: [{ key: `l_${k}`, op: ">=", value: l + 1 }] });
+    if (n < target && n >= 2 && l < 2) goals.push({ id: `alimentar:${k}`, priority: 100 + (target - n) * 10 + (l === 1 ? PAIR_BONUS : 0), want: [{ key: `l_${k}`, op: ">=", value: l + 1 }] });
   }
   return goals;
 }
@@ -3950,6 +3957,20 @@ var spend = (n, kind) => {
   for (const item of BREED_FOOD[kind]) for (let i = 0; i < SLOTS; i++) if (n.bag.get(i)?.item === item) return i;
   return null;
 };
+function pairOrder(w, n, ready, sp, feed) {
+  const items = ready.map((a) => ({ a, s: reachableFrom(feed, a) }));
+  const toMe = (p) => Math.hypot(p.s.x - n.body.x, p.s.z - n.body.z);
+  const gap = (a, b) => Math.hypot(a.body.x - b.body.x, a.body.z - b.body.z);
+  const lover = w.fauna.find((f) => f.kind === sp && !f.baby && f.love > 0 && f.hp > 0);
+  const byId = (p, q) => p.a.id < q.a.id ? -1 : 1;
+  if (lover) return items.sort((p, q) => Math.floor(gap(p.a, lover) / 4) - Math.floor(gap(q.a, lover) / 4) || toMe(p) - toMe(q) || byId(p, q));
+  const mate = (p) => {
+    let best = Infinity;
+    for (const q of items) if (q !== p && gap(p.a, q.a) <= MATE_RANGE - 1) best = Math.min(best, Math.hypot(q.s.x - p.s.x, q.s.z - p.s.z));
+    return best;
+  };
+  return items.sort((p, q) => Math.floor(mate(p) / 3) - Math.floor(mate(q) / 3) || toMe(p) - toMe(q) || byId(p, q));
+}
 function stepFeed(w, n, dt, touch) {
   const feed = n.feed;
   if (!feed) return null;
@@ -3967,7 +3988,7 @@ function stepFeed(w, n, dt, touch) {
     const kind = choice.plan[0].data.kind, sp = String(choice.plan[0].data.sp);
     if (kind === "pegar") run.act = { kind, sp, tx: feed.chest.x + 0.5, tz: feed.chest.z + 0.5, t: 0, phase: "ir" };
     else {
-      const list = view.ready[sp].map((a2) => ({ a: a2, s: reachableFrom(feed, a2) })).sort((p, q) => Math.hypot(p.s.x - n.body.x, p.s.z - n.body.z) - Math.hypot(q.s.x - n.body.x, q.s.z - n.body.z) || (p.a.id < q.a.id ? -1 : 1));
+      const list = pairOrder(w, n, view.ready[sp], sp, feed);
       if (!list.length) {
         run.idle = IDLE_S;
         return null;
