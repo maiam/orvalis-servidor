@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.243.0 (e349658) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.244.0 (1d478c4) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -5936,6 +5936,7 @@ function validRespawn(raw, ids) {
   for (const [k, v] of Object.entries(raw)) if (ids.has(k) && typeof v === "number" && Number.isFinite(v) && v > 0) out.set(k, Math.min(v, 3600));
   return out;
 }
+var cropsToData = (crops) => Object.fromEntries([...crops.values()].map((c) => [cropKey(c.x, c.y, c.z), c.species === "junco" ? c.age : { s: c.species, a: c.age, ...c.dir !== void 0 ? { d: c.dir } : {} }]));
 function validCrops(raw, vol, saveVersion) {
   const out = /* @__PURE__ */ new Map();
   if (!raw || typeof raw !== "object") return out;
@@ -6126,11 +6127,11 @@ function tickCrops(s, dt, rng, near) {
   return changed;
 }
 function headerOf(s) {
-  return { v: TITAN_SAVE_VERSION, world: s.volume.gen.world, seed: s.seed, generatorVersion: s.volume.gen.version, savedAt: Date.now(), player: { x: s.body.x, y: s.body.y, z: s.body.z, yaw: s.yaw, pitch: s.pitch }, selected: s.selected, time: s.time, days: s.days, ...hasWeather(s.volume.gen.world) ? { weather: weatherToData(s.weather) } : {}, ...hasFauna(s.volume.gen) ? { fauna: faunaToData(s.fauna) } : {}, ...s.boats.length ? { boats: boatsToData(s.boats) } : {}, inventory: { bag: s.inventory.toData(), collected: [...s.collected].sort() }, recipes: [...s.known].sort(), grants: s.grants.ember ? { ember: s.grants.ember } : void 0, drops: [...s.drops.values()].sort((a, b) => a.id < b.id ? -1 : 1), vitals: vitalsToData(s.vitals), ...s.respawn.size ? { respawn: Object.fromEntries(s.respawn) } : {}, ...s.spawn ? { spawn: s.spawn } : {}, ...s.chests.size ? { chests: Object.fromEntries([...s.chests].filter(([, c]) => !chestIsEmpty(c)).map(([k, c]) => [k, chestToData(c)])) } : {}, ...s.furnaces.size ? { furnaces: Object.fromEntries([...s.furnaces].map(([k, f]) => [k, furnaceToData(f)])) } : {}, ...s.regrow.size ? { regrow: Object.fromEntries([...s.regrow].map(([id, t]) => [id, Math.round(t * 10) / 10])) } : {}, ...s.crops.size ? { crops: Object.fromEntries([...s.crops.values()].map((c) => [cropKey(c.x, c.y, c.z), c.species === "junco" ? c.age : { s: c.species, a: c.age, ...c.dir !== void 0 ? { d: c.dir } : {} }])) } : {} };
+  return { v: TITAN_SAVE_VERSION, world: s.volume.gen.world, seed: s.seed, generatorVersion: s.volume.gen.version, savedAt: Date.now(), player: { x: s.body.x, y: s.body.y, z: s.body.z, yaw: s.yaw, pitch: s.pitch }, selected: s.selected, time: s.time, days: s.days, ...hasWeather(s.volume.gen.world) ? { weather: weatherToData(s.weather) } : {}, ...hasFauna(s.volume.gen) ? { fauna: faunaToData(s.fauna) } : {}, ...s.boats.length ? { boats: boatsToData(s.boats) } : {}, inventory: { bag: s.inventory.toData(), collected: [...s.collected].sort() }, recipes: [...s.known].sort(), grants: s.grants.ember ? { ember: s.grants.ember } : void 0, drops: [...s.drops.values()].sort((a, b) => a.id < b.id ? -1 : 1), vitals: vitalsToData(s.vitals), ...s.respawn.size ? { respawn: Object.fromEntries(s.respawn) } : {}, ...s.spawn ? { spawn: s.spawn } : {}, ...s.chests.size ? { chests: Object.fromEntries([...s.chests].filter(([, c]) => !chestIsEmpty(c)).map(([k, c]) => [k, chestToData(c)])) } : {}, ...s.furnaces.size ? { furnaces: Object.fromEntries([...s.furnaces].map(([k, f]) => [k, furnaceToData(f)])) } : {}, ...s.regrow.size ? { regrow: Object.fromEntries([...s.regrow].map(([id, t]) => [id, Math.round(t * 10) / 10])) } : {}, ...s.crops.size ? { crops: cropsToData(s.crops) } : {} };
 }
 
 // src/net/titan/protocol.ts
-var TITAN_PROTOCOL_VERSION = 11;
+var TITAN_PROTOCOL_VERSION = 12;
 var TITAN_MAX_PLAYERS = 10;
 var TITAN_NAME_MIN = 2;
 var TITAN_NAME_MAX = 16;
@@ -6247,6 +6248,7 @@ var TITAN_SIM_RADIUS = 56;
 var TITAN_SHOW_RADIUS = 64;
 var TITAN_CREATURES_EVERY = 0.1;
 var TITAN_FURNACES_EVERY = 1;
+var TITAN_CROPS_EVERY = 0.5;
 var TITAN_NPC_SIM_RADIUS = 48;
 var TITAN_NPC_SHOW_RADIUS = 64;
 var TITAN_NPC_EVERY = 0.15;
@@ -6298,6 +6300,9 @@ var TitanRoom = class {
   sinceTime = 0;
   sinceCreatures = 0;
   sinceFurnaces = 0;
+  sinceCrops = 0;
+  /** Assinatura das plantas na última conferência (ADR 0161): `null` até a primeira, que só a guarda (quem entrou já recebeu as plantas no `welcome`). */
+  cropsSig = null;
   clock = 0;
   timeDirty = false;
   sinceFauna = 0;
@@ -6769,6 +6774,13 @@ var TitanRoom = class {
       this.sinceCreatures = 0;
       const shown = w.creatures.filter((f) => list.some((p) => Math.hypot(f.body.x - p.view.body.x, f.body.z - p.view.body.z) <= TITAN_SHOW_RADIUS));
       out.push({ to: "all", msg: { t: "creatures", list: shown.map((f) => this.wire(f)) } });
+    }
+    this.sinceCrops += dt;
+    if (this.sinceCrops >= TITAN_CROPS_EVERY && list.length) {
+      this.sinceCrops = 0;
+      const data = cropsToData(w.crops), sig = JSON.stringify(data);
+      if (this.cropsSig !== null && sig !== this.cropsSig) out.push({ to: "all", msg: { t: "crops", data } });
+      this.cropsSig = sig;
     }
     if (this.sinceFurnaces >= TITAN_FURNACES_EVERY && w.furnaces.size) {
       this.sinceFurnaces = 0;
