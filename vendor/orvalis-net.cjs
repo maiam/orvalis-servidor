@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.247.0 (0e9d87b) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.248.0 (d518215) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -3899,6 +3899,13 @@ function senseFeed(w, n, feed) {
   }
   return { facts: f, ready };
 }
+var AMELIA_HANDS = /* @__PURE__ */ new Set([78, 79, 80, 81, 100, 101, 102, 103]);
+function feedHeld(n) {
+  const a = n.fm?.act;
+  if (!a || a.kind === "pegar" && a.phase !== "voltar") return void 0;
+  const slot = spend(n, a.sp), item = slot === null ? void 0 : n.bag.get(slot)?.item;
+  return item !== void 0 && AMELIA_HANDS.has(item) ? item : void 0;
+}
 var FEED_ACTIONS = FEED_SPECIES.flatMap((k) => [
   { id: `alimentar:${k}`, cost: 3, pre: [{ key: `b_${k}`, op: ">=", value: 1 }, { key: `e_${k}`, op: ">=", value: 1 }], effects: [{ key: `b_${k}`, op: "add", value: -1 }, { key: `e_${k}`, op: "add", value: -1 }, { key: `l_${k}`, op: "add", value: 1 }], data: { kind: "alimentar", sp: k } },
   { id: `pegar:${k}`, cost: 6, pre: [{ key: `c_${k}`, op: ">=", value: 1 }], effects: [{ key: `b_${k}`, op: "add", value: TAKE }, { key: `c_${k}`, op: "add", value: -TAKE }], data: { kind: "pegar", sp: k } }
@@ -4090,6 +4097,27 @@ function senseFarm(w, n, farm) {
   f.f = free.length;
   for (const [item, reserve] of FARM_RESERVE) f.x += Math.max(0, n.bag.total(item) - reserve);
   return { facts: f, ripe, ground, free };
+}
+var BENTO_HANDS = /* @__PURE__ */ new Set([Item.ENXADA_PEDRA, Item.SEMENTE_TRIGO, Item.TRIGO, Item.CENOURA, Item.BATATA, Item.BETERRABA, Item.SEMENTE_BETERRABA]);
+function farmHeld(n) {
+  const a = n.fm?.act;
+  if (!a) return void 0;
+  const sp = a.sp, pick = (item) => item !== void 0 && BENTO_HANDS.has(item) ? item : void 0;
+  if (a.kind === "plantar") return pick(SEED_ITEM[sp]);
+  if (a.kind === "recolher") return a.phase === "fazer" ? pick(PRODUCT_ITEM[sp]) : void 0;
+  if (a.kind === "pegar") return a.phase === "voltar" ? pick(SEED_ITEM[sp]) : void 0;
+  if (a.kind === "guardar") {
+    let best, most = 0;
+    for (const [item, reserve] of FARM_RESERVE) {
+      const extra = n.bag.total(item) - reserve;
+      if (extra > most && BENTO_HANDS.has(item)) {
+        most = extra;
+        best = item;
+      }
+    }
+    return best;
+  }
+  return void 0;
 }
 var FARM_ACTIONS = [
   ...FARM_SPECIES.flatMap((sp) => [
@@ -7118,8 +7146,9 @@ var TitanRoom = class {
     return { ok: r.ok, ...r.msg ? { msg: r.msg } : {} };
   }
   wireNpc(n) {
+    const heldOf = (m) => m.farm ? farmHeld(m) : m.feed ? feedHeld(m) : void 0;
     const r22 = (v) => Math.round(v * 100) / 100;
-    return { id: n.id, def: n.def.id, x: r22(n.body.x), y: r22(n.body.y), z: r22(n.body.z), yaw: r22(n.yaw), ph: n.phase, t: r22(n.t), m: this.npcMoving.get(n.id) ? 1 : 0, c: r22(n.clock), ...n.fm?.act ? { g: `${n.fm.act.kind}:${n.fm.act.sp} (${n.fm.act.phase})` } : {} };
+    return { id: n.id, def: n.def.id, x: r22(n.body.x), y: r22(n.body.y), z: r22(n.body.z), yaw: r22(n.yaw), ph: n.phase, t: r22(n.t), m: this.npcMoving.get(n.id) ? 1 : 0, c: r22(n.clock), ...heldOf(n) !== void 0 ? { h: heldOf(n) ?? 0 } : {}, ...n.fm?.act ? { g: `${n.fm.act.kind}:${n.fm.act.sp} (${n.fm.act.phase})` } : {} };
   }
   wireGrunho(g) {
     const r22 = (v) => Math.round(v * 100) / 100;
