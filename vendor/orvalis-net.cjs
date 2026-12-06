@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.248.0 (d518215) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.250.1 (b30f09f) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -7374,9 +7374,14 @@ var TitanRoom = class {
     if (!snap || snap.v !== TITAN_SNAPSHOT_VERSION || !snap.header || snap.header.seed !== this.seed || this.players.size) return false;
     if ((snap.header.world ?? "titan") !== this.kind) return false;
     if (this.kind === "orvalis" && (snap.header.generatorVersion === COSTA_GENERATOR_VERSION || snap.header.generatorVersion === 106 || snap.header.generatorVersion === 105 || snap.header.generatorVersion === 104 || snap.header.generatorVersion === 103 || snap.header.generatorVersion === 102) !== (this.terrain === "costa")) return false;
-    const gen = this.kind === "orvalis" ? orvalisGeneratorFor(snap.header.seed, snap.header.generatorVersion) : generatorFor(snap.header.seed, snap.header.generatorVersion);
+    const gen0 = this.kind === "orvalis" ? orvalisGeneratorFor(snap.header.seed, snap.header.generatorVersion) : generatorFor(snap.header.seed, snap.header.generatorVersion);
+    if (!gen0) return false;
+    const migrate = this.kind === "orvalis" && this.terrain === "costa" && snap.header.generatorVersion < COSTA_GENERATOR_VERSION;
+    const header = migrate ? { ...snap.header, generatorVersion: COSTA_GENERATOR_VERSION } : snap.header;
+    const gen = migrate ? orvalisGeneratorFor(snap.header.seed, COSTA_GENERATOR_VERSION) : gen0;
     if (!gen) return false;
-    this.world = resume(gen, { header: snap.header, chunks: snap.chunks });
+    this.world = resume(gen, { header, chunks: snap.chunks });
+    if (migrate && snap.fauna) topUpPens(this.world.fauna, gen.farmFauna ?? [], gen.seed);
     if (this.kind === "orvalis" && !snap.fauna) this.world.fauna = fresh(gen).fauna;
     npcBagsFromData(this.world.npcs, snap.npcBags);
     this.saved.clear();
@@ -7387,6 +7392,21 @@ var TitanRoom = class {
     return true;
   }
 };
+function topUpPens(fauna, specs, seed) {
+  const groups = /* @__PURE__ */ new Map();
+  for (const sp of specs) {
+    const key2 = sp.id.replace(/_\d+$/, "");
+    groups.set(key2, [...groups.get(key2) ?? [], sp]);
+  }
+  for (const g of groups.values()) {
+    const x0 = Math.min(...g.map((p) => p.x)) - 4, x1 = Math.max(...g.map((p) => p.x)) + 5, z0 = Math.min(...g.map((p) => p.z)) - 4, z1 = Math.max(...g.map((p) => p.z)) + 5;
+    let have = fauna.filter((f) => f.hp > 0 && f.kind === g[0].kind && f.body.x >= x0 && f.body.x <= x1 && f.body.z >= z0 && f.body.z <= z1).length;
+    for (const sp of g) if (have < 2 && !fauna.some((f) => f.id === sp.id)) {
+      fauna.push(newFauna(sp, seed));
+      have++;
+    }
+  }
+}
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   TITAN_MAX_PLAYERS,
