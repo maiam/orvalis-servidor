@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.252.0 (df93e23) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.286.0 (418dad3) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -166,8 +166,8 @@ var REGION_V6 = { min: -64, max: 64 };
 var regionFor = (generatorVersion) => generatorVersion >= 6 ? REGION_V6 : REGION_LEGACY;
 var REGION_MIN = REGION_LEGACY.min;
 var REGION_MAX = REGION_LEGACY.max;
-var T = { AIR: 0, SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, LAKE: 5, BEDROCK: 6, LANTERN: 7, VEIN_ROCK: 8, VEIN_FROST: 9, WORKBENCH: 10, EMBER: 11, SLAB: 12, WORKBENCH_90: 13, WORKBENCH_180: 14, WORKBENCH_270: 15, SLAB_TOP: 16, SLAB_DOUBLE: 17, MARCO: 18, MARCO_90: 19, MARCO_180: 20, MARCO_270: 21, PAINEL: 22, PAINEL_Z: 23, VEIN_COPPER: 24, BRAZIER: 25, BRAZIER_LIT: 26, CARAPACE: 27, EMBER_VEIN: 28, EMBER_BLOCK: 29, MAT: 30, LADDER: 31, LADDER_90: 32, LADDER_180: 33, LADDER_270: 34, CHEST: 35, CHEST_90: 36, CHEST_180: 37, CHEST_270: 38, BED: 39, BED_90: 40, BED_180: 41, BED_270: 42, BED_HEAD: 43, BED_HEAD_90: 44, BED_HEAD_180: 45, BED_HEAD_270: 46, REED_BLOCK: 47, REED_SLAB: 48, REED_SLAB_TOP: 49, REED_STAIR: 50, REED_STAIR_90: 51, REED_STAIR_180: 52, REED_STAIR_270: 53, REED_CHAIR: 54, REED_CHAIR_90: 55, REED_CHAIR_180: 56, REED_CHAIR_270: 57, DOOR: 58, DOOR_LAST: 89, GRASS: 90, DIRT: 91, STONE: 92, BEACH: 93, LOG_OAK: 94, LEAVES_OAK: 95, LOG_CHERRY: 96, LEAVES_CHERRY: 97, LOG_BIRCH: 98, LEAVES_BIRCH: 99, PLANKS_OAK: 100, PLANKS_CHERRY: 101, PLANKS_BIRCH: 102, CARPENTRY: 103, CARPENTRY_90: 104, CARPENTRY_180: 105, CARPENTRY_270: 106, STONE_SMOOTH: 107, STONE_BRICK: 108, STONE_SLAB: 109, STONE_SLAB_TOP: 110, STONE_STAIR: 111, STONE_STAIR_90: 112, STONE_STAIR_180: 113, STONE_STAIR_270: 114, STONE_WALL: 115, STONE_WALL_LAST: 130, FARMLAND_DRY: 131, FARMLAND_WET: 132, PATH: 133, DIRT_INFERTILE: 134, CLAY_BLOCK: 135, BRICK_BLOCK: 136, FURNACE: 137, FURNACE_90: 138, FURNACE_180: 139, FURNACE_270: 140, FURNACE_LIT: 141, FURNACE_LIT_90: 142, FURNACE_LIT_180: 143, FURNACE_LIT_270: 144, TORCH: 145, TORCH_WALL: 146, TORCH_WALL_90: 147, TORCH_WALL_180: 148, TORCH_WALL_270: 149, COAL_ORE: 150, COAL_BLOCK: 151, MELON: 152, PUMPKIN: 153, SEAGRASS: 154, SEAGRASS_TALL: 155, SEAGRASS_TALL_TOP: 156, KELP: 157, KELP_TOP: 158, DRIED_KELP_BLOCK: 159, CORAL: 160, CORAL_FAN: 170, CORAL_BLOCK: 180, SLAB_OAK: 190, SLAB_OAK_TOP: 191, SLAB_CHERRY: 192, SLAB_CHERRY_TOP: 193, SLAB_BIRCH: 194, SLAB_BIRCH_TOP: 195, STAIR_OAK: 196, STAIR_OAK_270: 199, STAIR_CHERRY: 200, STAIR_BIRCH: 204, STAIR_BIRCH_270: 207, FENCE_OAK: 208, FENCE_BIRCH_LAST: 255, GATE_OAK: 256, GATE_BIRCH_LAST: 279, DOOR_WOOD: 280, DOOR_WOOD_LAST: 375, TRAPDOOR: 376, TRAPDOOR_LAST: 423, CAMPFIRE: 424, GLASS: 425, OBED: 426, OBED_LAST: 441, OCHEST: 442, OCHEST_LAST: 445 };
-var T_MAX = T.OCHEST_LAST;
+var T = { AIR: 0, SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, LAKE: 5, BEDROCK: 6, LANTERN: 7, VEIN_ROCK: 8, VEIN_FROST: 9, WORKBENCH: 10, EMBER: 11, SLAB: 12, WORKBENCH_90: 13, WORKBENCH_180: 14, WORKBENCH_270: 15, SLAB_TOP: 16, SLAB_DOUBLE: 17, MARCO: 18, MARCO_90: 19, MARCO_180: 20, MARCO_270: 21, PAINEL: 22, PAINEL_Z: 23, VEIN_COPPER: 24, BRAZIER: 25, BRAZIER_LIT: 26, CARAPACE: 27, EMBER_VEIN: 28, EMBER_BLOCK: 29, MAT: 30, LADDER: 31, LADDER_90: 32, LADDER_180: 33, LADDER_270: 34, CHEST: 35, CHEST_90: 36, CHEST_180: 37, CHEST_270: 38, BED: 39, BED_90: 40, BED_180: 41, BED_270: 42, BED_HEAD: 43, BED_HEAD_90: 44, BED_HEAD_180: 45, BED_HEAD_270: 46, REED_BLOCK: 47, REED_SLAB: 48, REED_SLAB_TOP: 49, REED_STAIR: 50, REED_STAIR_90: 51, REED_STAIR_180: 52, REED_STAIR_270: 53, REED_CHAIR: 54, REED_CHAIR_90: 55, REED_CHAIR_180: 56, REED_CHAIR_270: 57, DOOR: 58, DOOR_LAST: 89, GRASS: 90, DIRT: 91, STONE: 92, BEACH: 93, LOG_OAK: 94, LEAVES_OAK: 95, LOG_CHERRY: 96, LEAVES_CHERRY: 97, LOG_BIRCH: 98, LEAVES_BIRCH: 99, PLANKS_OAK: 100, PLANKS_CHERRY: 101, PLANKS_BIRCH: 102, CARPENTRY: 103, CARPENTRY_90: 104, CARPENTRY_180: 105, CARPENTRY_270: 106, STONE_SMOOTH: 107, STONE_BRICK: 108, STONE_SLAB: 109, STONE_SLAB_TOP: 110, STONE_STAIR: 111, STONE_STAIR_90: 112, STONE_STAIR_180: 113, STONE_STAIR_270: 114, STONE_WALL: 115, STONE_WALL_LAST: 130, FARMLAND_DRY: 131, FARMLAND_WET: 132, PATH: 133, DIRT_INFERTILE: 134, CLAY_BLOCK: 135, BRICK_BLOCK: 136, FURNACE: 137, FURNACE_90: 138, FURNACE_180: 139, FURNACE_270: 140, FURNACE_LIT: 141, FURNACE_LIT_90: 142, FURNACE_LIT_180: 143, FURNACE_LIT_270: 144, TORCH: 145, TORCH_WALL: 146, TORCH_WALL_90: 147, TORCH_WALL_180: 148, TORCH_WALL_270: 149, COAL_ORE: 150, COAL_BLOCK: 151, MELON: 152, PUMPKIN: 153, SEAGRASS: 154, SEAGRASS_TALL: 155, SEAGRASS_TALL_TOP: 156, KELP: 157, KELP_TOP: 158, DRIED_KELP_BLOCK: 159, CORAL: 160, CORAL_FAN: 170, CORAL_BLOCK: 180, SLAB_OAK: 190, SLAB_OAK_TOP: 191, SLAB_CHERRY: 192, SLAB_CHERRY_TOP: 193, SLAB_BIRCH: 194, SLAB_BIRCH_TOP: 195, STAIR_OAK: 196, STAIR_OAK_270: 199, STAIR_CHERRY: 200, STAIR_BIRCH: 204, STAIR_BIRCH_270: 207, FENCE_OAK: 208, FENCE_BIRCH_LAST: 255, GATE_OAK: 256, GATE_BIRCH_LAST: 279, DOOR_WOOD: 280, DOOR_WOOD_LAST: 375, TRAPDOOR: 376, TRAPDOOR_LAST: 423, CAMPFIRE: 424, GLASS: 425, OBED: 426, OBED_LAST: 441, OCHEST: 442, OCHEST_LAST: 445, OBED_CHERRY: 446, OBED_CHERRY_LAST: 461, OBED_BIRCH: 462, OBED_BIRCH_LAST: 477, OCHEST_CHERRY: 478, OCHEST_CHERRY_LAST: 481, OCHEST_BIRCH: 482, OCHEST_BIRCH_LAST: 485 };
+var T_MAX = T.OCHEST_BIRCH_LAST;
 var BLOCK_NAMES = { 1: "Areia ocre", 2: "Areia \xFAmida", 3: "Rocha escura", 4: "Gelo fosco", 5: "Lago escuro", 6: "Rocha-m\xE3e", 7: "Lanterna da margem", 8: "Rocha com veio", 9: "Gelo com veio", 10: "Mesa de Trabalho", 11: "Brasa de \xE2mbar", 12: "Laje de rocha", 13: "Mesa de Trabalho", 14: "Mesa de Trabalho", 15: "Mesa de Trabalho", 16: "Laje de rocha", 17: "Laje dupla de rocha", 18: "Marco de Margem", 19: "Marco de Margem", 20: "Marco de Margem", 21: "Marco de Margem", 22: "Painel de Junco", 23: "Painel de Junco", 24: "Veio de Cobre de Duna", 25: "Braseiro de Rocha", 26: "Braseiro de Rocha (aceso)", 27: "Revestimento de Carapa\xE7a", 28: "Veio de \xC2mbar", 29: "Bloco de \xC2mbar Compactado", 30: "Esteira de Junco", 31: "Escada de Junco", 32: "Escada de Junco", 33: "Escada de Junco", 34: "Escada de Junco", 35: "Ba\xFA de Rocha e Junco", 36: "Ba\xFA de Rocha e Junco", 37: "Ba\xFA de Rocha e Junco", 38: "Ba\xFA de Rocha e Junco", 39: "Cama de Junco", 40: "Cama de Junco", 41: "Cama de Junco", 42: "Cama de Junco", 43: "Cama de Junco", 44: "Cama de Junco", 45: "Cama de Junco", 46: "Cama de Junco", 47: "Bloco de Junco", 48: "Laje de Junco", 49: "Laje de Junco", 50: "Degrau de Junco", 51: "Degrau de Junco", 52: "Degrau de Junco", 53: "Degrau de Junco", 54: "Cadeira de Junco", 55: "Cadeira de Junco", 56: "Cadeira de Junco", 57: "Cadeira de Junco" };
 for (let id = T.DOOR; id <= T.DOOR_LAST; id++) BLOCK_NAMES[id] = "Porta de Junco";
 for (let t = 0; t < 4; t++) {
@@ -177,8 +177,9 @@ for (let t = 0; t < 4; t++) {
 for (let id = T.TORCH; id <= T.TORCH_WALL_270; id++) BLOCK_NAMES[id] = "Tocha";
 BLOCK_NAMES[T.CAMPFIRE] = "Fogueira";
 BLOCK_NAMES[T.GLASS] = "Vidro";
-for (let t = 0; t < 4; t++) BLOCK_NAMES[T.OCHEST + t] = "Ba\xFA de Carvalho";
-for (let b = 0; b < 16; b++) BLOCK_NAMES[T.OBED + b] = b < 8 ? "Cama de Palha" : "Cama Branca";
+var WOOD_LABEL = ["Carvalho", "Cerejeira", "B\xE9tula"];
+for (let w = 0; w < 3; w++) for (let t = 0; t < 4; t++) BLOCK_NAMES[[T.OCHEST, T.OCHEST_CHERRY, T.OCHEST_BIRCH][w] + t] = w === 0 ? "Ba\xFA de Carvalho" : `Ba\xFA de ${WOOD_LABEL[w]}`;
+for (let w = 0; w < 3; w++) for (let b = 0; b < 16; b++) BLOCK_NAMES[[T.OBED, T.OBED_CHERRY, T.OBED_BIRCH][w] + b] = (b < 8 ? "Cama de Palha" : "Cama Branca") + (w === 0 ? "" : ` de ${WOOD_LABEL[w]}`);
 BLOCK_NAMES[T.COAL_ORE] = "Min\xE9rio de Carv\xE3o";
 BLOCK_NAMES[T.COAL_BLOCK] = "Bloco de Carv\xE3o";
 BLOCK_NAMES[T.SEAGRASS] = "Erva Marinha";
@@ -231,6 +232,7 @@ Object.assign(BLOCK_NAMES, { 107: "Pedra Lisa", 108: "Tijolo de Pedra", 109: "La
 for (let m = 0; m < 16; m++) BLOCK_NAMES[115 + m] = "Mureta de Pedra";
 Object.assign(BLOCK_NAMES, { 131: "Terra Arada Seca", 132: "Terra Arada \xDAmida", 133: "Caminho de Terra", 134: "Terra Inf\xE9rtil", 135: "Bloco de Argila", 136: "Bloco de Tijolos" });
 var isLeaves = (id) => id === T.LEAVES_OAK || id === T.LEAVES_CHERRY || id === T.LEAVES_BIRCH;
+var isLog = (id) => id === T.LOG_OAK || id === T.LOG_CHERRY || id === T.LOG_BIRCH;
 var isWaterPlant = (id) => id >= T.SEAGRASS && id <= T.KELP_TOP || isCoralPlant(id) || isCoralFan(id);
 var CORAL_FAMILIES = ["tubo", "cerebro", "bolha", "fogo", "chifre"];
 var isCoralPlant = (id) => id >= T.CORAL && id < T.CORAL + 10;
@@ -408,24 +410,29 @@ var ladderId = (turn) => T.LADDER + (turn % 4 + 4) % 4;
 var ladderFacing = (turn) => [[0, 1], [1, 0], [0, -1], [-1, 0]][(turn % 4 + 4) % 4];
 var ladderTurnOf = (nx, nz) => nz > 0 ? 0 : nx > 0 ? 1 : nz < 0 ? 2 : nx < 0 ? 3 : 0;
 var CHEST_HEIGHT = 0.7305;
-var isOrvalisChest = (id) => id >= T.OCHEST && id <= T.OCHEST_LAST;
-var ORVALIS_CHEST_HEIGHT = 0.875;
+var isOrvalisChest = (id) => id >= T.OCHEST && id <= T.OCHEST_LAST || id >= T.OCHEST_CHERRY && id <= T.OCHEST_BIRCH_LAST;
+var OCHEST_BASES = [T.OCHEST, T.OCHEST_CHERRY, T.OCHEST_BIRCH];
+var chestWood = (id) => !isOrvalisChest(id) ? -1 : id >= T.OCHEST_BIRCH ? 2 : id >= T.OCHEST_CHERRY ? 1 : 0;
+var ORVALIS_CHEST_HEIGHT = 1;
 var chestHeightOf = (id) => isOrvalisChest(id) ? ORVALIS_CHEST_HEIGHT : CHEST_HEIGHT;
 var isChest = (id) => id >= T.CHEST && id <= T.CHEST_270 || isOrvalisChest(id);
-var chestTurn = (id) => isOrvalisChest(id) ? id - T.OCHEST : id >= T.CHEST && id <= T.CHEST_270 ? id - T.CHEST : 0;
+var chestTurn = (id) => isOrvalisChest(id) ? id - OCHEST_BASES[chestWood(id)] : id >= T.CHEST && id <= T.CHEST_270 ? id - T.CHEST : 0;
 var chestId = (turn) => T.CHEST + (turn % 4 + 4) % 4;
-var orvalisChestId = (turn) => T.OCHEST + (turn % 4 + 4) % 4;
+var orvalisChestId = (turn, wood = 0) => OCHEST_BASES[wood] + (turn % 4 + 4) % 4;
 var chestTurnFacing = (yaw) => (Math.round(yaw / (Math.PI / 2)) % 4 + 4) % 4;
 var BED_HEIGHT = 0.4527;
-var isOrvalisBed = (id) => id >= T.OBED && id <= T.OBED_LAST;
-var isBedFoot = (id) => id >= T.BED && id <= T.BED_270 || isOrvalisBed(id) && (id - T.OBED & 4) === 0;
-var isBedHead = (id) => id >= T.BED_HEAD && id <= T.BED_HEAD_270 || isOrvalisBed(id) && (id - T.OBED & 4) !== 0;
+var isOrvalisBed = (id) => id >= T.OBED && id <= T.OBED_LAST || id >= T.OBED_CHERRY && id <= T.OBED_BIRCH_LAST;
+var OBED_BASES = [T.OBED, T.OBED_CHERRY, T.OBED_BIRCH];
+var bedWood = (id) => !isOrvalisBed(id) ? -1 : id >= T.OBED_BIRCH ? 2 : id >= T.OBED_CHERRY ? 1 : 0;
+var bedOff = (id) => id - OBED_BASES[bedWood(id)];
+var isBedFoot = (id) => id >= T.BED && id <= T.BED_270 || isOrvalisBed(id) && (bedOff(id) & 4) === 0;
+var isBedHead = (id) => id >= T.BED_HEAD && id <= T.BED_HEAD_270 || isOrvalisBed(id) && (bedOff(id) & 4) !== 0;
 var isBed = (id) => id >= T.BED && id <= T.BED_HEAD_270 || isOrvalisBed(id);
-var bedTurn = (id) => isOrvalisBed(id) ? id - T.OBED & 3 : isBedFoot(id) ? id - T.BED : isBedHead(id) ? id - T.BED_HEAD : 0;
-var bedColor = (id) => isOrvalisBed(id) ? id - T.OBED >> 3 : -1;
-var ORVALIS_BED_KINDS = ["camaPalha", "camaBranca"];
-var bedFootId = (turn, color = -1) => (color < 0 ? T.BED : T.OBED + color * 8) + (turn % 4 + 4) % 4;
-var bedHeadId = (turn, color = -1) => (color < 0 ? T.BED_HEAD : T.OBED + color * 8 + 4) + (turn % 4 + 4) % 4;
+var bedTurn = (id) => isOrvalisBed(id) ? bedOff(id) & 3 : isBedFoot(id) ? id - T.BED : isBedHead(id) ? id - T.BED_HEAD : 0;
+var bedColor = (id) => isOrvalisBed(id) ? bedOff(id) >> 3 : -1;
+var ORVALIS_BED_KINDS = ["camaPalha", "camaBranca", "camaPalhaCerejeira", "camaBrancaCerejeira", "camaPalhaBetula", "camaBrancaBetula"];
+var bedFootId = (turn, color = -1, wood = 0) => (color < 0 ? T.BED : OBED_BASES[wood] + color * 8) + (turn % 4 + 4) % 4;
+var bedHeadId = (turn, color = -1, wood = 0) => (color < 0 ? T.BED_HEAD : OBED_BASES[wood] + color * 8 + 4) + (turn % 4 + 4) % 4;
 var bedTurnFacing = (yaw) => ((Math.round(yaw / (Math.PI / 2)) + 2) % 4 + 4) % 4;
 function bedPartnerOffset(id) {
   const [fx, fz] = ladderFacing(bedTurn(id));
@@ -445,8 +452,8 @@ function modelOf(id) {
   if (isLadder(id)) return { kind: "escada", turn: ladderTurn(id) };
   if (isCampfire(id)) return { kind: "fogueira", turn: 0 };
   if (isTorch(id)) return id === T.TORCH ? { kind: "tocha", turn: 0 } : { kind: "tochaParede", turn: wallTorchTurn(id) };
-  if (isChest(id)) return { kind: isOrvalisChest(id) ? "bauO" : "bau", turn: chestTurn(id) };
-  if (isBedFoot(id)) return { kind: isOrvalisBed(id) ? ORVALIS_BED_KINDS[bedColor(id)] : "cama", turn: bedTurn(id) };
+  if (isChest(id)) return { kind: isOrvalisChest(id) ? ["bauO", "bauC", "bauB"][chestWood(id)] : "bau", turn: chestTurn(id) };
+  if (isBedFoot(id)) return { kind: isOrvalisBed(id) ? ORVALIS_BED_KINDS[bedWood(id) * 2 + bedColor(id)] : "cama", turn: bedTurn(id) };
   if (isReedStair(id)) return { kind: "degrau", turn: stairTurn(id) };
   if (isWall(id)) return { kind: MURETA_KINDS[wallMask(id)], turn: 0 };
   if (isStoneStair(id)) return { kind: "degrauPedra", turn: stairTurn(id) };
@@ -568,7 +575,7 @@ function hoeResult(v, block, x, y, z) {
 var shovelResult = (block) => block === T.GRASS || block === T.DIRT ? T.PATH : null;
 
 // src/titan/items.ts
-var Item = { SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, ROCK_SHARD: 5, FROST_SHARD: 6, CAPSULE: 7, LANTERN: 8, WORKBENCH: 9, ICE_LENS: 10, EMBER: 11, GLASS_REED: 12, SLAB: 13, MARCO: 14, PAINEL: 15, NOZ: 16, COPPER_SHARD: 17, COPPER_INGOT: 18, DRY_REED: 19, STONE_PICK: 20, BRAZIER: 21, STONE_DAGGER: 22, COPPER_PICK: 23, COPPER_DAGGER: 24, PLATE: 25, CARAPACE: 26, RAW_MEAT: 27, COOKED_MEAT: 28, EMBER_BLOCK: 29, NOZ_TORRADA: 30, ESTEIRA: 31, ESCADA: 32, BAU: 33, CAMA: 34, BALDE: 35, BALDE_CHEIO: 36, BLOCO_JUNCO: 37, LAJE_JUNCO: 38, DEGRAU_JUNCO: 39, CADEIRA_JUNCO: 40, PORTA_JUNCO: 41, GRASS: 42, DIRT: 43, STONE: 44, BEACH: 45, LOG_OAK: 46, LEAVES_OAK: 47, LOG_CHERRY: 48, LEAVES_CHERRY: 49, LOG_BIRCH: 50, LEAVES_BIRCH: 51, TABUA_CARVALHO: 52, TABUA_CEREJEIRA: 53, TABUA_BETULA: 54, HASTE: 55, MESA_CARPINTARIA: 56, PEDRA_LISA: 57, TIJOLO_PEDRA: 58, LAJE_PEDRA: 59, DEGRAU_PEDRA: 60, MURETA_PEDRA: 61, TERRA_ARADA_SECA: 62, TERRA_ARADA_UMIDA: 63, CAMINHO_TERRA: 64, TERRA_INFERTIL: 65, BLOCO_ARGILA: 66, BLOCO_TIJOLOS: 67, BOLA_ARGILA: 68, TIJOLO: 69, PICARETA_MADEIRA: 70, PICARETA_PEDRA: 71, MACHADO_MADEIRA: 72, MACHADO_PEDRA: 73, PA_MADEIRA: 74, PA_PEDRA: 75, ENXADA_MADEIRA: 76, ENXADA_PEDRA: 77, SEMENTE_TRIGO: 78, TRIGO: 79, CENOURA: 80, BATATA: 81, TOMATE: 82, FORNALHA: 83, CARVAO_VEGETAL: 84, TOCHA: 85, CARVAO: 87, BLOCO_CARVAO: 88, COURO: 89, LA: 90, PENA: 91, PORCO_CRU: 92, PORCO_ASSADO: 93, BOVINA_CRUA: 94, BIFE: 95, CARNEIRO_CRU: 96, CARNEIRO_ASSADO: 97, FRANGO_CRU: 98, FRANGO_ASSADO: 99, BETERRABA: 100, SEMENTE_BETERRABA: 101, SEMENTE_ABOBORA: 102, SEMENTE_MELANCIA: 103, FATIA_MELANCIA: 104, BLOCO_ABOBORA: 105, VARA_PESCA: 106, BACALHAU_CRU: 107, SALMAO_CRU: 108, BAIACU: 109, PEIXE_TROPICAL: 110, BACALHAU_ASSADO: 111, SALMAO_ASSADO: 112, BOIA: 113, LINHA: 114, ERVA_MARINHA: 115, ALGA: 116, ALGA_SECA: 117, BLOCO_ALGA_SECA: 118, CORAL_VIVO: 123, CORAL_MORTO: 128, GORGONIA_VIVA: 133, GORGONIA_MORTA: 138, BLOCO_CORAL_VIVO: 143, BLOCO_CORAL_MORTO: 148, BOTE_CARVALHO: 153, BOTE_BETULA: 154, BOTE_CEREJEIRA: 155, LAJE_CARVALHO: 156, LAJE_CEREJEIRA: 157, LAJE_BETULA: 158, DEGRAU_CARVALHO: 159, DEGRAU_CEREJEIRA: 160, DEGRAU_BETULA: 161, CERCA_CARVALHO: 162, CERCA_CEREJEIRA: 163, CERCA_BETULA: 164, PORTAO_CARVALHO: 165, PORTAO_CEREJEIRA: 166, PORTAO_BETULA: 167, PORTA_CARVALHO: 168, PORTA_CEREJEIRA: 169, PORTA_BETULA: 170, ALCAPAO_CARVALHO: 171, ALCAPAO_CEREJEIRA: 172, ALCAPAO_BETULA: 173, ESPADA_MADEIRA: 174, ESPADA_PEDRA: 175, FOGUEIRA: 176, CLAVA_MADEIRA: 177, VIDRO: 178, CAMA_PALHA: 179, CAMA_BRANCA: 180, BAU_CARVALHO: 181 };
+var Item = { SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, ROCK_SHARD: 5, FROST_SHARD: 6, CAPSULE: 7, LANTERN: 8, WORKBENCH: 9, ICE_LENS: 10, EMBER: 11, GLASS_REED: 12, SLAB: 13, MARCO: 14, PAINEL: 15, NOZ: 16, COPPER_SHARD: 17, COPPER_INGOT: 18, DRY_REED: 19, STONE_PICK: 20, BRAZIER: 21, STONE_DAGGER: 22, COPPER_PICK: 23, COPPER_DAGGER: 24, PLATE: 25, CARAPACE: 26, RAW_MEAT: 27, COOKED_MEAT: 28, EMBER_BLOCK: 29, NOZ_TORRADA: 30, ESTEIRA: 31, ESCADA: 32, BAU: 33, CAMA: 34, BALDE: 35, BALDE_CHEIO: 36, BLOCO_JUNCO: 37, LAJE_JUNCO: 38, DEGRAU_JUNCO: 39, CADEIRA_JUNCO: 40, PORTA_JUNCO: 41, GRASS: 42, DIRT: 43, STONE: 44, BEACH: 45, LOG_OAK: 46, LEAVES_OAK: 47, LOG_CHERRY: 48, LEAVES_CHERRY: 49, LOG_BIRCH: 50, LEAVES_BIRCH: 51, TABUA_CARVALHO: 52, TABUA_CEREJEIRA: 53, TABUA_BETULA: 54, HASTE: 55, MESA_CARPINTARIA: 56, PEDRA_LISA: 57, TIJOLO_PEDRA: 58, LAJE_PEDRA: 59, DEGRAU_PEDRA: 60, MURETA_PEDRA: 61, TERRA_ARADA_SECA: 62, TERRA_ARADA_UMIDA: 63, CAMINHO_TERRA: 64, TERRA_INFERTIL: 65, BLOCO_ARGILA: 66, BLOCO_TIJOLOS: 67, BOLA_ARGILA: 68, TIJOLO: 69, PICARETA_MADEIRA: 70, PICARETA_PEDRA: 71, MACHADO_MADEIRA: 72, MACHADO_PEDRA: 73, PA_MADEIRA: 74, PA_PEDRA: 75, ENXADA_MADEIRA: 76, ENXADA_PEDRA: 77, SEMENTE_TRIGO: 78, TRIGO: 79, CENOURA: 80, BATATA: 81, TOMATE: 82, FORNALHA: 83, CARVAO_VEGETAL: 84, TOCHA: 85, CARVAO: 87, BLOCO_CARVAO: 88, COURO: 89, LA: 90, PENA: 91, PORCO_CRU: 92, PORCO_ASSADO: 93, BOVINA_CRUA: 94, BIFE: 95, CARNEIRO_CRU: 96, CARNEIRO_ASSADO: 97, FRANGO_CRU: 98, FRANGO_ASSADO: 99, BETERRABA: 100, SEMENTE_BETERRABA: 101, SEMENTE_ABOBORA: 102, SEMENTE_MELANCIA: 103, FATIA_MELANCIA: 104, BLOCO_ABOBORA: 105, VARA_PESCA: 106, BACALHAU_CRU: 107, SALMAO_CRU: 108, BAIACU: 109, PEIXE_TROPICAL: 110, BACALHAU_ASSADO: 111, SALMAO_ASSADO: 112, BOIA: 113, LINHA: 114, ERVA_MARINHA: 115, ALGA: 116, ALGA_SECA: 117, BLOCO_ALGA_SECA: 118, CORAL_VIVO: 123, CORAL_MORTO: 128, GORGONIA_VIVA: 133, GORGONIA_MORTA: 138, BLOCO_CORAL_VIVO: 143, BLOCO_CORAL_MORTO: 148, BOTE_CARVALHO: 153, BOTE_BETULA: 154, BOTE_CEREJEIRA: 155, LAJE_CARVALHO: 156, LAJE_CEREJEIRA: 157, LAJE_BETULA: 158, DEGRAU_CARVALHO: 159, DEGRAU_CEREJEIRA: 160, DEGRAU_BETULA: 161, CERCA_CARVALHO: 162, CERCA_CEREJEIRA: 163, CERCA_BETULA: 164, PORTAO_CARVALHO: 165, PORTAO_CEREJEIRA: 166, PORTAO_BETULA: 167, PORTA_CARVALHO: 168, PORTA_CEREJEIRA: 169, PORTA_BETULA: 170, ALCAPAO_CARVALHO: 171, ALCAPAO_CEREJEIRA: 172, ALCAPAO_BETULA: 173, ESPADA_MADEIRA: 174, ESPADA_PEDRA: 175, FOGUEIRA: 176, CLAVA_MADEIRA: 177, VIDRO: 178, CAMA_PALHA: 179, CAMA_BRANCA: 180, BAU_CARVALHO: 181, CAMA_PALHA_CEREJEIRA: 182, CAMA_BRANCA_CEREJEIRA: 183, CAMA_PALHA_BETULA: 184, CAMA_BRANCA_BETULA: 185, BAU_CEREJEIRA: 186, BAU_BETULA: 187, ARCO: 188, FLECHA: 189 };
 var ITEM_NAMES = {
   1: "Areia ocre",
   2: "Areia \xFAmida",
@@ -613,9 +620,12 @@ var ITEM_NAMES = {
   41: "Porta de Junco"
 };
 var CORAL_ITEM_BLOCKS = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [123 + i, [T.CORAL, T.CORAL_FAN, T.CORAL_BLOCK][Math.floor(i / 10)] + i % 10]));
-var ORVALIS_ITEM_BLOCKS = { ...CORAL_ITEM_BLOCKS, [Item.GRASS]: T.GRASS, [Item.DIRT]: T.DIRT, [Item.STONE]: T.STONE, [Item.BEACH]: T.BEACH, [Item.LOG_OAK]: T.LOG_OAK, [Item.LEAVES_OAK]: T.LEAVES_OAK, [Item.LOG_CHERRY]: T.LOG_CHERRY, [Item.LEAVES_CHERRY]: T.LEAVES_CHERRY, [Item.LOG_BIRCH]: T.LOG_BIRCH, [Item.LEAVES_BIRCH]: T.LEAVES_BIRCH, [Item.TABUA_CARVALHO]: T.PLANKS_OAK, [Item.TABUA_CEREJEIRA]: T.PLANKS_CHERRY, [Item.TABUA_BETULA]: T.PLANKS_BIRCH, [Item.MESA_CARPINTARIA]: T.CARPENTRY, [Item.PEDRA_LISA]: T.STONE_SMOOTH, [Item.TIJOLO_PEDRA]: T.STONE_BRICK, [Item.LAJE_PEDRA]: T.STONE_SLAB, [Item.TERRA_ARADA_SECA]: T.FARMLAND_DRY, [Item.TERRA_ARADA_UMIDA]: T.FARMLAND_WET, [Item.CAMINHO_TERRA]: T.PATH, [Item.TERRA_INFERTIL]: T.DIRT_INFERTILE, [Item.BLOCO_ARGILA]: T.CLAY_BLOCK, [Item.BLOCO_TIJOLOS]: T.BRICK_BLOCK, [Item.FORNALHA]: T.FURNACE, [Item.TOCHA]: T.TORCH, [Item.FOGUEIRA]: T.CAMPFIRE, [Item.VIDRO]: T.GLASS, [Item.CAMA_PALHA]: T.OBED, [Item.CAMA_BRANCA]: T.OBED + 8, [Item.BLOCO_CARVAO]: T.COAL_BLOCK, [Item.BLOCO_ABOBORA]: T.PUMPKIN, [Item.ERVA_MARINHA]: T.SEAGRASS, [Item.LAJE_CARVALHO]: T.SLAB_OAK, [Item.LAJE_CEREJEIRA]: T.SLAB_CHERRY, [Item.LAJE_BETULA]: T.SLAB_BIRCH, [Item.ALGA]: T.KELP, [Item.BLOCO_ALGA_SECA]: T.DRIED_KELP_BLOCK, [Item.BAU_CARVALHO]: T.OCHEST };
+var ORVALIS_ITEM_BLOCKS = { ...CORAL_ITEM_BLOCKS, [Item.GRASS]: T.GRASS, [Item.DIRT]: T.DIRT, [Item.STONE]: T.STONE, [Item.BEACH]: T.BEACH, [Item.LOG_OAK]: T.LOG_OAK, [Item.LEAVES_OAK]: T.LEAVES_OAK, [Item.LOG_CHERRY]: T.LOG_CHERRY, [Item.LEAVES_CHERRY]: T.LEAVES_CHERRY, [Item.LOG_BIRCH]: T.LOG_BIRCH, [Item.LEAVES_BIRCH]: T.LEAVES_BIRCH, [Item.TABUA_CARVALHO]: T.PLANKS_OAK, [Item.TABUA_CEREJEIRA]: T.PLANKS_CHERRY, [Item.TABUA_BETULA]: T.PLANKS_BIRCH, [Item.MESA_CARPINTARIA]: T.CARPENTRY, [Item.PEDRA_LISA]: T.STONE_SMOOTH, [Item.TIJOLO_PEDRA]: T.STONE_BRICK, [Item.LAJE_PEDRA]: T.STONE_SLAB, [Item.TERRA_ARADA_SECA]: T.FARMLAND_DRY, [Item.TERRA_ARADA_UMIDA]: T.FARMLAND_WET, [Item.CAMINHO_TERRA]: T.PATH, [Item.TERRA_INFERTIL]: T.DIRT_INFERTILE, [Item.BLOCO_ARGILA]: T.CLAY_BLOCK, [Item.BLOCO_TIJOLOS]: T.BRICK_BLOCK, [Item.FORNALHA]: T.FURNACE, [Item.TOCHA]: T.TORCH, [Item.FOGUEIRA]: T.CAMPFIRE, [Item.VIDRO]: T.GLASS, [Item.CAMA_PALHA]: T.OBED, [Item.CAMA_BRANCA]: T.OBED + 8, [Item.CAMA_PALHA_CEREJEIRA]: T.OBED_CHERRY, [Item.CAMA_BRANCA_CEREJEIRA]: T.OBED_CHERRY + 8, [Item.CAMA_PALHA_BETULA]: T.OBED_BIRCH, [Item.CAMA_BRANCA_BETULA]: T.OBED_BIRCH + 8, [Item.BAU_CEREJEIRA]: T.OCHEST_CHERRY, [Item.BAU_BETULA]: T.OCHEST_BIRCH, [Item.BLOCO_CARVAO]: T.COAL_BLOCK, [Item.BLOCO_ABOBORA]: T.PUMPKIN, [Item.ERVA_MARINHA]: T.SEAGRASS, [Item.LAJE_CARVALHO]: T.SLAB_OAK, [Item.LAJE_CEREJEIRA]: T.SLAB_CHERRY, [Item.LAJE_BETULA]: T.SLAB_BIRCH, [Item.ALGA]: T.KELP, [Item.BLOCO_ALGA_SECA]: T.DRIED_KELP_BLOCK, [Item.BAU_CARVALHO]: T.OCHEST };
 var ORVALIS_BLOCK_ITEMS = { ...Object.fromEntries(Object.entries(ORVALIS_ITEM_BLOCKS).map(([item, block]) => [block, Number(item)])), ...Object.fromEntries(Array.from({ length: 8 }, (_, t) => [T.FURNACE + t, Item.FORNALHA])), ...Object.fromEntries(Array.from({ length: 5 }, (_, t) => [T.TORCH + t, Item.TOCHA])), [T.COAL_ORE]: Item.CARVAO, [T.MELON]: Item.FATIA_MELANCIA, [T.SEAGRASS_TALL]: Item.ERVA_MARINHA, [T.SEAGRASS_TALL_TOP]: Item.ERVA_MARINHA, [T.KELP_TOP]: Item.ALGA };
 for (const [item, block] of Object.entries(ORVALIS_ITEM_BLOCKS)) ITEM_NAMES[Number(item)] = BLOCK_NAMES[block];
+var ORVALIS_CHEST_ITEMS = [Item.BAU_CARVALHO, Item.BAU_CEREJEIRA, Item.BAU_BETULA];
+var ORVALIS_BED_ITEMS = [Item.CAMA_PALHA, Item.CAMA_BRANCA, Item.CAMA_PALHA_CEREJEIRA, Item.CAMA_BRANCA_CEREJEIRA, Item.CAMA_PALHA_BETULA, Item.CAMA_BRANCA_BETULA];
+var bedItemOf = (wood, color) => ORVALIS_BED_ITEMS[wood * 2 + color];
 Object.assign(ITEM_NAMES, { 70: "Picareta de Madeira", 71: "Picareta de Pedra", 72: "Machado de Madeira", 73: "Machado de Pedra", 74: "P\xE1 de Madeira", 75: "P\xE1 de Pedra", 76: "Enxada de Madeira", 77: "Enxada de Pedra" });
 Object.assign(ITEM_NAMES, { 78: "Semente de Trigo", 79: "Trigo", 80: "Cenoura", 81: "Batata", 82: "Tomate" });
 Object.assign(ITEM_NAMES, { 89: "Couro", 90: "L\xE3", 91: "Pena", 92: "Carne de Porco Crua", 93: "Carne de Porco Assada", 94: "Carne Bovina Crua", 95: "Bife", 96: "Carneiro Cru", 97: "Carneiro Assado", 98: "Frango Cru", 99: "Frango Assado", 100: "Beterraba", 101: "Semente de Beterraba", 102: "Semente de Ab\xF3bora", 103: "Semente de Melancia", 104: "Fatia de Melancia", 105: "Bloco de Ab\xF3bora", 106: "Vara de Pesca", 107: "Bacalhau Cru", 108: "Salm\xE3o Cru", 109: "Baiacu", 110: "Peixe Tropical", 111: "Bacalhau Assado", 112: "Salm\xE3o Assado", 114: "Linha", 115: "Erva Marinha", 116: "Alga", 117: "Alga Seca", 118: "Bloco de Alga Seca" });
@@ -629,9 +639,11 @@ Object.assign(ITEM_NAMES, { 168: "Porta de Carvalho", 169: "Porta de Cerejeira",
 Object.assign(ITEM_NAMES, { 162: "Cerca de Carvalho", 163: "Cerca de Cerejeira", 164: "Cerca de B\xE9tula", 165: "Port\xE3o de Carvalho", 166: "Port\xE3o de Cerejeira", 167: "Port\xE3o de B\xE9tula" });
 Object.assign(ITEM_NAMES, { 159: "Degrau de Carvalho", 160: "Degrau de Cerejeira", 161: "Degrau de B\xE9tula" });
 ITEM_NAMES[Item.DEGRAU_PEDRA] = "Degrau de Pedra";
+ITEM_NAMES[Item.ARCO] = "Arco de Madeira";
+ITEM_NAMES[Item.FLECHA] = "Flecha";
 ITEM_NAMES[Item.HASTE] = "Haste de Madeira";
 var maxStack = (item) => item === Item.CAPSULE || item === Item.LANTERN || item === Item.WORKBENCH || isBucket(item) || isTool(item) ? 1 : 64;
-var isItem = (n) => Number.isInteger(n) && n >= 1 && (n <= 118 || n >= 123 && n <= 181) && n !== 86 && n !== 113;
+var isItem = (n) => Number.isInteger(n) && n >= 1 && (n <= 118 || n >= 123 && n <= 189) && n !== 86 && n !== 113;
 var isBoatItem = (item) => item === Item.BOTE_CARVALHO || item === Item.BOTE_BETULA || item === Item.BOTE_CEREJEIRA;
 var isBucket = (item) => item === Item.BALDE || item === Item.BALDE_CHEIO;
 function blockOfItem(item) {
@@ -688,8 +700,8 @@ function itemOfBlock(block) {
   if (block === T.MAT) return Item.ESTEIRA;
   if (block >= T.LADDER && block <= T.LADDER_270) return Item.ESCADA;
   if (block >= T.CHEST && block <= T.CHEST_270) return Item.BAU;
-  if (block >= T.OCHEST && block <= T.OCHEST_LAST) return Item.BAU_CARVALHO;
-  if (block >= T.OBED && block <= T.OBED_LAST) return Item.CAMA_PALHA + (block - T.OBED >> 3);
+  if (isOrvalisChest(block)) return ORVALIS_CHEST_ITEMS[chestWood(block)];
+  if (isOrvalisBed(block)) return bedItemOf(bedWood(block), bedColor(block));
   if (block >= T.BED && block <= T.BED_HEAD_270) return Item.CAMA;
   if (block === T.BRAZIER || block === T.BRAZIER_LIT) return Item.BRAZIER;
   if (block >= T.REED_STAIR && block <= T.REED_STAIR_270) return Item.DEGRAU_JUNCO;
@@ -741,6 +753,8 @@ var TOOLS = {
   [Item.PA_PEDRA]: { kind: "shovel", tier: "rock" },
   [Item.ENXADA_MADEIRA]: { kind: "hoe", tier: "wood" },
   [Item.ENXADA_PEDRA]: { kind: "hoe", tier: "rock" },
+  [Item.ARCO]: { kind: "bow", tier: "wood" },
+  // arco do Orvalis (ADR 0190)
   [Item.CLAVA_MADEIRA]: { kind: "club", tier: "wood" },
   // clava de madeira (ADR 0148)
   [Item.ESPADA_MADEIRA]: { kind: "sword", tier: "wood" },
@@ -752,6 +766,7 @@ var isTool = (item) => item in TOOLS;
 var isPick = (item) => toolOf(item)?.kind === "pick";
 var isShovel = (item) => toolOf(item)?.kind === "shovel";
 var isHoe = (item) => toolOf(item)?.kind === "hoe";
+var isBow = (item) => toolOf(item)?.kind === "bow";
 
 // src/titan/fishing.ts
 var FISH_WAIT_MIN_S = 5;
@@ -813,15 +828,15 @@ function watchCoral(s, x, y, z, rng = Math.random) {
 }
 function stepCoral(s, dt) {
   let died = 0;
-  for (const [k, w] of [...s.coralWatch]) {
+  for (const [k2, w] of [...s.coralWatch]) {
     const id = s.volume.get(w.x, w.y, w.z);
     if (!isCoralBlock(id) || !isCoralLive(id) || coralWet(s, w.x, w.y, w.z)) {
-      s.coralWatch.delete(k);
+      s.coralWatch.delete(k2);
       continue;
     }
     w.t -= Math.max(0, dt);
     if (w.t > 0) continue;
-    s.coralWatch.delete(k);
+    s.coralWatch.delete(k2);
     if (s.volume.set(w.x, w.y, w.z, deadCoral(id))) died++;
   }
   return died;
@@ -850,8 +865,8 @@ var boatSeat = (b) => ({ x: b.x, y: b.y + BOAT_SEAT_Y, z: b.z });
 var newBoatId = (list) => {
   let n = 0;
   for (const b of list) {
-    const k = Number(b.id.slice(5));
-    if (Number.isInteger(k) && k >= n) n = k + 1;
+    const k2 = Number(b.id.slice(5));
+    if (Number.isInteger(k2) && k2 >= n) n = k2 + 1;
   }
   return `boat:${n}`;
 };
@@ -862,10 +877,10 @@ function boatsFromData(raw) {
   for (const e of raw.slice(0, 64)) {
     if (!e || typeof e !== "object") continue;
     const o = e;
-    const k = o.k, x = o.x, y = o.y, z = o.z, r = o.r;
-    if (!Number.isInteger(k) || k < 0 || k >= BOAT_KINDS.length) continue;
+    const k2 = o.k, x = o.x, y = o.y, z = o.z, r = o.r;
+    if (!Number.isInteger(k2) || k2 < 0 || k2 >= BOAT_KINDS.length) continue;
     if (![x, y, z, r].every((v) => typeof v === "number" && Number.isFinite(v)) || y < Y_MIN || y > Y_MAX) continue;
-    out.push({ id: `boat:${out.length}`, kind: k, x, y, z, yaw: r });
+    out.push({ id: `boat:${out.length}`, kind: k2, x, y, z, yaw: r });
   }
   return out;
 }
@@ -959,7 +974,7 @@ var RECIPES = [
   // Pedra de obra do Orvalis em voxel (ADR 0108), na Mesa de Carpintaria (a fundição em Braseiro ainda não existe no Orvalis: o polimento é provisório)
   { id: "pedra-lisa", name: "Pedra Lisa", group: "construcao", result: { item: Item.PEDRA_LISA, count: 1 }, ingredients: [{ item: Item.STONE, count: 1 }], station: "furnace", world: "orvalis" },
   { id: "tijolo-pedra", name: "Tijolo de Pedra", group: "construcao", result: { item: Item.TIJOLO_PEDRA, count: 4 }, ingredients: [{ item: Item.STONE, count: 4 }], station: "workbench", world: "orvalis" },
-  { id: "degrau-pedra", name: "Degrau de Pedra", group: "construcao", result: { item: Item.DEGRAU_PEDRA, count: 4 }, ingredients: [{ item: Item.PEDRA_LISA, count: 3 }], station: "workbench", world: "orvalis" },
+  { id: "degrau-pedra", name: "Degrau de Pedra", group: "construcao", result: { item: Item.DEGRAU_PEDRA, count: 4 }, ingredients: [{ item: Item.PEDRA_LISA, count: 6 }], station: "workbench", world: "orvalis" },
   { id: "mureta-pedra", name: "Mureta de Pedra", group: "construcao", result: { item: Item.MURETA_PEDRA, count: 6 }, ingredients: [{ item: Item.PEDRA_LISA, count: 6 }], station: "workbench", world: "orvalis" },
   // Solo e cerâmica do Orvalis em voxel (ADR 0111): receitas PROVISÓRIAS até existirem a água do cultivo (E5), a argila no terreno e a fundição; terra arada e caminho agora vêm da enxada e da pá (ADR 0112)
   { id: "terra-infertil", name: "Terra Inf\xE9rtil", group: "construcao", result: { item: Item.TERRA_INFERTIL, count: 2 }, ingredients: [{ item: Item.DIRT, count: 1 }, { item: Item.BEACH, count: 1 }], station: "workbench", world: "orvalis" },
@@ -970,6 +985,16 @@ var RECIPES = [
   // a palha não tem lã: 3 trigos no lugar (ADR 0153)
   { id: "bau-carvalho", name: "Ba\xFA de Carvalho", group: "utilidades", result: { item: Item.BAU_CARVALHO, count: 1 }, ingredients: [{ item: Item.TABUA_CARVALHO, count: 8 }], station: "workbench", world: "orvalis" },
   // Wiki (espelhos): 8 tábuas de carvalho na Mesa (ADR 0158)
+  { id: "cama-branca-cerejeira", name: "Cama Branca de Cerejeira", group: "utilidades", result: { item: Item.CAMA_BRANCA_CEREJEIRA, count: 1 }, ingredients: [{ item: Item.LA, count: 3 }, { item: Item.TABUA_CEREJEIRA, count: 3 }], station: "workbench", world: "orvalis" },
+  // ADR 0187: a mesma receita da cama de carvalho com a tábua da madeira
+  { id: "cama-palha-cerejeira", name: "Cama de Palha de Cerejeira", group: "utilidades", result: { item: Item.CAMA_PALHA_CEREJEIRA, count: 1 }, ingredients: [{ item: Item.TRIGO, count: 3 }, { item: Item.TABUA_CEREJEIRA, count: 3 }], station: "workbench", world: "orvalis" },
+  { id: "bau-cerejeira", name: "Ba\xFA de Cerejeira", group: "utilidades", result: { item: Item.BAU_CEREJEIRA, count: 1 }, ingredients: [{ item: Item.TABUA_CEREJEIRA, count: 8 }], station: "workbench", world: "orvalis" },
+  // ADR 0187: 8 tábuas da madeira, como o de carvalho
+  { id: "cama-branca-betula", name: "Cama Branca de B\xE9tula", group: "utilidades", result: { item: Item.CAMA_BRANCA_BETULA, count: 1 }, ingredients: [{ item: Item.LA, count: 3 }, { item: Item.TABUA_BETULA, count: 3 }], station: "workbench", world: "orvalis" },
+  // ADR 0187: a mesma receita da cama de carvalho com a tábua da madeira
+  { id: "cama-palha-betula", name: "Cama de Palha de B\xE9tula", group: "utilidades", result: { item: Item.CAMA_PALHA_BETULA, count: 1 }, ingredients: [{ item: Item.TRIGO, count: 3 }, { item: Item.TABUA_BETULA, count: 3 }], station: "workbench", world: "orvalis" },
+  { id: "bau-betula", name: "Ba\xFA de B\xE9tula", group: "utilidades", result: { item: Item.BAU_BETULA, count: 1 }, ingredients: [{ item: Item.TABUA_BETULA, count: 8 }], station: "workbench", world: "orvalis" },
+  // ADR 0187: 8 tábuas da madeira, como o de carvalho
   { id: "vidro", name: "Vidro", group: "construcao", result: { item: Item.VIDRO, count: 1 }, ingredients: [{ item: Item.BEACH, count: 1 }], station: "furnace", world: "orvalis" },
   // Wiki (espelhos): fundir Areia na fornalha, 10 s (ADR 0150)
   { id: "tijolo", name: "Tijolo", group: "materiais", result: { item: Item.TIJOLO, count: 1 }, ingredients: [{ item: Item.BOLA_ARGILA, count: 1 }], station: "furnace", world: "orvalis" },
@@ -978,6 +1003,10 @@ var RECIPES = [
   // Ferramentas do Orvalis em voxel (ADR 0112), na Mesa de Carpintaria; a de madeira só de tábuas de carvalho por ora (pendência: "qualquer tábua")
   { id: "picareta-madeira", name: "Picareta de Madeira", group: "ferramentas", result: { item: Item.PICARETA_MADEIRA, count: 1 }, ingredients: [{ item: Item.TABUA_CARVALHO, count: 3 }, { item: Item.HASTE, count: 2 }], station: "workbench", world: "orvalis" },
   { id: "picareta-pedra", name: "Picareta de Pedra", group: "ferramentas", result: { item: Item.PICARETA_PEDRA, count: 1 }, ingredients: [{ item: Item.STONE, count: 3 }, { item: Item.HASTE, count: 2 }], station: "workbench", world: "orvalis" },
+  { id: "arco-madeira", name: "Arco de Madeira", group: "ferramentas", result: { item: Item.ARCO, count: 1 }, ingredients: [{ item: Item.HASTE, count: 3 }, { item: Item.LINHA, count: 3 }], station: "workbench", world: "orvalis" },
+  // Wiki: 3 gravetos + 3 fios (ADR 0190)
+  { id: "flecha", name: "Flecha", group: "ferramentas", result: { item: Item.FLECHA, count: 4 }, ingredients: [{ item: Item.STONE, count: 1 }, { item: Item.HASTE, count: 1 }, { item: Item.PENA, count: 1 }], station: "workbench", world: "orvalis" },
+  // Wiki: sílex + graveto + pena = 4 (a pedra faz de sílex)
   { id: "clava-madeira", name: "Clava de Madeira", group: "ferramentas", result: { item: Item.CLAVA_MADEIRA, count: 1 }, ingredients: [{ item: Item.TABUA_CARVALHO, count: 3 }, { item: Item.HASTE, count: 2 }], station: "workbench", world: "orvalis" },
   // a clava do Grunho (ADR 0148)
   { id: "espada-madeira", name: "Espada de Madeira", group: "ferramentas", result: { item: Item.ESPADA_MADEIRA, count: 1 }, ingredients: [{ item: Item.TABUA_CARVALHO, count: 2 }, { item: Item.HASTE, count: 1 }], station: "workbench", world: "orvalis" },
@@ -1246,8 +1275,8 @@ var looksOf = (m, t, n) => [
   { t: tickFrac(PHASE_TICKS.sunriseStart), ...n }
 ];
 var LOOKS_BY = { titan: looksOf(MANHA, TARDE, NOITE), orvalis: looksOf(MANHA_O, TARDE_O, NOITE_O) };
-var mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
-var ease = (k) => k * k * (3 - 2 * k);
+var mix = (a, b, k2) => [a[0] + (b[0] - a[0]) * k2, a[1] + (b[1] - a[1]) * k2, a[2] + (b[2] - a[2]) * k2];
+var ease = (k2) => k2 * k2 * (3 - 2 * k2);
 var moonPhaseOf = (days) => Number.isInteger(days) && days >= 0 ? days % 8 : 0;
 function arcDir(frac) {
   const u = frac / tickFrac(PHASE_TICKS.sunsetStart), up = u >= 0 && u <= 1;
@@ -1272,10 +1301,10 @@ function skyAt(frac, palette = "titan", rain = 0, days = 0) {
   const LOOKS = LOOKS_BY[palette];
   const f = (frac % 1 + 1) % 1;
   let i = LOOKS.length - 1;
-  for (let k2 = 0; k2 < LOOKS.length; k2++) if (f >= LOOKS[k2].t) i = k2;
+  for (let k3 = 0; k3 < LOOKS.length; k3++) if (f >= LOOKS[k3].t) i = k3;
   const a = LOOKS[i], b = LOOKS[(i + 1) % LOOKS.length];
   const span2 = (b.t - a.t + 1) % 1 || 1;
-  const k = ease((f - a.t + 1) % 1 / span2);
+  const k2 = ease((f - a.t + 1) % 1 / span2);
   const u = f / tickFrac(PHASE_TICKS.sunsetStart);
   const up = u >= 0 && u <= 1;
   const elev = up ? Math.sin(Math.PI * u) : -0.2;
@@ -1309,7 +1338,7 @@ function skyAt(frac, palette = "titan", rain = 0, days = 0) {
     return mix(c, [l * 0.85, l * 0.88, l * 0.92], kk * r);
   };
   return {
-    tint: mix(a.tint, b.tint, k),
+    tint: mix(a.tint, b.tint, k2),
     glowDir,
     glow: grey(glow, 0.4),
     glowK: glowK * (1 - 0.4 * r),
@@ -1317,31 +1346,55 @@ function skyAt(frac, palette = "titan", rain = 0, days = 0) {
     coolK: 0.65 * dayK,
     haze: 0.45 + 0.55 * dayK,
     stars: stars * (1 - r),
-    zenith: grey(mix(a.zenith, b.zenith, k), 0.8),
-    mid: grey(mix(a.mid, b.mid, k), 0.8),
-    horizon: grey(mix(a.horizon, b.horizon, k), 0.75),
-    fog: grey(mix(a.fog, b.fog, k), 0.8),
-    ambient: (a.ambient + (b.ambient - a.ambient) * k) * (1 - (1 - RAIN_SKY_FACTOR) * r),
+    zenith: grey(mix(a.zenith, b.zenith, k2), 0.8),
+    mid: grey(mix(a.mid, b.mid, k2), 0.8),
+    horizon: grey(mix(a.horizon, b.horizon, k2), 0.75),
+    fog: grey(mix(a.fog, b.fog, k2), 0.8),
+    ambient: (a.ambient + (b.ambient - a.ambient) * k2) * (1 - (1 - RAIN_SKY_FACTOR) * r),
     sun: { dir: [d[0] / m, d[1] / m, d[2] / m], alpha: (up ? Math.min(1, Math.max(0, (elev - 0.55) / 0.2)) : 0) * (1 - r) },
     moon: { dir: moon.dir, alpha: (moon.up ? Math.min(1, Math.max(0, (moon.elev - 0.35) / 0.2)) : 0) * (1 - r), phase: moonPhaseOf(days) },
     rain: r
   };
 }
 
+// src/titan/hit.ts
+var INVULN_S = 0.5;
+function invulnDamage(sinceHurtS, lastDamage, damage) {
+  if (sinceHurtS >= INVULN_S) return damage;
+  return Math.max(0, damage - lastDamage);
+}
+var KNOCK_SPEED = 6;
+function knockFrom(fromX, fromZ, tx, tz, speed = KNOCK_SPEED) {
+  const dx = tx - fromX, dz = tz - fromZ, m = Math.hypot(dx, dz);
+  return m < 1e-6 ? { kx: 0, kz: 0 } : { kx: dx / m * speed, kz: dz / m * speed };
+}
+function knockMob(b, fromX, fromZ, scale = 1) {
+  if (fromX === void 0 || fromZ === void 0) return;
+  const k2 = knockFrom(fromX, fromZ, b.x, b.z, KNOCK_SPEED * scale);
+  b.kx = k2.kx;
+  b.kz = k2.kz;
+  if (b.onGround) {
+    b.vy = Math.max(b.vy, 3.2);
+    b.onGround = false;
+  }
+}
+
 // src/titan/physics.ts
 var BODY_HALF = 0.3;
 var BODY_HEIGHT = 1.8;
 var EYE_HEIGHT = 1.62;
-var GRAVITY = 28;
-var JUMP_SPEED = Math.sqrt(2 * GRAVITY * 1.25);
-var WALK_SPEED = 4.3;
+var GRAVITY = 32;
+var JUMP_SPEED = Math.sqrt(2 * GRAVITY * 1.2522);
+var WALK_SPEED = 4.317;
 var SPRINT_FACTOR = 1.3;
-var SWIM_SPRINT_FACTOR = 1;
+var SWIM_SPRINT_FACTOR = 0.9;
+var SWIM_FACTOR = 2.2 / 4.317;
 var TERMINAL = 20;
-var CLIMB_UP = 2.3;
-var CLIMB_SLIDE = 1.2;
+var CLIMB_UP = 2.35;
+var CLIMB_SLIDE = 3;
 var LADDER_WALK = 0.6;
 var EPS2 = 1e-4;
+var KNOCK_DECAY = 2e-3;
 var newBody = (x, y, z) => ({ x, y, z, vx: 0, vy: 0, vz: 0, onGround: false, inLiquid: false });
 function collides(v, x, y, z) {
   const x0 = Math.floor(x - BODY_HALF + EPS2), x1 = Math.floor(x + BODY_HALF - EPS2);
@@ -1456,9 +1509,20 @@ function stepOnce(v, b, input, dt) {
   b.inLiquid = isLiquidCell(feetCell);
   const ladder = b.inLiquid ? null : ladderUnder(v, b);
   b.onLadder = !!ladder;
-  const speed = WALK_SPEED * (b.inLiquid ? 0.6 : ladder ? LADDER_WALK : input.sprint ? SPRINT_FACTOR : 1);
+  const speed = WALK_SPEED * (b.inLiquid ? SWIM_FACTOR : ladder ? LADDER_WALK : input.sprint ? SPRINT_FACTOR : 1);
   b.vx = input.dirX * speed;
   b.vz = input.dirZ * speed;
+  if (b.kx || b.kz) {
+    b.vx += b.kx ?? 0;
+    b.vz += b.kz ?? 0;
+    const k2 = Math.pow(KNOCK_DECAY, dt);
+    b.kx = (b.kx ?? 0) * k2;
+    b.kz = (b.kz ?? 0) * k2;
+    if (Math.hypot(b.kx, b.kz) < 0.05) {
+      b.kx = 0;
+      b.kz = 0;
+    }
+  }
   if (b.hop) {
     b.hop.t -= dt;
     if (b.hop.t <= 0 || b.onGround && !b.inLiquid) b.hop = void 0;
@@ -1472,9 +1536,9 @@ function stepOnce(v, b, input, dt) {
     b.vy = input.jump || into > 0.3 ? CLIMB_UP : -CLIMB_SLIDE;
   } else if (b.inLiquid && input.sprint && input.pitch !== void 0 && (input.dirX !== 0 || input.dirZ !== 0) && !b.hop) {
     const m = Math.min(1, Math.hypot(input.dirX, input.dirZ)), v2 = WALK_SPEED * SWIM_SPRINT_FACTOR * m, cp = Math.cos(input.pitch);
-    const k = m > 0 ? v2 * cp / m : 0;
-    b.vx = input.dirX * k;
-    b.vz = input.dirZ * k;
+    const k2 = m > 0 ? v2 * cp / m : 0;
+    b.vx = input.dirX * k2;
+    b.vz = input.dirZ * k2;
     b.vy = Math.sin(input.pitch) * v2;
   } else if (b.inLiquid) {
     b.vy = Math.max(b.vy - GRAVITY * 0.25 * dt, b.hop ? -TERMINAL : -2.5);
@@ -1578,6 +1642,7 @@ var GROW_FEED = 0.1;
 var MATE_RANGE = 8;
 var MATE_TOUCH = 1.2;
 var MAX_FAUNA = 200;
+var BABY_SCALE = 0.5;
 var BREED_FOOD = {
   porco: [Item.CENOURA, Item.BATATA, Item.BETERRABA],
   vaca: [Item.TRIGO],
@@ -1589,15 +1654,15 @@ var isBreedFood = (kind, item) => !!item && BREED_FOOD[kind].includes(item);
 var hasFauna = (g) => g.world === "orvalis" && g.version >= 3;
 function faunaSpecs(g) {
   if (!hasFauna(g)) return [];
-  const chance = groupChanceFor(g.version), out = [], total = FAUNA_ORDER.reduce((a, k) => a + FAUNA_KINDS[k].weight, 0);
+  const chance = groupChanceFor(g.version), out = [], total = FAUNA_ORDER.reduce((a, k2) => a + FAUNA_KINDS[k2].weight, 0);
   for (let cx = Math.floor(g.region.min / 16); cx < Math.ceil(g.region.max / 16); cx++) for (let cz = Math.floor(g.region.min / 16); cz < Math.ceil(g.region.max / 16); cz++) {
     const key2 = Math.imul(cx + 64, 4093) + (cz + 64);
     for (let n = 0; n < 3 && hash2(g.seed, key2, 9100 + n * 17) < chance; n++) {
       let pick = hash2(g.seed, key2, 9101 + n * 17) * total, kind = FAUNA_ORDER[0];
-      for (const k of FAUNA_ORDER) {
-        pick -= FAUNA_KINDS[k].weight;
+      for (const k2 of FAUNA_ORDER) {
+        pick -= FAUNA_KINDS[k2].weight;
         if (pick < 0) {
-          kind = k;
+          kind = k2;
           break;
         }
       }
@@ -1678,13 +1743,36 @@ function stepFauna(f, vol, dt) {
   stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump: false }, dt);
   return { moving: speed > 0 && Math.hypot(b.vx, b.vz) > 0.05 };
 }
-function hurtFauna(f, damage, fromX, fromZ) {
-  f.hp = Math.max(0, f.hp - Math.max(0, damage));
+function hurtFauna(f, damage, fromX, fromZ, knock = 1) {
+  const dealt = invulnDamage(f.hurt, f.lastDmg ?? 0, damage);
+  if (dealt <= 0) return { dead: false, dealt: 0 };
+  f.lastDmg = damage;
+  knockMob(f.body, fromX, fromZ, knock);
+  f.hp = Math.max(0, f.hp - dealt);
   f.hurt = 0;
   f.phase = "panic";
   f.t = 0;
   f.from = { x: fromX, z: fromZ };
-  return { dead: f.hp <= 0 };
+  return { dead: f.hp <= 0, dealt };
+}
+var faunaBox = (f) => {
+  const K = FAUNA_KINDS[f.kind], k2 = f.baby ? BABY_SCALE : 1, h = K.width * k2 / 2;
+  return { x0: f.body.x - h, y0: f.body.y, z0: f.body.z - h, x1: f.body.x + h, y1: f.body.y + K.height * k2, z1: f.body.z + h };
+};
+function rayAabb(ox, oy, oz, dx, dy, dz, bx) {
+  let t0 = 0, t1 = Infinity;
+  for (const [o, d, lo, hi] of [[ox, dx, bx.x0, bx.x1], [oy, dy, bx.y0, bx.y1], [oz, dz, bx.z0, bx.z1]]) {
+    if (Math.abs(d) < 1e-9) {
+      if (o < lo || o > hi) return null;
+      continue;
+    }
+    let a = (lo - o) / d, c = (hi - o) / d;
+    if (a > c) [a, c] = [c, a];
+    t0 = Math.max(t0, a);
+    t1 = Math.min(t1, c);
+    if (t0 > t1) return null;
+  }
+  return t0;
 }
 function faunaLoot(kind, seed, roll2, baby = false) {
   if (baby) return [];
@@ -1793,10 +1881,12 @@ var GRUNHO = {
   hp: 20,
   damage: 3,
   /** Pausa mínima entre o início de um golpe e o seguinte (s). */
-  hitIntervalS: 1.5,
+  hitIntervalS: 1,
+  // combate rápido (ADR 0189); era 1,5 s
   /** Duração do gesto do golpe (s) e o instante em que a clava acerta. */
-  swingS: 0.5,
-  hitAtS: 0.3,
+  swingS: 0.4,
+  hitAtS: 0.22,
+  // era 0,5 / 0,3 s
   /** Alcance para começar o golpe e para ele ainda acertar (m, entre os pés). */
   reach: 1.6,
   hitReach: 2,
@@ -1927,9 +2017,13 @@ function stepGrunho(g, vol, dt, targets) {
   stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump: false }, dt);
   return { hits, moving: speed > 0 && Math.hypot(b.vx, b.vz) > 0.05 };
 }
-function hurtGrunho(g, damage, by = null) {
-  if (g.phase === "dead") return { dead: false };
-  g.hp = Math.max(0, g.hp - Math.max(0, damage));
+function hurtGrunho(g, damage, by = null, fromX, fromZ, knock = 1) {
+  if (g.phase === "dead") return { dead: false, dealt: 0 };
+  const dealt = invulnDamage(g.hurt, g.lastDmg ?? 0, damage);
+  if (dealt <= 0) return { dead: false, dealt: 0 };
+  g.lastDmg = damage;
+  knockMob(g.body, fromX, fromZ, knock);
+  g.hp = Math.max(0, g.hp - dealt);
   g.hurt = 0;
   if (g.hp <= 0) {
     g.phase = "dead";
@@ -1937,7 +2031,7 @@ function hurtGrunho(g, damage, by = null) {
     g.swing = -1;
     g.target = null;
     g.t = 0;
-    return { dead: true };
+    return { dead: true, dealt };
   }
   if (by) {
     g.target = by;
@@ -1946,18 +2040,236 @@ function hurtGrunho(g, damage, by = null) {
       g.t = 0;
     }
   }
-  return { dead: false };
+  return { dead: false, dealt };
 }
 var grunhoDrops = (g, seed) => hash2(seed, g.seed, Math.floor(g.clock * 10) + 17) < GRUNHO.dropChance ? [{ item: Item.CLAVA_MADEIRA, count: 1 }] : [];
 var grunhoAlive = (g) => g.phase !== "dead";
 var grunhoNearBed = (list, x, y, z) => list.some((g) => grunhoAlive(g) && Math.abs(g.body.x - (x + 0.5)) <= 8 && Math.abs(g.body.z - (z + 0.5)) <= 8 && Math.abs(g.body.y - y) <= 5);
+
+// src/titan/biomes.ts
+var MARGEM_SILENCIOSA = { id: "margem", name: "Margem Silenciosa", nutRate: 0.01, nutSpacing: 4, pequenoPerPlant: 1, plantsPerGrande: 5 };
+var biomeAt = (_x, _z) => MARGEM_SILENCIOSA;
+
+// src/titan/creature.ts
+var KINDS = {
+  pequeno: { scale: 0.5, damage: 2, sight: 8, walk: 0.2, charge: 1.15, hitRadius: 0.8, hp: 10, name: "Farejador pequeno" },
+  grande: { scale: 1.3, damage: 4, sight: 11, walk: 0.14, charge: 0.95, hitRadius: 1.5, hp: 30, name: "Farejador grande" }
+};
+var FAREJADOR = {
+  /** Passeio em volta da toca (m). */
+  wanderRadius: 8,
+  /** Não persegue o viajante que está além disto da toca; a investida aborta se o animal passa disto. */
+  chaseRadius: 20,
+  returnSpeed: 0.4,
+  /** A investida dura no máximo isto (s). */
+  chargeMaxS: 1.7,
+  /** Parado, estonteado, depois de bater (s). */
+  stunS: 2,
+  /** Tempo de virar de costas e de se levantar dentro do atordoamento (s). */
+  flipS: 0.35,
+  /** Pausa depois de uma investida que errou (s). */
+  missPauseS: 1.5
+};
+function newFarejador(kind, den, seed, id = kind) {
+  const hx = den.x + 0.5, hz = den.z + 0.5, idSalt = id === kind ? 0 : [...id].reduce((a, ch) => Math.imul(a, 31) + ch.charCodeAt(0) >>> 0, 7), s = (seed >>> 0) + (kind === "grande" ? 7919 : 104729) + idSalt >>> 0;
+  return { id, kind, body: newBody(hx, den.y, hz), yaw: Math.PI / 2, phase: "wander", t: 0, home: { x: hx, z: hz }, goal: { x: hx, z: hz }, pause: kind === "grande" ? 1.5 : 0.4, cooldown: 0, stuck: 0, hp: KINDS[kind].hp, aggro: 0, hurt: 99, clock: 0, seed: s };
+}
+function creatureSpecs(g) {
+  if (g.version < 12) return g.den ? [{ id: "grande", kind: "grande", ...g.den }, { id: "pequeno", kind: "pequeno", ...g.den }] : [];
+  const biome = biomeAt(g.arrival.x, g.arrival.z), out = [];
+  const near = (p, id, kind, r) => {
+    const k2 = [...id].reduce((a, ch) => Math.imul(a, 31) + ch.charCodeAt(0) >>> 0, 11);
+    for (let i = 0; i < 8; i++) {
+      const ang = (Math.floor(hash2(g.seed, k2, 3) * 8) + i) % 8 * (Math.PI / 4), x = Math.round(p.x + Math.cos(ang) * r), z = Math.round(p.z + Math.sin(ang) * r), top = g.column(x, z).top;
+      if (Math.abs(top - (p.y - 1)) <= 1 && top >= 64) return { id, kind, x, y: top + 1, z };
+    }
+    return { id, kind, x: p.x, y: p.y, z: p.z };
+  };
+  let free = -1;
+  if (g.version >= 13) g.nutPlants.forEach((p, i) => {
+    if (free < 0 || Math.hypot(p.x - g.arrival.x, p.z - g.arrival.z) < Math.hypot(g.nutPlants[free].x - g.arrival.x, g.nutPlants[free].z - g.arrival.z)) free = i;
+  });
+  const wanted = Math.max(1, Math.floor(g.nutPlants.length / biome.plantsPerGrande));
+  if (g.den) out.push({ id: "g0", kind: "grande", ...g.den });
+  const bigs = g.den ? [g.den] : [];
+  for (const [minArrival, apart] of [[24, 20], [20, 14], [18, 10]]) {
+    for (let i = 0; i < g.nutPlants.length && bigs.length < wanted; i++) {
+      if (i === free) continue;
+      const p = g.nutPlants[i];
+      if (Math.hypot(p.x - g.arrival.x, p.z - g.arrival.z) < minArrival || bigs.some((o) => Math.hypot(o.x - p.x, o.z - p.z) < apart)) continue;
+      bigs.push(p);
+      out.push(near(p, `g${bigs.length - 1}`, "grande", 3));
+    }
+  }
+  g.nutPlants.forEach((p, i) => {
+    if (i === free) return;
+    for (let k2 = 0; k2 < biome.pequenoPerPlant; k2++) out.push(near(p, k2 ? `p${i}_${k2}` : `p${i}`, "pequeno", 2));
+  });
+  return out;
+}
+var newFromSpec = (sp, seed) => newFarejador(sp.kind, sp, seed, sp.id);
+var dist = (ax, az, bx, bz) => Math.hypot(ax - bx, az - bz);
+var facingYaw = (dx, dz) => Math.atan2(dz, -dx);
+function pickGoal2(f, vol) {
+  const k0 = Math.floor(f.clock * 0.37) + 1, y = Math.floor(f.body.y + 0.01);
+  for (let i = 0; i < 8; i++) {
+    const a = hash2(f.seed, k0 + i * 31, 11) * Math.PI * 2, r = FAREJADOR.wanderRadius * (0.3 + 0.7 * hash2(f.seed, k0 + i * 31, 23));
+    const x = f.home.x + Math.cos(a) * r, z = f.home.z + Math.sin(a) * r, cx = Math.floor(x), cz = Math.floor(z);
+    if (isSolid(vol.get(cx, y - 1, cz)) && vol.get(cx, y - 1, cz) !== T.LAKE && vol.get(cx, y, cz) === T.AIR && vol.get(cx, y + 1, cz) === T.AIR) return { x, z };
+  }
+  return { x: f.body.x, z: f.body.z };
+}
+function setPhase(f, p, ev) {
+  f.phase = p;
+  f.t = 0;
+  ev.phase = p;
+}
+function stepFarejador(f, vol, player, dt) {
+  const ev = { hit: false, damage: 0, phase: null, moving: false };
+  const K = KINDS[f.kind];
+  f.clock += dt;
+  f.t += dt;
+  if (f.cooldown > 0) f.cooldown = Math.max(0, f.cooldown - dt);
+  if (f.aggro > 0) f.aggro = Math.max(0, f.aggro - dt);
+  f.hurt += dt;
+  const b = f.body;
+  const pd = player ? dist(b.x, b.z, player.x, player.z) : Infinity;
+  const playerHome = player ? dist(f.home.x, f.home.z, player.x, player.z) : Infinity;
+  const sees = !!player && f.cooldown === 0 && Math.abs(player.y - b.y) < 3 && (pd <= K.sight || f.aggro > 0 && pd <= FAREJADOR.chaseRadius) && playerHome <= FAREJADOR.chaseRadius;
+  let dirX = 0, dirZ = 0, speed = 0;
+  const walkTo = (tx, tz, s) => {
+    const dx = tx - b.x, dz = tz - b.z, d = Math.hypot(dx, dz);
+    if (d < 1e-6) return;
+    dirX = dx / d;
+    dirZ = dz / d;
+    speed = s;
+    f.yaw = facingYaw(dirX, dirZ);
+  };
+  if (f.phase === "wander" || f.phase === "return") {
+    if (sees) setPhase(f, "charge", ev);
+    else if (f.phase === "return") {
+      if (dist(b.x, b.z, f.home.x, f.home.z) < 1.2) {
+        f.pause = 0.6;
+        setPhase(f, "wander", ev);
+      } else walkTo(f.home.x, f.home.z, FAREJADOR.returnSpeed);
+    } else if (f.pause > 0) {
+      f.pause -= dt;
+      f.stuck = 0;
+    } else if (dist(b.x, b.z, f.goal.x, f.goal.z) < 0.4 || f.stuck > 5) {
+      f.pause = 1 + 2 * hash2(f.seed, Math.floor(f.clock), 5);
+      f.goal = pickGoal2(f, vol);
+      f.stuck = 0;
+    } else {
+      walkTo(f.goal.x, f.goal.z, K.walk);
+      f.stuck += dt;
+    }
+  } else if (f.phase === "charge") {
+    const away = dist(f.home.x, f.home.z, b.x, b.z) > FAREJADOR.chaseRadius;
+    if (!player || away || f.t >= FAREJADOR.chargeMaxS) {
+      f.cooldown = FAREJADOR.missPauseS;
+      setPhase(f, "return", ev);
+    } else {
+      walkTo(player.x, player.z, K.charge);
+      if (pd <= K.hitRadius && Math.abs(player.y - b.y) < 1.4) {
+        ev.hit = true;
+        ev.damage = K.damage;
+        setPhase(f, "stunned", ev);
+      }
+    }
+  } else {
+    if (f.t >= FAREJADOR.stunS) setPhase(f, "wander", ev);
+  }
+  stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump: false }, dt);
+  ev.moving = speed > 0 && Math.hypot(b.vx, b.vz) > 0.05;
+  return ev;
+}
+function hurtFarejador(f, damage, fromX, fromZ, knock = 1) {
+  const dealt = invulnDamage(f.hurt, f.lastDmg ?? 0, damage);
+  if (dealt <= 0) return { dead: false, dealt: 0 };
+  f.lastDmg = damage;
+  knockMob(f.body, fromX, fromZ, knock);
+  f.hp = Math.max(0, f.hp - dealt);
+  f.hurt = 0;
+  f.aggro = 8;
+  f.cooldown = 0;
+  return { dead: f.hp <= 0, dealt };
+}
+var hitSphere = (f) => ({ x: f.body.x, y: f.body.y + 0.45 * KINDS[f.kind].scale, z: f.body.z, r: 0.95 * KINDS[f.kind].scale });
+
+// src/titan/arrow.ts
+var ARROW_GRAVITY = 20;
+var ARROW_MAX_SPEED = 60;
+var ARROW_MAX_DAMAGE = 6;
+var BOW_DRAW_S = 1;
+var BOW_MIN_PROGRESS = 0.15;
+var HEADSHOT_MULT = 1.5;
+var HEADSHOT_FROM = 0.75;
+var ARROW_LIFE_S = 6;
+var bowPower = (p) => Math.min(1, (p * p + 2 * p) / 3);
+var bowProgress = (sinceS) => Math.min(1, Math.max(0, sinceS / BOW_DRAW_S));
+function newArrow(id, owner, x, y, z, dx, dy, dz, power) {
+  const m = Math.hypot(dx, dy, dz) || 1, v = ARROW_MAX_SPEED * power;
+  return { id, owner, x, y, z, vx: dx / m * v, vy: dy / m * v, vz: dz / m * v, age: 0, dmg: ARROW_MAX_DAMAGE * power };
+}
+function arrowTargets(s) {
+  const out = [];
+  s.fauna.forEach((f, index) => {
+    if (f.hp > 0) out.push({ kind: "fauna", index, box: faunaBox(f) });
+  });
+  s.grunhos.forEach((g, index) => {
+    if (grunhoAlive(g)) {
+      const h = GRUNHO.width / 2;
+      out.push({ kind: "grunho", index, box: { x0: g.body.x - h, y0: g.body.y, z0: g.body.z - h, x1: g.body.x + h, y1: g.body.y + GRUNHO.height, z1: g.body.z + h } });
+    }
+  });
+  s.creatures.forEach((f, index) => {
+    if (f.hp > 0) {
+      const c = hitSphere(f);
+      out.push({ kind: "creature", index, box: { x0: c.x - c.r, y0: c.y - c.r, z0: c.z - c.r, x1: c.x + c.r, y1: c.y + c.r, z1: c.z + c.r } });
+    }
+  });
+  return out;
+}
+function stepArrow(a, dt, vol, targets) {
+  a.age += dt;
+  if (a.age > ARROW_LIFE_S) return { state: "gone" };
+  a.vy -= ARROW_GRAVITY * dt;
+  const dx = a.vx * dt, dy = a.vy * dt, dz = a.vz * dt, len = Math.hypot(dx, dy, dz);
+  if (len < 1e-9) return { state: "fly" };
+  const ux = dx / len, uy = dy / len, uz = dz / len;
+  let best = null;
+  for (const target of targets) {
+    const t = rayAabb(a.x, a.y, a.z, ux, uy, uz, target.box);
+    if (t !== null && t <= len && (!best || t < best.t)) best = { t, target };
+  }
+  let tBlock = Infinity;
+  for (let d = 0; d <= len; d += 0.25) {
+    if (isSolid(vol.get(Math.floor(a.x + ux * d), Math.floor(a.y + uy * d), Math.floor(a.z + uz * d)))) {
+      tBlock = d;
+      break;
+    }
+  }
+  if (best && best.t <= tBlock) {
+    const hy = a.y + uy * best.t, b = best.target.box;
+    a.x += ux * best.t;
+    a.y = hy;
+    a.z += uz * best.t;
+    return { state: "hit", target: best.target, headshot: hy >= b.y0 + (b.y1 - b.y0) * HEADSHOT_FROM };
+  }
+  if (tBlock !== Infinity) return { state: "block" };
+  a.x += dx;
+  a.y += dy;
+  a.z += dz;
+  return { state: "fly" };
+}
 
 // src/titan/vitals.ts
 var MAX_HEALTH = 20;
 var MAX_HUNGER = 20;
 var MAX_AIR = 15;
 var AIR_RECOVERY_PER_S = MAX_AIR / 2;
-var newVitals = () => ({ health: MAX_HEALTH, maxHealth: MAX_HEALTH, hunger: MAX_HUNGER, maxHunger: MAX_HUNGER, saturation: 5, exhaustion: 0, air: MAX_AIR, maxAir: MAX_AIR, regenTimer: 0, starveTimer: 0, drownTimer: 0 });
+var SHIELD_MAX = 10;
+var newVitals = () => ({ health: MAX_HEALTH, maxHealth: MAX_HEALTH, hunger: MAX_HUNGER, maxHunger: MAX_HUNGER, saturation: 5, exhaustion: 0, air: MAX_AIR, maxAir: MAX_AIR, regenTimer: 0, starveTimer: 0, drownTimer: 0, shield: SHIELD_MAX, shieldTimer: 0 });
 var isDead = (v) => v.health <= 0;
 function eat(v, food) {
   if (v.hunger >= v.maxHunger) return false;
@@ -1998,6 +2310,8 @@ var MAX_DURABILITY = {
   [Item.MACHADO_PEDRA]: 131,
   [Item.PA_PEDRA]: 131,
   [Item.ENXADA_PEDRA]: 131,
+  [Item.ARCO]: 385,
+  // Wiki: 385 usos, 1 por disparo (ADR 0190)
   [Item.CLAVA_MADEIRA]: 59,
   [Item.ESPADA_MADEIRA]: 59,
   [Item.ESPADA_PEDRA]: 131
@@ -2469,7 +2783,7 @@ var isStem = (species) => species === "abobora" || species === "melancia";
 var STEM_DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 var FRUIT_BLOCK = { abobora: T.PUMPKIN, melancia: T.MELON };
 var fruitGround = (below) => below === T.GRASS || below === T.DIRT || below === T.DIRT_INFERTILE || below === T.FARMLAND_DRY || below === T.FARMLAND_WET;
-var CROP_TICK_MEAN_S = 30;
+var CROP_TICK_MEAN_S = 4096 / 3 / 20;
 var CROP_SIM_RADIUS = 56;
 var CROP_MIN_LIGHT = 9;
 var CROP_YIELD = 2;
@@ -2516,8 +2830,8 @@ function growthPoints(soilAt) {
   let p = c === "umido" ? 4 : 2;
   for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
     if (!dx && !dz) continue;
-    const k = soilAt(dx, dz);
-    if (k) p += k === "umido" ? 0.75 : 0.25;
+    const k2 = soilAt(dx, dz);
+    if (k2) p += k2 === "umido" ? 0.75 : 0.25;
   }
   return p;
 }
@@ -2712,7 +3026,7 @@ function releaseMat(s, x, y, z) {
   if (!isMat(s.volume.get(x, y, z)) || !s.volume.remove(x, y, z)) return;
   spillBlock(s, Item.ESTEIRA, 1, x, y, z);
 }
-function placeBed(s, hit, slot, color = -1) {
+function placeBed(s, hit, slot, color = -1, wood = 0) {
   const x = hit.x + hit.nx, y = hit.y + hit.ny, z = hit.z + hit.nz, turn = bedTurnFacing(s.yaw), [fx, fz] = ladderFacing(turn), hx = x + fx, hz = z + fz;
   const occupied = s.items;
   for (const [cx, cz] of [[x, z], [hx, hz]]) {
@@ -2721,8 +3035,8 @@ function placeBed(s, hit, slot, color = -1) {
   }
   const plan2 = planDisplace(s, [[x, y, z], [hx, y, hz]]);
   if (!plan2) return { ok: false, msg: "H\xE1 um item no local e n\xE3o h\xE1 espa\xE7o ao lado para ele" };
-  if (!s.volume.place(x, y, z, bedFootId(turn, color))) return { ok: false };
-  if (!s.volume.place(hx, y, hz, bedHeadId(turn, color))) {
+  if (!s.volume.place(x, y, z, bedFootId(turn, color, wood))) return { ok: false };
+  if (!s.volume.place(hx, y, hz, bedHeadId(turn, color, wood))) {
     s.volume.remove(x, y, z);
     return { ok: false };
   }
@@ -2737,7 +3051,7 @@ function breakBed(s, x, y, z) {
   s.volume.remove(x, y, z);
   if (isBed(s.volume.get(px, y, pz)) && bedTurn(s.volume.get(px, y, pz)) === bedTurn(id)) s.volume.remove(px, y, pz);
   const fx = isBedFoot(id) ? x : px, fz = isBedFoot(id) ? z : pz;
-  spillBlock(s, color < 0 ? Item.CAMA : Item.CAMA_PALHA + color, 1, fx, y, fz);
+  spillBlock(s, color < 0 ? Item.CAMA : bedItemOf(bedWood(id), color), 1, fx, y, fz);
   return { ok: true };
 }
 function doorHingeFor(v, x, y, z, turn) {
@@ -2878,11 +3192,11 @@ function eatFromSlot(s, slot) {
 function furnaceAt(s, x, y, z) {
   const id = s.volume.get(x, y, z);
   if (!rulesOf(id)) return null;
-  const k = furnaceKey(x, y, z);
-  let f = s.furnaces.get(k);
+  const k2 = furnaceKey(x, y, z);
+  let f = s.furnaces.get(k2);
   if (!f) {
     f = newFurnace();
-    s.furnaces.set(k, f);
+    s.furnaces.set(k2, f);
     s.metaRev++;
   }
   return f;
@@ -2913,11 +3227,11 @@ function furnaceTakeOut(s, x, y, z, slot) {
 function chestAt(s, x, y, z) {
   const id = s.volume.get(x, y, z);
   if (!isChest(id)) return null;
-  const k = furnaceKey(x, y, z);
-  let c = s.chests.get(k);
+  const k2 = furnaceKey(x, y, z);
+  let c = s.chests.get(k2);
   if (!c) {
     c = newChest(chestSlotsOf(id));
-    s.chests.set(k, c);
+    s.chests.set(k2, c);
   }
   return c;
 }
@@ -2940,7 +3254,7 @@ function chestTakeOut(s, x, y, z, slot) {
   return { ok: true };
 }
 function spillChest(s, x, y, z) {
-  const k = furnaceKey(x, y, z), c = s.chests.get(k);
+  const k2 = furnaceKey(x, y, z), c = s.chests.get(k2);
   if (!c) return;
   const ry = y;
   c.forEach((st, n) => {
@@ -2949,11 +3263,11 @@ function spillChest(s, x, y, z) {
     s.drops.set(id, { id, item: st.item, ...st.count > 1 ? { count: st.count } : {}, ...st.wear ? { wear: st.wear } : {}, x, y: ry, z });
     s.dropsRev++;
   });
-  s.chests.delete(k);
+  s.chests.delete(k2);
   s.metaRev++;
 }
 function spillFurnace(s, x, y, z) {
-  const k = furnaceKey(x, y, z), f = s.furnaces.get(k);
+  const k2 = furnaceKey(x, y, z), f = s.furnaces.get(k2);
   if (!f) return;
   const ry = y;
   ["input", "fuel", "output"].forEach((slot, n) => {
@@ -2963,7 +3277,7 @@ function spillFurnace(s, x, y, z) {
     s.drops.set(id, { id, item: st.item, ...st.count > 1 ? { count: st.count } : {}, x, y: ry, z });
     s.dropsRev++;
   });
-  s.furnaces.delete(k);
+  s.furnaces.delete(k2);
   s.metaRev++;
 }
 function wearHeldTool(s, action) {
@@ -3074,9 +3388,9 @@ function mergeDrops(s) {
   const cells = /* @__PURE__ */ new Map();
   for (const d of s.drops.values()) {
     if (d.wear || s.dropFx.get(d.id)?.fy !== void 0) continue;
-    const k = `${d.x},${d.y},${d.z},${d.item},${everLasts(d.id) ? 1 : 0}`, l = cells.get(k);
+    const k2 = `${d.x},${d.y},${d.z},${d.item},${everLasts(d.id) ? 1 : 0}`, l = cells.get(k2);
     if (l) l.push(d);
-    else cells.set(k, [d]);
+    else cells.set(k2, [d]);
   }
   let merged = false;
   for (const l of cells.values()) {
@@ -3221,7 +3535,7 @@ function placeFromSlotCore(s, hit, slot) {
   let block = blockOfItem(stack.item);
   if (block === null) return { ok: false, msg: "Este item n\xE3o se coloca" };
   if (isDoor(block)) return placeDoor(s, hit, slot, doorFamily(block));
-  if (isBedFoot(block)) return placeBed(s, hit, slot, bedColor(block));
+  if (isBedFoot(block)) return placeBed(s, hit, slot, bedColor(block), Math.max(0, bedWood(block)));
   if (block === T.LADDER) {
     if (hit.ny !== 0 || hit.item) return { ok: false, msg: "A escada se prende \xE0 lateral de um bloco" };
     if (!isFull(s.volume.get(hit.x, hit.y, hit.z))) return { ok: false, msg: "A escada precisa de um bloco inteiro atr\xE1s" };
@@ -3247,7 +3561,7 @@ function placeFromSlotCore(s, hit, slot) {
   else if (block === T.REED_CHAIR) block = chairId(marcoTurnFacing(s.yaw));
   else if (block === T.FURNACE) block = furnaceId(carpentryTurnFacing(s.yaw), false);
   else if (block === T.CARPENTRY) block = carpentryId(carpentryTurnFacing(s.yaw));
-  else if (block === T.OCHEST) block = orvalisChestId(chestTurnFacing(s.yaw));
+  else if (isOrvalisChest(block)) block = orvalisChestId(chestTurnFacing(s.yaw), chestWood(block));
   else if (block === T.CHEST) block = chestId(chestTurnFacing(s.yaw));
   if (isSlabBottom(block)) {
     const r = resolveSlabPlacement(s.volume.get(hit.x, hit.y, hit.z), hit.ny, hit.hy, block);
@@ -3290,169 +3604,75 @@ function dieAndRespawn(s) {
   revive(s.vitals);
   return stacks.length;
 }
-
-// src/titan/biomes.ts
-var MARGEM_SILENCIOSA = { id: "margem", name: "Margem Silenciosa", nutRate: 0.01, nutSpacing: 4, pequenoPerPlant: 1, plantsPerGrande: 5 };
-var biomeAt = (_x, _z) => MARGEM_SILENCIOSA;
-
-// src/titan/creature.ts
-var KINDS = {
-  pequeno: { scale: 0.5, damage: 2, sight: 8, walk: 0.2, charge: 1.15, hitRadius: 0.8, hp: 10, name: "Farejador pequeno" },
-  grande: { scale: 1.3, damage: 4, sight: 11, walk: 0.14, charge: 0.95, hitRadius: 1.5, hp: 30, name: "Farejador grande" }
-};
-var FAREJADOR = {
-  /** Passeio em volta da toca (m). */
-  wanderRadius: 8,
-  /** Não persegue o viajante que está além disto da toca; a investida aborta se o animal passa disto. */
-  chaseRadius: 20,
-  returnSpeed: 0.4,
-  /** A investida dura no máximo isto (s). */
-  chargeMaxS: 1.7,
-  /** Parado, estonteado, depois de bater (s). */
-  stunS: 2,
-  /** Tempo de virar de costas e de se levantar dentro do atordoamento (s). */
-  flipS: 0.35,
-  /** Pausa depois de uma investida que errou (s). */
-  missPauseS: 1.5
-};
-function newFarejador(kind, den, seed, id = kind) {
-  const hx = den.x + 0.5, hz = den.z + 0.5, idSalt = id === kind ? 0 : [...id].reduce((a, ch) => Math.imul(a, 31) + ch.charCodeAt(0) >>> 0, 7), s = (seed >>> 0) + (kind === "grande" ? 7919 : 104729) + idSalt >>> 0;
-  return { id, kind, body: newBody(hx, den.y, hz), yaw: Math.PI / 2, phase: "wander", t: 0, home: { x: hx, z: hz }, goal: { x: hx, z: hz }, pause: kind === "grande" ? 1.5 : 0.4, cooldown: 0, stuck: 0, hp: KINDS[kind].hp, aggro: 0, hurt: 99, clock: 0, seed: s };
-}
-function creatureSpecs(g) {
-  if (g.version < 12) return g.den ? [{ id: "grande", kind: "grande", ...g.den }, { id: "pequeno", kind: "pequeno", ...g.den }] : [];
-  const biome = biomeAt(g.arrival.x, g.arrival.z), out = [];
-  const near = (p, id, kind, r) => {
-    const k = [...id].reduce((a, ch) => Math.imul(a, 31) + ch.charCodeAt(0) >>> 0, 11);
-    for (let i = 0; i < 8; i++) {
-      const ang = (Math.floor(hash2(g.seed, k, 3) * 8) + i) % 8 * (Math.PI / 4), x = Math.round(p.x + Math.cos(ang) * r), z = Math.round(p.z + Math.sin(ang) * r), top = g.column(x, z).top;
-      if (Math.abs(top - (p.y - 1)) <= 1 && top >= 64) return { id, kind, x, y: top + 1, z };
-    }
-    return { id, kind, x: p.x, y: p.y, z: p.z };
-  };
-  let free = -1;
-  if (g.version >= 13) g.nutPlants.forEach((p, i) => {
-    if (free < 0 || Math.hypot(p.x - g.arrival.x, p.z - g.arrival.z) < Math.hypot(g.nutPlants[free].x - g.arrival.x, g.nutPlants[free].z - g.arrival.z)) free = i;
-  });
-  const wanted = Math.max(1, Math.floor(g.nutPlants.length / biome.plantsPerGrande));
-  if (g.den) out.push({ id: "g0", kind: "grande", ...g.den });
-  const bigs = g.den ? [g.den] : [];
-  for (const [minArrival, apart] of [[24, 20], [20, 14], [18, 10]]) {
-    for (let i = 0; i < g.nutPlants.length && bigs.length < wanted; i++) {
-      if (i === free) continue;
-      const p = g.nutPlants[i];
-      if (Math.hypot(p.x - g.arrival.x, p.z - g.arrival.z) < minArrival || bigs.some((o) => Math.hypot(o.x - p.x, o.z - p.z) < apart)) continue;
-      bigs.push(p);
-      out.push(near(p, `g${bigs.length - 1}`, "grande", 3));
-    }
+function shootBow(s, dir, sinceS, owner, id) {
+  const held = s.inventory.get(s.selected);
+  if (!held || !isBow(held.item)) return { ok: false };
+  const p = bowProgress(sinceS);
+  if (p < BOW_MIN_PROGRESS) return { ok: false };
+  let slot = -1;
+  for (let i = 0; i < SLOTS; i++) if (s.inventory.get(i)?.item === Item.FLECHA) {
+    slot = i;
+    break;
   }
-  g.nutPlants.forEach((p, i) => {
-    if (i === free) return;
-    for (let k = 0; k < biome.pequenoPerPlant; k++) out.push(near(p, k ? `p${i}_${k}` : `p${i}`, "pequeno", 2));
-  });
-  return out;
-}
-var newFromSpec = (sp, seed) => newFarejador(sp.kind, sp, seed, sp.id);
-var dist = (ax, az, bx, bz) => Math.hypot(ax - bx, az - bz);
-var facingYaw = (dx, dz) => Math.atan2(dz, -dx);
-function pickGoal2(f, vol) {
-  const k0 = Math.floor(f.clock * 0.37) + 1, y = Math.floor(f.body.y + 0.01);
-  for (let i = 0; i < 8; i++) {
-    const a = hash2(f.seed, k0 + i * 31, 11) * Math.PI * 2, r = FAREJADOR.wanderRadius * (0.3 + 0.7 * hash2(f.seed, k0 + i * 31, 23));
-    const x = f.home.x + Math.cos(a) * r, z = f.home.z + Math.sin(a) * r, cx = Math.floor(x), cz = Math.floor(z);
-    if (isSolid(vol.get(cx, y - 1, cz)) && vol.get(cx, y - 1, cz) !== T.LAKE && vol.get(cx, y, cz) === T.AIR && vol.get(cx, y + 1, cz) === T.AIR) return { x, z };
-  }
-  return { x: f.body.x, z: f.body.z };
-}
-function setPhase(f, p, ev) {
-  f.phase = p;
-  f.t = 0;
-  ev.phase = p;
-}
-function stepFarejador(f, vol, player, dt) {
-  const ev = { hit: false, damage: 0, phase: null, moving: false };
-  const K = KINDS[f.kind];
-  f.clock += dt;
-  f.t += dt;
-  if (f.cooldown > 0) f.cooldown = Math.max(0, f.cooldown - dt);
-  if (f.aggro > 0) f.aggro = Math.max(0, f.aggro - dt);
-  f.hurt += dt;
-  const b = f.body;
-  const pd = player ? dist(b.x, b.z, player.x, player.z) : Infinity;
-  const playerHome = player ? dist(f.home.x, f.home.z, player.x, player.z) : Infinity;
-  const sees = !!player && f.cooldown === 0 && Math.abs(player.y - b.y) < 3 && (pd <= K.sight || f.aggro > 0 && pd <= FAREJADOR.chaseRadius) && playerHome <= FAREJADOR.chaseRadius;
-  let dirX = 0, dirZ = 0, speed = 0;
-  const walkTo = (tx, tz, s) => {
-    const dx = tx - b.x, dz = tz - b.z, d = Math.hypot(dx, dz);
-    if (d < 1e-6) return;
-    dirX = dx / d;
-    dirZ = dz / d;
-    speed = s;
-    f.yaw = facingYaw(dirX, dirZ);
-  };
-  if (f.phase === "wander" || f.phase === "return") {
-    if (sees) setPhase(f, "charge", ev);
-    else if (f.phase === "return") {
-      if (dist(b.x, b.z, f.home.x, f.home.z) < 1.2) {
-        f.pause = 0.6;
-        setPhase(f, "wander", ev);
-      } else walkTo(f.home.x, f.home.z, FAREJADOR.returnSpeed);
-    } else if (f.pause > 0) {
-      f.pause -= dt;
-      f.stuck = 0;
-    } else if (dist(b.x, b.z, f.goal.x, f.goal.z) < 0.4 || f.stuck > 5) {
-      f.pause = 1 + 2 * hash2(f.seed, Math.floor(f.clock), 5);
-      f.goal = pickGoal2(f, vol);
-      f.stuck = 0;
-    } else {
-      walkTo(f.goal.x, f.goal.z, K.walk);
-      f.stuck += dt;
-    }
-  } else if (f.phase === "charge") {
-    const away = dist(f.home.x, f.home.z, b.x, b.z) > FAREJADOR.chaseRadius;
-    if (!player || away || f.t >= FAREJADOR.chargeMaxS) {
-      f.cooldown = FAREJADOR.missPauseS;
-      setPhase(f, "return", ev);
-    } else {
-      walkTo(player.x, player.z, K.charge);
-      if (pd <= K.hitRadius && Math.abs(player.y - b.y) < 1.4) {
-        ev.hit = true;
-        ev.damage = K.damage;
-        setPhase(f, "stunned", ev);
-      }
-    }
-  } else {
-    if (f.t >= FAREJADOR.stunS) setPhase(f, "wander", ev);
-  }
-  stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump: false }, dt);
-  ev.moving = speed > 0 && Math.hypot(b.vx, b.vz) > 0.05;
-  return ev;
-}
-function hurtFarejador(f, damage) {
-  f.hp = Math.max(0, f.hp - Math.max(0, damage));
-  f.hurt = 0;
-  f.aggro = 8;
-  f.cooldown = 0;
-  return { dead: f.hp <= 0 };
+  if (slot < 0) return { ok: false, msg: "Sem flechas" };
+  s.inventory.consume(slot);
+  const w = wearHeldTool(s, { type: "use" });
+  s.arrows.push(newArrow(id, owner, s.body.x + dir.x * 0.6, s.body.y + EYE_HEIGHT + dir.y * 0.6, s.body.z + dir.z * 0.6, dir.x, dir.y, dir.z, bowPower(p)));
+  return { ok: true, ...w.broken ? { broken: true, msg: `${w.name} quebrou` } : {} };
 }
 
 // src/titan/combat.ts
 var ATTACK_REACH = 3;
-var ATTACK_COOLDOWN_S = 0.6;
+var ATTACK_COOLDOWN_S = 0.35;
+function attackCooldownOf(item) {
+  const t = toolOf(item);
+  if (!t) return FIST_COOLDOWN_S;
+  switch (t.kind) {
+    case "axe":
+      return 0.8;
+    case "pick":
+      return 0.5;
+    case "shovel":
+      return 0.6;
+    case "hoe":
+      return t.tier === "wood" ? 0.6 : 0.35;
+    default:
+      return ATTACK_COOLDOWN_S;
+  }
+}
+var FIST_COOLDOWN_S = 0.2;
+var ATTACK_TICK_S = 0.05;
+var CRIT_MIN_PROGRESS = 0.848;
+var CRIT_MULT = 1.5;
+var MIN_STRIKE_GAP_S = 0.1;
+var attackProgress = (sinceS, cooldownS) => Math.min(1, Math.max(0, (sinceS + ATTACK_TICK_S / 2) / cooldownS));
+var chargeFactor = (p) => 0.2 + 0.8 * p * p;
+var COMBO_WINDOW_S = 1.2;
+var COMBO_HITS = 3;
+var COMBO_KNOCK = 1.6;
+function comboStep(sinceLastS, prev) {
+  const n = sinceLastS <= COMBO_WINDOW_S ? prev + 1 : 1;
+  return n >= COMBO_HITS ? { combo: 0, knock: COMBO_KNOCK } : { combo: n, knock: 1 };
+}
+function strikeDamage(item, o = {}) {
+  const p = o.progress ?? 1, crit = !!o.crit && p >= CRIT_MIN_PROGRESS;
+  return { damage: damageOf(item) * chargeFactor(p) * (crit ? CRIT_MULT : 1), crit };
+}
 var FIST_DAMAGE = 1;
 var WEAPON_DAMAGE = {
   [Item.STONE_DAGGER]: 4,
   [Item.COPPER_DAGGER]: 6,
   [Item.STONE_PICK]: 2,
   [Item.COPPER_PICK]: 3,
-  [Item.PICARETA_MADEIRA]: 1,
-  [Item.PICARETA_PEDRA]: 2,
-  [Item.MACHADO_MADEIRA]: 2,
-  [Item.MACHADO_PEDRA]: 3,
-  [Item.PA_MADEIRA]: 1,
-  [Item.PA_PEDRA]: 2,
+  [Item.PICARETA_MADEIRA]: 2,
+  [Item.PICARETA_PEDRA]: 3,
+  [Item.MACHADO_MADEIRA]: 7,
+  [Item.MACHADO_PEDRA]: 9,
+  [Item.PA_MADEIRA]: 2.5,
+  [Item.PA_PEDRA]: 3.5,
   [Item.ENXADA_MADEIRA]: 1,
   [Item.ENXADA_PEDRA]: 1,
+  // Wiki (ADR 0170)
   [Item.ESPADA_MADEIRA]: 4,
   [Item.ESPADA_PEDRA]: 5,
   [Item.CLAVA_MADEIRA]: 5
@@ -3460,13 +3680,13 @@ var WEAPON_DAMAGE = {
 var damageOf = (item) => item ? WEAPON_DAMAGE[item] ?? FIST_DAMAGE : FIST_DAMAGE;
 var LOOT = { pequeno: { meat: 1, plate: 1 }, grande: { meat: 2, plate: 1 } };
 var RESPAWN_S = 600;
-function attackCreature(s, index) {
+function attackCreature(s, index, o = {}) {
   const f = s.creatures[index];
   if (!f) return { ok: false, damage: 0, dead: false, broken: false };
-  const damage = damageOf(s.inventory.get(s.selected)?.item);
-  const w = wearHeldTool(s, { type: "attack" });
-  const r = hurtFarejador(f, damage);
-  if (!r.dead) return { ok: true, damage, dead: false, broken: w.broken, toolName: w.name, msg: w.broken ? `${w.name} quebrou` : void 0 };
+  const { damage: raw, crit } = o.damage !== void 0 ? { damage: o.damage, crit: !!o.crit } : strikeDamage(s.inventory.get(s.selected)?.item, o);
+  const w = o.ranged ? { broken: false, name: void 0 } : wearHeldTool(s, { type: "attack" });
+  const r = hurtFarejador(f, raw, s.body.x, s.body.z, o.knock), damage = r.dealt;
+  if (!r.dead) return { ok: true, crit, damage, dead: false, broken: w.broken, toolName: w.name, msg: w.broken ? `${w.name} quebrou` : void 0 };
   const loot = LOOT[f.kind];
   s.creatures.splice(index, 1);
   s.respawn.set(f.id, RESPAWN_S);
@@ -3476,7 +3696,7 @@ function attackCreature(s, index) {
   while (s.drops.has(`${base}:${n}:0`) || s.drops.has(`${base}:${n}:1`)) n++;
   restDrop(s, `${base}:${n}:0`, Item.RAW_MEAT, f.body.x, f.body.y, f.body.z, loot.meat);
   restDrop(s, `${base}:${n}:1`, Item.PLATE, f.body.x, f.body.y, f.body.z, loot.plate);
-  return { ok: true, damage, dead: true, broken: w.broken, toolName: w.name, loot, msg: `${KINDS[f.kind].name} abatido: ${loot.meat} ${loot.meat > 1 ? "por\xE7\xF5es" : "por\xE7\xE3o"} de carne e ${loot.plate} placa${w.broken ? `; ${w.name} quebrou` : ""}` };
+  return { ok: true, crit, damage, dead: true, broken: w.broken, toolName: w.name, loot, msg: `${KINDS[f.kind].name} abatido: ${loot.meat} ${loot.meat > 1 ? "por\xE7\xF5es" : "por\xE7\xE3o"} de carne e ${loot.plate} placa${w.broken ? `; ${w.name} quebrou` : ""}` };
 }
 function tickRespawn(s, dt) {
   const back = [];
@@ -3498,14 +3718,14 @@ function tickRespawn(s, dt) {
   }
   return back;
 }
-function attackFauna(s, index) {
+function attackFauna(s, index, o = {}) {
   const f = s.fauna[index];
   if (!f) return { ok: false, damage: 0, dead: false, broken: false };
-  const damage = damageOf(s.inventory.get(s.selected)?.item);
-  const w = wearHeldTool(s, { type: "attack" });
-  const r = hurtFauna(f, damage, s.body.x, s.body.z);
+  const { damage: raw, crit } = o.damage !== void 0 ? { damage: o.damage, crit: !!o.crit } : strikeDamage(s.inventory.get(s.selected)?.item, o);
+  const w = o.ranged ? { broken: false, name: void 0 } : wearHeldTool(s, { type: "attack" });
+  const r = hurtFauna(f, raw, s.body.x, s.body.z, o.knock), damage = r.dealt;
   const broke = w.broken ? `${w.name} quebrou` : void 0;
-  if (!r.dead) return { ok: true, damage, dead: false, broken: w.broken, toolName: w.name, msg: broke };
+  if (!r.dead) return { ok: true, crit, damage, dead: false, broken: w.broken, toolName: w.name, msg: broke };
   s.fauna.splice(index, 1);
   s.metaRev++;
   const loot = faunaLoot(f.kind, s.seed, Math.floor(f.clock * 10) + index * 7919, f.baby), base = `m:${f.id}`;
@@ -3513,28 +3733,42 @@ function attackFauna(s, index) {
   while (loot.some((_, i) => s.drops.has(`${base}:${n}:${i}`))) n++;
   loot.forEach((l, i) => restDrop(s, `${base}:${n}:${i}`, l.item, f.body.x, f.body.y, f.body.z, l.count));
   const txt = loot.map((l) => `${l.count} ${ITEM_NAMES[l.item]}`).join(", ");
-  return { ok: true, damage, dead: true, broken: w.broken, toolName: w.name, msg: `${FAUNA_KINDS[f.kind].name}${f.baby ? " (filhote)" : ""} abatido${txt ? `: ${txt}` : ""}${broke ? `; ${broke}` : ""}` };
+  return { ok: true, crit, damage, dead: true, broken: w.broken, toolName: w.name, msg: `${FAUNA_KINDS[f.kind].name}${f.baby ? " (filhote)" : ""} abatido${txt ? `: ${txt}` : ""}${broke ? `; ${broke}` : ""}` };
 }
-function attackGrunho(s, index, by = null) {
+function attackGrunho(s, index, by = null, o = {}) {
   const g = s.grunhos[index];
   if (!g || !grunhoAlive(g)) return { ok: false, damage: 0, dead: false, broken: false };
-  const damage = damageOf(s.inventory.get(s.selected)?.item);
-  const w = wearHeldTool(s, { type: "attack" });
-  const r = hurtGrunho(g, damage, by);
+  const { damage: raw, crit } = o.damage !== void 0 ? { damage: o.damage, crit: !!o.crit } : strikeDamage(s.inventory.get(s.selected)?.item, o);
+  const w = o.ranged ? { broken: false, name: void 0 } : wearHeldTool(s, { type: "attack" });
+  const r = hurtGrunho(g, raw, by, s.body.x, s.body.z, o.knock), damage = r.dealt;
   const broke = w.broken ? `${w.name} quebrou` : void 0;
-  if (!r.dead) return { ok: true, damage, dead: false, broken: w.broken, toolName: w.name, msg: broke };
+  if (!r.dead) return { ok: true, crit, damage, dead: false, broken: w.broken, toolName: w.name, msg: broke };
   const loot = grunhoDrops(g, s.seed), base = `m:${g.id}`;
   let n = 0;
   while (s.drops.has(`${base}:${n}`)) n++;
   loot.forEach((l, i) => restDrop(s, `${base}:${n}:${i}`, l.item, g.body.x, g.body.y, g.body.z, l.count));
   const txt = loot.map((l) => `${l.count} ${ITEM_NAMES[l.item]}`).join(", ");
-  return { ok: true, damage, dead: true, broken: w.broken, toolName: w.name, msg: `Grunho abatido${txt ? `: ${txt}` : ""}${broke ? `; ${broke}` : ""}` };
+  return { ok: true, crit, damage, dead: true, broken: w.broken, toolName: w.name, msg: `Grunho abatido${txt ? `: ${txt}` : ""}${broke ? `; ${broke}` : ""}` };
+}
+function tickArrows(s, dt, viewOf = () => s) {
+  const hits = [];
+  s.arrows = s.arrows.filter((a) => {
+    const r = stepArrow(a, dt, s.volume, arrowTargets(s));
+    if (r.state === "fly") return true;
+    if (r.state === "hit" && r.target) {
+      const who = viewOf(a.owner) ?? s, dmg = a.dmg * (r.headshot ? HEADSHOT_MULT : 1), o = { damage: dmg, crit: !!r.headshot, ranged: true, knock: 0.5 };
+      const res = r.target.kind === "fauna" ? attackFauna(who, r.target.index, o) : r.target.kind === "grunho" ? attackGrunho(who, r.target.index, a.owner, o) : attackCreature(who, r.target.index, o);
+      if (res.ok) hits.push({ owner: a.owner, damage: res.damage, headshot: !!r.headshot, dead: res.dead });
+    }
+    return false;
+  });
+  return hits;
 }
 
 // src/titan/goap.ts
 var PLAN_MAX_DEPTH = 10;
 var PLAN_MAX_NODES = 4e3;
-var val = (f, k) => f[k] ?? 0;
+var val = (f, k2) => f[k2] ?? 0;
 function holds(c, f) {
   const v = val(f, c.key);
   switch (c.op) {
@@ -3562,7 +3796,7 @@ function plan(facts, want, actions, seed = 0) {
   if (satisfied(want, facts)) return [];
   if (!actions.length) return null;
   const keys = [.../* @__PURE__ */ new Set([...want.map((c) => c.key), ...actions.flatMap((a) => [...a.pre.map((c) => c.key), ...a.effects.map((e) => e.key)])])].sort();
-  const sig = (f) => keys.map((k) => val(f, k)).join(",");
+  const sig = (f) => keys.map((k2) => val(f, k2)).join(",");
   const minCost = Math.min(...actions.map((a) => a.cost));
   const h = (f) => satisfied(want, f) ? 0 : minCost;
   const nodes = [{ f: facts, g: 0, h: h(facts), parent: -1, action: null, depth: 0, order: 0 }];
@@ -3880,13 +4114,13 @@ var reachableFrom = (feed, f) => {
 };
 function senseFeed(w, n, feed) {
   const f = {}, ready = {}, chest2 = chestTotals(w, feed);
-  for (const k of FEED_SPECIES) {
-    f[`n_${k}`] = 0;
-    f[`e_${k}`] = 0;
-    f[`l_${k}`] = 0;
-    f[`b_${k}`] = foodTotal(n.bag, k);
-    f[`c_${k}`] = foodTotal(chest2, k);
-    ready[k] = [];
+  for (const k2 of FEED_SPECIES) {
+    f[`n_${k2}`] = 0;
+    f[`e_${k2}`] = 0;
+    f[`l_${k2}`] = 0;
+    f[`b_${k2}`] = foodTotal(n.bag, k2);
+    f[`c_${k2}`] = foodTotal(chest2, k2);
+    ready[k2] = [];
   }
   for (const a of w.fauna) {
     if (a.hp <= 0 || !FEED_SPECIES.includes(a.kind) || !feed.pens.some((p) => inBox(p, a.body.x, a.body.z))) continue;
@@ -3898,11 +4132,11 @@ function senseFeed(w, n, feed) {
       ready[a.kind].push(a);
     }
   }
-  for (const k of FEED_SPECIES) {
+  for (const k2 of FEED_SPECIES) {
     const d = (a, b) => Math.hypot(a.body.x - b.body.x, a.body.z - b.body.z), near = MATE_RANGE - 1;
-    const lover = w.fauna.find((a) => a.kind === k && !a.baby && a.love > 0 && a.hp > 0 && feed.pens.some((p) => inBox(p, a.body.x, a.body.z)));
-    ready[k] = lover ? ready[k].filter((a) => d(a, lover) <= near) : ready[k].filter((a) => ready[k].some((b) => b !== a && d(a, b) <= near));
-    f[`e_${k}`] = ready[k].length;
+    const lover = w.fauna.find((a) => a.kind === k2 && !a.baby && a.love > 0 && a.hp > 0 && feed.pens.some((p) => inBox(p, a.body.x, a.body.z)));
+    ready[k2] = lover ? ready[k2].filter((a) => d(a, lover) <= near) : ready[k2].filter((a) => ready[k2].some((b) => b !== a && d(a, b) <= near));
+    f[`e_${k2}`] = ready[k2].length;
   }
   return { facts: f, ready };
 }
@@ -3913,15 +4147,15 @@ function feedHeld(n) {
   const slot = spend(n, a.sp), item = slot === null ? void 0 : n.bag.get(slot)?.item;
   return item !== void 0 && AMELIA_HANDS.has(item) ? item : void 0;
 }
-var FEED_ACTIONS = FEED_SPECIES.flatMap((k) => [
-  { id: `alimentar:${k}`, cost: 3, pre: [{ key: `b_${k}`, op: ">=", value: 1 }, { key: `e_${k}`, op: ">=", value: 1 }], effects: [{ key: `b_${k}`, op: "add", value: -1 }, { key: `e_${k}`, op: "add", value: -1 }, { key: `l_${k}`, op: "add", value: 1 }], data: { kind: "alimentar", sp: k } },
-  { id: `pegar:${k}`, cost: 6, pre: [{ key: `c_${k}`, op: ">=", value: 1 }], effects: [{ key: `b_${k}`, op: "add", value: TAKE }, { key: `c_${k}`, op: "add", value: -TAKE }], data: { kind: "pegar", sp: k } }
+var FEED_ACTIONS = FEED_SPECIES.flatMap((k2) => [
+  { id: `alimentar:${k2}`, cost: 3, pre: [{ key: `b_${k2}`, op: ">=", value: 1 }, { key: `e_${k2}`, op: ">=", value: 1 }], effects: [{ key: `b_${k2}`, op: "add", value: -1 }, { key: `e_${k2}`, op: "add", value: -1 }, { key: `l_${k2}`, op: "add", value: 1 }], data: { kind: "alimentar", sp: k2 } },
+  { id: `pegar:${k2}`, cost: 6, pre: [{ key: `c_${k2}`, op: ">=", value: 1 }], effects: [{ key: `b_${k2}`, op: "add", value: TAKE }, { key: `c_${k2}`, op: "add", value: -TAKE }], data: { kind: "pegar", sp: k2 } }
 ]);
 function feedGoals(f, target) {
   const goals = [];
-  for (const k of FEED_SPECIES) {
-    const n = f[`n_${k}`] ?? 0, l = f[`l_${k}`] ?? 0;
-    if (n < target && n >= 2 && l < 2) goals.push({ id: `alimentar:${k}`, priority: 100 + (target - n) * 10 + (l === 1 ? PAIR_BONUS : 0), want: [{ key: `l_${k}`, op: ">=", value: l + 1 }] });
+  for (const k2 of FEED_SPECIES) {
+    const n = f[`n_${k2}`] ?? 0, l = f[`l_${k2}`] ?? 0;
+    if (n < target && n >= 2 && l < 2) goals.push({ id: `alimentar:${k2}`, priority: 100 + (target - n) * 10 + (l === 1 ? PAIR_BONUS : 0), want: [{ key: `l_${k2}`, op: ">=", value: l + 1 }] });
   }
   return goals;
 }
@@ -4565,8 +4799,8 @@ var TitanGenerator = class {
     const a = this.arrival, base = derive(this.seed, PURPOSE.brasa), reach = this.walkable();
     const key2 = (x, z) => (x + 4096) * 8192 + (z + 4096);
     const out = [];
-    for (const k of reach) {
-      const x = Math.floor(k / 8192) - 4096, z = k % 8192 - 4096;
+    for (const k2 of reach) {
+      const x = Math.floor(k2 / 8192) - 4096, z = k2 % 8192 - 4096;
       if (x < this.region.min + 4 || x >= this.region.max - 4 || z < this.region.min + 4 || z >= this.region.max - 4) continue;
       if (Math.hypot(x - a.x, z - a.z) > 30 || this.inClearing(x, z, 3)) continue;
       const c = this.column(x, z);
@@ -4598,9 +4832,9 @@ var TitanGenerator = class {
   reedsForSites() {
     const seen = /* @__PURE__ */ new Set(), out = [];
     for (const e of this.emberSites) for (const r of this.reedsFor(e.x, e.z)) {
-      const k = (r.x + 4096) * 8192 + (r.z + 4096);
-      if (seen.has(k) || this.emberSites.some((o) => Math.abs(r.x - o.x) <= 1 && Math.abs(r.z - o.z) <= 1)) continue;
-      seen.add(k);
+      const k2 = (r.x + 4096) * 8192 + (r.z + 4096);
+      if (seen.has(k2) || this.emberSites.some((o) => Math.abs(r.x - o.x) <= 1 && Math.abs(r.z - o.z) <= 1)) continue;
+      seen.add(k2);
       out.push(r);
     }
     const reach = this.walkable(), base = derive(this.seed, PURPOSE.junco);
@@ -4608,10 +4842,10 @@ var TitanGenerator = class {
       if (out.some((r) => Math.hypot(r.x - e.x, r.z - e.z) <= 5)) continue;
       const ring = [];
       for (let dz = -3; dz <= 3; dz++) for (let dx = -3; dx <= 3; dx++) {
-        const x = e.x + dx, z = e.z + dz, k = (x + 4096) * 8192 + (z + 4096), c = Math.max(Math.abs(dx), Math.abs(dz));
-        if (c < 2 || seen.has(k) || !reach.has(k) || !this.inRegion(x, z)) continue;
+        const x = e.x + dx, z = e.z + dz, k2 = (x + 4096) * 8192 + (z + 4096), c = Math.max(Math.abs(dx), Math.abs(dz));
+        if (c < 2 || seen.has(k2) || !reach.has(k2) || !this.inRegion(x, z)) continue;
         const col = this.column(x, z);
-        if (col.surface !== T.SAND && col.surface !== T.DAMP_SAND || this.emberKeys.has(k) || this.copper.has(k)) continue;
+        if (col.surface !== T.SAND && col.surface !== T.DAMP_SAND || this.emberKeys.has(k2) || this.copper.has(k2)) continue;
         ring.push({ x, z, h: hash2(base, x * 131 + z, 9) });
       }
       ring.sort((p, q) => p.h - q.h || p.x - q.x || p.z - q.z);
@@ -4655,12 +4889,12 @@ var TitanGenerator = class {
     const seen = /* @__PURE__ */ new Set(), out = [];
     for (const c of centers) {
       for (let dz = -3; dz <= 3; dz++) for (let dx = -3; dx <= 3; dx++) {
-        const x = c.x + dx, z = c.z + dz, k = key2(x, z);
-        if (seen.has(k) || Math.abs(x - ex) <= 1 && Math.abs(z - ez) <= 1 || !reach.has(k) || !this.inRegion(x, z)) continue;
+        const x = c.x + dx, z = c.z + dz, k2 = key2(x, z);
+        if (seen.has(k2) || Math.abs(x - ex) <= 1 && Math.abs(z - ez) <= 1 || !reach.has(k2) || !this.inRegion(x, z)) continue;
         const col = this.column(x, z);
         if (col.surface !== T.DAMP_SAND || col.top < 63 || col.top > 65) continue;
         if (hash2(base, x * 131 + z, 5) > 0.5) continue;
-        seen.add(k);
+        seen.add(k2);
         out.push({ x, y: col.top + 1, z });
       }
     }
@@ -4676,8 +4910,8 @@ var TitanGenerator = class {
     const key2 = (x, z) => (x + 4096) * 8192 + (z + 4096);
     const reeds = new Set(this.reeds.map((r) => key2(r.x, r.z)));
     const cands = [];
-    for (const k of reach) {
-      const x = Math.floor(k / 8192) - 4096, z = k % 8192 - 4096;
+    for (const k2 of reach) {
+      const x = Math.floor(k2 / 8192) - 4096, z = k2 % 8192 - 4096;
       if (x < this.region.min + 4 || x >= this.region.max - 4 || z < this.region.min + 4 || z >= this.region.max - 4) continue;
       if (this.inClearing(x, z, 3) || reeds.has(key2(x, z))) continue;
       const c = this.column(x, z);
@@ -4743,11 +4977,11 @@ var TitanGenerator = class {
       for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const nx = x + dx, nz = z + dz;
         if (nx < this.region.min + 1 || nx >= this.region.max - 1 || nz < this.region.min + 1 || nz >= this.region.max - 1) continue;
-        const k = key2(nx, nz);
-        if (seen.has(k)) continue;
+        const k2 = key2(nx, nz);
+        if (seen.has(k2)) continue;
         const nt = this.baseTop(nx, nz);
         if (nt < 63 || Math.abs(nt - t) > 1) continue;
-        seen.add(k);
+        seen.add(k2);
         queue.push([nx, nz]);
       }
     }
@@ -4757,8 +4991,8 @@ var TitanGenerator = class {
   outcropSpot(reach, others, strict) {
     const a = this.arrival;
     const cells = [];
-    for (const k of reach) {
-      const x = Math.floor(k / 8192) - 4096, z = k % 8192 - 4096;
+    for (const k2 of reach) {
+      const x = Math.floor(k2 / 8192) - 4096, z = k2 % 8192 - 4096;
       cells.push({ x, z, d: Math.hypot(x - a.x, z - a.z) });
     }
     cells.sort((p, q) => p.d - q.d || p.x - q.x || p.z - q.z);
@@ -4791,8 +5025,8 @@ var TitanGenerator = class {
   /** Posições (x, y, z) dos veios naturais (v3), com o tipo. Vazio nas versões anteriores. */
   veinCells() {
     const out = [];
-    for (const [k, kind] of this.veins) {
-      const x = Math.floor(k / 8192) - 4096, z = k % 8192 - 4096;
+    for (const [k2, kind] of this.veins) {
+      const x = Math.floor(k2 / 8192) - 4096, z = k2 % 8192 - 4096;
       out.push({ kind, x, y: this.column(x, z).top, z });
     }
     return out;
@@ -4804,8 +5038,8 @@ var TitanGenerator = class {
   placeCopper() {
     const a = this.arrival, base = derive(this.seed, PURPOSE.cobre), reach = this.walkable();
     const cands = [];
-    for (const k of reach) {
-      const x = Math.floor(k / 8192) - 4096, z = k % 8192 - 4096;
+    for (const k2 of reach) {
+      const x = Math.floor(k2 / 8192) - 4096, z = k2 % 8192 - 4096;
       if (x < this.region.min + 8 || x >= this.region.max - 8 || z < this.region.min + 8 || z >= this.region.max - 8) continue;
       const d = Math.hypot(x - a.x, z - a.z), t = this.rawTop(x, z);
       if (d < 18 || d > 55 || this.lakeField(x, z) > -10 || t < 64 || t > 72) continue;
@@ -4840,8 +5074,8 @@ var TitanGenerator = class {
   placeShelters() {
     const a = this.arrival, base = derive(this.seed, PURPOSE.abrigo), reach = this.walkable();
     const cands = [];
-    for (const k of reach) {
-      const x = Math.floor(k / 8192) - 4096, z = k % 8192 - 4096;
+    for (const k2 of reach) {
+      const x = Math.floor(k2 / 8192) - 4096, z = k2 % 8192 - 4096;
       if (x < this.region.min + 8 || x >= this.region.max - 8 || z < this.region.min + 8 || z >= this.region.max - 8) continue;
       const d = Math.hypot(x - a.x, z - a.z), t = this.rawTop(x, z);
       if (d < 16 || d > 55 || this.lakeField(x, z) > -10 || t < 64 || t > 70) continue;
@@ -4867,12 +5101,12 @@ var TitanGenerator = class {
     const cands = [];
     const seen = /* @__PURE__ */ new Set();
     for (const r of this.reeds) for (let dz = -7; dz <= 7; dz++) for (let dx = -7; dx <= 7; dx++) {
-      const x = r.x + dx, z = r.z + dz, k = key2(x, z);
-      if (seen.has(k) || taken.has(k) || !reach.has(k) || !this.inRegion(x, z)) continue;
-      seen.add(k);
+      const x = r.x + dx, z = r.z + dz, k2 = key2(x, z);
+      if (seen.has(k2) || taken.has(k2) || !reach.has(k2) || !this.inRegion(x, z)) continue;
+      seen.add(k2);
       const c = this.column(x, z);
       if (c.surface !== T.SAND && c.surface !== T.DAMP_SAND || c.top < 63 || c.top > 66) continue;
-      if (this.copper.has(k) || this.emberKeys.has(k)) continue;
+      if (this.copper.has(k2) || this.emberKeys.has(k2)) continue;
       cands.push({ x, z, top: c.top, h: hash2(base, x * 131 + z, 5) });
     }
     cands.sort((p, q) => p.h - q.h || p.x - q.x || p.z - q.z);
@@ -4931,9 +5165,9 @@ var TitanGenerator = class {
   findArrival() {
     const base = derive(this.seed, PURPOSE.chegada);
     let best = null;
-    for (let k = 0; k < 600 && !best; k++) {
-      const x0 = Math.floor(hash2(base, k, 11) * (this.region.max - this.region.min - 16)) + this.region.min + 8;
-      const z0 = Math.floor(hash2(base, k, 23) * (this.region.max - this.region.min - 16)) + this.region.min + 8;
+    for (let k2 = 0; k2 < 600 && !best; k2++) {
+      const x0 = Math.floor(hash2(base, k2, 11) * (this.region.max - this.region.min - 16)) + this.region.min + 8;
+      const z0 = Math.floor(hash2(base, k2, 23) * (this.region.max - this.region.min - 16)) + this.region.min + 8;
       if (this.clearingScore(x0, z0) <= 14) best = { x0, z0 };
     }
     if (!best) {
@@ -4963,9 +5197,9 @@ var TitanGenerator = class {
     for (const [i, kind] of ["rock", "ice"].entries()) {
       const phi0 = hash2(base, i, 5) * Math.PI * 2;
       let found = false;
-      for (let k = 0; k < (v1 ? 48 : 240); k++) {
-        const phi = phi0 + k * 2.399963;
-        const dist3 = v1 ? 9 + k % 4 * 2 : 8 + k % 6 * 2;
+      for (let k2 = 0; k2 < (v1 ? 48 : 240); k2++) {
+        const phi = phi0 + k2 * 2.399963;
+        const dist3 = v1 ? 9 + k2 % 4 * 2 : 8 + k2 % 6 * 2;
         const x = Math.round(a.x + Math.cos(phi) * dist3);
         const z = Math.round(a.z + Math.sin(phi) * dist3);
         const m = v1 ? 6 : 5;
@@ -5107,9 +5341,9 @@ var TitanGenerator = class {
       for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) this.genOreChunk(cx + dx, cz + dz);
       this.oreReady.add(rk);
     }
-    const k = ((x + 4096) * 8192 + (z + 4096)) * 512 + (y + 64);
-    if (this.amberKeys.has(k)) return T.EMBER_VEIN;
-    return this.ores.get(k)?.id ?? null;
+    const k2 = ((x + 4096) * 8192 + (z + 4096)) * 512 + (y + 64);
+    if (this.amberKeys.has(k2)) return T.EMBER_VEIN;
+    return this.ores.get(k2)?.id ?? null;
   }
   genOreChunk(cx, cz) {
     const ck = (cx + 512) * 1024 + (cz + 512);
@@ -5121,9 +5355,9 @@ var TitanGenerator = class {
     oreRulesFor(this.version).forEach((rule, ri) => {
       const rng = mulberry32((derive(this.seed, PURPOSE.mina) ^ Math.imul(ck + 1, 2654435761) ^ Math.imul(ri + 1, 2246822507)) >>> 0);
       const n = attemptsFor(rng, rule.veinsPerChunk);
-      for (let k = 0; k < n; k++) {
+      for (let k2 = 0; k2 < n; k2++) {
         const x = cx * 16 + Math.floor(rng() * 16), z = cz * 16 + Math.floor(rng() * 16), y = sampleOreY(rng, rule);
-        const pri = ri * 1e10 + ck * 1e3 + k;
+        const pri = ri * 1e10 + ck * 1e3 + k2;
         for (const [vx, vy, vz] of veinCells(rng, x, y, z, rule, replaceable, exposed)) {
           const key2 = ((vx + 4096) * 8192 + (vz + 4096)) * 512 + (vy + 64), old = this.ores.get(key2);
           if (!old || pri < old.pri) this.ores.set(key2, { id: rule.blockId, pri });
@@ -5161,10 +5395,10 @@ function buildingBlockAt(b, x, y, z) {
     const along = side === "N" || side === "S" ? lx : lz, len = side === "N" || side === "S" ? w : d;
     if (side === b.door) {
       const mid = Math.floor(len / 2), cells = b.doors === 2 ? [mid - 1, mid] : [mid];
-      const k2 = cells.indexOf(along);
-      if (k2 >= 0 && dy <= 2) {
+      const k3 = cells.indexOf(along);
+      if (k3 >= 0 && dy <= 2) {
         const turn = SIDE_TURN[side], [rx, rz] = doorRight(turn), towardRight = (side === "N" || side === "S" ? rx : rz) > 0;
-        const hingeRight = b.doors === 2 && k2 === 1 === towardRight;
+        const hingeRight = b.doors === 2 && k3 === 1 === towardRight;
         return doorId(turn, hingeRight, false, dy === 2);
       }
     } else if (b.windows.includes(side) && dy === 2 && windowOffsets(len).includes(along)) {
@@ -5174,15 +5408,15 @@ function buildingBlockAt(b, x, y, z) {
   }
   const across = b.ridge === "x" ? lz : lx, span2 = b.ridge === "x" ? d : w;
   const alongR = b.ridge === "x" ? lx : lz, lenR = b.ridge === "x" ? w : d;
-  const k = dy - b.wall - 1;
+  const k2 = dy - b.wall - 1;
   const kmax = Math.floor((span2 - 1) / 2);
-  if (k > kmax) return 0;
+  if (k2 > kmax) return 0;
   const lowSide = across <= span2 - 1 - across ? b.ridge === "x" ? "N" : "O" : b.ridge === "x" ? "S" : "L";
   const dist3 = Math.min(across, span2 - 1 - across);
   const gable = alongR === 0 || alongR === lenR - 1;
-  if (dist3 === k && !(span2 % 2 === 1 && k === kmax)) return woodStairId(0, SIDE_TURN[lowSide]);
-  if (span2 % 2 === 1 && k === kmax && dist3 === kmax) return T.PLANKS_OAK;
-  if (gable && dist3 > k) return T.PLANKS_OAK;
+  if (dist3 === k2 && !(span2 % 2 === 1 && k2 === kmax)) return woodStairId(0, SIDE_TURN[lowSide]);
+  if (span2 % 2 === 1 && k2 === kmax && dist3 === kmax) return T.PLANKS_OAK;
+  if (gable && dist3 > k2) return T.PLANKS_OAK;
   return 0;
 }
 function furnishingBlockAt(b, x, y, z) {
@@ -5258,8 +5492,8 @@ var ORVALIS_ORE_RULES = [
 var CLEARING2 = 6;
 var SEA_BAND = 20;
 var GRID = 5;
-var sm = (k) => {
-  const c = Math.min(1, Math.max(0, k));
+var sm = (k2) => {
+  const c = Math.min(1, Math.max(0, k2));
   return c * c * (3 - 2 * c);
 };
 var LOG = { oak: T.LOG_OAK, birch: T.LOG_BIRCH, cherry: T.LOG_CHERRY };
@@ -5368,8 +5602,8 @@ var OrvalisGenerator = class {
     };
     let pick = null;
     const span2 = this.region.max - this.region.min - 2 * (SEA_BAND + 6);
-    for (let k = 0; k < 800 && !pick; k++) {
-      const x0 = Math.floor(hash2(base, k, 11) * span2) + this.region.min + SEA_BAND + 6, z0 = Math.floor(hash2(base, k, 23) * span2) + this.region.min + SEA_BAND + 6;
+    for (let k2 = 0; k2 < 800 && !pick; k2++) {
+      const x0 = Math.floor(hash2(base, k2, 11) * span2) + this.region.min + SEA_BAND + 6, z0 = Math.floor(hash2(base, k2, 23) * span2) + this.region.min + SEA_BAND + 6;
       const level = flat(x0, z0);
       if (level !== null) pick = { x0, z0, level };
     }
@@ -5446,28 +5680,28 @@ var OrvalisGenerator = class {
   }
   /** Bloco do recife na célula `(x, y, z)` acima do piso `top` (0 = nada): monte de coral vivo e, por cima, coral ou gorgônia. */
   reefBlock(x, y, z, top) {
-    const k = y - top;
-    if (k < 1 || k > 3) return 0;
+    const k2 = y - top;
+    if (k2 < 1 || k2 > 3) return 0;
     const r = this.reefInfo(x, z, top);
     if (!r) return 0;
-    if (k <= r.h) return T.CORAL_BLOCK + Math.floor(hash2(this.seed ^ 709, Math.floor(x / REEF.famCell), Math.floor(z / REEF.famCell)) * 5);
-    return k === r.h + 1 ? r.plant : 0;
+    if (k2 <= r.h) return T.CORAL_BLOCK + Math.floor(hash2(this.seed ^ 709, Math.floor(x / REEF.famCell), Math.floor(z / REEF.famCell)) * 5);
+    return k2 === r.h + 1 ? r.plant : 0;
   }
   /** Planta aquática da célula `(x, y, z)` acima do piso `top` (0 = só água): erva marinha, erva alta ou alga, pela regra pura `FLORA` (v5, ADR 0135). */
   floraBlock(x, y, z, top) {
-    const k = y - top, depth = LAKE_LAST_Y - top;
-    if (k < 1 || k > 13 || depth < 2 || top > 61) return 0;
+    const k2 = y - top, depth = LAKE_LAST_Y - top;
+    if (k2 < 1 || k2 > 13 || depth < 2 || top > 61) return 0;
     if (this.version >= 6 && this.reefInfo(x, z, top) !== null) return 0;
     const c = this.column(x, z);
     if (c.surface !== T.BEACH || this.arrival.clearing && x >= this.arrival.clearing.x0 && x < this.arrival.clearing.x0 + this.arrival.clearing.size && z >= this.arrival.clearing.z0 && z < this.arrival.clearing.z0 + this.arrival.clearing.size) return 0;
     const r = hash2(this.seed ^ 20970, x, z), r22 = hash2(this.seed ^ 2583, x, z);
     if (depth >= FLORA.kelpMinDepth && r < FLORA.kelp) {
       const h = Math.min(depth - 2, FLORA.kelpBase + Math.floor(r22 * FLORA.kelpSpread));
-      return k < h ? T.KELP : k === h ? T.KELP_TOP : 0;
+      return k2 < h ? T.KELP : k2 === h ? T.KELP_TOP : 0;
     }
     if (r >= FLORA.kelp && r < FLORA.kelp + FLORA.seagrass) {
-      if (depth >= 3 && r22 < FLORA.tallShare) return k === 1 ? T.SEAGRASS_TALL : k === 2 ? T.SEAGRASS_TALL_TOP : 0;
-      return k === 1 ? T.SEAGRASS : 0;
+      if (depth >= 3 && r22 < FLORA.tallShare) return k2 === 1 ? T.SEAGRASS_TALL : k2 === 2 ? T.SEAGRASS_TALL_TOP : 0;
+      return k2 === 1 ? T.SEAGRASS : 0;
     }
     return 0;
   }
@@ -5514,8 +5748,8 @@ var OrvalisGenerator = class {
     ORVALIS_ORE_RULES.forEach((rule, ri) => {
       const rng = mulberry32((derive(this.seed, PURPOSE2.mina) ^ Math.imul(ck + 1, 2654435761) ^ Math.imul(ri + 1, 2246822507)) >>> 0);
       const n = attemptsFor(rng, rule.veinsPerChunk);
-      for (let k = 0; k < n; k++) {
-        const x = cx * 16 + Math.floor(rng() * 16), z = cz * 16 + Math.floor(rng() * 16), y = sampleOreY(rng, rule), pri = ri * 1e10 + ck * 1e3 + k;
+      for (let k2 = 0; k2 < n; k2++) {
+        const x = cx * 16 + Math.floor(rng() * 16), z = cz * 16 + Math.floor(rng() * 16), y = sampleOreY(rng, rule), pri = ri * 1e10 + ck * 1e3 + k2;
         for (const [vx, vy, vz] of veinCells(rng, x, y, z, rule, replaceable, exposed)) {
           const key2 = ((vx + 4096) * 8192 + (vz + 4096)) * 512 + (vy + 64), old = this.ores.get(key2);
           if (!old || pri < old.pri) this.ores.set(key2, { id: rule.blockId, pri });
@@ -5706,8 +5940,8 @@ var CostaGenerator = class extends OrvalisGenerator {
         if (this.campAround(tx, tz, CAMP_TREE_R)) return;
         const t = { x: tx, z: tz, top: this.column(tx, tz).top, h: 4 + Math.floor(hash2(this.seed, n, 31) * 3), sp: "oak", seed: Math.floor(hash2(this.seed, n, 37) * 4294967296) };
         for (let dz = -3; dz <= 3; dz++) for (let dx = -3; dx <= 3; dx++) {
-          const k = cellKey(tx + dx, tz + dz);
-          (m.get(k) ?? m.set(k, []).get(k)).push(t);
+          const k2 = cellKey(tx + dx, tz + dz);
+          (m.get(k2) ?? m.set(k2, []).get(k2)).push(t);
         }
       });
       this.costaTrees = m;
@@ -5716,22 +5950,22 @@ var CostaGenerator = class extends OrvalisGenerator {
   }
   /** Muro de pedra lisa (4 blocos), cercas e porteiras de carvalho por cima do terreno; o resto é o da base. */
   blockAt(x, y, z) {
-    const k = cellKey(x, z);
+    const k2 = cellKey(x, z);
     if (this.hasCamps && COSTA_CAMP_SITES.some((c) => c.x === x && c.z === z) && y === this.column(x, z).top + 1) return T.CAMPFIRE;
     if (this.version >= 102 && y > COSTA_PLAN.soloY) for (const b of COSTA_BUILDS) {
       const id = buildingBlockAt(b, x, y, z) || (this.version >= 103 ? furnishingBlockAt(b, x, y, z) : 0) || (this.version >= 104 ? furnishingExtraAt(b, x, y, z) : 0) || (this.version >= 105 ? furnishingV105At(b, x, y, z) : 0);
       if (id) return id;
     }
-    if (y >= COSTA_PLAN.muro.y[0] && y <= COSTA_PLAN.muro.y[1] && COSTA_WALL.has(k)) return T.STONE_SMOOTH;
+    if (y >= COSTA_PLAN.muro.y[0] && y <= COSTA_PLAN.muro.y[1] && COSTA_WALL.has(k2)) return T.STONE_SMOOTH;
     if (y === COSTA_PLAN.cercas.yBase) {
-      if (COSTA_FENCE.has(k)) {
+      if (COSTA_FENCE.has(k2)) {
         const link = (cx, cz, axisX) => {
           const kk = cellKey(cx, cz);
           return COSTA_FENCE.has(kk) || COSTA_GATES.has(kk) && COSTA_GATE_X(cx, cz) === axisX;
         };
         return fenceId(0, (link(x, z - 1, false) ? WALL_N : 0) | (link(x + 1, z, true) ? WALL_E : 0) | (link(x, z + 1, false) ? WALL_S : 0) | (link(x - 1, z, true) ? WALL_W : 0));
       }
-      if (COSTA_GATES.has(k)) return gateId(0, COSTA_GATE_X(x, z) ? 0 : 1, false);
+      if (COSTA_GATES.has(k2)) return gateId(0, COSTA_GATE_X(x, z) ? 0 : 1, false);
     }
     return super.blockAt(x, y, z);
   }
@@ -5762,13 +5996,78 @@ var CostaGenerator = class extends OrvalisGenerator {
 };
 var orvalisGeneratorFor = (seed, version) => version === COSTA_GENERATOR_VERSION || version === COSTA_LEGACY_VERSION || version === 101 || version === 102 || version === 103 || version === 104 || version === 105 || version === 106 ? new CostaGenerator(seed, version) : Number.isInteger(version) && version >= 1 && version <= ORVALIS_GENERATOR_VERSION ? new OrvalisGenerator(seed, version) : null;
 
+// src/titan/leaves.ts
+var LEAF_RANGE = 6;
+var LEAF_TICK_MEAN_S = 4096 / 3 / 20;
+var DIRS2 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+var k = (x, y, z) => `${x},${y},${z}`;
+var isGeneratedLeaf = (v, x, y, z) => {
+  const id = v.get(x, y, z);
+  return isLeaves(id) && id === v.base(x, y, z);
+};
+function leafDistance(v, x, y, z) {
+  const seen = /* @__PURE__ */ new Set([k(x, y, z)]);
+  let frontier = [[x, y, z]];
+  for (let depth = 0; depth < LEAF_RANGE; depth++) {
+    const next = [];
+    for (const [fx, fy, fz] of frontier) for (const [dx, dy, dz] of DIRS2) {
+      const nx = fx + dx, ny = fy + dy, nz = fz + dz, id = v.get(nx, ny, nz);
+      if (isLog(id)) return depth + 1;
+      if (!isLeaves(id)) continue;
+      const key2 = k(nx, ny, nz);
+      if (!seen.has(key2)) {
+        seen.add(key2);
+        next.push([nx, ny, nz]);
+      }
+    }
+    frontier = next;
+  }
+  return LEAF_RANGE + 1;
+}
+function seedLeaves(v, x, y, z) {
+  const seen = /* @__PURE__ */ new Set([k(x, y, z)]);
+  let frontier = [[x, y, z]];
+  for (let depth = 0; depth < LEAF_RANGE; depth++) {
+    const next = [];
+    for (const [fx, fy, fz] of frontier) for (const [dx, dy, dz] of DIRS2) {
+      const nx = fx + dx, ny = fy + dy, nz = fz + dz, key2 = k(nx, ny, nz);
+      if (seen.has(key2) || !isLeaves(v.get(nx, ny, nz))) continue;
+      seen.add(key2);
+      next.push([nx, ny, nz]);
+      if (isGeneratedLeaf(v, nx, ny, nz)) v.leafWatch.set(key2, [nx, ny, nz]);
+    }
+    frontier = next;
+  }
+}
+function tickLeaves(v, dt, rng) {
+  if (!v.leafScanned) {
+    v.leafScanned = true;
+    for (const [x, y, z] of v.leafSeedsFromEdits()) seedLeaves(v, x, y, z);
+  }
+  const pend = v.takeLeafPending();
+  for (let i = 0; i + 2 < pend.length; i += 3) seedLeaves(v, pend[i], pend[i + 1], pend[i + 2]);
+  if (!v.leafWatch.size) return false;
+  const p = 1 - Math.exp(-dt / LEAF_TICK_MEAN_S);
+  let changed = false;
+  for (const [key2, [x, y, z]] of [...v.leafWatch]) {
+    if (!isGeneratedLeaf(v, x, y, z)) {
+      v.leafWatch.delete(key2);
+      continue;
+    }
+    if (rng() >= p) continue;
+    v.leafWatch.delete(key2);
+    if (leafDistance(v, x, y, z) > LEAF_RANGE && v.remove(x, y, z)) changed = true;
+  }
+  return changed;
+}
+
 // src/titan/save.ts
 var TITAN_SAVE_VERSION = 8;
 
 // src/titan/light.ts
 var LIGHT_MAX = 15;
 var lightKey = (x, y, z) => ((x + 2048) * 4096 + (z + 2048)) * 512 + (y - Y_MIN);
-var DIRS2 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+var DIRS3 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 var LightStore = class _LightStore {
   sections = /* @__PURE__ */ new Map();
   static key(cx, cz, sy) {
@@ -5783,12 +6082,12 @@ var LightStore = class _LightStore {
     return i & 1 ? b >> 4 : b & 15;
   }
   set(x, y, z, v) {
-    const cx = x >> 4, cz = z >> 4, yy = y - Y_MIN, sy = yy >> 4, k = _LightStore.key(cx, cz, sy);
-    let a = this.sections.get(k);
+    const cx = x >> 4, cz = z >> 4, yy = y - Y_MIN, sy = yy >> 4, k2 = _LightStore.key(cx, cz, sy);
+    let a = this.sections.get(k2);
     if (!a) {
       if (v === 0) return;
       a = new Uint8Array(2048);
-      this.sections.set(k, a);
+      this.sections.set(k2, a);
     }
     const i = ((yy & 15) << 4 | z & 15) << 4 | x & 15;
     a[i >> 1] = i & 1 ? a[i >> 1] & 15 | v << 4 : a[i >> 1] & 240 | v;
@@ -5831,7 +6130,7 @@ var LightEngine = class {
     for (let h = 0; h < q.length; h += 4) {
       const x = q[h], y = q[h + 1], z = q[h + 2], l = q[h + 3];
       if (l <= 1) continue;
-      for (const [dx, dy, dz] of DIRS2) {
+      for (const [dx, dy, dz] of DIRS3) {
         const nx = x + dx, ny = y + dy, nz = z + dz;
         if (!this.inside(nx, ny, nz) || this.isOpaque(nx, ny, nz) || this.store.get(nx, ny, nz) >= l - 1) continue;
         this.put(nx, ny, nz, l - 1);
@@ -5850,7 +6149,7 @@ var LightEngine = class {
     const rq = [x, y, z, old], aq = [];
     for (let h = 0; h < rq.length; h += 4) {
       const cx = rq[h], cy = rq[h + 1], cz = rq[h + 2], lvl = rq[h + 3];
-      for (const [dx, dy, dz] of DIRS2) {
+      for (const [dx, dy, dz] of DIRS3) {
         const nx = cx + dx, ny = cy + dy, nz = cz + dz;
         if (!this.inside(nx, ny, nz)) continue;
         const nl = this.store.get(nx, ny, nz);
@@ -5893,7 +6192,7 @@ var LightEngine = class {
   /** O sólido de (x, y, z) saiu: a luz das vizinhas entra na célula e segue. */
   blockRemoved(x, y, z) {
     const q = [];
-    for (const [dx, dy, dz] of DIRS2) {
+    for (const [dx, dy, dz] of DIRS3) {
       const nx = x + dx, ny = y + dy, nz = z + dz;
       if (!this.inside(nx, ny, nz)) continue;
       const l = this.store.get(nx, ny, nz);
@@ -5963,13 +6262,13 @@ var SkyLight = class {
   sweep(x, z, yLow, queue) {
     let level = SKY_MAX;
     for (let y = this.scanTop[this.col(x, z)]; y >= this.w.yMin; y--) {
-      const k = this.w.kind(x, y, z);
-      if (k === 2) {
+      const k2 = this.w.kind(x, y, z);
+      if (k2 === 2) {
         this.lv[this.cell(x, y, z)] = 0;
         this.base[this.cell(x, y, z)] = 0;
         return;
       }
-      if (k === 1 && level > 0) level--;
+      if (k2 === 1 && level > 0) level--;
       if (y >= yLow) {
         const i = this.cell(x, y, z);
         this.lv[i] = level;
@@ -5980,20 +6279,20 @@ var SkyLight = class {
   }
   /** Inundação: cada célula passa `nível − 1` aos vizinhos não opacos (para baixo, o 15 desce inteiro); filtros tiram 1 a mais. `box` limita onde se escreve (a vizinhança refeita). */
   flood(queue, box) {
-    const DIRS3 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+    const DIRS4 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
     for (let head = 0; head < queue.length; head += 3) {
       const x = queue[head], y = queue[head + 1], z = queue[head + 2], v = this.lv[this.cell(x, y, z)];
       if (v < 2) continue;
-      for (const [dx, dy, dz] of DIRS3) {
+      for (const [dx, dy, dz] of DIRS4) {
         const nx = x + dx, ny = y + dy, nz = z + dz;
         if (!this.inside(nx, nz) || ny < this.w.yMin || ny > this.w.yMax || ny > this.scanTop[this.col(nx, nz)]) continue;
         if (box && (nx < box.x0 || nx >= box.x1 || nz < box.z0 || nz >= box.z1 || ny < box.y0 || ny > box.y1)) continue;
         let nv = dy === -1 && v === SKY_MAX ? SKY_MAX : v - 1;
         const i = this.cell(nx, ny, nz);
         if (nv <= this.lv[i]) continue;
-        const k = this.w.kind(nx, ny, nz);
-        if (k === 2) continue;
-        if (k === 1 && nv > 0) nv -= 1;
+        const k2 = this.w.kind(nx, ny, nz);
+        if (k2 === 2) continue;
+        if (k2 === 1 && nv > 0) nv -= 1;
         if (nv > this.lv[i]) {
           this.lv[i] = nv;
           queue.push(nx, ny, nz);
@@ -6130,6 +6429,31 @@ var TitanVolume = class _TitanVolume {
   }
   /** Gancho de edição (ADR 0104): a sala do servidor o usa para repassar cada célula mudada aos jogadores. Fora da sala fica nulo. */
   onSet = null;
+  // ---- Decaimento das folhas (ADR 0167; só de execução, fora do save; `titan/leaves.ts`) ----
+  /** Folhas geradas a vigiar (chave "x,y,z"). */
+  leafWatch = /* @__PURE__ */ new Map();
+  /** Se as toras já cortadas de um arquivo reaberto já foram lidas. */
+  leafScanned = false;
+  leafPending = [];
+  /** Posições (x, y, z achatadas) de toras e folhas retiradas desde a última chamada. */
+  takeLeafPending() {
+    const p = this.leafPending;
+    this.leafPending = [];
+    return p;
+  }
+  /** Onde uma tora ou folha da base foi retirada por edição (para vigiar as folhas ao reabrir). */
+  leafSeedsFromEdits() {
+    const out = [];
+    for (const [key2, cells] of this.edits) {
+      const [cx, cz] = key2.split(",").map(Number);
+      for (const [idx, id] of cells) {
+        if (isLog(id) || isLeaves(id)) continue;
+        const u = unpackIndex(idx), x = cx * 16 + u.lx, z = cz * 16 + u.lz, b = this.gen.blockAt(x, u.y, z);
+        if (isLog(b) || isLeaves(b)) out.push([x, u.y, z]);
+      }
+    }
+    return out;
+  }
   /** Grava `id` na célula respeitando a regra de edição. Devolve se algo mudou. */
   set(x, y, z, id) {
     if (!this.editable(x, y, z)) return false;
@@ -6153,6 +6477,7 @@ var TitanVolume = class _TitanVolume {
       e.set(idx, id);
     }
     this.dirty.set(key2, ++this.chunkRev);
+    if ((isLog(current) && !isLog(id) || isLeaves(current) && !isLeaves(id) && !isLog(id)) && this.leafPending.length < 6e3) this.leafPending.push(x, y, z);
     this.markSections(x, y, z);
     this.updateLight(x, y, z, current, id);
     this.onSet?.(x, y, z, id);
@@ -6200,9 +6525,9 @@ var TitanVolume = class _TitanVolume {
     return out;
   }
   markSections(x, y, z) {
-    for (const k of this.sectionsAround(x, y, z)) {
-      this.touched.add(k);
-      this.rev.set(k, (this.rev.get(k) ?? 0) + 1);
+    for (const k2 of this.sectionsAround(x, y, z)) {
+      this.touched.add(k2);
+      this.rev.set(k2, (this.rev.get(k2) ?? 0) + 1);
     }
   }
   /** Seções com edição (e as vizinhas das bordas): entram na fila inicial do renderer, mesmo acima do relevo natural (ex.: construção em Y = 150 ao reabrir). */
@@ -6212,7 +6537,7 @@ var TitanVolume = class _TitanVolume {
       const [cx, cz] = key2.split(",").map(Number);
       for (const idx of cells.keys()) {
         const u = unpackIndex(idx);
-        for (const k of this.sectionsAround(cx * 16 + u.lx, u.y, cz * 16 + u.lz)) out.add(k);
+        for (const k2 of this.sectionsAround(cx * 16 + u.lx, u.y, cz * 16 + u.lz)) out.add(k2);
       }
     }
     return [...out];
@@ -6224,7 +6549,7 @@ var TitanVolume = class _TitanVolume {
   takeTouched() {
     const out = [...this.touched];
     this.touched.clear();
-    for (const k of out) this.lightOnly.delete(k);
+    for (const k2 of out) this.lightOnly.delete(k2);
     return out;
   }
   /** Seções em que **só a luz** mudou (sem edição de bloco): a malha pode esperar uns quadros. As já devolvidas por `takeTouched` não repetem. */
@@ -6246,9 +6571,9 @@ var TitanVolume = class _TitanVolume {
   }
   /** Marca como gravada a revisão confirmada; um chunk editado de novo durante a gravação (revisão maior) continua pendente. */
   markClean(saved) {
-    for (const k of saved) {
-      const key2 = chunkKey(k.cx, k.cz);
-      if (this.dirty.get(key2) === k.rev) this.dirty.delete(key2);
+    for (const k2 of saved) {
+      const key2 = chunkKey(k2.cx, k2.cz);
+      if (this.dirty.get(key2) === k2.rev) this.dirty.delete(key2);
     }
   }
   get hasDirty() {
@@ -6283,7 +6608,7 @@ var TitanVolume = class _TitanVolume {
   }
   // ---- Luz de lanterna ----
   /** Modelos 3D colocados (mesa, Marco de Margem, Painel de Junco): o renderer desenha uma instância por célula; `modelVersion` muda a cada peça posta, retirada ou carregada. */
-  models = { workbench: /* @__PURE__ */ new Map(), marco: /* @__PURE__ */ new Map(), painel: /* @__PURE__ */ new Map(), escada: /* @__PURE__ */ new Map(), bau: /* @__PURE__ */ new Map(), bauO: /* @__PURE__ */ new Map(), cama: /* @__PURE__ */ new Map(), camaPalha: /* @__PURE__ */ new Map(), camaBranca: /* @__PURE__ */ new Map(), braseiro: /* @__PURE__ */ new Map(), braseiroAceso: /* @__PURE__ */ new Map(), degrau: /* @__PURE__ */ new Map(), degrauPedra: /* @__PURE__ */ new Map(), cadeira: /* @__PURE__ */ new Map(), porta: /* @__PURE__ */ new Map(), tocha: /* @__PURE__ */ new Map(), tochaParede: /* @__PURE__ */ new Map(), fogueira: /* @__PURE__ */ new Map(), ervaMarinha: /* @__PURE__ */ new Map(), ervaAlta: /* @__PURE__ */ new Map(), ervaAltaTopo: /* @__PURE__ */ new Map(), alga: /* @__PURE__ */ new Map(), algaTopo: /* @__PURE__ */ new Map(), ...Object.fromEntries(CORAL_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_STAIR_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])), ...Object.fromEntries(FENCE_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_DOOR_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])), ...Object.fromEntries(TRAPDOOR_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])), ...Object.fromEntries(GATE_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])), ...Object.fromEntries(MURETA_KINDS.map((k) => [k, /* @__PURE__ */ new Map()])) };
+  models = { workbench: /* @__PURE__ */ new Map(), marco: /* @__PURE__ */ new Map(), painel: /* @__PURE__ */ new Map(), escada: /* @__PURE__ */ new Map(), bau: /* @__PURE__ */ new Map(), bauO: /* @__PURE__ */ new Map(), bauC: /* @__PURE__ */ new Map(), bauB: /* @__PURE__ */ new Map(), cama: /* @__PURE__ */ new Map(), camaPalha: /* @__PURE__ */ new Map(), camaBranca: /* @__PURE__ */ new Map(), camaPalhaCerejeira: /* @__PURE__ */ new Map(), camaBrancaCerejeira: /* @__PURE__ */ new Map(), camaPalhaBetula: /* @__PURE__ */ new Map(), camaBrancaBetula: /* @__PURE__ */ new Map(), braseiro: /* @__PURE__ */ new Map(), braseiroAceso: /* @__PURE__ */ new Map(), degrau: /* @__PURE__ */ new Map(), degrauPedra: /* @__PURE__ */ new Map(), cadeira: /* @__PURE__ */ new Map(), porta: /* @__PURE__ */ new Map(), tocha: /* @__PURE__ */ new Map(), tochaParede: /* @__PURE__ */ new Map(), fogueira: /* @__PURE__ */ new Map(), ervaMarinha: /* @__PURE__ */ new Map(), ervaAlta: /* @__PURE__ */ new Map(), ervaAltaTopo: /* @__PURE__ */ new Map(), alga: /* @__PURE__ */ new Map(), algaTopo: /* @__PURE__ */ new Map(), ...Object.fromEntries(CORAL_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_STAIR_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(FENCE_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_DOOR_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(TRAPDOOR_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(GATE_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(MURETA_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])) };
   modelVersion = 0;
   /** Cada peça: `[x, y, z, giro]` (giro 0–3 em quartos de volta ao redor de Y; o painel usa 0 = ao longo de X e 1 = ao longo de Z). */
   /** Registra um modelo que vem do **gerador** (a flora marinha, ADR 0135), descoberto quando a seção é malhada: os modelos editados entram por `set` e pelo carregamento; os da base, só aqui. Idempotente. */
@@ -6417,9 +6742,9 @@ var TitanVolume = class _TitanVolume {
   flushLightTouched() {
     for (const n of this.lightTouched) {
       const s = n & 31, rest = Math.floor(n / 32), cz = rest % 4096 - 2048, cx = Math.floor(rest / 4096) - 2048;
-      const k = `${cx},${s},${cz}`;
-      this.rev.set(k, (this.rev.get(k) ?? 0) + 1);
-      this.lightOnly.add(k);
+      const k2 = `${cx},${s},${cz}`;
+      this.rev.set(k2, (this.rev.get(k2) ?? 0) + 1);
+      this.lightOnly.add(k2);
     }
     this.lightTouched.clear();
   }
@@ -6465,12 +6790,12 @@ function makeItems(s) {
 function validFurnaces(raw, vol) {
   const out = /* @__PURE__ */ new Map();
   if (!raw || typeof raw !== "object") return out;
-  for (const [k, v] of Object.entries(raw)) {
-    const m = /^(-?\d+),(-?\d+),(-?\d+)$/.exec(k);
+  for (const [k2, v] of Object.entries(raw)) {
+    const m = /^(-?\d+),(-?\d+),(-?\d+)$/.exec(k2);
     if (!m) continue;
     const b = vol.get(Number(m[1]), Number(m[2]), Number(m[3]));
     const rules = rulesOf(b);
-    if (rules) out.set(k, furnaceFromData(v, rules));
+    if (rules) out.set(k2, furnaceFromData(v, rules));
   }
   return out;
 }
@@ -6483,19 +6808,19 @@ function validSpawn(raw, vol) {
 function validChests(raw, vol) {
   const out = /* @__PURE__ */ new Map();
   if (!raw || typeof raw !== "object") return out;
-  for (const [k, v] of Object.entries(raw)) {
-    const m = /^(-?\d+),(-?\d+),(-?\d+)$/.exec(k);
+  for (const [k2, v] of Object.entries(raw)) {
+    const m = /^(-?\d+),(-?\d+),(-?\d+)$/.exec(k2);
     const id = m ? vol.get(Number(m[1]), Number(m[2]), Number(m[3])) : 0;
     if (!m || !isChest(id)) continue;
     const c = chestFromData(v, chestSlotsOf(id));
-    if (!chestIsEmpty(c)) out.set(k, c);
+    if (!chestIsEmpty(c)) out.set(k2, c);
   }
   return out;
 }
 function tickFurnaces(s, dt) {
   let any = false;
-  for (const [k, f] of s.furnaces) {
-    const [x, y, z] = k.split(",").map(Number), cur = s.volume.get(x, y, z), rules = rulesOf(cur);
+  for (const [k2, f] of s.furnaces) {
+    const [x, y, z] = k2.split(",").map(Number), cur = s.volume.get(x, y, z), rules = rulesOf(cur);
     if (!rules) continue;
     const r = tickFurnace(f, dt, rules);
     if (!r.changed) continue;
@@ -6510,22 +6835,22 @@ function tickFurnaces(s, dt) {
 function validRespawn(raw, ids) {
   const out = /* @__PURE__ */ new Map();
   if (!raw || typeof raw !== "object") return out;
-  for (const [k, v] of Object.entries(raw)) if (ids.has(k) && typeof v === "number" && Number.isFinite(v) && v > 0) out.set(k, Math.min(v, 3600));
+  for (const [k2, v] of Object.entries(raw)) if (ids.has(k2) && typeof v === "number" && Number.isFinite(v) && v > 0) out.set(k2, Math.min(v, 3600));
   return out;
 }
 var cropsToData = (crops) => Object.fromEntries([...crops.values()].map((c) => [cropKey(c.x, c.y, c.z), c.species === "junco" ? c.age : { s: c.species, a: c.age, ...c.dir !== void 0 ? { d: c.dir } : {} }]));
 function validCrops(raw, vol, saveVersion) {
   const out = /* @__PURE__ */ new Map();
   if (!raw || typeof raw !== "object") return out;
-  for (const [k, v] of Object.entries(raw)) {
-    const m = /^(-?\d+),(-?\d+),(-?\d+)$/.exec(k);
+  for (const [k2, v] of Object.entries(raw)) {
+    const m = /^(-?\d+),(-?\d+),(-?\d+)$/.exec(k2);
     const tag = v && typeof v === "object" ? v.s : void 0, other = typeof tag === "string" && (tag === "noz" || GARDEN_SPECIES.includes(tag));
     const age0 = other ? v.a : v;
     if (!m || typeof age0 !== "number" || !Number.isInteger(age0) || age0 < 0) continue;
     const species0 = other ? tag : "junco", age = saveVersion < 7 && isEightAge(species0) && age0 <= 2 ? [0, 3, 7][age0] : age0;
     const [x, y, z] = [Number(m[1]), Number(m[2]), Number(m[3])], species = species0, below = vol.get(x, y - 1, z), kind = soilKindFor(species, below);
     const d = other ? v.d : void 0, dir = isStem(species) && age >= STEM_MAX_AGE && typeof d === "number" && Number.isInteger(d) && d >= 0 && d <= 3 ? d : void 0;
-    if (kind && plantableSoil(species, below) && vol.get(x, y, z) === T.AIR && vol.gen.inRegion(x, z) && age <= maxAgeOf(species, kind)) out.set(k, { x, y, z, age, species, ...dir !== void 0 ? { dir } : {} });
+    if (kind && plantableSoil(species, below) && vol.get(x, y, z) === T.AIR && vol.gen.inRegion(x, z) && age <= maxAgeOf(species, kind)) out.set(k2, { x, y, z, age, species, ...dir !== void 0 ? { dir } : {} });
   }
   return out;
 }
@@ -6573,7 +6898,7 @@ function fresh(gen) {
   const crops = /* @__PURE__ */ new Map();
   for (const c of gen.startCrops ?? []) crops.set(cropKey(c.x, c.y, c.z), { x: c.x, y: c.y, z: c.z, age: c.age, species: c.species });
   const grants = {};
-  const s = { seed: gen.seed, volume, body: newBody(a.x, a.y, a.z), yaw: a.yaw, pitch: -0.12, selected: 0, resumed: false, relocated: false, time: START_FRAC, days: 0, weather: newWeather(Math.random), inventory: Inventory.starting(), collected, collectedRev: 0, regrow, crops, furnaces: /* @__PURE__ */ new Map(), chests: /* @__PURE__ */ new Map(), spawn: null, respawn: /* @__PURE__ */ new Map(), creatures: creaturesFor(gen), fauna: faunaFor(gen), grunhos: newGrunhosFromSpecs(grunhoSpecs(gen), gen.seed), npcs: newNpcsFromSpecs(npcSpecs(gen), gen.seed, START_FRAC), savedStateRev: -1, drops: /* @__PURE__ */ new Map(), dropFx: /* @__PURE__ */ new Map(), fishing: null, coralWatch: /* @__PURE__ */ new Map(), boats: [], boatRide: null, dropsRev: 0, vitals: newVitals(), known: /* @__PURE__ */ new Set(), grants, metaRev: 0, items: makeItems({ volume, collected, grants, regrow, crops }) };
+  const s = { seed: gen.seed, volume, body: newBody(a.x, a.y, a.z), yaw: a.yaw, pitch: -0.12, selected: 0, resumed: false, relocated: false, time: START_FRAC, days: 0, weather: newWeather(Math.random), inventory: Inventory.starting(), collected, collectedRev: 0, regrow, crops, furnaces: /* @__PURE__ */ new Map(), chests: /* @__PURE__ */ new Map(), spawn: null, respawn: /* @__PURE__ */ new Map(), creatures: creaturesFor(gen), fauna: faunaFor(gen), arrows: [], grunhos: newGrunhosFromSpecs(grunhoSpecs(gen), gen.seed), npcs: newNpcsFromSpecs(npcSpecs(gen), gen.seed, START_FRAC), savedStateRev: -1, drops: /* @__PURE__ */ new Map(), dropFx: /* @__PURE__ */ new Map(), fishing: null, coralWatch: /* @__PURE__ */ new Map(), boats: [], boatRide: null, dropsRev: 0, vitals: newVitals(), known: /* @__PURE__ */ new Set(), grants, metaRev: 0, items: makeItems({ volume, collected, grants, regrow, crops }) };
   return s;
 }
 function resume(gen, save) {
@@ -6596,7 +6921,7 @@ function resume(gen, save) {
   const crops = validCrops(save.header.crops, volume, save.header.v);
   const respawn = validRespawn(save.header.respawn, new Set(creatureSpecs(gen).map((c) => c.id)));
   const known = new Set((save.header.recipes ?? []).filter((x) => typeof x === "string"));
-  const s = { seed: gen.seed, volume, body: newBody(safe.x, safe.y, safe.z), yaw: p.yaw, pitch: p.pitch, selected: Math.max(0, Math.min(HOTBAR - 1, save.header.selected | 0)), resumed: true, relocated: moved, time: validDay(save.header.time), days: Number.isInteger(save.header.days) && save.header.days >= 0 ? save.header.days : 0, weather: weatherFromData(save.header.weather, Math.random), inventory: inv, collected, collectedRev: 0, regrow, crops, furnaces: validFurnaces(save.header.furnaces, volume), chests: validChests(save.header.chests, volume), spawn: validSpawn(save.header.spawn, volume), respawn, creatures: creaturesFor(gen).filter((c) => !respawn.has(c.id)), fauna: faunaFromSave(save.header.fauna, gen, volume), grunhos: newGrunhosFromSpecs(grunhoSpecs(gen), gen.seed), npcs: newNpcsFromSpecs(npcSpecs(gen), gen.seed, validDay(save.header.time)), savedStateRev: -1, drops: validDrops(save.header.drops, gen), dropFx: /* @__PURE__ */ new Map(), fishing: null, coralWatch: /* @__PURE__ */ new Map(), boats: boatsFromData(save.header.boats), boatRide: null, dropsRev: 0, known, grants, metaRev: 0, vitals: vitalsFromData(save.header.vitals), items: makeItems({ volume, collected, grants, regrow, crops }) };
+  const s = { seed: gen.seed, volume, body: newBody(safe.x, safe.y, safe.z), yaw: p.yaw, pitch: p.pitch, selected: Math.max(0, Math.min(HOTBAR - 1, save.header.selected | 0)), resumed: true, relocated: moved, time: validDay(save.header.time), days: Number.isInteger(save.header.days) && save.header.days >= 0 ? save.header.days : 0, weather: weatherFromData(save.header.weather, Math.random), inventory: inv, collected, collectedRev: 0, regrow, crops, furnaces: validFurnaces(save.header.furnaces, volume), chests: validChests(save.header.chests, volume), spawn: validSpawn(save.header.spawn, volume), respawn, creatures: creaturesFor(gen).filter((c) => !respawn.has(c.id)), fauna: faunaFromSave(save.header.fauna, gen, volume), arrows: [], grunhos: newGrunhosFromSpecs(grunhoSpecs(gen), gen.seed), npcs: newNpcsFromSpecs(npcSpecs(gen), gen.seed, validDay(save.header.time)), savedStateRev: -1, drops: validDrops(save.header.drops, gen), dropFx: /* @__PURE__ */ new Map(), fishing: null, coralWatch: /* @__PURE__ */ new Map(), boats: boatsFromData(save.header.boats), boatRide: null, dropsRev: 0, known, grants, metaRev: 0, vitals: vitalsFromData(save.header.vitals), items: makeItems({ volume, collected, grants, regrow, crops }) };
   const granted = gen.version < 4 && !grants.ember ? grantEmber(s) : false;
   discoverRecipes(s);
   const clean = save.header.inventory && inv.rev === revBefore && !converted && !granted && save.header.v >= TITAN_SAVE_VERSION;
@@ -6704,11 +7029,11 @@ function tickCrops(s, dt, rng, near) {
   return changed;
 }
 function headerOf(s) {
-  return { v: TITAN_SAVE_VERSION, world: s.volume.gen.world, seed: s.seed, generatorVersion: s.volume.gen.version, savedAt: Date.now(), player: { x: s.body.x, y: s.body.y, z: s.body.z, yaw: s.yaw, pitch: s.pitch }, selected: s.selected, time: s.time, days: s.days, ...hasWeather(s.volume.gen.world) ? { weather: weatherToData(s.weather) } : {}, ...hasFauna(s.volume.gen) ? { fauna: faunaToData(s.fauna) } : {}, ...s.boats.length ? { boats: boatsToData(s.boats) } : {}, inventory: { bag: s.inventory.toData(), collected: [...s.collected].sort() }, recipes: [...s.known].sort(), grants: s.grants.ember ? { ember: s.grants.ember } : void 0, drops: [...s.drops.values()].sort((a, b) => a.id < b.id ? -1 : 1), vitals: vitalsToData(s.vitals), ...s.respawn.size ? { respawn: Object.fromEntries(s.respawn) } : {}, ...s.spawn ? { spawn: s.spawn } : {}, ...s.chests.size ? { chests: Object.fromEntries([...s.chests].filter(([, c]) => !chestIsEmpty(c)).map(([k, c]) => [k, chestToData(c)])) } : {}, ...s.furnaces.size ? { furnaces: Object.fromEntries([...s.furnaces].map(([k, f]) => [k, furnaceToData(f)])) } : {}, ...s.regrow.size ? { regrow: Object.fromEntries([...s.regrow].map(([id, t]) => [id, Math.round(t * 10) / 10])) } : {}, ...s.crops.size ? { crops: cropsToData(s.crops) } : {} };
+  return { v: TITAN_SAVE_VERSION, world: s.volume.gen.world, seed: s.seed, generatorVersion: s.volume.gen.version, savedAt: Date.now(), player: { x: s.body.x, y: s.body.y, z: s.body.z, yaw: s.yaw, pitch: s.pitch }, selected: s.selected, time: s.time, days: s.days, ...hasWeather(s.volume.gen.world) ? { weather: weatherToData(s.weather) } : {}, ...hasFauna(s.volume.gen) ? { fauna: faunaToData(s.fauna) } : {}, ...s.boats.length ? { boats: boatsToData(s.boats) } : {}, inventory: { bag: s.inventory.toData(), collected: [...s.collected].sort() }, recipes: [...s.known].sort(), grants: s.grants.ember ? { ember: s.grants.ember } : void 0, drops: [...s.drops.values()].sort((a, b) => a.id < b.id ? -1 : 1), vitals: vitalsToData(s.vitals), ...s.respawn.size ? { respawn: Object.fromEntries(s.respawn) } : {}, ...s.spawn ? { spawn: s.spawn } : {}, ...s.chests.size ? { chests: Object.fromEntries([...s.chests].filter(([, c]) => !chestIsEmpty(c)).map(([k2, c]) => [k2, chestToData(c)])) } : {}, ...s.furnaces.size ? { furnaces: Object.fromEntries([...s.furnaces].map(([k2, f]) => [k2, furnaceToData(f)])) } : {}, ...s.regrow.size ? { regrow: Object.fromEntries([...s.regrow].map(([id, t]) => [id, Math.round(t * 10) / 10])) } : {}, ...s.crops.size ? { crops: cropsToData(s.crops) } : {} };
 }
 
 // src/net/titan/protocol.ts
-var TITAN_PROTOCOL_VERSION = 12;
+var TITAN_PROTOCOL_VERSION = 15;
 var TITAN_MAX_PLAYERS = 10;
 var TITAN_NAME_MIN = 2;
 var TITAN_NAME_MAX = 16;
@@ -6767,10 +7092,15 @@ function parseTitanAction(v) {
     if (o.op === "out" && typeof o.kind === "string" && kinds.includes(o.kind)) return { k: "furnace", ...xyz, op: "out", kind: o.kind };
     return null;
   }
-  if (a.k === "strike") return typeof o.id === "string" && o.id.length > 0 && o.id.length <= 20 ? { k: "strike", id: o.id } : null;
+  if (a.k === "strike") return typeof o.id === "string" && o.id.length > 0 && o.id.length <= 20 ? { k: "strike", id: o.id, ...o.c === 1 ? { c: 1 } : {} } : null;
+  if (a.k === "shoot") {
+    const f = (n) => typeof n === "number" && Number.isFinite(n) && Math.abs(n) <= 1.5;
+    const q = v;
+    return f(q.dx) && f(q.dy) && f(q.dz) ? { k: "shoot", dx: q.dx, dy: q.dy, dz: q.dz } : null;
+  }
   if (a.k === "dismountBoat") return { k: "dismountBoat" };
   if (a.k === "mountBoat") return typeof o.id === "string" && o.id.length > 0 && o.id.length <= 20 ? { k: "mountBoat", id: o.id } : null;
-  if (a.k === "strikeFauna" || a.k === "feedFauna" || a.k === "strikeGrunho") return typeof o.id === "string" && o.id.length > 0 && o.id.length <= 40 ? { k: a.k, id: o.id } : null;
+  if (a.k === "strikeFauna" || a.k === "feedFauna" || a.k === "strikeGrunho") return typeof o.id === "string" && o.id.length > 0 && o.id.length <= 40 ? { k: a.k, id: o.id, ...a.k !== "feedFauna" && o.c === 1 ? { c: 1 } : {} } : null;
   if (a.k === "die" || a.k === "closeCraft") return { k: a.k };
   const inv = v;
   const slot = (i) => int(i, BENCH_OUT - 1) && i >= 0 && i !== OUTPUT;
@@ -6842,9 +7172,9 @@ var TITAN_STRIKE_REACH = ATTACK_REACH + 2;
 function playerView(world, own) {
   const v = Object.create(world);
   Object.assign(v, own);
-  for (const k of ["time", "days", "dropsRev", "metaRev", "collectedRev"]) {
-    Object.defineProperty(v, k, { get: () => world[k], set: (x) => {
-      world[k] = x;
+  for (const k2 of ["time", "days", "dropsRev", "metaRev", "collectedRev"]) {
+    Object.defineProperty(v, k2, { get: () => world[k2], set: (x) => {
+      world[k2] = x;
     }, enumerable: true, configurable: true });
   }
   return v;
@@ -6881,6 +7211,8 @@ var TitanRoom = class {
   /** Assinatura das plantas na última conferência (ADR 0161): `null` até a primeira, que só a guarda (quem entrou já recebeu as plantas no `welcome`). */
   cropsSig = null;
   clock = 0;
+  arrowSeq = 0;
+  hadArrows = false;
   timeDirty = false;
   sinceFauna = 0;
   lastBoatsSig = "[]";
@@ -6938,7 +7270,7 @@ var TitanRoom = class {
       boatRide: null
       // a pesca e o bote em que se está são de cada jogador (ADR 0138, entrega C)
     });
-    const p = { id: this.nextId++, name, view, moved: false, struckAt: -1e9, bed: null, lastBoatAt: -1e9 };
+    const p = { id: this.nextId++, name, view, moved: false, struckAt: -1e9, shotAt: -1e9, combo: 0, bed: null, lastBoatAt: -1e9 };
     this.players.set(p.id, p);
     const header = headerOf(this.world);
     delete header.fauna;
@@ -7050,7 +7382,7 @@ var TitanRoom = class {
           break;
         }
         case "strike":
-          r = this.strike(p, a.id);
+          r = this.strike(p, a.id, a.c === 1);
           break;
         case "mountBoat":
           r = this.occupied(p, a.id) ? { ok: false, msg: "Bote ocupado" } : mountBoat(v, a.id);
@@ -7061,10 +7393,16 @@ var TitanRoom = class {
           r = { ok: true };
           break;
         case "strikeFauna":
-          r = this.strikeFauna(p, a.id);
+          r = this.strikeFauna(p, a.id, a.c === 1);
           break;
+        case "shoot": {
+          const since = this.clock - p.shotAt, r0 = shootBow(v, { x: a.dx, y: a.dy, z: a.dz }, since, String(p.id), `a:${p.id}:${this.arrowSeq++}`);
+          if (r0.ok) p.shotAt = this.clock;
+          r = r0;
+          break;
+        }
         case "strikeGrunho":
-          r = this.strikeGrunho(p, a.id);
+          r = this.strikeGrunho(p, a.id, a.c === 1);
           break;
         case "feedFauna":
           r = this.feedFauna(p, a.id);
@@ -7105,7 +7443,7 @@ var TitanRoom = class {
     }
     if (!!v.fishing !== !!fishBefore || v.fishing?.phase !== fishBefore?.phase) out.push(this.bobberMsg(p));
     this.dirty = true;
-    return [{ to: p.id, msg: { t: "applied", seq, ok: r.ok, ...r.ok && a.k === "eat" ? { fed: { hunger: v.vitals.hunger, saturation: v.vitals.saturation } } : {}, ...r.msg ? { msg: r.msg } : {}, ...r.open !== void 0 ? { open: r.open } : {}, bag: v.inventory.toData() } }, ...out, ...this.flush()];
+    return [{ to: p.id, msg: { t: "applied", seq, ok: r.ok, ...r.ok && a.k === "eat" ? { fed: { hunger: v.vitals.hunger, saturation: v.vitals.saturation } } : {}, ...r.msg ? { msg: r.msg } : {}, ...r.open !== void 0 ? { open: r.open } : {}, ...r.hit && r.hit.damage > 0 ? { hit: { d: Math.round(r.hit.damage * 10) / 10, ...r.hit.crit ? { c: 1 } : {}, ...r.hit.dead ? { k: 1 } : {} } } : {}, bag: v.inventory.toData() } }, ...out, ...this.flush()];
   }
   /** Porta abre/fecha; cama marca o ponto de retorno e, à noite, a noite só passa quando **todos** da sala estão na cama (o relógio é de todos). */
   useCell(p, x, y, z) {
@@ -7123,16 +7461,25 @@ var TitanRoom = class {
     this.timeDirty = true;
     return { ok: true, msg: w.msg };
   }
+  /** Pausa mínima entre golpes (`MIN_STRIKE_GAP_S`) e a carga da barra pelo relógio da sala (ADR 0188); `null` = cedo demais. O crítico é declarado pelo aparelho (a sala não vê sprint nem queda) e só vale com a barra quase cheia. */
+  strikeOpts(p, crit) {
+    const since = this.clock - p.struckAt;
+    if (since < MIN_STRIKE_GAP_S - 0.05) return null;
+    const c = comboStep(since, p.combo);
+    p.combo = c.combo;
+    p.struckAt = this.clock;
+    return { progress: attackProgress(since, attackCooldownOf(p.view.inventory.get(p.view.selected)?.item)), crit, knock: c.knock };
+  }
   /** Golpe num Farejador pelo id: alcance, pausa entre golpes (0,6 s por jogador) e as regras de `titan/combat.ts`. */
-  strike(p, id) {
+  strike(p, id, crit = false) {
     const idx = this.world.creatures.findIndex((c) => c.id === id), f = this.world.creatures[idx], b = p.view.body;
     if (!f) return { ok: false };
     if (Math.hypot(f.body.x - b.x, f.body.y - (b.y + EYE_HEIGHT), f.body.z - b.z) > TITAN_STRIKE_REACH) return { ok: false, msg: "Longe demais" };
-    if (this.clock - p.struckAt < ATTACK_COOLDOWN_S - 0.05) return { ok: false };
-    p.struckAt = this.clock;
-    const r = attackCreature(p.view, idx);
+    const o = this.strikeOpts(p, crit);
+    if (!o) return { ok: false };
+    const r = attackCreature(p.view, idx, o);
     this.sinceCreatures = TITAN_CREATURES_EVERY;
-    return { ok: r.ok, ...r.msg ? { msg: r.msg } : {} };
+    return { ok: r.ok, ...r.msg ? { msg: r.msg } : {}, ...r.ok ? { hit: { damage: r.damage, crit: !!r.crit, dead: r.dead } } : {} };
   }
   /** Alguém pilota o bote `id`? (O recolher e o embarcar de outro jogador valem só com o bote vazio.) */
   occupied(except, id) {
@@ -7156,15 +7503,15 @@ var TitanRoom = class {
   }
   /** Animal de fazenda pelo id, ao alcance de `p` (o olho até o centro do corpo). */
   /** Golpe num Grunho (ADR 0147): alcance, pausa entre golpes e `attackGrunho` (a Clava de Madeira, se sair, cai no chão da sala; o goblin passa a perseguir quem bateu). */
-  strikeGrunho(p, id) {
+  strikeGrunho(p, id, crit = false) {
     const idx = this.world.grunhos.findIndex((e) => e.id === id), g = this.world.grunhos[idx], b = p.view.body;
     if (!g || !grunhoAlive(g)) return { ok: false };
     if (Math.hypot(g.body.x - b.x, g.body.y + 0.7 - (b.y + EYE_HEIGHT), g.body.z - b.z) > TITAN_STRIKE_REACH) return { ok: false, msg: "Longe demais" };
-    if (this.clock - p.struckAt < ATTACK_COOLDOWN_S - 0.05) return { ok: false };
-    p.struckAt = this.clock;
-    const r = attackGrunho(p.view, idx, String(p.id));
+    const o = this.strikeOpts(p, crit);
+    if (!o) return { ok: false };
+    const r = attackGrunho(p.view, idx, String(p.id), o);
     this.sinceGrunhos = TITAN_GRUNHO_EVERY;
-    return { ok: r.ok, ...r.msg ? { msg: r.msg } : {} };
+    return { ok: r.ok, ...r.msg ? { msg: r.msg } : {}, ...r.ok ? { hit: { damage: r.damage, crit: !!r.crit, dead: r.dead } } : {} };
   }
   wireNpc(n) {
     const heldOf = (m) => m.farm ? farmHeld(m) : m.feed ? feedHeld(m) : void 0;
@@ -7180,15 +7527,15 @@ var TitanRoom = class {
     return f && Math.hypot(f.body.x - b.x, f.body.y - (b.y + EYE_HEIGHT), f.body.z - b.z) <= TITAN_STRIKE_REACH ? { idx, f } : null;
   }
   /** Golpe num animal de fazenda (ADR 0138): alcance, pausa entre golpes e `attackFauna` (o espólio cai no chão da sala). */
-  strikeFauna(p, id) {
+  strikeFauna(p, id, crit = false) {
     if (!this.world.fauna.some((e) => e.id === id)) return { ok: false };
     const hit = this.faunaNear(p, id);
     if (!hit) return { ok: false, msg: "Longe demais" };
-    if (this.clock - p.struckAt < ATTACK_COOLDOWN_S - 0.05) return { ok: false };
-    p.struckAt = this.clock;
-    const r = attackFauna(p.view, hit.idx);
+    const o = this.strikeOpts(p, crit);
+    if (!o) return { ok: false };
+    const r = attackFauna(p.view, hit.idx, o);
     this.sinceFauna = TITAN_FAUNA_EVERY;
-    return { ok: r.ok, ...r.msg ? { msg: r.msg } : {} };
+    return { ok: r.ok, ...r.msg ? { msg: r.msg } : {}, ...r.ok ? { hit: { damage: r.damage, crit: !!r.crit, dead: r.dead } } : {} };
   }
   /** Alimenta um animal com a comida da mão (ADR 0125 e 0138): só gasta se tem efeito. */
   feedFauna(p, id) {
@@ -7213,7 +7560,7 @@ var TitanRoom = class {
     return { ok: true };
   }
   furnacesMsg() {
-    return { to: "all", msg: { t: "furnaces", data: Object.fromEntries([...this.world.furnaces].map(([k, f]) => [k, furnaceToData(f)])) } };
+    return { to: "all", msg: { t: "furnaces", data: Object.fromEntries([...this.world.furnaces].map(([k2, f]) => [k2, furnaceToData(f)])) } };
   }
   wire(f) {
     const r = (n) => Math.round(n * 1e3) / 1e3;
@@ -7251,6 +7598,7 @@ var TitanRoom = class {
     if (tickFurnaces(w, dt)) this.dirty = true;
     if (tickRegrow(w, dt)) this.dirty = true;
     stepDrops(w, dt);
+    if (tickLeaves(w.volume, dt, this.rand)) this.dirty = true;
     if (w.coralWatch.size && stepCoral(w, dt)) this.dirty = true;
     const n = Math.max(1, this.players.size);
     for (const p of this.players.values()) {
@@ -7274,8 +7622,20 @@ var TitanRoom = class {
         }
         if (!near || f.phase === "wander" && nd > TITAN_SIM_RADIUS) continue;
         const ev = stepFarejador(f, w.volume, { x: near.view.body.x, y: near.view.body.y, z: near.view.body.z }, dt);
-        if (ev.hit) out.push({ to: near.id, msg: { t: "hurt", damage: ev.damage, kind: f.kind } });
+        if (ev.hit) out.push({ to: near.id, msg: { t: "hurt", damage: ev.damage, kind: f.kind, fx: f.body.x, fz: f.body.z } });
       }
+    }
+    if (w.arrows.length || this.hadArrows) {
+      const hits = tickArrows(w, dt, (owner) => this.players.get(Number(owner))?.view ?? null);
+      for (const h of hits) out.push({ to: Number(h.owner), msg: { t: "hitmark", d: Math.round(h.damage * 10) / 10, ...h.headshot ? { c: 1 } : {}, ...h.dead ? { k: 1 } : {} } });
+      if (hits.length) {
+        this.sinceFauna = TITAN_FAUNA_EVERY;
+        this.sinceGrunhos = TITAN_GRUNHO_EVERY;
+        this.sinceCreatures = TITAN_CREATURES_EVERY;
+      }
+      const r22 = (n2) => Math.round(n2 * 100) / 100;
+      out.push({ to: "all", msg: { t: "arrows", list: w.arrows.map((a) => ({ id: a.id, x: r22(a.x), y: r22(a.y), z: r22(a.z), vx: r22(a.vx), vy: r22(a.vy), vz: r22(a.vz) })) } });
+      this.hadArrows = w.arrows.length > 0;
     }
     for (const p of list) {
       if (!p.view.fishing) continue;
@@ -7306,7 +7666,7 @@ var TitanRoom = class {
         if (g.phase === "wander" && !targets.some((t) => Math.hypot(g.body.x - t.x, g.body.z - t.z) <= TITAN_GRUNHO_SIM_RADIUS)) continue;
         const ev = stepGrunho(g, w.volume, dt, targets);
         this.grunhoMoving.set(g.id, ev.moving);
-        for (const h of ev.hits) out.push({ to: Number(h.target), msg: { t: "hurt", damage: h.damage, kind: "grunho" } });
+        for (const h of ev.hits) out.push({ to: Number(h.target), msg: { t: "hurt", damage: h.damage, kind: "grunho", fx: g.body.x, fz: g.body.z } });
       }
     }
     if (list.length && w.npcs.length) {
@@ -7406,7 +7766,7 @@ var TitanRoom = class {
     if (this.kind === "orvalis" && !snap.fauna) this.world.fauna = fresh(gen).fauna;
     npcBagsFromData(this.world.npcs, snap.npcBags);
     this.saved.clear();
-    for (const [k, v] of Object.entries(snap.players ?? {})) this.saved.set(k, v);
+    for (const [k2, v] of Object.entries(snap.players ?? {})) this.saved.set(k2, v);
     this.pending = [];
     this.hook();
     this.dirty = false;
