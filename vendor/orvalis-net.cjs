@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.286.0 (418dad3) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.288.0 (2e94bc3) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -1904,7 +1904,15 @@ var GRUNHO = {
   /** Depois de abatido, volta em tantos segundos. */
   respawnS: 600,
   /** Chance de soltar a Clava de Madeira ao ser abatido (ADR 0148; o sorteio é da seed, do goblin e do instante). */
-  dropChance: 0.25
+  dropChance: 0.25,
+  /** Investida (ADR 0193): a cada `lungeEvery`-ésimo ataque seguido ele avisa `lungeWindupS` s (braços para o alto), salta `lungeSpeed` m/s por `lungeS` s (~2,5 m) e acerta `lungeDamage` se chega a `lungeHitReach` m. Começa a até `lungeTrigger` m do alvo. */
+  lungeEvery: 3,
+  lungeWindupS: 0.3,
+  lungeS: 0.25,
+  lungeSpeed: 11,
+  lungeDamage: 4,
+  lungeHitReach: 1.4,
+  lungeTrigger: 3.5
 };
 var WALK_REF2 = 4.3;
 function newGrunho(sp, seed) {
@@ -1982,15 +1990,42 @@ function stepGrunho(g, vol, dt, targets) {
     g.t = 0;
     g.target = null;
     g.swing = -1;
+    g.lunge = -1;
+  }
+  const lunging = (g.lunge ?? -1) >= 0;
+  if (lunging) {
+    const tg = targets.find((t) => t.id === g.target), before = g.lunge;
+    g.lunge = before + dt;
+    if (before < GRUNHO.lungeWindupS && g.lunge >= GRUNHO.lungeWindupS && tg) {
+      face(tg.x, tg.z);
+      const dx = tg.x - b.x, dz = tg.z - b.z, d = Math.hypot(dx, dz) || 1;
+      b.kx = dx / d * GRUNHO.lungeSpeed;
+      b.kz = dz / d * GRUNHO.lungeSpeed;
+    } else if (g.lunge < GRUNHO.lungeWindupS && tg) face(tg.x, tg.z);
+    if (g.lunge >= GRUNHO.lungeWindupS && !g.lungeHit && tg && dist2(tg.x, tg.z, b.x, b.z) <= GRUNHO.lungeHitReach && Math.abs(tg.y - b.y) < 1.6) {
+      g.lungeHit = true;
+      hits.push({ target: tg.id, damage: GRUNHO.lungeDamage, dx: tg.x - b.x, dz: tg.z - b.z });
+    }
+    if (g.lunge >= GRUNHO.lungeWindupS + GRUNHO.lungeS) {
+      g.lunge = -1;
+      g.cooldown = GRUNHO.hitIntervalS;
+    }
   }
   if (g.phase === "chase" && best) {
-    if (g.swing >= 0) face(best.x, best.z);
-    else if (bestD <= GRUNHO.reach) {
+    if (lunging) {
+    } else if (g.swing >= 0) face(best.x, best.z);
+    else if (g.cooldown === 0 && (g.strikes ?? 0) >= GRUNHO.lungeEvery - 1 && bestD <= GRUNHO.lungeTrigger) {
+      g.lunge = 0;
+      g.lungeHit = false;
+      g.strikes = 0;
+      face(best.x, best.z);
+    } else if (bestD <= GRUNHO.reach) {
       face(best.x, best.z);
       if (g.cooldown === 0) {
         g.swing = 0;
         g.hitDone = false;
         g.cooldown = GRUNHO.hitIntervalS;
+        g.strikes = (g.strikes ?? 0) + 1;
       }
     } else walkTo(best.x, best.z, GRUNHO.run);
   } else if (g.phase === "return") {
@@ -3384,6 +3419,11 @@ function spillBlock(s, item, count, x, y, z) {
   s.dropFx.set(id, { delay: PICKUP_DELAY_S, age: 0 });
   s.dropsRev++;
 }
+function dropArrow(s, x, y, z) {
+  const cx = Math.floor(x), cy = Math.floor(y), cz = Math.floor(z);
+  if (cy < -64 || cy > 319) return;
+  spillBlock(s, Item.FLECHA, 1, cx, cy, cz);
+}
 function mergeDrops(s) {
   const cells = /* @__PURE__ */ new Map();
   for (const d of s.drops.values()) {
@@ -3755,6 +3795,7 @@ function tickArrows(s, dt, viewOf = () => s) {
   s.arrows = s.arrows.filter((a) => {
     const r = stepArrow(a, dt, s.volume, arrowTargets(s));
     if (r.state === "fly") return true;
+    if (r.state === "block") dropArrow(s, a.x, a.y, a.z);
     if (r.state === "hit" && r.target) {
       const who = viewOf(a.owner) ?? s, dmg = a.dmg * (r.headshot ? HEADSHOT_MULT : 1), o = { damage: dmg, crit: !!r.headshot, ranged: true, knock: 0.5 };
       const res = r.target.kind === "fauna" ? attackFauna(who, r.target.index, o) : r.target.kind === "grunho" ? attackGrunho(who, r.target.index, a.owner, o) : attackCreature(who, r.target.index, o);
@@ -7520,7 +7561,7 @@ var TitanRoom = class {
   }
   wireGrunho(g) {
     const r22 = (v) => Math.round(v * 100) / 100;
-    return { id: g.id, x: r22(g.body.x), y: r22(g.body.y), z: r22(g.body.z), yaw: r22(g.yaw), ph: g.phase === "dead" ? "wander" : g.phase, hp: g.hp, sw: g.swing < 0 ? -1 : r22(g.swing), hu: Math.round(Math.min(g.hurt, 9) * 10) / 10, m: this.grunhoMoving.get(g.id) ? 1 : 0, c: r22(g.clock) };
+    return { id: g.id, x: r22(g.body.x), y: r22(g.body.y), z: r22(g.body.z), yaw: r22(g.yaw), ph: g.phase === "dead" ? "wander" : g.phase, hp: g.hp, sw: g.swing < 0 ? -1 : r22(g.swing), hu: Math.round(Math.min(g.hurt, 9) * 10) / 10, m: this.grunhoMoving.get(g.id) ? 1 : 0, c: r22(g.clock), ...(g.lunge ?? -1) >= 0 ? { lu: r22(g.lunge) } : {} };
   }
   faunaNear(p, id) {
     const idx = this.world.fauna.findIndex((e) => e.id === id), f = this.world.fauna[idx], b = p.view.body;
