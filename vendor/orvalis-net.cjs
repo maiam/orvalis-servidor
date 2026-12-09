@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.288.0 (2e94bc3) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.291.0 (c0093f4) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -1912,7 +1912,8 @@ var GRUNHO = {
   lungeSpeed: 11,
   lungeDamage: 4,
   lungeHitReach: 1.4,
-  lungeTrigger: 3.5
+  lungeTrigger: 3.5,
+  lungeKnock: 1.8
 };
 var WALK_REF2 = 4.3;
 function newGrunho(sp, seed) {
@@ -2004,7 +2005,7 @@ function stepGrunho(g, vol, dt, targets) {
     } else if (g.lunge < GRUNHO.lungeWindupS && tg) face(tg.x, tg.z);
     if (g.lunge >= GRUNHO.lungeWindupS && !g.lungeHit && tg && dist2(tg.x, tg.z, b.x, b.z) <= GRUNHO.lungeHitReach && Math.abs(tg.y - b.y) < 1.6) {
       g.lungeHit = true;
-      hits.push({ target: tg.id, damage: GRUNHO.lungeDamage, dx: tg.x - b.x, dz: tg.z - b.z });
+      hits.push({ target: tg.id, damage: GRUNHO.lungeDamage, dx: tg.x - b.x, dz: tg.z - b.z, knock: GRUNHO.lungeKnock });
     }
     if (g.lunge >= GRUNHO.lungeWindupS + GRUNHO.lungeS) {
       g.lunge = -1;
@@ -7707,7 +7708,7 @@ var TitanRoom = class {
         if (g.phase === "wander" && !targets.some((t) => Math.hypot(g.body.x - t.x, g.body.z - t.z) <= TITAN_GRUNHO_SIM_RADIUS)) continue;
         const ev = stepGrunho(g, w.volume, dt, targets);
         this.grunhoMoving.set(g.id, ev.moving);
-        for (const h of ev.hits) out.push({ to: Number(h.target), msg: { t: "hurt", damage: h.damage, kind: "grunho", fx: g.body.x, fz: g.body.z } });
+        for (const h of ev.hits) out.push({ to: Number(h.target), msg: { t: "hurt", damage: h.damage, kind: "grunho", fx: g.body.x, fz: g.body.z, ...h.knock && h.knock !== 1 ? { kn: h.knock } : {} } });
       }
     }
     if (list.length && w.npcs.length) {
