@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.314.0 (daa8c7e) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.315.0 (146bc3f) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -572,6 +572,8 @@ var FLOW_STEP_S = 0.25;
 var FLOW_MAX_PER_STEP = 24;
 var MAX_STEPS = 40;
 var FALLING = FLOW_RANGE + 1;
+var WATER_SOURCE_CONVERSION = true;
+var SOURCES_TO_CONVERT = 2;
 var DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 var k = (x, y, z) => `${x},${y},${z}`;
 var isWashable = (id) => isTorch(id) || isMat(id) || isSapling(id);
@@ -603,6 +605,17 @@ function evaluate(v, x, y, z, h) {
   const crop = id === T.AIR && !!h.crop?.(x, y, z);
   if (!(id === T.LAKE || id === T.AIR || isWashable(id)) || !v.editable(x, y, z)) return false;
   const want = supply(v, x, y, z), cur = v.flow.get(key2) ?? 0;
+  if (WATER_SOURCE_CONVERSION && want > 0 && DIRS.filter(([dx, dz]) => isSource(v, x + dx, y, z + dz)).length >= SOURCES_TO_CONVERT && (isSolid(v.get(x, y - 1, z)) || isSource(v, x, y - 1, z))) {
+    if (id !== T.LAKE) {
+      if (isWashable(id)) h.washed?.(x, y, z, id);
+      else if (crop) h.washed?.(x, y, z, 0);
+      if (!v.set(x, y, z, T.LAKE)) return false;
+    }
+    v.flow.delete(key2);
+    for (const [dx, dz] of DIRS) v.queueWater(x + dx, y, z + dz);
+    v.queueWater(x, y - 1, z);
+    return true;
+  }
   if (want === cur) return false;
   if (want === 0) {
     v.set(x, y, z, T.AIR);
