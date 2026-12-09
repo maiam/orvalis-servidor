@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.308.0 (8a61287) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.309.0 (92c8dbc) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -4274,6 +4274,8 @@ var VILLA = {
   breakGiveUpS: 15,
   /** Folga (m) para dentro do muro nos alvos. */
   margin: 1.5,
+  /** A partir de quantos avisos ao mesmo jogador a fala é a firme (ADR 0213). */
+  firmFromWarning: 3,
   /** Alcance (m) da bancada para fabricar. */
   stationReachM: 3
 };
@@ -4289,9 +4291,29 @@ var WARN_LINES = {
   tome: ["Ei! Nada de construir na vila! Eu mesmo desfa\xE7o isso!", "Isso n\xE3o fica aqui! A vila n\xE3o quer constru\xE7\xE3o sua."],
   gaspar: ["Alto l\xE1. Construir dentro da vila n\xE3o \xE9 permitido.", "Recolha isso. A vila n\xE3o aceita obra de fora."]
 };
-var warnLine = (npcId, seed) => {
-  const l = WARN_LINES[npcId] ?? WARN_LINES.gaspar;
+var FIRM_WARN_LINES = {
+  bento: ["Basta! A coroa n\xE3o admite mais obra nenhuma aqui dentro."],
+  amelia: ["\xC9 a \xFAltima vez. Depois disso, o Tom\xE9 desfaz tudo."],
+  tome: ["Eu avisei! J\xE1 estou indo desfazer."],
+  gaspar: ["\xDAltima vez. Depois disso, o Tom\xE9 desfaz tudo."]
+};
+var warnLine = (npcId, seed, firm = false) => {
+  const l = (firm ? FIRM_WARN_LINES[npcId] : void 0) ?? WARN_LINES[npcId] ?? WARN_LINES.gaspar;
   return l[Math.abs(seed) % l.length];
+};
+var DEED_LINES = {
+  tome: {
+    undo: ["Isso n\xE3o ficava aqui. Desculpe, \xE9 a regra da vila.", "Desfeito! O material volta para o ch\xE3o, pode pegar."],
+    craft: ["Peguei emprestado o seu m\xE9todo: t\xE1bua mais haste e pronto.", "Essa ferramenta ainda est\xE1 quentinha de carpintaria."]
+  },
+  gaspar: {
+    craft: ["A espada gastou. Hora da bancada, que ningu\xE9m faz ronda sem ela.", "Pedra e haste: o resto \xE9 paci\xEAncia."],
+    night: ["Noite fechada. Quem ficar fora do muro, fica por conta pr\xF3pria.", "Os grunhos j\xE1 acordaram. Eu tamb\xE9m."]
+  }
+};
+var deedLine = (npcId, kind, seed) => {
+  const l = DEED_LINES[npcId]?.[kind];
+  return l ? l[Math.abs(seed) % l.length] : null;
 };
 var VillageWatch = class {
   constructor(box) {
@@ -4300,6 +4322,8 @@ var VillageWatch = class {
   box;
   placed = /* @__PURE__ */ new Map();
   warned = /* @__PURE__ */ new Map();
+  /** Quantos avisos cada jogador já levou (ADR 0213: do 3º em diante a fala é a firme). */
+  strikes = /* @__PURE__ */ new Map();
   key = (x, y, z) => `${x},${y},${z}`;
   /** Registra um bloco posto por um jogador; só vale dentro da vila e se for construção. */
   note(x, y, z, id) {
@@ -4319,7 +4343,12 @@ var VillageWatch = class {
     const last = this.warned.get(playerId);
     if (last !== void 0 && clock - last < VILLA.warnCooldownS) return false;
     this.warned.set(playerId, clock);
+    this.strikes.set(playerId, (this.strikes.get(playerId) ?? 0) + 1);
     return true;
+  }
+  /** O aviso que acabou de ser marcado para este jogador é o firme (3º ou mais)? */
+  firm(playerId) {
+    return (this.strikes.get(playerId) ?? 0) >= VILLA.firmFromWarning;
   }
   nearest(x, z) {
     let best = null, bd = Infinity;
@@ -4443,7 +4472,7 @@ var NPCS = {
       "Meu tio Gaspar diz que a ronda \xE9 coisa s\xE9ria. Eu digo que as abelhas tamb\xE9m.",
       "Sardas? Herdei da mam\xE3e. O nariz \xE9 do papai e o topete \xE9 todo meu."
     ],
-    chatter: [],
+    chatter: ["Pai, a Dona Zunzum ainda n\xE3o existe, mas j\xE1 tem endere\xE7o: aquele canto ali.", "M\xE3e, hoje conversei com sete abelhas. Seis n\xE3o responderam.", "Tio Gaspar, posso segurar a espada? S\xF3 um pouquinho. Pouquinho mesmo."],
     kit: [[Item.PICARETA_MADEIRA, 1], [Item.MACHADO_MADEIRA, 1], [Item.PA_MADEIRA, 1], [Item.TABUA_CARVALHO, 8], [Item.HASTE, 8], [Item.STONE, 8]]
     // ADR 0210: as ferramentas para desfazer obra de jogador e o material para repor pelas receitas
   },
@@ -4464,7 +4493,7 @@ var NPCS = {
       "Calma e aten\xE7\xE3o: \xE9 o que a espada pede. O resto \xE9 paci\xEAncia.",
       "Meu sobrinho Tom\xE9 acha que toda ronda \xE9 uma visita. Talvez ele tenha raz\xE3o."
     ],
-    chatter: [],
+    chatter: ["Bento, a ronda est\xE1 limpa. Sua ab\xF3bora est\xE1 a salvo da realeza rival.", "Am\xE9lia, o Tom\xE9 me seguiu a manh\xE3 inteira. Disse que era \u201Cinspe\xE7\xE3o\u201D.", "Tom\xE9, espada n\xE3o \xE9 brinquedo. Mas pode olhar de perto."],
     kit: [[Item.ESPADA_PEDRA, 1], [Item.TABUA_CARVALHO, 2], [Item.HASTE, 4], [Item.STONE, 6]]
     // ADR 0210: a espada da ronda e o material para repô-la
   }
@@ -6520,7 +6549,7 @@ var OrvalisGenerator = class {
     });
   }
 };
-var COSTA_GENERATOR_VERSION = 111;
+var COSTA_GENERATOR_VERSION = 112;
 var COSTA_LEGACY_VERSION = 100;
 var COSTA_BUILDS = COSTA_PLAN.bases.map((b, i) => ({ ...COSTA_BUILDINGS[i], caixa: b.caixa }));
 var COSTA_CAMP_SITES = [{ id: "oeste", x: -38, z: 4 }, { id: "sudoeste", x: -32, z: 28 }, { id: "nordeste", x: 35, z: -10 }, { id: "sudeste", x: 37, z: 26 }];
@@ -6609,6 +6638,8 @@ var GASPAR_HOME = { via: "N2", bed: { x: -10.5, y: 71.4527, z: 28.25, yaw: 0, fl
 var TOME_HOME = { via: "N2", bed: { x: -8.5, y: 71.4527, z: 28.25, yaw: 0, floorY: 71, approach: { x: -9.5, z: 28.5 } } };
 var BENTO_MEET = { via: "R", x: 6.5, z: 16.5, faceX: 8.5, faceZ: 16.5 };
 var AMELIA_MEET = { via: "R", x: 8.5, z: 16.5, faceX: 6.5, faceZ: 16.5 };
+var TOME_MEET = { via: "R", x: 4.5, z: 16.5, faceX: 6.5, faceZ: 16.5 };
+var GASPAR_MEET = { via: "R", x: 10.5, z: 16.5, faceX: 8.5, faceZ: 16.5 };
 var BENTO_HOME = { via: "Din", bed: { x: 0.5, y: 71.4527, z: 29.75, yaw: Math.PI, floorY: 71, approach: { x: 1.5, z: 28.5 } } };
 var AMELIA_HOME = { via: "Din", bed: { x: 0.5, y: 71.4527, z: 23.25, yaw: 0, floorY: 71, approach: { x: 1.5, z: 23.5 } } };
 var AMELIA_FEED = {
@@ -6701,8 +6732,8 @@ var CostaGenerator = class extends OrvalisGenerator {
       bento.graph = COSTA_NPC_GRAPH_107;
     }
     if (this.version < 108) return [bento, amelia];
-    const rota = (id, def, route, home) => ({ id, def, x: route[0].x, y: this.column(Math.floor(route[0].x), Math.floor(route[0].z)).top + 1, z: route[0].z, route: route.map((s) => ({ ...s })), ...home ? { workVia: "R", graph: this.version >= 111 ? COSTA_NPC_GRAPH_111 : COSTA_NPC_GRAPH_109, home } : {} });
-    const tome = rota("npc:tome", "tome", TOME_ROUTE, this.version >= 109 ? TOME_HOME : void 0), gaspar = rota("npc:gaspar", "gaspar", GASPAR_ROUTE, this.version >= 109 ? GASPAR_HOME : void 0);
+    const rota = (id, def, route, home, meet) => ({ id, def, x: route[0].x, y: this.column(Math.floor(route[0].x), Math.floor(route[0].z)).top + 1, z: route[0].z, route: route.map((s) => ({ ...s })), ...home ? { workVia: "R", graph: this.version >= 111 ? COSTA_NPC_GRAPH_111 : COSTA_NPC_GRAPH_109, home, ...meet ? { meet } : {} } : {} });
+    const tome = rota("npc:tome", "tome", TOME_ROUTE, this.version >= 109 ? TOME_HOME : void 0, this.version >= 112 ? TOME_MEET : void 0), gaspar = rota("npc:gaspar", "gaspar", GASPAR_ROUTE, this.version >= 109 ? GASPAR_HOME : void 0, this.version >= 112 ? GASPAR_MEET : void 0);
     if (this.version >= 109) {
       const g = this.version >= 111 ? COSTA_NPC_GRAPH_111 : COSTA_NPC_GRAPH_109;
       bento.graph = g;
@@ -8134,6 +8165,7 @@ var TitanRoom = class {
   placing = null;
   /** Segundos até o NPC poder começar outra quebra/fabricação (Tomé). */
   npcCool = /* @__PURE__ */ new Map();
+  npcModes = /* @__PURE__ */ new Map();
   hook() {
     this.world.volume.onSet = (x, y, z, id) => {
       this.pending.push([x, y, z, id]);
@@ -8378,7 +8410,13 @@ var TitanRoom = class {
     const cand = this.world.npcs.filter((n) => n.phase !== "sleep" && !n.errand && npcInside(n, vil.box)).sort((m, n2) => Math.hypot(m.body.x - b.x, m.body.z - b.z) - Math.hypot(n2.body.x - b.x, n2.body.z - b.z))[0];
     if (!cand) return;
     const t = clampToVillage(vil.box, b.x, b.z);
-    cand.errand = { kind: "warn", x: t.x, z: t.z, reach: VILLA.warnReachM, t: 0, waited: 0, arrived: false, to: p.id, line: warnLine(cand.def.id, Math.floor(this.clock * 1e3)) };
+    cand.errand = { kind: "warn", x: t.x, z: t.z, reach: VILLA.warnReachM, t: 0, waited: 0, arrived: false, to: p.id, line: warnLine(cand.def.id, Math.floor(this.clock * 1e3), vil.firm(p.id)) };
+  }
+  /** O morador diz uma fala do que faz a quem está perto (16 m); sem fala para o `kind`, nada (ADR 0213). */
+  sayDeed(n, kind, out) {
+    const text = deedLine(n.def.id, kind, Math.floor(this.clock * 1e3));
+    if (!text) return;
+    for (const p of this.players.values()) if (Math.hypot(p.view.body.x - n.body.x, p.view.body.z - n.body.z) <= 16) out.push({ to: p.id, msg: { t: "say", npc: n.def.id, text } });
   }
   /** A visão de um NPC: a mesma `TitanSession` que o jogador usa nas ações, com a bolsa e o corpo dele (as regras são as mesmas de `actions.ts`, ADR 0210). */
   npcView(n, selected) {
@@ -8403,6 +8441,7 @@ var TitanRoom = class {
           else craftToolFor(n.bag, e.cell ? vol.get(e.cell.x, e.cell.y, e.cell.z) : 0, at);
           this.dirty = true;
           this.npcCool.set(n.id, 0.5);
+          if (!e.want) this.sayDeed(n, "craft", out);
           endErrand(n);
         } else if (e.waited >= VILLA.breakGiveUpS) {
           endErrand(n);
@@ -8426,11 +8465,15 @@ var TitanRoom = class {
           vil.clear(x, y, z);
           this.dirty = true;
           this.npcCool.set(n.id, VILLA.breakEveryS);
+          this.sayDeed(n, "undo", out);
           endErrand(n);
         }
       }
       return;
     }
+    const prevMode = this.npcModes.get(n.id);
+    this.npcModes.set(n.id, n.mode);
+    if (n.def.work === "guard" && n.mode === "sleep" && prevMode !== void 0 && prevMode !== "sleep") this.sayDeed(n, "night", out);
     if (n.def.work === "guard" && n.mode !== "sleep" && n.phase !== "sleep" && n.phase !== "talk" && (this.npcCool.get(n.id) ?? 0) <= 0 && npcInside(n, vil.box)) {
       const has = (it) => [...Array(36).keys()].some((i) => n.bag.get(i)?.item === it);
       if (!has(Item.ESPADA_PEDRA) && !has(Item.ESPADA_MADEIRA)) {
@@ -8441,6 +8484,7 @@ var TitanRoom = class {
           const t = this.findTable();
           if (t) {
             n.errand = { kind: "craft", x: t.x + 0.5, z: t.z + 0.5, reach: VILLA.stationReachM - 0.5, t: 0, waited: 0, arrived: false, want: Item.ESPADA_PEDRA };
+            this.sayDeed(n, "craft", out);
             return;
           }
         }
