@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.307.0 (7e66996) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.308.0 (8a61287) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -4307,6 +4307,10 @@ var VillageWatch = class {
     this.placed.set(this.key(x, y, z), { x, y, z });
     return true;
   }
+  /** Adota obras já feitas (arquivo antigo): só construção, dentro da vila, que não seja porta, portão ou alçapão (o NPC as abre e fecha). */
+  adopt(cells) {
+    for (const [x, y, z, id] of cells) if (!isOpenable(id)) this.note(x, y, z, id);
+  }
   clear(x, y, z) {
     this.placed.delete(this.key(x, y, z));
   }
@@ -7339,6 +7343,18 @@ var TitanVolume = class _TitanVolume {
       this.rev.set(k2, (this.rev.get(k2) ?? 0) + 1);
     }
   }
+  /** Células editadas onde o gerador tem ar (obra posta por quem joga), com o id atual (ADR 0212: a vila adota obras de arquivos antigos). */
+  editedOverAir() {
+    const out = [];
+    for (const [key2, cells] of this.edits) {
+      const [cx, cz] = key2.split(",").map(Number);
+      for (const [idx, id] of cells) {
+        const u = unpackIndex(idx), x = cx * 16 + u.lx, z = cz * 16 + u.lz;
+        if (id !== T.AIR && this.gen.blockAt(x, u.y, z) === T.AIR) out.push([x, u.y, z, id]);
+      }
+    }
+    return out;
+  }
   /** Seções com edição (e as vizinhas das bordas): entram na fila inicial do renderer, mesmo acima do relevo natural (ex.: construção em Y = 150 ao reabrir). */
   editedSections() {
     const out = /* @__PURE__ */ new Set();
@@ -8779,7 +8795,7 @@ var TitanRoom = class {
   snapshot() {
     this.dirty = false;
     for (const p of this.players.values()) this.keep(p);
-    return { v: TITAN_SNAPSHOT_VERSION, fauna: 1, header: headerOf(this.world), chunks: this.world.volume.dirtyChunks().map(({ cx, cz, edits }) => ({ cx, cz, edits })), players: Object.fromEntries(this.saved), ...this.world.npcs.length ? { npcBags: npcBagsToData(this.world.npcs) } : {}, ...this.villa?.placed.size ? { villa: this.villa.toData() } : {} };
+    return { v: TITAN_SNAPSHOT_VERSION, fauna: 1, header: headerOf(this.world), chunks: this.world.volume.dirtyChunks().map(({ cx, cz, edits }) => ({ cx, cz, edits })), players: Object.fromEntries(this.saved), ...this.world.npcs.length ? { npcBags: npcBagsToData(this.world.npcs) } : {}, ...this.villa ? { villa: this.villa.toData() } : {} };
   }
   /** Restaura uma sala vazia a partir de um `snapshot`; devolve `false` (sem mudar nada) se a seed ou o gerador não batem. */
   restore(snap) {
@@ -8801,6 +8817,7 @@ var TitanRoom = class {
     this.pending = [];
     this.hook();
     this.villa?.fromData(snap.villa);
+    if (this.villa && snap.villa === void 0) this.villa.adopt(this.world.volume.editedOverAir());
     this.dirty = false;
     return true;
   }
