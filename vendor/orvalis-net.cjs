@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.298.0 (3395970) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.299.0 (a7283dc) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -4075,10 +4075,12 @@ function stepNpc(n, vol, dt, ctx = {}) {
   if (ctx.door && n.graph) for (const d of n.graph.doors) {
     const dist3 = Math.hypot(b.x - (d.x + 0.5), b.z - (d.z + 0.5)), involved = n.at === d.a || n.at === d.b || n.path.some((p) => p.node === d.a || p.node === d.b);
     const held = (ctx.npcs ?? []).some((o) => o !== n && o.phase !== "sleep" && Math.hypot(o.body.x - (d.x + 0.5), o.body.z - (d.z + 0.5)) < 2.2);
+    const key2 = `${d.x},${d.y},${d.z}`;
     if (involved && dist3 < 1.9) {
       ctx.door(d.x, d.y, d.z, true);
       n.doorOpen = true;
-    } else if (n.doorOpen && dist3 > 2.6 && !held) {
+      n.doorKey = key2;
+    } else if (n.doorOpen && n.doorKey === key2 && dist3 > 2.6 && !held) {
       ctx.door(d.x, d.y, d.z, false);
       n.doorOpen = false;
     }
@@ -5840,7 +5842,7 @@ var OrvalisGenerator = class {
     });
   }
 };
-var COSTA_GENERATOR_VERSION = 108;
+var COSTA_GENERATOR_VERSION = 109;
 var COSTA_LEGACY_VERSION = 100;
 var COSTA_BUILDS = COSTA_PLAN.bases.map((b, i) => ({ ...COSTA_BUILDINGS[i], caixa: b.caixa }));
 var COSTA_CAMP_SITES = [{ id: "oeste", x: -38, z: 4 }, { id: "sudoeste", x: -32, z: 28 }, { id: "nordeste", x: 35, z: -10 }, { id: "sudeste", x: 37, z: 26 }];
@@ -5914,6 +5916,13 @@ var GASPAR_ROUTE = [
   { x: 18.5, z: 16.5, faceX: 21, faceZ: 16.5, workS: 6 },
   { x: 14.5, z: 16.5, faceX: 14.5, faceZ: 14, workS: 0 }
 ];
+var COSTA_NPC_GRAPH_109 = {
+  nodes: { ...COSTA_NPC_GRAPH_107.nodes, V1: { x: -5.5, z: 20.5 }, D1out: { x: -7.5, z: 20.5 }, D1in: { x: -7.5, z: 23.5 }, N1: { x: -9.5, z: 23.5 }, N2: { x: -9.5, z: 27.5 } },
+  edges: [...COSTA_NPC_GRAPH_107.edges, ["H", "V1"], ["V1", "D1out"], ["D1out", "D1in"], ["D1in", "N1"], ["N1", "N2"]],
+  doors: [...COSTA_NPC_GRAPH_107.doors, { a: "D1out", b: "D1in", x: -8, y: 71, z: 22 }]
+};
+var GASPAR_HOME = { via: "N2", bed: { x: -10.5, y: 71.4527, z: 28.25, yaw: 0, floorY: 71, approach: { x: -9.5, z: 28.5 } } };
+var TOME_HOME = { via: "N2", bed: { x: -8.5, y: 71.4527, z: 28.25, yaw: 0, floorY: 71, approach: { x: -9.5, z: 28.5 } } };
 var BENTO_MEET = { via: "R", x: 6.5, z: 16.5, faceX: 8.5, faceZ: 16.5 };
 var AMELIA_MEET = { via: "R", x: 8.5, z: 16.5, faceX: 6.5, faceZ: 16.5 };
 var BENTO_HOME = { via: "Din", bed: { x: 0.5, y: 71.4527, z: 29.75, yaw: Math.PI, floorY: 71, approach: { x: 1.5, z: 28.5 } } };
@@ -5991,8 +6000,13 @@ var CostaGenerator = class extends OrvalisGenerator {
       bento.graph = COSTA_NPC_GRAPH_107;
     }
     if (this.version < 108) return [bento, amelia];
-    const rota = (id, def, route) => ({ id, def, x: route[0].x, y: this.column(Math.floor(route[0].x), Math.floor(route[0].z)).top + 1, z: route[0].z, route: route.map((s) => ({ ...s })) });
-    return [bento, amelia, rota("npc:tome", "tome", TOME_ROUTE), rota("npc:gaspar", "gaspar", GASPAR_ROUTE)];
+    const rota = (id, def, route, home) => ({ id, def, x: route[0].x, y: this.column(Math.floor(route[0].x), Math.floor(route[0].z)).top + 1, z: route[0].z, route: route.map((s) => ({ ...s })), ...home ? { workVia: "R", graph: COSTA_NPC_GRAPH_109, home } : {} });
+    const tome = rota("npc:tome", "tome", TOME_ROUTE, this.version >= 109 ? TOME_HOME : void 0), gaspar = rota("npc:gaspar", "gaspar", GASPAR_ROUTE, this.version >= 109 ? GASPAR_HOME : void 0);
+    if (this.version >= 109) {
+      bento.graph = COSTA_NPC_GRAPH_109;
+      amelia.graph = COSTA_NPC_GRAPH_109;
+    }
+    return [bento, amelia, tome, gaspar];
   }
   /** Chegada no portão da praia (vão do muro em Z = 35, X 5–9), de frente para a aldeia (norte). */
   findArrival() {
@@ -6090,7 +6104,7 @@ var CostaGenerator = class extends OrvalisGenerator {
     return out;
   }
 };
-var orvalisGeneratorFor = (seed, version) => version === COSTA_GENERATOR_VERSION || version === COSTA_LEGACY_VERSION || version === 101 || version === 102 || version === 103 || version === 104 || version === 105 || version === 106 || version === 107 ? new CostaGenerator(seed, version) : Number.isInteger(version) && version >= 1 && version <= ORVALIS_GENERATOR_VERSION ? new OrvalisGenerator(seed, version) : null;
+var orvalisGeneratorFor = (seed, version) => version === COSTA_GENERATOR_VERSION || version === COSTA_LEGACY_VERSION || version === 101 || version === 102 || version === 103 || version === 104 || version === 105 || version === 106 || version === 107 || version === 108 ? new CostaGenerator(seed, version) : Number.isInteger(version) && version >= 1 && version <= ORVALIS_GENERATOR_VERSION ? new OrvalisGenerator(seed, version) : null;
 
 // src/titan/leaves.ts
 var LEAF_RANGE = 6;
@@ -7850,7 +7864,7 @@ var TitanRoom = class {
   restore(snap) {
     if (!snap || snap.v !== TITAN_SNAPSHOT_VERSION || !snap.header || snap.header.seed !== this.seed || this.players.size) return false;
     if ((snap.header.world ?? "titan") !== this.kind) return false;
-    if (this.kind === "orvalis" && (snap.header.generatorVersion === COSTA_GENERATOR_VERSION || snap.header.generatorVersion === 107 || snap.header.generatorVersion === 106 || snap.header.generatorVersion === 105 || snap.header.generatorVersion === 104 || snap.header.generatorVersion === 103 || snap.header.generatorVersion === 102) !== (this.terrain === "costa")) return false;
+    if (this.kind === "orvalis" && (snap.header.generatorVersion === COSTA_GENERATOR_VERSION || snap.header.generatorVersion === 108 || snap.header.generatorVersion === 107 || snap.header.generatorVersion === 106 || snap.header.generatorVersion === 105 || snap.header.generatorVersion === 104 || snap.header.generatorVersion === 103 || snap.header.generatorVersion === 102) !== (this.terrain === "costa")) return false;
     const gen0 = this.kind === "orvalis" ? orvalisGeneratorFor(snap.header.seed, snap.header.generatorVersion) : generatorFor(snap.header.seed, snap.header.generatorVersion);
     if (!gen0) return false;
     const migrate = this.kind === "orvalis" && this.terrain === "costa" && snap.header.generatorVersion < COSTA_GENERATOR_VERSION;
