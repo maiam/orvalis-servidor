@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.301.0 (f301b57) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.302.0 (760ccb6) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -1838,6 +1838,7 @@ function stepBat(f, vol, dt, env) {
     if (!tgt || f.rage <= 0 || d > K.loseRange) {
       f.phase = "wander";
       f.rage = 0;
+      f.target = void 0;
       f.home = { x: b.x, z: b.z };
       f.gy = void 0;
       f.pause = 2;
@@ -8021,6 +8022,7 @@ var TitanRoom = class {
     const o = this.strikeOpts(p, crit);
     if (!o) return { ok: false };
     const r = attackFauna(p.view, hit.idx, o);
+    if (r.ok && hit.f.kind === "morcego") hit.f.target = String(p.id);
     this.sinceFauna = TITAN_FAUNA_EVERY;
     return { ok: r.ok, ...r.msg ? { msg: r.msg } : {}, ...r.ok ? { hit: { damage: r.damage, crit: !!r.crit, dead: r.dead } } : {} };
   }
@@ -8143,9 +8145,15 @@ var TitanRoom = class {
           }
         }
         if (f.phase === "wander" && nd > TITAN_FAUNA_SIM_RADIUS) continue;
-        const ev = stepFauna(f, w.volume, dt, isFlyer(f.kind) ? { night, player: np ? { x: np.view.body.x, y: np.view.body.y, z: np.view.body.z } : null } : void 0);
+        const ev = stepFauna(f, w.volume, dt, isFlyer(f.kind) ? { night, player: (() => {
+          const t = (f.target ? list.find((q) => String(q.id) === f.target) : null) ?? np;
+          return t ? { x: t.view.body.x, y: t.view.body.y, z: t.view.body.z } : null;
+        })() } : void 0);
         this.faunaMoving.set(f.id, ev.moving);
-        if (ev.bite && np) out.push({ to: np.id, msg: { t: "hurt", damage: FLYER.morcego.damage, kind: "morcego", fx: f.body.x, fz: f.body.z } });
+        if (ev.bite) {
+          const t = (f.target ? list.find((q) => String(q.id) === f.target) : null) ?? np;
+          if (t) out.push({ to: t.id, msg: { t: "hurt", damage: FLYER.morcego.damage, kind: "morcego", fx: f.body.x, fz: f.body.z } });
+        }
       }
       if (tickBreeding(w.fauna, this.faunaCounter).length) {
         this.dirty = true;
