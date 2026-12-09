@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.304.0 (69d973f) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.305.1 (a801bd8) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -389,6 +389,7 @@ var BRAZIER_LIGHT = 13;
 var lightLevelOf = (id) => id === T.LANTERN ? 15 : isCampfire(id) ? CAMPFIRE_LIGHT : isTorch(id) ? TORCH_LIGHT : id === T.BRAZIER_LIT || isFurnaceLit(id) ? BRAZIER_LIGHT : 0;
 var isCopperVein = (id) => id === T.VEIN_COPPER;
 var isAmberVein = (id) => id === T.EMBER_VEIN;
+var isPickVein = (id) => id === T.VEIN_COPPER || id === T.EMBER_VEIN;
 var WORKBENCH_IDS = [T.WORKBENCH, T.WORKBENCH_90, T.WORKBENCH_180, T.WORKBENCH_270];
 var isWorkbench = (id) => id === T.WORKBENCH || id >= T.WORKBENCH_90 && id <= T.WORKBENCH_270;
 var workbenchTurn = (id) => id === T.WORKBENCH ? 0 : id >= T.WORKBENCH_90 && id <= T.WORKBENCH_270 ? id - T.WORKBENCH_90 + 1 : 0;
@@ -4182,6 +4183,196 @@ function chooseGoal(facts, goals, actions, seed = 0) {
 }
 var newMind = (c) => ({ goal: c.goal.id, steps: c.plan, at: 0, age: 0 });
 
+// src/titan/breaking.ts
+var HOLD_MS = 200;
+var COLLECT_MS = 350;
+var BASE_MS = 1500;
+var NEEDS_TOOL_MS = 5e3;
+var TICK_MS = 50;
+var TOOL_SPEED = { wood: 2, rock: 4, copper: 5 };
+var SOIL_SOFT = 0.5;
+var SOIL = 0.6;
+var HARD_PLANK = 2;
+var STONE_H = 1.5;
+var SMOOTH_H = 2;
+var LEGACY_SAND = 0.27;
+var LEGACY_SLAB = 0.53;
+var LEGACY_ICE = 0.53;
+var LEGACY_COLLECT = 0.1;
+var COPPER_ORE = 3;
+var HARDNESS = /* @__PURE__ */ new Map();
+var setH = (h, ...ids) => ids.forEach((i) => HARDNESS.set(i, h));
+setH(SOIL_SOFT, T.DIRT, T.BEACH, T.DIRT_INFERTILE, T.SAND, T.DAMP_SAND);
+setH(SOIL, T.GRASS, T.FARMLAND_DRY, T.FARMLAND_WET, T.CLAY_BLOCK);
+setH(0.65, T.PATH);
+setH(STONE_H, T.STONE, T.STONE_BRICK, T.DARK_ROCK, T.VEIN_ROCK, T.CARAPACE, T.EMBER_BLOCK);
+setH(SMOOTH_H, T.STONE_SMOOTH, T.BRICK_BLOCK, T.STONE_SLAB, T.STONE_SLAB_TOP, T.STONE_STAIR, T.STONE_STAIR_90, T.STONE_STAIR_180, T.STONE_STAIR_270, T.SLAB, T.SLAB_TOP, T.SLAB_DOUBLE, ...Array.from({ length: 16 }, (_, m) => T.STONE_WALL + m));
+setH(3.5, T.BRAZIER, T.BRAZIER_LIT, ...Array.from({ length: 8 }, (_, t) => T.FURNACE + t));
+setH(HARD_PLANK, T.LOG_OAK, T.LOG_CHERRY, T.LOG_BIRCH, T.PLANKS_OAK, T.PLANKS_CHERRY, T.PLANKS_BIRCH, ...Array.from({ length: 6 }, (_, i) => T.SLAB_OAK + i), ...Array.from({ length: 12 }, (_, i) => T.STAIR_OAK + i), ...Array.from({ length: 48 }, (_, i) => T.FENCE_OAK + i), ...Array.from({ length: 24 }, (_, i) => T.GATE_OAK + i));
+setH(2.5, T.CARPENTRY, T.CARPENTRY_90, T.CARPENTRY_180, T.CARPENTRY_270, T.WORKBENCH, T.WORKBENCH_90, T.WORKBENCH_180, T.WORKBENCH_270, T.CHEST, T.CHEST_90, T.CHEST_180, T.CHEST_270, ...Array.from({ length: 4 }, (_, t) => T.OCHEST + t), ...Array.from({ length: 4 }, (_, t) => T.OCHEST_CHERRY + t), ...Array.from({ length: 4 }, (_, t) => T.OCHEST_BIRCH + t));
+for (let k2 = 0; k2 < 16; k2++) for (const base of [T.OBED, T.OBED_CHERRY, T.OBED_BIRCH]) HARDNESS.set(base + k2, 0.2);
+setH(0.2, T.LEAVES_OAK, T.LEAVES_CHERRY, T.LEAVES_BIRCH, T.BED, T.BED_90, T.BED_180, T.BED_270, T.BED_HEAD, T.BED_HEAD_90, T.BED_HEAD_180, T.BED_HEAD_270);
+setH(LEGACY_SAND, T.REED_BLOCK);
+setH(LEGACY_SLAB, T.REED_SLAB, T.REED_SLAB_TOP, T.REED_STAIR, T.REED_STAIR_90, T.REED_STAIR_180, T.REED_STAIR_270, T.REED_CHAIR, T.REED_CHAIR_90, T.REED_CHAIR_180, T.REED_CHAIR_270);
+for (let d = T.DOOR; d <= T.DOOR_LAST; d++) HARDNESS.set(d, LEGACY_SLAB);
+for (let d = T.DOOR_WOOD; d <= T.TRAPDOOR_LAST; d++) HARDNESS.set(d, 3);
+setH(LEGACY_ICE, T.FROST, T.VEIN_FROST, T.EMBER);
+for (let i = 0; i < 10; i++) setH(1.5, T.CORAL_BLOCK + i);
+setH(0.5, T.DRIED_KELP_BLOCK);
+setH(1, T.MELON);
+setH(1, T.PUMPKIN);
+setH(3, T.COAL_ORE);
+setH(5, T.COAL_BLOCK);
+setH(0.3, T.GLASS);
+setH(2, T.CAMPFIRE);
+setH(0, T.TORCH, T.TORCH_WALL, T.TORCH_WALL_90, T.TORCH_WALL_180, T.TORCH_WALL_270);
+setH(LEGACY_COLLECT, T.MARCO, T.MARCO_90, T.MARCO_180, T.MARCO_270, T.PAINEL, T.PAINEL_Z);
+var hardnessOf = (block) => block === void 0 ? null : block === T.VEIN_COPPER || block === T.EMBER_VEIN ? COPPER_ORE : HARDNESS.get(block) ?? null;
+var toTick = (ms) => Math.ceil(ms / TICK_MS - 1e-9) * TICK_MS;
+function breakTotalMs(kind, block, pick = false) {
+  if (kind === "creature") return null;
+  if (kind === "lantern" || kind === "shard") return COLLECT_MS;
+  const tier = pick === true ? "rock" : pick || null;
+  const h = hardnessOf(block);
+  if (h === null) return null;
+  if (block === T.VEIN_COPPER || block === T.EMBER_VEIN) return tier ? HOLD_MS + toTick(h * BASE_MS / TOOL_SPEED[tier]) : null;
+  const right = tier !== null && (pick === true ? blockToolOf(block) === "pick" : blockToolOf(block) !== null);
+  const needsTool = blockToolOf(block) === "pick";
+  const ms = right && tier ? h * BASE_MS / TOOL_SPEED[tier] : h * (needsTool ? NEEDS_TOOL_MS : BASE_MS);
+  return HOLD_MS + toTick(ms);
+}
+var ROCK_CLASS = /* @__PURE__ */ new Set([T.DARK_ROCK, T.VEIN_ROCK, T.SLAB, T.SLAB_TOP, T.SLAB_DOUBLE, T.BRAZIER, T.BRAZIER_LIT, ...Array.from({ length: 8 }, (_, t) => T.FURNACE + t), T.CARAPACE, T.EMBER_BLOCK, T.COAL_ORE, T.COAL_BLOCK, T.STONE, T.STONE_SMOOTH, T.STONE_BRICK, T.STONE_STAIR, T.STONE_STAIR_90, T.STONE_STAIR_180, T.STONE_STAIR_270, T.BRICK_BLOCK, ...Array.from({ length: 16 }, (_, m) => T.STONE_WALL + m), T.STONE_SLAB, T.STONE_SLAB_TOP]);
+var WOOD_CLASS = /* @__PURE__ */ new Set([T.CAMPFIRE, T.OCHEST, T.OCHEST + 1, T.OCHEST + 2, T.OCHEST + 3, ...Array.from({ length: 4 }, (_, t) => T.OCHEST_CHERRY + t), ...Array.from({ length: 4 }, (_, t) => T.OCHEST_BIRCH + t), ...Array.from({ length: T.TRAPDOOR_LAST - T.DOOR_WOOD + 1 }, (_, i) => T.DOOR_WOOD + i), ...Array.from({ length: 6 }, (_, i) => T.SLAB_OAK + i), ...Array.from({ length: 12 }, (_, i) => T.STAIR_OAK + i), ...Array.from({ length: 48 }, (_, i) => T.FENCE_OAK + i), ...Array.from({ length: 24 }, (_, i) => T.GATE_OAK + i), T.LOG_OAK, T.LOG_CHERRY, T.LOG_BIRCH, T.PLANKS_OAK, T.PLANKS_CHERRY, T.PLANKS_BIRCH, T.CARPENTRY, T.CARPENTRY_90, T.CARPENTRY_180, T.CARPENTRY_270, T.WORKBENCH, T.WORKBENCH_90, T.WORKBENCH_180, T.WORKBENCH_270, T.CHEST, T.CHEST_90, T.CHEST_180, T.CHEST_270]);
+var SOIL_CLASS = /* @__PURE__ */ new Set([T.GRASS, T.DIRT, T.BEACH, T.PATH, T.FARMLAND_DRY, T.FARMLAND_WET, T.DIRT_INFERTILE, T.CLAY_BLOCK, T.SAND, T.DAMP_SAND]);
+function blockToolOf(block) {
+  if (block === void 0) return null;
+  if (ROCK_CLASS.has(block) || isPickVein(block) || isWall(block)) return "pick";
+  if (WOOD_CLASS.has(block) || block === T.MELON || block === T.PUMPKIN) return "axe";
+  if (isCoralBlock(block)) return "pick";
+  if (SOIL_CLASS.has(block)) return "shovel";
+  if (isLeaves(block)) return "hoe";
+  return null;
+}
+function toolAdvantage(item, block) {
+  const t = toolOf(item);
+  return t && blockToolOf(block) === t.kind ? t.tier : null;
+}
+
+// src/titan/villa.ts
+var VILLA = {
+  /** Segundos entre dois avisos ao mesmo jogador. */
+  warnCooldownS: 20,
+  /** Quanto o NPC corre mais que anda. */
+  runMul: 2.6,
+  /** Distância (m) a que o NPC para de quem avisa. */
+  warnReachM: 1.6,
+  /** Desiste de chegar (e avisa de longe) depois destes segundos. */
+  giveUpS: 20,
+  /** Tomé: segundos entre duas quebras, alcance (m) e tempo máximo tentando um bloco. */
+  breakEveryS: 2,
+  breakReachM: 2.2,
+  breakGiveUpS: 15,
+  /** Folga (m) para dentro do muro nos alvos. */
+  margin: 1.5,
+  /** Alcance (m) da bancada para fabricar. */
+  stationReachM: 3
+};
+var inVillage = (v, x, z) => x >= v.x0 + 1 && x < v.x1 && z >= v.z0 + 1 && z < v.z1;
+var clampToVillage = (v, x, z) => ({
+  x: Math.min(v.x1 - VILLA.margin, Math.max(v.x0 + 1 + VILLA.margin, x)),
+  z: Math.min(v.z1 - VILLA.margin, Math.max(v.z0 + 1 + VILLA.margin, z))
+});
+var isBuildingBlock = (id) => id !== T.AIR && !isTorch(id) && !isWallTorch(id) && !isCampfire(id);
+var WARN_LINES = {
+  bento: ["Ei! Aqui dentro da vila n\xE3o se constr\xF3i, forasteiro!", "Pare com isso! N\xE3o queremos constru\xE7\xE3o nenhuma dentro do muro."],
+  amelia: ["Ei, voc\xEA! N\xE3o queremos obras dentro da vila!", "Por favor, construa l\xE1 fora. Aqui dentro a gente n\xE3o quer."],
+  tome: ["Ei! Nada de construir na vila! Eu mesmo desfa\xE7o isso!", "Isso n\xE3o fica aqui! A vila n\xE3o quer constru\xE7\xE3o sua."],
+  gaspar: ["Alto l\xE1. Construir dentro da vila n\xE3o \xE9 permitido.", "Recolha isso. A vila n\xE3o aceita obra de fora."]
+};
+var warnLine = (npcId, seed) => {
+  const l = WARN_LINES[npcId] ?? WARN_LINES.gaspar;
+  return l[Math.abs(seed) % l.length];
+};
+var VillageWatch = class {
+  constructor(box) {
+    this.box = box;
+  }
+  box;
+  placed = /* @__PURE__ */ new Map();
+  warned = /* @__PURE__ */ new Map();
+  key = (x, y, z) => `${x},${y},${z}`;
+  /** Registra um bloco posto por um jogador; só vale dentro da vila e se for construção. */
+  note(x, y, z, id) {
+    if (!inVillage(this.box, x + 0.5, z + 0.5) || !isBuildingBlock(id)) return false;
+    this.placed.set(this.key(x, y, z), { x, y, z });
+    return true;
+  }
+  clear(x, y, z) {
+    this.placed.delete(this.key(x, y, z));
+  }
+  /** Pode avisar este jogador agora (e marca)? No máximo um aviso a cada `warnCooldownS`. */
+  canWarn(playerId, clock) {
+    const last = this.warned.get(playerId);
+    if (last !== void 0 && clock - last < VILLA.warnCooldownS) return false;
+    this.warned.set(playerId, clock);
+    return true;
+  }
+  nearest(x, z) {
+    let best = null, bd = Infinity;
+    for (const c of this.placed.values()) {
+      const d = Math.hypot(c.x + 0.5 - x, c.z + 0.5 - z);
+      if (d < bd) {
+        bd = d;
+        best = c;
+      }
+    }
+    return best;
+  }
+  toData() {
+    return [...this.placed.values()].map((c) => [c.x, c.y, c.z]);
+  }
+  fromData(d) {
+    this.placed.clear();
+    if (!Array.isArray(d)) return;
+    for (const c of d.slice(0, 4096)) if (Array.isArray(c) && c.length === 3 && c.every((n) => Number.isInteger(n))) this.placed.set(this.key(c[0], c[1], c[2]), { x: c[0], y: c[1], z: c[2] });
+  }
+};
+var TIER_RANK = { wood: 1, rock: 2, copper: 3 };
+function bestToolSlot(bag, block) {
+  const need = blockToolOf(block);
+  if (!need) return null;
+  let best = null, rank = 0;
+  for (let i = 0; i < 36; i++) {
+    const s = bag.get(i), t = s ? toolOf(s.item) : null;
+    if (t && t.kind === need && (TIER_RANK[t.tier] ?? 0) > rank) {
+      rank = TIER_RANK[t.tier] ?? 0;
+      best = i;
+    }
+  }
+  return best;
+}
+function tableNear(vol, x, y, z, reach = VILLA.stationReachM) {
+  let best = null, bd = Infinity;
+  const r = Math.ceil(reach);
+  for (let dz = -r; dz <= r; dz++) for (let dx = -r; dx <= r; dx++) for (let dy = -1; dy <= 2; dy++) {
+    const cx = Math.floor(x) + dx, cy = Math.floor(y) + dy, cz = Math.floor(z) + dz;
+    if (!isCraftingTable(vol.get(cx, cy, cz))) continue;
+    const d = Math.hypot(cx + 0.5 - x, cz + 0.5 - z);
+    if (d <= reach && d < bd) {
+      bd = d;
+      best = { x: cx, y: cy, z: cz };
+    }
+  }
+  return best;
+}
+function craftToolFor(bag, block, atTable) {
+  const need = blockToolOf(block);
+  if (!need) return null;
+  const options = RECIPES.filter((r) => r.world === "orvalis" && isTool(r.result.item) && toolOf(r.result.item)?.kind === need).sort((a, b) => (TIER_RANK[toolOf(b.result.item).tier] ?? 0) - (TIER_RANK[toolOf(a.result.item).tier] ?? 0));
+  for (const r of options) if (craft(bag, r, atTable ? "workbench" : null).ok) return r.result.item;
+  return null;
+}
+
 // src/titan/npc.ts
 var NPCS = {
   bento: {
@@ -4244,7 +4435,8 @@ var NPCS = {
       "Sardas? Herdei da mam\xE3e. O nariz \xE9 do papai e o topete \xE9 todo meu."
     ],
     chatter: [],
-    kit: []
+    kit: [[Item.PICARETA_MADEIRA, 1], [Item.MACHADO_MADEIRA, 1], [Item.PA_MADEIRA, 1], [Item.TABUA_CARVALHO, 8], [Item.HASTE, 8], [Item.STONE, 8]]
+    // ADR 0210: as ferramentas para desfazer obra de jogador e o material para repor pelas receitas
   },
   // ADR 0203: irmão do Bento, guardião da aldeia; 44 anos, atarracado (modelo de 1,66 m), Espada de Pedra na mão; só fala, não luta (invulnerável como os outros)
   gaspar: {
@@ -4264,7 +4456,8 @@ var NPCS = {
       "Meu sobrinho Tom\xE9 acha que toda ronda \xE9 uma visita. Talvez ele tenha raz\xE3o."
     ],
     chatter: [],
-    kit: []
+    kit: [[Item.ESPADA_PEDRA, 1], [Item.TABUA_CARVALHO, 2], [Item.HASTE, 4], [Item.STONE, 6]]
+    // ADR 0210: a espada da ronda e o material para repô-la
   }
 };
 var WALK_REF3 = 4.3;
@@ -4390,6 +4583,7 @@ function stepNpc(n, vol, dt, ctx = {}) {
       n.doorOpen = false;
     }
   }
+  if (n.errand) return stepErrand(n, vol, dt, ctx);
   let near = null, nearD = Infinity;
   for (const p of ctx.players ?? []) {
     const d = Math.hypot(p.x - b.x, p.z - b.z);
@@ -4476,6 +4670,50 @@ function stepNpc(n, vol, dt, ctx = {}) {
   stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump: false }, dt);
   return { moving: speed > 0 && Math.hypot(b.vx, b.vz) > 0.05 };
 }
+function stepErrand(n, vol, dt, ctx) {
+  const e = n.errand, b = n.body, v = ctx.village;
+  if (v) {
+    const c = clampToVillage(v, e.x, e.z);
+    e.x = c.x;
+    e.z = c.z;
+  }
+  e.waited += dt;
+  const dx = e.x - b.x, dz = e.z - b.z, d = Math.hypot(dx, dz);
+  if (d <= e.reach) {
+    e.arrived = true;
+    e.t += dt;
+    n.phase = e.kind === "break" ? "work" : "talk";
+    n.yaw = faunaYaw2(e.kind === "break" && e.cell ? e.cell.x + 0.5 - b.x : dx, e.kind === "break" && e.cell ? e.cell.z + 0.5 - b.z : dz);
+    stepBody(vol, b, { dirX: 0, dirZ: 0, jump: false }, dt);
+    return { moving: false };
+  }
+  n.phase = "walk";
+  e.arrived = false;
+  e.t = 0;
+  const speed = n.def.walk / WALK_REF3 * (e.kind === "warn" ? VILLA.runMul : 1.4);
+  n.yaw = faunaYaw2(dx / d, dz / d);
+  stepBody(vol, b, { dirX: dx / d * speed, dirZ: dz / d * speed, jump: false }, dt);
+  return { moving: Math.hypot(b.vx, b.vz) > 0.05 };
+}
+function endErrand(n) {
+  n.errand = void 0;
+  n.phase = "walk";
+  n.t = 0;
+  n.stuck = 0;
+  n.path = [];
+  if (n.graph) {
+    let best = n.at, bd = Infinity;
+    for (const [k2, p] of Object.entries(n.graph.nodes)) {
+      const d = Math.hypot(p.x - n.body.x, p.z - n.body.z);
+      if (d < bd) {
+        bd = d;
+        best = k2;
+      }
+    }
+    n.at = best;
+  }
+}
+var npcInside = (n, v) => !v || inVillage(v, n.body.x, n.body.z);
 
 // src/titan/goapFeed.ts
 var FEED_SPECIES = ["galinha", "porco", "vaca", "ovelha"];
@@ -6344,6 +6582,11 @@ var CostaGenerator = class extends OrvalisGenerator {
   constructor(seed, version = COSTA_GENERATOR_VERSION) {
     super(seed, version);
   }
+  /** A vila (ADR 0210): a caixa do muro. Vale em todas as versões da Costa (não muda o mapa). */
+  get village() {
+    const [x0, z0, x1, z1] = COSTA_WALL_BOX;
+    return { x0, z0, x1, z1 };
+  }
   /** A gruta da Costa (v110): uma só, nos quadrantes do norte (a montanha), longe do muro, das casas e dos acampamentos. */
   grutaQuadrants() {
     return [0, 1];
@@ -7626,7 +7869,7 @@ function spawn(counter, kind, x, y, z, rng) {
 }
 
 // src/net/titan/protocol.ts
-var TITAN_PROTOCOL_VERSION = 16;
+var TITAN_PROTOCOL_VERSION = 17;
 var TITAN_MAX_PLAYERS = 10;
 var TITAN_NAME_MIN = 2;
 var TITAN_NAME_MAX = 16;
@@ -7819,10 +8062,19 @@ var TitanRoom = class {
   /** Voadores ambiente (ADR 0206): contador de ids e relógio do sorteio; só de execução. */
   ambientCounter = { n: 0 };
   ambientState = { acc: 0 };
+  /** A vila e o que jogadores construíram nela (ADR 0210); `null` sem vila (só a Aldeia da Costa tem). */
+  villa = null;
+  /** Captura as células postas durante uma ação `place` (para avisar e para o Tomé desfazer). */
+  placing = null;
+  /** Segundos até o NPC poder começar outra quebra/fabricação (Tomé). */
+  npcCool = /* @__PURE__ */ new Map();
   hook() {
     this.world.volume.onSet = (x, y, z, id) => {
       this.pending.push([x, y, z, id]);
+      this.placing?.push([x, y, z, id]);
     };
+    const vb = this.world.volume.gen.village;
+    this.villa = vb ? new VillageWatch(vb) : null;
     this.lastDropsRev = this.world.dropsRev;
   }
   get playerCount() {
@@ -7957,12 +8209,19 @@ var TitanRoom = class {
       r = { ok: false };
       switch (a.k) {
         case "place":
+          this.placing = [];
           r = placeFromSlot(v, a.hit, a.slot);
+          {
+            const placed = this.placing;
+            this.placing = null;
+            if (r.ok) this.afterPlace(p, placed);
+          }
           break;
         case "break":
           r = this.boatRidden(a.hit.item) ? { ok: false, msg: "H\xE1 algu\xE9m a bordo" } : breakOrCollect(v, a.hit);
+          if (r.ok && !a.hit.item) this.villa?.clear(a.hit.x, a.hit.y, a.hit.z);
           break;
-        // o bote com piloto não se recolhe
+        // o bote com piloto não se recolhe; quebrar a própria obra é livre (ADR 0210)
         case "use":
           r = this.useCell(p, a.x, a.y, a.z);
           break;
@@ -8040,6 +8299,98 @@ var TitanRoom = class {
     if (!!v.fishing !== !!fishBefore || v.fishing?.phase !== fishBefore?.phase) out.push(this.bobberMsg(p));
     this.dirty = true;
     return [{ to: p.id, msg: { t: "applied", seq, ok: r.ok, ...r.ok && a.k === "eat" ? { fed: { hunger: v.vitals.hunger, saturation: v.vitals.saturation } } : {}, ...r.msg ? { msg: r.msg } : {}, ...r.open !== void 0 ? { open: r.open } : {}, ...r.hit && r.hit.damage > 0 ? { hit: { d: Math.round(r.hit.damage * 10) / 10, ...r.hit.crit ? { c: 1 } : {}, ...r.hit.dead ? { k: 1 } : {} } } : {}, bag: v.inventory.toData() } }, ...out, ...this.flush()];
+  }
+  // ---- A vila (ADR 0210) ----
+  /** Depois de um jogador pôr bloco: o que é obra dentro da vila vira alvo do Tomé, e o NPC mais perto corre a avisar (no máximo 1 aviso por `warnCooldownS` por jogador). */
+  afterPlace(p, placed) {
+    const vil = this.villa;
+    if (!vil) return;
+    let built = false;
+    for (const [x, y, z, id] of placed) if (vil.note(x, y, z, id)) built = true;
+    if (!built || !vil.canWarn(p.id, this.clock)) return;
+    const b = p.view.body;
+    const cand = this.world.npcs.filter((n) => n.phase !== "sleep" && !n.errand && npcInside(n, vil.box)).sort((m, n2) => Math.hypot(m.body.x - b.x, m.body.z - b.z) - Math.hypot(n2.body.x - b.x, n2.body.z - b.z))[0];
+    if (!cand) return;
+    const t = clampToVillage(vil.box, b.x, b.z);
+    cand.errand = { kind: "warn", x: t.x, z: t.z, reach: VILLA.warnReachM, t: 0, waited: 0, arrived: false, to: p.id, line: warnLine(cand.def.id, Math.floor(this.clock * 1e3)) };
+  }
+  /** A visão de um NPC: a mesma `TitanSession` que o jogador usa nas ações, com a bolsa e o corpo dele (as regras são as mesmas de `actions.ts`, ADR 0210). */
+  npcView(n, selected) {
+    return playerView(this.world, { body: n.body, yaw: n.yaw, pitch: 0, selected, inventory: n.bag, vitals: newVitals() });
+  }
+  /** O que o NPC faz a cada passo além do roteiro: concluir o aviso e o Tomé desfazer obra de jogador (ir à bancada se faltar ferramenta, quebrar com a certa; o item cai no chão). */
+  villageWork(n, dt, out) {
+    const vil = this.villa, e = n.errand;
+    if (!vil) return;
+    this.npcCool.set(n.id, Math.max(0, (this.npcCool.get(n.id) ?? 0) - dt));
+    const vol = this.world.volume;
+    if (e) {
+      if (e.kind === "warn") {
+        if (e.arrived && e.t >= 0.5 || e.waited >= VILLA.giveUpS) {
+          if (e.to !== void 0 && e.line && this.players.has(e.to)) out.push({ to: e.to, msg: { t: "say", npc: n.def.id, text: e.line } });
+          endErrand(n);
+        }
+      } else if (e.kind === "craft") {
+        if (e.arrived && e.t >= 1) {
+          const c2 = e.cell ? vol.get(e.cell.x, e.cell.y, e.cell.z) : 0;
+          craftToolFor(n.bag, c2, !!tableNear(vol, n.body.x, n.body.y, n.body.z));
+          this.dirty = true;
+          this.npcCool.set(n.id, 0.5);
+          endErrand(n);
+        } else if (e.waited >= VILLA.breakGiveUpS) {
+          endErrand(n);
+        }
+      } else if (e.cell) {
+        const { x, y, z } = e.cell, block2 = vol.get(x, y, z);
+        if (block2 === 0 || !vil.placed.has(`${x},${y},${z}`)) {
+          endErrand(n);
+          return;
+        }
+        const slot = bestToolSlot(n.bag, block2), item = slot === null ? void 0 : n.bag.get(slot)?.item, total = breakTotalMs("block", block2, toolAdvantage(item, block2));
+        if (e.waited >= VILLA.breakGiveUpS || total === null) {
+          vil.clear(x, y, z);
+          endErrand(n);
+          return;
+        }
+        if (e.arrived && e.t * 1e3 >= total) {
+          if (slot !== null) n.bag.move(slot, 0);
+          const hotbar = [...Array(9).keys()].find((i) => !n.bag.get(i)) ?? 8, sel = slot !== null ? 0 : hotbar;
+          breakOrCollect(this.npcView(n, sel), { x, y, z, nx: 0, ny: 1, nz: 0 });
+          vil.clear(x, y, z);
+          this.dirty = true;
+          this.npcCool.set(n.id, VILLA.breakEveryS);
+          endErrand(n);
+        }
+      }
+      return;
+    }
+    if (n.def.work !== "inspect" || n.mode === "sleep" || n.phase === "sleep" || n.phase === "talk" || (this.npcCool.get(n.id) ?? 0) > 0 || !npcInside(n, vil.box)) return;
+    const c = vil.nearest(n.body.x, n.body.z);
+    if (!c) return;
+    const block = vol.get(c.x, c.y, c.z);
+    if (block === 0) {
+      vil.clear(c.x, c.y, c.z);
+      return;
+    }
+    if (blockToolOf(block) && bestToolSlot(n.bag, block) === null) {
+      const here = tableNear(vol, n.body.x, n.body.y, n.body.z), table2 = here ?? this.findTable();
+      if (here) {
+        craftToolFor(n.bag, block, true);
+        this.dirty = true;
+      } else if (table2) {
+        n.errand = { kind: "craft", x: table2.x + 0.5, z: table2.z + 0.5, reach: VILLA.stationReachM - 0.5, t: 0, waited: 0, arrived: false, cell: c };
+        return;
+      }
+    }
+    n.errand = { kind: "break", x: c.x + 0.5, z: c.z + 0.5, reach: VILLA.breakReachM, t: 0, waited: 0, arrived: false, cell: c };
+  }
+  /** A bancada de carpintaria da vila (a primeira achada no andar da aldeia). */
+  findTable() {
+    const vil = this.villa;
+    if (!vil) return null;
+    const { x0, z0, x1, z1 } = vil.box, a = this.world.volume.gen.arrival;
+    for (let y = a.y - 2; y <= a.y + 6; y++) for (let z = z0 + 1; z < z1; z++) for (let x = x0 + 1; x < x1; x++) if (isCraftingTable(this.world.volume.get(x, y, z))) return { x, y, z };
+    return null;
   }
   /** Porta abre/fecha; cama marca o ponto de retorno e, à noite, a noite só passa quando **todos** da sala estão na cama (o relógio é de todos). */
   useCell(p, x, y, z) {
@@ -8286,7 +8637,7 @@ var TitanRoom = class {
       const players = list.map((p) => ({ x: p.view.body.x, y: p.view.body.y, z: p.view.body.z }));
       for (const n2 of w.npcs) {
         if (!list.some((p) => Math.hypot(n2.body.x - p.view.body.x, n2.body.z - p.view.body.z) <= TITAN_NPC_SIM_RADIUS)) continue;
-        this.npcMoving.set(n2.id, stepNpc(n2, w.volume, dt, { frac: w.time, players, npcs: w.npcs, farm: (nn, d) => (nn.farm ? stepFarm : stepFeed)(w, nn, d, () => {
+        this.npcMoving.set(n2.id, stepNpc(n2, w.volume, dt, { frac: w.time, players, npcs: w.npcs, village: this.villa?.box, farm: (nn, d) => (nn.farm ? stepFarm : stepFeed)(w, nn, d, () => {
           this.dirty = true;
         }), door: (x, y, z, open) => {
           const id = w.volume.get(x, y, z);
@@ -8295,6 +8646,7 @@ var TitanRoom = class {
             this.dirty = true;
           }
         } }).moving);
+        this.villageWork(n2, dt, out);
       }
     }
     this.sinceNpcs += dt;
@@ -8361,7 +8713,7 @@ var TitanRoom = class {
   snapshot() {
     this.dirty = false;
     for (const p of this.players.values()) this.keep(p);
-    return { v: TITAN_SNAPSHOT_VERSION, fauna: 1, header: headerOf(this.world), chunks: this.world.volume.dirtyChunks().map(({ cx, cz, edits }) => ({ cx, cz, edits })), players: Object.fromEntries(this.saved), ...this.world.npcs.length ? { npcBags: npcBagsToData(this.world.npcs) } : {} };
+    return { v: TITAN_SNAPSHOT_VERSION, fauna: 1, header: headerOf(this.world), chunks: this.world.volume.dirtyChunks().map(({ cx, cz, edits }) => ({ cx, cz, edits })), players: Object.fromEntries(this.saved), ...this.world.npcs.length ? { npcBags: npcBagsToData(this.world.npcs) } : {}, ...this.villa?.placed.size ? { villa: this.villa.toData() } : {} };
   }
   /** Restaura uma sala vazia a partir de um `snapshot`; devolve `false` (sem mudar nada) se a seed ou o gerador não batem. */
   restore(snap) {
@@ -8382,6 +8734,7 @@ var TitanRoom = class {
     for (const [k2, v] of Object.entries(snap.players ?? {})) this.saved.set(k2, v);
     this.pending = [];
     this.hook();
+    this.villa?.fromData(snap.villa);
     this.dirty = false;
     return true;
   }
