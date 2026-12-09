@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.294.0 (41c2bde) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.298.0 (3395970) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -3920,6 +3920,46 @@ var NPCS = {
     kit: [[Item.TRIGO, 12], [Item.CENOURA, 4], [Item.BATATA, 4], [Item.SEMENTE_TRIGO, 8]],
     // estoque da casa calibrado por simulação (ADR 0160, v0.251.0): leva vacas, galinhas e ovelhas a 6 sem esperar o trigo do Bento (~2 dias)
     chatter: ["Bento, rei de ab\xF3bora n\xE3o paga imposto, mas rende uma sopa e tanto.", "As galinhas j\xE1 comeram duas vezes e ainda pedem mais.", "Se for coroar mais um legume, avisa antes: eu quero o cetro de colher."]
+  },
+  // ADR 0203: filho do Bento e da Amélia; 14 anos, **menor** que os adultos (modelo de 1,49 m); só fala, rota de inspeção, sem GOAP nem bolsa útil (falas provisórias do texto da ficha do Drive)
+  tome: {
+    id: "tome",
+    name: "Tom\xE9 Barrodoce",
+    role: "Aprendiz de apicultor",
+    width: 0.8,
+    height: 1.5,
+    walk: 1.1,
+    work: "inspect",
+    lines: [
+      "Oi! Estou fazendo a ronda das colmeias. N\xE3o tenho nenhuma ainda, mas j\xE1 cumprimento todas.",
+      "Meu pai batiza ab\xF3boras, minha m\xE3e alimenta galinhas e eu converso com abelhas. Somos uma fam\xEDlia ocupada.",
+      "O balde \xE9 para o mel. Por enquanto s\xF3 levo \xE1gua, mas \xE9 treino.",
+      "Quando eu tiver uma colmeia, ela vai se chamar Dona Zunzum.",
+      "Meu tio Gaspar diz que a ronda \xE9 coisa s\xE9ria. Eu digo que as abelhas tamb\xE9m.",
+      "Sardas? Herdei da mam\xE3e. O nariz \xE9 do papai e o topete \xE9 todo meu."
+    ],
+    chatter: [],
+    kit: []
+  },
+  // ADR 0203: irmão do Bento, guardião da aldeia; 44 anos, atarracado (modelo de 1,66 m), Espada de Pedra na mão; só fala, não luta (invulnerável como os outros)
+  gaspar: {
+    id: "gaspar",
+    name: "Gaspar Barrodoce",
+    role: "Guardi\xE3o",
+    width: 0.8,
+    height: 1.7,
+    walk: 0.9,
+    work: "guard",
+    lines: [
+      "Ronda tranquila. Os grunhos ficam do lado de fora enquanto eu estiver de p\xE9.",
+      "Dois toques no port\xE3o e as crian\xE7as sabem que a ronda acabou.",
+      "Bom dia. Se ouvir um grunho, volte para dentro do muro e me chame.",
+      "Sou irm\xE3o do Bento, mas a coroa\xE7\xE3o de ab\xF3bora eu deixo para ele.",
+      "Calma e aten\xE7\xE3o: \xE9 o que a espada pede. O resto \xE9 paci\xEAncia.",
+      "Meu sobrinho Tom\xE9 acha que toda ronda \xE9 uma visita. Talvez ele tenha raz\xE3o."
+    ],
+    chatter: [],
+    kit: []
   }
 };
 var WALK_REF3 = 4.3;
@@ -5800,7 +5840,7 @@ var OrvalisGenerator = class {
     });
   }
 };
-var COSTA_GENERATOR_VERSION = 107;
+var COSTA_GENERATOR_VERSION = 108;
 var COSTA_LEGACY_VERSION = 100;
 var COSTA_BUILDS = COSTA_PLAN.bases.map((b, i) => ({ ...COSTA_BUILDINGS[i], caixa: b.caixa }));
 var COSTA_CAMP_SITES = [{ id: "oeste", x: -38, z: 4 }, { id: "sudoeste", x: -32, z: 28 }, { id: "nordeste", x: 35, z: -10 }, { id: "sudeste", x: 37, z: 26 }];
@@ -5862,6 +5902,18 @@ var COSTA_NPC_GRAPH_107 = {
   edges: [...COSTA_NPC_GRAPH.edges, ["E", "Cm"], ["Cm", "Cn"], ["Cn", "Co"], ["P2", "Co"]],
   doors: COSTA_NPC_GRAPH.doors
 };
+var TOME_ROUTE = [
+  { x: 3.5, z: 16.5, faceX: 3.5, faceZ: 14, workS: 8 },
+  { x: -0.5, z: 16.5, faceX: -0.5, faceZ: 14, workS: 8 },
+  { x: -4.5, z: 16.5, faceX: -4.5, faceZ: 19, workS: 8 },
+  { x: -0.5, z: 16.5, faceX: -0.5, faceZ: 19, workS: 0 }
+];
+var GASPAR_ROUTE = [
+  { x: 10.5, z: 16.5, faceX: 10.5, faceZ: 14, workS: 6 },
+  { x: 14.5, z: 16.5, faceX: 14.5, faceZ: 19, workS: 6 },
+  { x: 18.5, z: 16.5, faceX: 21, faceZ: 16.5, workS: 6 },
+  { x: 14.5, z: 16.5, faceX: 14.5, faceZ: 14, workS: 0 }
+];
 var BENTO_MEET = { via: "R", x: 6.5, z: 16.5, faceX: 8.5, faceZ: 16.5 };
 var AMELIA_MEET = { via: "R", x: 8.5, z: 16.5, faceX: 6.5, faceZ: 16.5 };
 var BENTO_HOME = { via: "Din", bed: { x: 0.5, y: 71.4527, z: 29.75, yaw: Math.PI, floorY: 71, approach: { x: 1.5, z: 28.5 } } };
@@ -5938,7 +5990,9 @@ var CostaGenerator = class extends OrvalisGenerator {
       amelia.graph = COSTA_NPC_GRAPH_107;
       bento.graph = COSTA_NPC_GRAPH_107;
     }
-    return [bento, amelia];
+    if (this.version < 108) return [bento, amelia];
+    const rota = (id, def, route) => ({ id, def, x: route[0].x, y: this.column(Math.floor(route[0].x), Math.floor(route[0].z)).top + 1, z: route[0].z, route: route.map((s) => ({ ...s })) });
+    return [bento, amelia, rota("npc:tome", "tome", TOME_ROUTE), rota("npc:gaspar", "gaspar", GASPAR_ROUTE)];
   }
   /** Chegada no portão da praia (vão do muro em Z = 35, X 5–9), de frente para a aldeia (norte). */
   findArrival() {
@@ -6036,7 +6090,7 @@ var CostaGenerator = class extends OrvalisGenerator {
     return out;
   }
 };
-var orvalisGeneratorFor = (seed, version) => version === COSTA_GENERATOR_VERSION || version === COSTA_LEGACY_VERSION || version === 101 || version === 102 || version === 103 || version === 104 || version === 105 || version === 106 ? new CostaGenerator(seed, version) : Number.isInteger(version) && version >= 1 && version <= ORVALIS_GENERATOR_VERSION ? new OrvalisGenerator(seed, version) : null;
+var orvalisGeneratorFor = (seed, version) => version === COSTA_GENERATOR_VERSION || version === COSTA_LEGACY_VERSION || version === 101 || version === 102 || version === 103 || version === 104 || version === 105 || version === 106 || version === 107 ? new CostaGenerator(seed, version) : Number.isInteger(version) && version >= 1 && version <= ORVALIS_GENERATOR_VERSION ? new OrvalisGenerator(seed, version) : null;
 
 // src/titan/leaves.ts
 var LEAF_RANGE = 6;
@@ -7796,7 +7850,7 @@ var TitanRoom = class {
   restore(snap) {
     if (!snap || snap.v !== TITAN_SNAPSHOT_VERSION || !snap.header || snap.header.seed !== this.seed || this.players.size) return false;
     if ((snap.header.world ?? "titan") !== this.kind) return false;
-    if (this.kind === "orvalis" && (snap.header.generatorVersion === COSTA_GENERATOR_VERSION || snap.header.generatorVersion === 106 || snap.header.generatorVersion === 105 || snap.header.generatorVersion === 104 || snap.header.generatorVersion === 103 || snap.header.generatorVersion === 102) !== (this.terrain === "costa")) return false;
+    if (this.kind === "orvalis" && (snap.header.generatorVersion === COSTA_GENERATOR_VERSION || snap.header.generatorVersion === 107 || snap.header.generatorVersion === 106 || snap.header.generatorVersion === 105 || snap.header.generatorVersion === 104 || snap.header.generatorVersion === 103 || snap.header.generatorVersion === 102) !== (this.terrain === "costa")) return false;
     const gen0 = this.kind === "orvalis" ? orvalisGeneratorFor(snap.header.seed, snap.header.generatorVersion) : generatorFor(snap.header.seed, snap.header.generatorVersion);
     if (!gen0) return false;
     const migrate = this.kind === "orvalis" && this.terrain === "costa" && snap.header.generatorVersion < COSTA_GENERATOR_VERSION;
