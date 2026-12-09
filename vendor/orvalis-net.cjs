@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.316.0 (86d9ebf) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.318.0 (13e6de3) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -1324,26 +1324,39 @@ function furnaceFromData(d, rules = BRAZIER_RULES) {
 var TICKS_PER_SECOND = 20;
 var RAIN_ON_S = [12e3 / TICKS_PER_SECOND, 24e3 / TICKS_PER_SECOND];
 var RAIN_OFF_S = [12e3 / TICKS_PER_SECOND, 18e4 / TICKS_PER_SECOND];
+var THUNDER_ON_S = [3600 / TICKS_PER_SECOND, 15600 / TICKS_PER_SECOND];
+var THUNDER_OFF_S = [12e3 / TICKS_PER_SECOND, 18e4 / TICKS_PER_SECOND];
 var RAIN_SKY_FACTOR = 12 / 15;
 var hasWeather = (world) => world === "orvalis";
 var roll = (range, rng) => range[0] + rng() * (range[1] - range[0]);
-var newWeather = (rng) => ({ raining: false, timer: roll(RAIN_OFF_S, rng) });
+var newWeather = (rng) => ({ raining: false, timer: roll(RAIN_OFF_S, rng), thunder: false, thunderTimer: roll(THUNDER_OFF_S, rng) });
 function stepWeather(w, dt, rng) {
+  let changed = false;
+  w.thunderTimer -= dt;
+  if (w.thunderTimer <= 0) {
+    w.thunder = !w.thunder;
+    w.thunderTimer = roll(w.thunder ? THUNDER_ON_S : THUNDER_OFF_S, rng);
+    changed = true;
+  }
   w.timer -= dt;
-  if (w.timer > 0) return false;
+  if (w.timer > 0) return changed;
   w.raining = !w.raining;
   w.timer = roll(w.raining ? RAIN_ON_S : RAIN_OFF_S, rng);
   return true;
 }
 function clearWeather(w) {
-  const was = w.raining;
+  const was = w.raining || w.thunder;
   w.raining = false;
+  w.thunder = false;
   return was;
 }
-var weatherToData = (w) => ({ raining: w.raining, timer: Math.round(w.timer * 10) / 10 });
+var weatherToData = (w) => ({ raining: w.raining, timer: Math.round(w.timer * 10) / 10, thunder: w.thunder, thunderTimer: Math.round(w.thunderTimer * 10) / 10 });
 function weatherFromData(d, rng) {
   const o = d;
-  if (o && typeof o.raining === "boolean" && typeof o.timer === "number" && Number.isFinite(o.timer) && o.timer > 0) return { raining: o.raining, timer: Math.min(o.timer, (o.raining ? RAIN_ON_S : RAIN_OFF_S)[1]) };
+  if (o && typeof o.raining === "boolean" && typeof o.timer === "number" && Number.isFinite(o.timer) && o.timer > 0) {
+    const th = typeof o.thunder === "boolean" && typeof o.thunderTimer === "number" && Number.isFinite(o.thunderTimer) && o.thunderTimer > 0;
+    return { raining: o.raining, timer: Math.min(o.timer, (o.raining ? RAIN_ON_S : RAIN_OFF_S)[1]), thunder: th ? o.thunder : false, thunderTimer: th ? Math.min(o.thunderTimer, (o.thunder ? THUNDER_ON_S : THUNDER_OFF_S)[1]) : roll(THUNDER_OFF_S, rng) };
+  }
   return newWeather(rng);
 }
 
@@ -7078,6 +7091,20 @@ var CostaGenerator = class extends OrvalisGenerator {
 var orvalisGeneratorFor = (seed, version) => isCostaVersion(version) ? new CostaGenerator(seed, version) : Number.isInteger(version) && version >= 1 && version <= ORVALIS_GENERATOR_VERSION ? new OrvalisGenerator(seed, version) : null;
 var isCostaVersion = (v) => v === COSTA_LEGACY_VERSION || Number.isInteger(v) && v >= 101 && v <= COSTA_GENERATOR_VERSION;
 
+// src/titan/lightning.ts
+var LIGHTNING = { meanGapS: 25, minGapS: 6, minDist: 12, maxDist: 80, flashS: 0.35, boltS: 0.3, soundMps: 200, soundMaxDelayS: 5, flashFloor: 0.35, flashRange: 150 };
+var nextGap = (rng) => LIGHTNING.minGapS + -Math.log(1 - Math.min(0.999, rng())) * (LIGHTNING.meanGapS - LIGHTNING.minGapS);
+var newLightning = (rng) => ({ timer: nextGap(rng) });
+function stepLightning(st, dt, storm, rng, centers, topY) {
+  if (!storm || !centers.length) return null;
+  st.timer -= dt;
+  if (st.timer > 0) return null;
+  st.timer = nextGap(rng);
+  const c = centers[Math.floor(rng() * centers.length) % centers.length], a = rng() * Math.PI * 2, d = LIGHTNING.minDist + Math.sqrt(rng()) * (LIGHTNING.maxDist - LIGHTNING.minDist);
+  const x = Math.floor(c.x + Math.cos(a) * d), z = Math.floor(c.z + Math.sin(a) * d);
+  return { x, y: topY(x, z), z };
+}
+
 // src/titan/save.ts
 var TITAN_SAVE_VERSION = 9;
 
@@ -8056,6 +8083,11 @@ function tickRegrow(s, dt) {
   return ripened;
 }
 var isRaining = (s) => s.weather.raining && hasWeather(s.volume.gen.world);
+var isStorming = (s) => isRaining(s) && s.weather.thunder;
+function columnTop(v, x, z) {
+  for (let y = Y_MAX; y >= Y_MIN; y--) if (v.get(x, y, z) !== T.AIR) return y + 1;
+  return -63;
+}
 function tickWeather(s, dt, rng) {
   return hasWeather(s.volume.gen.world) && stepWeather(s.weather, dt, rng);
 }
@@ -8267,7 +8299,7 @@ function spawn(counter, kind, x, y, z, rng) {
 }
 
 // src/net/titan/protocol.ts
-var TITAN_PROTOCOL_VERSION = 17;
+var TITAN_PROTOCOL_VERSION = 18;
 var TITAN_MAX_PLAYERS = 10;
 var TITAN_NAME_MIN = 2;
 var TITAN_NAME_MAX = 16;
@@ -8422,6 +8454,7 @@ var TitanRoom = class {
     this.rand = rand;
     this.kind = kind;
     this.terrain = terrain;
+    this.lightning = newLightning(rand);
     this.world = fresh(kind === "orvalis" ? terrain === "costa" ? new CostaGenerator(seed) : new OrvalisGenerator(seed) : new TitanGenerator(seed));
     this.hook();
   }
@@ -8448,6 +8481,8 @@ var TitanRoom = class {
   arrowSeq = 0;
   hadArrows = false;
   timeDirty = false;
+  lightning;
+  // criado no construtor (`rand` é parâmetro dele)
   sinceFauna = 0;
   lastBoatsSig = "[]";
   sinceFaunaSave = 0;
@@ -8969,6 +9004,8 @@ var TitanRoom = class {
       this.timeDirty = true;
       this.dirty = true;
     }
+    const strike = stepLightning(this.lightning, dt, isStorming(w), this.rand, [...this.players.values()].map((p) => ({ x: p.view.body.x, z: p.view.body.z })), (x, z) => columnTop(w.volume, x, z));
+    if (strike) out.push({ to: "all", msg: { t: "bolt", ...strike } });
     this.clock += dt;
     if (tickFurnaces(w, dt)) this.dirty = true;
     if (tickRegrow(w, dt)) this.dirty = true;
@@ -9122,7 +9159,7 @@ var TitanRoom = class {
     }
     if (this.timeDirty) {
       this.timeDirty = false;
-      out.push({ to: "all", msg: { t: "time", time: w.time, days: w.days, rain: isRaining(w) } });
+      out.push({ to: "all", msg: { t: "time", time: w.time, days: w.days, rain: isRaining(w), thunder: w.weather.thunder } });
     }
     this.sincePlayers += dt;
     this.sinceTime += dt;
@@ -9134,7 +9171,7 @@ var TitanRoom = class {
     }
     if (this.sinceTime >= TITAN_TIME_EVERY) {
       this.sinceTime = 0;
-      out.push({ to: "all", msg: { t: "time", time: w.time, days: w.days, rain: isRaining(w) } });
+      out.push({ to: "all", msg: { t: "time", time: w.time, days: w.days, rain: isRaining(w), thunder: w.weather.thunder } });
     }
     return [...out, ...this.flush()];
   }
