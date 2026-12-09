@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.303.0 (db58f91) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.304.0 (69d973f) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -5880,7 +5880,8 @@ var COSTA_MASK_B64 = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 var COSTA_PLAN = { "muro": { "y": [71, 74], "celulas": [[-15, -1], [-14, -1], [-13, -1], [-12, -1], [-11, -1], [-10, -1], [-9, -1], [-8, -1], [-7, -1], [-6, -1], [-5, -1], [-4, -1], [-3, -1], [-2, -1], [-1, -1], [0, -1], [1, -1], [2, -1], [3, -1], [4, -1], [10, -1], [11, -1], [12, -1], [13, -1], [14, -1], [15, -1], [16, -1], [17, -1], [18, -1], [19, -1], [20, -1], [21, -1], [22, -1], [23, -1], [24, -1], [25, -1], [26, -1], [27, -1], [28, -1], [29, -1], [-15, 0], [29, 0], [-15, 1], [29, 1], [-15, 2], [29, 2], [-15, 3], [29, 3], [-15, 4], [29, 4], [-15, 5], [29, 5], [-15, 6], [29, 6], [-15, 7], [29, 7], [-15, 8], [29, 8], [-15, 9], [29, 9], [-15, 10], [29, 10], [-15, 11], [29, 11], [-15, 12], [29, 12], [-15, 13], [29, 13], [-15, 14], [29, 14], [-15, 15], [29, 15], [-15, 16], [29, 16], [-15, 17], [29, 17], [-15, 18], [29, 18], [-15, 19], [29, 19], [-15, 20], [29, 20], [-15, 21], [29, 21], [-15, 22], [29, 22], [-15, 23], [29, 23], [-15, 24], [29, 24], [-15, 25], [29, 25], [-15, 26], [29, 26], [-15, 27], [29, 27], [-15, 28], [29, 28], [-15, 29], [29, 29], [-15, 30], [29, 30], [-15, 31], [29, 31], [-15, 32], [29, 32], [-15, 33], [29, 33], [-15, 34], [29, 34], [-15, 35], [-14, 35], [-13, 35], [-12, 35], [-11, 35], [-10, 35], [-9, 35], [-8, 35], [-7, 35], [-6, 35], [-5, 35], [-4, 35], [-3, 35], [-2, 35], [-1, 35], [0, 35], [1, 35], [2, 35], [3, 35], [4, 35], [10, 35], [11, 35], [12, 35], [13, 35], [14, 35], [15, 35], [16, 35], [17, 35], [18, 35], [19, 35], [20, 35], [21, 35], [22, 35], [23, 35], [24, 35], [25, 35], [26, 35], [27, 35], [28, 35], [29, 35]] }, "portoes": [{ "nome": "Port\xE3o norte", "x": [5, 9], "z": -1 }, { "nome": "Port\xE3o da praia", "x": [5, 9], "z": 35 }], "cercas": { "yBase": 71, "celulas": [[12, 25], [13, 25], [14, 25], [16, 25], [17, 25], [18, 25], [12, 26], [18, 26], [12, 27], [18, 27], [12, 28], [18, 28], [12, 29], [18, 29], [12, 30], [18, 30], [12, 31], [18, 31], [12, 32], [13, 32], [14, 32], [15, 32], [16, 32], [17, 32], [18, 32], [21, 20], [22, 20], [23, 20], [25, 20], [26, 20], [27, 20], [21, 21], [27, 21], [21, 22], [27, 22], [21, 23], [27, 23], [21, 24], [27, 24], [21, 25], [27, 25], [21, 26], [27, 26], [21, 27], [27, 27], [21, 28], [27, 28], [21, 29], [27, 29], [21, 30], [27, 30], [21, 31], [27, 31], [21, 32], [22, 32], [23, 32], [24, 32], [25, 32], [26, 32], [27, 32]] }, "cercados": [{ "nome": "Cercado A", "caixa": [12, 25, 18, 32], "porteira": [15, 25] }, { "nome": "Cercado B", "caixa": [21, 20, 27, 32], "porteira": [24, 20] }], "talhoes": [{ "nome": "Talh\xE3o 1", "caixa": [-12, 3, -7, 12] }, { "nome": "Talh\xE3o 2", "caixa": [-5, 3, 0, 12] }, { "nome": "Talh\xE3o 3", "caixa": [12, 18, 17, 23] }], "bases": [{ "nome": "Casa 1", "caixa": [-12, 22, -4, 30] }, { "nome": "Casa 2", "caixa": [-1, 22, 3, 30] }, { "nome": "Casa 3", "caixa": [12, 5, 18, 11] }, { "nome": "Celeiro", "caixa": [21, 5, 27, 11] }], "arvores": [[35, 13], [39, 22], [-22, -43], [-24, 2], [-20, 37], [6, -42], [-36, -29], [6, -9], [32, -4], [1, -41], [4, 37], [-17, 1], [13, -14], [31, 29], [-2, -8], [-11, -4], [24, -18], [-30, -44], [-24, 16], [30, 5], [46, 11], [14, -22], [12, -7], [16, 39], [41, -1], [23, -25], [-28, 5], [-2, 42], [-3, -22], [-13, -8], [5, -22], [36, -2], [34, 3], [24, -35], [-24, 31], [3, -48], [-2, -14], [17, -37], [12, -42], [-42, 26], [37, -10], [42, -10], [33, 22], [-16, 23], [40, 28], [-18, -7], [-4, -43], [28, -26], [-36, -34], [36, 31], [-5, -34], [-11, 40], [-15, -13], [40, 11], [18, -32], [-30, -39], [-36, 29], [29, -32], [-27, -11], [-34, -42], [-18, 14], [0, -36], [9, 42], [9, -25], [-48, 16], [-19, 27], [24, -30], [19, -14], [-26, -2], [-23, -6], [17, -42], [-23, 9], [9, -47], [32, -9], [31, 15], [4, -16], [-28, 34], [-32, 31], [-3, -49], [-6, -5], [-9, -11], [-4, 36], [-45, 20], [44, 15], [-18, 33], [-25, 26], [-21, 22], [-3, -29], [-15, 38], [17, -18], [43, 20], [-9, -18], [12, -37], [-20, -11], [17, -9], [12, 37], [3, 43], [36, 8], [38, 17], [14, -46], [39, 3], [10, -20], [34, 35], [-34, -25], [39, -6], [2, -6], [-28, -6], [-19, 6], [7, -4], [44, -6], [-28, 10], [1, -20], [8, -13], [48, 17], [-26, -41], [30, 0], [35, 26], [-7, 42], [-16, 10]], "soloY": 70 };
 
 // src/titan/orvalis/generator.ts
-var ORVALIS_GENERATOR_VERSION = 6;
+var ORVALIS_GENERATOR_VERSION = 7;
+var GRUTA = { attempts: 80, rMin: 5, rMax: 8, hMin: 3, hMax: 4, roof: 4, minTop: 75, maxSteps: 70, run: 2, arrivalGap: 24 };
 var REEF = { threshold: 0.3, scale: 16, famCell: 9, minDepth: 3, maxDepth: 10, h0: 0.35, h1: 0.75, plant: 0.35, fan: 0.6 };
 var FLORA = { kelp: 0.05, seagrass: 0.2, tallShare: 0.4, kelpMinDepth: 5, kelpBase: 3, kelpSpread: 10 };
 var PURPOSE2 = { recife: 11, relevo: 1, colinas: 2, mar: 3, rio: 4, montanha: 5, bioma: 6, bosque: 7, arvore: 8, chegada: 9, mina: 10 };
@@ -5944,8 +5945,84 @@ var OrvalisGenerator = class {
   ores = /* @__PURE__ */ new Map();
   oreDone = /* @__PURE__ */ new Set();
   oreReady = /* @__PURE__ */ new Set();
+  grutaList = null;
+  grutaCells = null;
   inRegion(x, z) {
     return inRegion(x, z, this.region);
+  }
+  // ---- Grutas (v7; Costa v110) ----
+  /** Este gerador escava grutas? Solo a partir da v7; a Costa a partir da v110. */
+  get hasGruta() {
+    return this.version >= 7 && this.version < 100 || this.version >= 110;
+  }
+  /** Quadrantes que podem ter gruta (a Costa só usa o do norte). */
+  grutaQuadrants() {
+    return [0, 1, 2, 3];
+  }
+  /** Quantas grutas no máximo (uma por quadrante na ilha; a Costa, uma só). */
+  grutaMax() {
+    return 4;
+  }
+  /** A coluna pode abrigar câmara ou túnel? A Costa recusa o que encosta no muro, nos acampamentos ou nas casas. */
+  grutaAllowed(_x, _z) {
+    return true;
+  }
+  get grutas() {
+    if (!this.hasGruta) return [];
+    if (!this.grutaList) this.buildGrutas();
+    return this.grutaList;
+  }
+  buildGrutas() {
+    const list = [], cells = /* @__PURE__ */ new Set(), seed = this.seed ^ 27259;
+    const key2 = (x, y, z) => ((x + 4096) * 8192 + (z + 4096)) * 512 + (y + 64);
+    const w = (this.region.max - this.region.min) / 2, cl = this.arrival.clearing, ax = cl.x0 + cl.size / 2, az = cl.z0 + cl.size / 2;
+    for (const q of this.grutaQuadrants()) {
+      if (list.length >= this.grutaMax()) break;
+      const qx = q & 1, qz = q >> 1;
+      for (let k2 = 0; k2 < GRUTA.attempts; k2++) {
+        const x = this.region.min + qx * w + 8 + Math.floor(hash2(seed, q * 100 + k2, 1) * (w - 16)), z = this.region.min + qz * w + 8 + Math.floor(hash2(seed, q * 100 + k2, 2) * (w - 16));
+        const top = this.column(x, z).top;
+        if (top < GRUTA.minTop || Math.hypot(x - ax, z - az) < GRUTA.arrivalGap || !this.grutaAllowed(x, z)) continue;
+        const r = GRUTA.rMin + Math.floor(hash2(seed, q * 100 + k2, 3) * (GRUTA.rMax - GRUTA.rMin + 1)), h = GRUTA.hMin + Math.floor(hash2(seed, q * 100 + k2, 4) * (GRUTA.hMax - GRUTA.hMin + 1));
+        const gy = Math.max(65, Math.min(top - 9, 74));
+        let roofOk = true;
+        for (let i = 0; i < 8 && roofOk; i++) {
+          const a = i / 8 * Math.PI * 2, rx = x + Math.round(Math.cos(a) * (r + 2)), rz = z + Math.round(Math.sin(a) * (r + 2));
+          roofOk = this.inRegion(rx, rz) && this.column(rx, rz).top >= gy + h + GRUTA.roof && this.grutaAllowed(rx, rz);
+        }
+        if (!roofOk) continue;
+        const a0 = Math.floor(hash2(seed, q * 100 + k2, 5) * 8);
+        let path = null;
+        for (let d = 0; d < 8 && !path; d++) {
+          const a = (a0 + d) / 8 * Math.PI * 2, dx = Math.cos(a), dz = Math.sin(a), p = [];
+          for (let t = -2; t <= GRUTA.maxSteps; t++) {
+            const px = x + Math.round(dx * (r + t)), pz = z + Math.round(dz * (r + t)), py = gy + Math.max(0, Math.floor(t / GRUTA.run));
+            if (!this.inRegion(px, pz) || !this.grutaAllowed(px, pz)) break;
+            p.push([px, py, pz]);
+            if (t > 0 && py + 2 >= this.column(px, pz).top) {
+              path = p;
+              break;
+            }
+          }
+        }
+        if (!path) continue;
+        for (let dz = -r; dz <= r; dz++) for (let dx = -r; dx <= r; dx++) for (let y = gy - 1; y <= gy + h; y++) {
+          const dy = y < gy ? 0 : (y - gy) / h;
+          if ((dx * dx + dz * dz) / (r * r) + dy * dy <= 1) cells.add(key2(x + dx, y, z + dz));
+        }
+        for (const [px, py, pz] of path) for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) for (let y = py; y <= py + 2; y++) cells.add(key2(px + dx, y, pz + dz));
+        const e = path[path.length - 1];
+        list.push({ x, y: gy, z, r, h, exit: { x: e[0], y: e[1], z: e[2] } });
+        break;
+      }
+    }
+    this.grutaList = list;
+    this.grutaCells = cells;
+  }
+  /** A célula faz parte de uma gruta (câmara ou túnel)? */
+  inGruta(x, y, z) {
+    if (!this.grutaCells) this.buildGrutas();
+    return this.grutaCells.has(((x + 4096) * 8192 + (z + 4096)) * 512 + (y + 64));
   }
   /** Bioma da coluna: `true` = Bosque de Sakura (cerejeiras); `false` = Campos. */
   sakura(x, z) {
@@ -6119,6 +6196,7 @@ var OrvalisGenerator = class {
       }
       return T.AIR;
     }
+    if (this.hasGruta && this.inGruta(x, y, z)) return T.AIR;
     if (y === c.top) return c.surface;
     if (y >= c.top - 3) return c.sub;
     if (this.version >= 2) {
@@ -6156,7 +6234,7 @@ var OrvalisGenerator = class {
     });
   }
 };
-var COSTA_GENERATOR_VERSION = 109;
+var COSTA_GENERATOR_VERSION = 110;
 var COSTA_LEGACY_VERSION = 100;
 var COSTA_BUILDS = COSTA_PLAN.bases.map((b, i) => ({ ...COSTA_BUILDINGS[i], caixa: b.caixa }));
 var COSTA_CAMP_SITES = [{ id: "oeste", x: -38, z: 4 }, { id: "sudoeste", x: -32, z: 28 }, { id: "nordeste", x: 35, z: -10 }, { id: "sudeste", x: 37, z: 26 }];
@@ -6188,6 +6266,7 @@ var COSTA_M = b64(COSTA_MASK_B64);
 var costaIdx = (x, z) => (z - COSTA_MIN) * COSTA_N + (x - COSTA_MIN);
 var costaIn = (x, z) => x >= COSTA_MIN && x < COSTA_MIN + COSTA_N && z >= COSTA_MIN && z < COSTA_MIN + COSTA_N;
 var cellKey = (x, z) => (x + 256) * 1024 + (z + 256);
+var COSTA_WALL_BOX = COSTA_PLAN.muro.celulas.reduce((b, [x, z]) => [Math.min(b[0], x), Math.min(b[1], z), Math.max(b[2], x), Math.max(b[3], z)], [Infinity, Infinity, -Infinity, -Infinity]);
 var COSTA_WALL = new Set(COSTA_PLAN.muro.celulas.map(([x, z]) => cellKey(x, z)));
 var COSTA_FENCE = new Set(COSTA_PLAN.cercas.celulas.map(([x, z]) => cellKey(x, z)));
 var COSTA_GATES = new Map(COSTA_PLAN.cercados.map((c) => [cellKey(c.porteira[0], c.porteira[1]), c.porteira]));
@@ -6264,6 +6343,18 @@ var CostaGenerator = class extends OrvalisGenerator {
   campList = null;
   constructor(seed, version = COSTA_GENERATOR_VERSION) {
     super(seed, version);
+  }
+  /** A gruta da Costa (v110): uma só, nos quadrantes do norte (a montanha), longe do muro, das casas e dos acampamentos. */
+  grutaQuadrants() {
+    return [0, 1];
+  }
+  grutaMax() {
+    return 1;
+  }
+  grutaAllowed(x, z) {
+    const [x0, z0, x1, z1] = COSTA_WALL_BOX;
+    if (x >= x0 - 8 && x <= x1 + 8 && z >= z0 - 8 && z <= z1 + 8) return false;
+    return !COSTA_CAMP_SITES.some((c) => Math.hypot(x - c.x, z - c.z) < 16);
   }
   /** Há acampamentos só a partir da versão 101. */
   get hasCamps() {
@@ -6418,7 +6509,8 @@ var CostaGenerator = class extends OrvalisGenerator {
     return out;
   }
 };
-var orvalisGeneratorFor = (seed, version) => version === COSTA_GENERATOR_VERSION || version === COSTA_LEGACY_VERSION || version === 101 || version === 102 || version === 103 || version === 104 || version === 105 || version === 106 || version === 107 || version === 108 ? new CostaGenerator(seed, version) : Number.isInteger(version) && version >= 1 && version <= ORVALIS_GENERATOR_VERSION ? new OrvalisGenerator(seed, version) : null;
+var orvalisGeneratorFor = (seed, version) => isCostaVersion(version) ? new CostaGenerator(seed, version) : Number.isInteger(version) && version >= 1 && version <= ORVALIS_GENERATOR_VERSION ? new OrvalisGenerator(seed, version) : null;
+var isCostaVersion = (v) => v === COSTA_LEGACY_VERSION || Number.isInteger(v) && v >= 101 && v <= COSTA_GENERATOR_VERSION;
 
 // src/titan/leaves.ts
 var LEAF_RANGE = 6;
@@ -8275,7 +8367,7 @@ var TitanRoom = class {
   restore(snap) {
     if (!snap || snap.v !== TITAN_SNAPSHOT_VERSION || !snap.header || snap.header.seed !== this.seed || this.players.size) return false;
     if ((snap.header.world ?? "titan") !== this.kind) return false;
-    if (this.kind === "orvalis" && (snap.header.generatorVersion === COSTA_GENERATOR_VERSION || snap.header.generatorVersion === 108 || snap.header.generatorVersion === 107 || snap.header.generatorVersion === 106 || snap.header.generatorVersion === 105 || snap.header.generatorVersion === 104 || snap.header.generatorVersion === 103 || snap.header.generatorVersion === 102) !== (this.terrain === "costa")) return false;
+    if (this.kind === "orvalis" && (snap.header.generatorVersion >= 102 && isCostaVersion(snap.header.generatorVersion)) !== (this.terrain === "costa")) return false;
     const gen0 = this.kind === "orvalis" ? orvalisGeneratorFor(snap.header.seed, snap.header.generatorVersion) : generatorFor(snap.header.seed, snap.header.generatorVersion);
     if (!gen0) return false;
     const migrate = this.kind === "orvalis" && this.terrain === "costa" && snap.header.generatorVersion < COSTA_GENERATOR_VERSION;
