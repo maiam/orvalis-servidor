@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.305.1 (a801bd8) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.306.0 (311204c) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -4372,6 +4372,11 @@ function craftToolFor(bag, block, atTable) {
   for (const r of options) if (craft(bag, r, atTable ? "workbench" : null).ok) return r.result.item;
   return null;
 }
+function craftItem(bag, item, atTable) {
+  for (let i = 0; i < 36; i++) if (bag.get(i)?.item === item) return false;
+  const r = RECIPES.find((q) => q.world === "orvalis" && q.result.item === item);
+  return !!r && craft(bag, r, atTable ? "workbench" : null).ok;
+}
 
 // src/titan/npc.ts
 var NPCS = {
@@ -8332,8 +8337,9 @@ var TitanRoom = class {
         }
       } else if (e.kind === "craft") {
         if (e.arrived && e.t >= 1) {
-          const c2 = e.cell ? vol.get(e.cell.x, e.cell.y, e.cell.z) : 0;
-          craftToolFor(n.bag, c2, !!tableNear(vol, n.body.x, n.body.y, n.body.z));
+          const at = !!tableNear(vol, n.body.x, n.body.y, n.body.z);
+          if (e.want) craftItem(n.bag, e.want, at);
+          else craftToolFor(n.bag, e.cell ? vol.get(e.cell.x, e.cell.y, e.cell.z) : 0, at);
           this.dirty = true;
           this.npcCool.set(n.id, 0.5);
           endErrand(n);
@@ -8363,6 +8369,21 @@ var TitanRoom = class {
         }
       }
       return;
+    }
+    if (n.def.work === "guard" && n.mode !== "sleep" && n.phase !== "sleep" && n.phase !== "talk" && (this.npcCool.get(n.id) ?? 0) <= 0 && npcInside(n, vil.box)) {
+      const has = (it) => [...Array(36).keys()].some((i) => n.bag.get(i)?.item === it);
+      if (!has(Item.ESPADA_PEDRA) && !has(Item.ESPADA_MADEIRA)) {
+        this.npcCool.set(n.id, 30);
+        if (tableNear(vol, n.body.x, n.body.y, n.body.z)) {
+          if (craftItem(n.bag, Item.ESPADA_PEDRA, true) || craftItem(n.bag, Item.ESPADA_MADEIRA, true)) this.dirty = true;
+        } else {
+          const t = this.findTable();
+          if (t) {
+            n.errand = { kind: "craft", x: t.x + 0.5, z: t.z + 0.5, reach: VILLA.stationReachM - 0.5, t: 0, waited: 0, arrived: false, want: Item.ESPADA_PEDRA };
+            return;
+          }
+        }
+      }
     }
     if (n.def.work !== "inspect" || n.mode === "sleep" || n.phase === "sleep" || n.phase === "talk" || (this.npcCool.get(n.id) ?? 0) > 0 || !npcInside(n, vil.box)) return;
     const c = vil.nearest(n.body.x, n.body.z);
