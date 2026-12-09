@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.309.0 (92c8dbc) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.312.0 (6f0f601) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -576,7 +576,7 @@ function hoeResult(v, block, x, y, z) {
 var shovelResult = (block) => block === T.GRASS || block === T.DIRT ? T.PATH : null;
 
 // src/titan/items.ts
-var Item = { SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, ROCK_SHARD: 5, FROST_SHARD: 6, CAPSULE: 7, LANTERN: 8, WORKBENCH: 9, ICE_LENS: 10, EMBER: 11, GLASS_REED: 12, SLAB: 13, MARCO: 14, PAINEL: 15, NOZ: 16, COPPER_SHARD: 17, COPPER_INGOT: 18, DRY_REED: 19, STONE_PICK: 20, BRAZIER: 21, STONE_DAGGER: 22, COPPER_PICK: 23, COPPER_DAGGER: 24, PLATE: 25, CARAPACE: 26, RAW_MEAT: 27, COOKED_MEAT: 28, EMBER_BLOCK: 29, NOZ_TORRADA: 30, ESTEIRA: 31, ESCADA: 32, BAU: 33, CAMA: 34, BALDE: 35, BALDE_CHEIO: 36, BLOCO_JUNCO: 37, LAJE_JUNCO: 38, DEGRAU_JUNCO: 39, CADEIRA_JUNCO: 40, PORTA_JUNCO: 41, GRASS: 42, DIRT: 43, STONE: 44, BEACH: 45, LOG_OAK: 46, LEAVES_OAK: 47, LOG_CHERRY: 48, LEAVES_CHERRY: 49, LOG_BIRCH: 50, LEAVES_BIRCH: 51, TABUA_CARVALHO: 52, TABUA_CEREJEIRA: 53, TABUA_BETULA: 54, HASTE: 55, MESA_CARPINTARIA: 56, PEDRA_LISA: 57, TIJOLO_PEDRA: 58, LAJE_PEDRA: 59, DEGRAU_PEDRA: 60, MURETA_PEDRA: 61, TERRA_ARADA_SECA: 62, TERRA_ARADA_UMIDA: 63, CAMINHO_TERRA: 64, TERRA_INFERTIL: 65, BLOCO_ARGILA: 66, BLOCO_TIJOLOS: 67, BOLA_ARGILA: 68, TIJOLO: 69, PICARETA_MADEIRA: 70, PICARETA_PEDRA: 71, MACHADO_MADEIRA: 72, MACHADO_PEDRA: 73, PA_MADEIRA: 74, PA_PEDRA: 75, ENXADA_MADEIRA: 76, ENXADA_PEDRA: 77, SEMENTE_TRIGO: 78, TRIGO: 79, CENOURA: 80, BATATA: 81, TOMATE: 82, FORNALHA: 83, CARVAO_VEGETAL: 84, TOCHA: 85, CARVAO: 87, BLOCO_CARVAO: 88, COURO: 89, LA: 90, PENA: 91, PORCO_CRU: 92, PORCO_ASSADO: 93, BOVINA_CRUA: 94, BIFE: 95, CARNEIRO_CRU: 96, CARNEIRO_ASSADO: 97, FRANGO_CRU: 98, FRANGO_ASSADO: 99, BETERRABA: 100, SEMENTE_BETERRABA: 101, SEMENTE_ABOBORA: 102, SEMENTE_MELANCIA: 103, FATIA_MELANCIA: 104, BLOCO_ABOBORA: 105, VARA_PESCA: 106, BACALHAU_CRU: 107, SALMAO_CRU: 108, BAIACU: 109, PEIXE_TROPICAL: 110, BACALHAU_ASSADO: 111, SALMAO_ASSADO: 112, BOIA: 113, LINHA: 114, ERVA_MARINHA: 115, ALGA: 116, ALGA_SECA: 117, BLOCO_ALGA_SECA: 118, CORAL_VIVO: 123, CORAL_MORTO: 128, GORGONIA_VIVA: 133, GORGONIA_MORTA: 138, BLOCO_CORAL_VIVO: 143, BLOCO_CORAL_MORTO: 148, BOTE_CARVALHO: 153, BOTE_BETULA: 154, BOTE_CEREJEIRA: 155, LAJE_CARVALHO: 156, LAJE_CEREJEIRA: 157, LAJE_BETULA: 158, DEGRAU_CARVALHO: 159, DEGRAU_CEREJEIRA: 160, DEGRAU_BETULA: 161, CERCA_CARVALHO: 162, CERCA_CEREJEIRA: 163, CERCA_BETULA: 164, PORTAO_CARVALHO: 165, PORTAO_CEREJEIRA: 166, PORTAO_BETULA: 167, PORTA_CARVALHO: 168, PORTA_CEREJEIRA: 169, PORTA_BETULA: 170, ALCAPAO_CARVALHO: 171, ALCAPAO_CEREJEIRA: 172, ALCAPAO_BETULA: 173, ESPADA_MADEIRA: 174, ESPADA_PEDRA: 175, FOGUEIRA: 176, CLAVA_MADEIRA: 177, VIDRO: 178, CAMA_PALHA: 179, CAMA_BRANCA: 180, BAU_CARVALHO: 181, CAMA_PALHA_CEREJEIRA: 182, CAMA_BRANCA_CEREJEIRA: 183, CAMA_PALHA_BETULA: 184, CAMA_BRANCA_BETULA: 185, BAU_CEREJEIRA: 186, BAU_BETULA: 187, ARCO: 188, FLECHA: 189, BALDE_MADEIRA: 190, BALDE_MADEIRA_CHEIO: 191, BALDE_MADEIRA_LEITE: 192 };
+var Item = { SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, ROCK_SHARD: 5, FROST_SHARD: 6, CAPSULE: 7, LANTERN: 8, WORKBENCH: 9, ICE_LENS: 10, EMBER: 11, GLASS_REED: 12, SLAB: 13, MARCO: 14, PAINEL: 15, NOZ: 16, COPPER_SHARD: 17, COPPER_INGOT: 18, DRY_REED: 19, STONE_PICK: 20, BRAZIER: 21, STONE_DAGGER: 22, COPPER_PICK: 23, COPPER_DAGGER: 24, PLATE: 25, CARAPACE: 26, RAW_MEAT: 27, COOKED_MEAT: 28, EMBER_BLOCK: 29, NOZ_TORRADA: 30, ESTEIRA: 31, ESCADA: 32, BAU: 33, CAMA: 34, BALDE: 35, BALDE_CHEIO: 36, BLOCO_JUNCO: 37, LAJE_JUNCO: 38, DEGRAU_JUNCO: 39, CADEIRA_JUNCO: 40, PORTA_JUNCO: 41, GRASS: 42, DIRT: 43, STONE: 44, BEACH: 45, LOG_OAK: 46, LEAVES_OAK: 47, LOG_CHERRY: 48, LEAVES_CHERRY: 49, LOG_BIRCH: 50, LEAVES_BIRCH: 51, TABUA_CARVALHO: 52, TABUA_CEREJEIRA: 53, TABUA_BETULA: 54, HASTE: 55, MESA_CARPINTARIA: 56, PEDRA_LISA: 57, TIJOLO_PEDRA: 58, LAJE_PEDRA: 59, DEGRAU_PEDRA: 60, MURETA_PEDRA: 61, TERRA_ARADA_SECA: 62, TERRA_ARADA_UMIDA: 63, CAMINHO_TERRA: 64, TERRA_INFERTIL: 65, BLOCO_ARGILA: 66, BLOCO_TIJOLOS: 67, BOLA_ARGILA: 68, TIJOLO: 69, PICARETA_MADEIRA: 70, PICARETA_PEDRA: 71, MACHADO_MADEIRA: 72, MACHADO_PEDRA: 73, PA_MADEIRA: 74, PA_PEDRA: 75, ENXADA_MADEIRA: 76, ENXADA_PEDRA: 77, SEMENTE_TRIGO: 78, TRIGO: 79, CENOURA: 80, BATATA: 81, TOMATE: 82, FORNALHA: 83, CARVAO_VEGETAL: 84, TOCHA: 85, CARVAO: 87, BLOCO_CARVAO: 88, COURO: 89, LA: 90, PENA: 91, PORCO_CRU: 92, PORCO_ASSADO: 93, BOVINA_CRUA: 94, BIFE: 95, CARNEIRO_CRU: 96, CARNEIRO_ASSADO: 97, FRANGO_CRU: 98, FRANGO_ASSADO: 99, BETERRABA: 100, SEMENTE_BETERRABA: 101, SEMENTE_ABOBORA: 102, SEMENTE_MELANCIA: 103, FATIA_MELANCIA: 104, BLOCO_ABOBORA: 105, VARA_PESCA: 106, BACALHAU_CRU: 107, SALMAO_CRU: 108, BAIACU: 109, PEIXE_TROPICAL: 110, BACALHAU_ASSADO: 111, SALMAO_ASSADO: 112, BOIA: 113, LINHA: 114, ERVA_MARINHA: 115, ALGA: 116, ALGA_SECA: 117, BLOCO_ALGA_SECA: 118, CORAL_VIVO: 123, CORAL_MORTO: 128, GORGONIA_VIVA: 133, GORGONIA_MORTA: 138, BLOCO_CORAL_VIVO: 143, BLOCO_CORAL_MORTO: 148, BOTE_CARVALHO: 153, BOTE_BETULA: 154, BOTE_CEREJEIRA: 155, LAJE_CARVALHO: 156, LAJE_CEREJEIRA: 157, LAJE_BETULA: 158, DEGRAU_CARVALHO: 159, DEGRAU_CEREJEIRA: 160, DEGRAU_BETULA: 161, CERCA_CARVALHO: 162, CERCA_CEREJEIRA: 163, CERCA_BETULA: 164, PORTAO_CARVALHO: 165, PORTAO_CEREJEIRA: 166, PORTAO_BETULA: 167, PORTA_CARVALHO: 168, PORTA_CEREJEIRA: 169, PORTA_BETULA: 170, ALCAPAO_CARVALHO: 171, ALCAPAO_CEREJEIRA: 172, ALCAPAO_BETULA: 173, ESPADA_MADEIRA: 174, ESPADA_PEDRA: 175, FOGUEIRA: 176, CLAVA_MADEIRA: 177, VIDRO: 178, CAMA_PALHA: 179, CAMA_BRANCA: 180, BAU_CARVALHO: 181, CAMA_PALHA_CEREJEIRA: 182, CAMA_BRANCA_CEREJEIRA: 183, CAMA_PALHA_BETULA: 184, CAMA_BRANCA_BETULA: 185, BAU_CEREJEIRA: 186, BAU_BETULA: 187, ARCO: 188, FLECHA: 189, BALDE_MADEIRA: 190, BALDE_MADEIRA_CHEIO: 191, BALDE_MADEIRA_LEITE: 192, MACA: 193 };
 var ITEM_NAMES = {
   1: "Areia ocre",
   2: "Areia \xFAmida",
@@ -642,12 +642,13 @@ Object.assign(ITEM_NAMES, { 159: "Degrau de Carvalho", 160: "Degrau de Cerejeira
 ITEM_NAMES[Item.DEGRAU_PEDRA] = "Degrau de Pedra";
 ITEM_NAMES[Item.ARCO] = "Arco de Madeira";
 ITEM_NAMES[Item.FLECHA] = "Flecha";
+ITEM_NAMES[Item.MACA] = "Ma\xE7\xE3";
 ITEM_NAMES[Item.BALDE_MADEIRA] = "Balde de Madeira";
 ITEM_NAMES[Item.BALDE_MADEIRA_CHEIO] = "Balde de Madeira com \xC1gua";
 ITEM_NAMES[Item.BALDE_MADEIRA_LEITE] = "Balde de Madeira com Leite";
 ITEM_NAMES[Item.HASTE] = "Haste de Madeira";
 var maxStack = (item) => item === Item.CAPSULE || item === Item.LANTERN || item === Item.WORKBENCH || isBucket(item) || isMilkBucket(item) || isTool(item) ? 1 : 64;
-var isItem = (n) => Number.isInteger(n) && n >= 1 && (n <= 118 || n >= 123 && n <= 192) && n !== 86 && n !== 113;
+var isItem = (n) => Number.isInteger(n) && n >= 1 && (n <= 118 || n >= 123 && n <= 193) && n !== 86 && n !== 113;
 var isBoatItem = (item) => item === Item.BOTE_CARVALHO || item === Item.BOTE_BETULA || item === Item.BOTE_CEREJEIRA;
 var isBucket = (item) => item === Item.BALDE || item === Item.BALDE_CHEIO || item === Item.BALDE_MADEIRA || item === Item.BALDE_MADEIRA_CHEIO;
 var isMilkBucket = (item) => item === Item.BALDE_MADEIRA_LEITE;
@@ -722,6 +723,7 @@ function itemOfBlock(block) {
 }
 var dropCountOf = (block) => block === T.SLAB_DOUBLE ? 2 : 1;
 var FOOD = {
+  [Item.MACA]: { hunger: 4, saturation: 2.4 },
   [Item.NOZ]: { hunger: 4, saturation: 2.4 },
   [Item.NOZ_TORRADA]: { hunger: 7, saturation: 5.6 },
   [Item.RAW_MEAT]: { hunger: 2, saturation: 1.2 },
@@ -2378,6 +2380,84 @@ var grunhoDrops = (g, seed) => hash2(seed, g.seed, Math.floor(g.clock * 10) + 17
 var grunhoAlive = (g) => g.phase !== "dead";
 var grunhoNearBed = (list, x, y, z) => list.some((g) => grunhoAlive(g) && Math.abs(g.body.x - (x + 0.5)) <= 8 && Math.abs(g.body.z - (z + 0.5)) <= 8 && Math.abs(g.body.y - y) <= 5);
 
+// src/titan/leaves.ts
+var LEAF_RANGE = 6;
+var LEAF_DROP = { apple: 1 / 200, stick: 1 / 50 };
+function leafLoot(seed, x, y, z, id) {
+  const cell = Math.imul(x, 73856093) ^ Math.imul(z, 83492791) | 0, out = [];
+  if (id === T.LEAVES_OAK && hash2(seed, cell, y) < LEAF_DROP.apple) out.push([Item.MACA, 1]);
+  if (hash2(seed + 7919, cell, y) < LEAF_DROP.stick) out.push([Item.HASTE, hash2(seed + 104729, cell, y) < 0.5 ? 1 : 2]);
+  return out;
+}
+var LEAF_TICK_MEAN_S = 4096 / 3 / 20;
+var DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+var k = (x, y, z) => `${x},${y},${z}`;
+var isGeneratedLeaf = (v, x, y, z) => {
+  const id = v.get(x, y, z);
+  return isLeaves(id) && id === v.base(x, y, z);
+};
+function leafDistance(v, x, y, z) {
+  const seen = /* @__PURE__ */ new Set([k(x, y, z)]);
+  let frontier = [[x, y, z]];
+  for (let depth = 0; depth < LEAF_RANGE; depth++) {
+    const next = [];
+    for (const [fx, fy, fz] of frontier) for (const [dx, dy, dz] of DIRS) {
+      const nx = fx + dx, ny = fy + dy, nz = fz + dz, id = v.get(nx, ny, nz);
+      if (isLog(id)) return depth + 1;
+      if (!isLeaves(id)) continue;
+      const key2 = k(nx, ny, nz);
+      if (!seen.has(key2)) {
+        seen.add(key2);
+        next.push([nx, ny, nz]);
+      }
+    }
+    frontier = next;
+  }
+  return LEAF_RANGE + 1;
+}
+function seedLeaves(v, x, y, z) {
+  const seen = /* @__PURE__ */ new Set([k(x, y, z)]);
+  let frontier = [[x, y, z]];
+  for (let depth = 0; depth < LEAF_RANGE; depth++) {
+    const next = [];
+    for (const [fx, fy, fz] of frontier) for (const [dx, dy, dz] of DIRS) {
+      const nx = fx + dx, ny = fy + dy, nz = fz + dz, key2 = k(nx, ny, nz);
+      if (seen.has(key2) || !isLeaves(v.get(nx, ny, nz))) continue;
+      seen.add(key2);
+      next.push([nx, ny, nz]);
+      if (isGeneratedLeaf(v, nx, ny, nz)) v.leafWatch.set(key2, [nx, ny, nz]);
+    }
+    frontier = next;
+  }
+}
+function tickLeaves(v, dt, rng, onDecay) {
+  if (!v.leafScanned) {
+    v.leafScanned = true;
+    for (const [x, y, z] of v.leafSeedsFromEdits()) seedLeaves(v, x, y, z);
+  }
+  const pend = v.takeLeafPending();
+  for (let i = 0; i + 2 < pend.length; i += 3) seedLeaves(v, pend[i], pend[i + 1], pend[i + 2]);
+  if (!v.leafWatch.size) return false;
+  const p = 1 - Math.exp(-dt / LEAF_TICK_MEAN_S);
+  let changed = false;
+  for (const [key2, [x, y, z]] of [...v.leafWatch]) {
+    if (!isGeneratedLeaf(v, x, y, z)) {
+      v.leafWatch.delete(key2);
+      continue;
+    }
+    if (rng() >= p) continue;
+    v.leafWatch.delete(key2);
+    if (leafDistance(v, x, y, z) > LEAF_RANGE) {
+      const id = v.get(x, y, z);
+      if (v.remove(x, y, z)) {
+        changed = true;
+        onDecay?.(x, y, z, id);
+      }
+    }
+  }
+  return changed;
+}
+
 // src/titan/biomes.ts
 var MARGEM_SILENCIOSA = { id: "margem", name: "Margem Silenciosa", nutRate: 0.01, nutSpacing: 4, pequenoPerPlant: 1, plantsPerGrande: 5 };
 var biomeAt = (_x, _z) => MARGEM_SILENCIOSA;
@@ -3029,7 +3109,7 @@ function settleDrops(s) {
   }
   return moved;
 }
-var DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+var DIRS2 = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 var hashId = (id) => {
   let h = 2166136261;
   for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619);
@@ -3044,7 +3124,7 @@ function planDisplace(s, cells) {
       const r = hashId(d.id) % 4;
       let spot = null;
       for (let i = 0; i < 4 && !spot; i++) {
-        const [dx, dz] = DIRS[(i + r) % 4];
+        const [dx, dz] = DIRS2[(i + r) % 4];
         if (free2(x + dx, y, z + dz)) spot = { x: x + dx, y, z: z + dz };
       }
       for (let up = 1; up <= 2 && !spot; up++) if (free2(x, y + up, z)) spot = { x, y: y + up, z };
@@ -3672,6 +3752,7 @@ function breakOrCollectBlock(s, hit) {
   if (direct && !s.inventory.canAdd(item, count)) return FULL;
   if (!s.volume.remove(x, y, z)) return { ok: false };
   if (direct) s.inventory.add(item, count);
+  else if (isLeaves(block)) dropLeafLoot(s, x, y, z, block);
   else if (block === T.GLASS) {
   } else if (block === T.COAL_ORE && !isPick(s.inventory.get(s.selected)?.item)) {
   } else spillBlock(s, item, count, x, y, z);
@@ -3723,6 +3804,9 @@ function spillBlock(s, item, count, x, y, z) {
   s.drops.set(id, { id, item, ...count > 1 ? { count } : {}, x, y, z });
   s.dropFx.set(id, { delay: PICKUP_DELAY_S, age: 0 });
   s.dropsRev++;
+}
+function dropLeafLoot(s, x, y, z, id) {
+  for (const [item, count] of leafLoot(s.seed, x, y, z, id)) spillBlock(s, item, count, x, y, z);
 }
 function dropArrow(s, x, y, z) {
   const cx = Math.floor(x), cy = Math.floor(y), cz = Math.floor(z);
@@ -4467,13 +4551,13 @@ var NPCS = {
     lines: [
       "Oi! Estou fazendo a ronda das colmeias. N\xE3o tenho nenhuma ainda, mas j\xE1 cumprimento todas.",
       "Meu pai batiza ab\xF3boras, minha m\xE3e alimenta galinhas e eu converso com abelhas. Somos uma fam\xEDlia ocupada.",
-      "O balde \xE9 para o mel. Por enquanto s\xF3 levo \xE1gua, mas \xE9 treino.",
+      "O balde \xE9 para o mel. Por enquanto est\xE1 vazio, mas \xE9 treino.",
       "Quando eu tiver uma colmeia, ela vai se chamar Dona Zunzum.",
       "Meu tio Gaspar diz que a ronda \xE9 coisa s\xE9ria. Eu digo que as abelhas tamb\xE9m.",
       "Sardas? Herdei da mam\xE3e. O nariz \xE9 do papai e o topete \xE9 todo meu."
     ],
     chatter: ["Pai, a Dona Zunzum ainda n\xE3o existe, mas j\xE1 tem endere\xE7o: aquele canto ali.", "M\xE3e, hoje conversei com sete abelhas. Seis n\xE3o responderam.", "Tio Gaspar, posso segurar a espada? S\xF3 um pouquinho. Pouquinho mesmo."],
-    kit: [[Item.PICARETA_MADEIRA, 1], [Item.MACHADO_MADEIRA, 1], [Item.PA_MADEIRA, 1], [Item.TABUA_CARVALHO, 8], [Item.HASTE, 8], [Item.STONE, 8]]
+    kit: [[Item.PICARETA_MADEIRA, 1], [Item.MACHADO_MADEIRA, 1], [Item.PA_MADEIRA, 1], [Item.BALDE_MADEIRA, 1], [Item.TABUA_CARVALHO, 8], [Item.HASTE, 8], [Item.STONE, 8]]
     // ADR 0210: as ferramentas para desfazer obra de jogador e o material para repor pelas receitas
   },
   // ADR 0203: irmão do Bento, guardião da aldeia; 44 anos, atarracado (modelo de 1,66 m), Espada de Pedra na mão; só fala, não luta (invulnerável como os outros)
@@ -6840,71 +6924,6 @@ var CostaGenerator = class extends OrvalisGenerator {
 var orvalisGeneratorFor = (seed, version) => isCostaVersion(version) ? new CostaGenerator(seed, version) : Number.isInteger(version) && version >= 1 && version <= ORVALIS_GENERATOR_VERSION ? new OrvalisGenerator(seed, version) : null;
 var isCostaVersion = (v) => v === COSTA_LEGACY_VERSION || Number.isInteger(v) && v >= 101 && v <= COSTA_GENERATOR_VERSION;
 
-// src/titan/leaves.ts
-var LEAF_RANGE = 6;
-var LEAF_TICK_MEAN_S = 4096 / 3 / 20;
-var DIRS2 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
-var k = (x, y, z) => `${x},${y},${z}`;
-var isGeneratedLeaf = (v, x, y, z) => {
-  const id = v.get(x, y, z);
-  return isLeaves(id) && id === v.base(x, y, z);
-};
-function leafDistance(v, x, y, z) {
-  const seen = /* @__PURE__ */ new Set([k(x, y, z)]);
-  let frontier = [[x, y, z]];
-  for (let depth = 0; depth < LEAF_RANGE; depth++) {
-    const next = [];
-    for (const [fx, fy, fz] of frontier) for (const [dx, dy, dz] of DIRS2) {
-      const nx = fx + dx, ny = fy + dy, nz = fz + dz, id = v.get(nx, ny, nz);
-      if (isLog(id)) return depth + 1;
-      if (!isLeaves(id)) continue;
-      const key2 = k(nx, ny, nz);
-      if (!seen.has(key2)) {
-        seen.add(key2);
-        next.push([nx, ny, nz]);
-      }
-    }
-    frontier = next;
-  }
-  return LEAF_RANGE + 1;
-}
-function seedLeaves(v, x, y, z) {
-  const seen = /* @__PURE__ */ new Set([k(x, y, z)]);
-  let frontier = [[x, y, z]];
-  for (let depth = 0; depth < LEAF_RANGE; depth++) {
-    const next = [];
-    for (const [fx, fy, fz] of frontier) for (const [dx, dy, dz] of DIRS2) {
-      const nx = fx + dx, ny = fy + dy, nz = fz + dz, key2 = k(nx, ny, nz);
-      if (seen.has(key2) || !isLeaves(v.get(nx, ny, nz))) continue;
-      seen.add(key2);
-      next.push([nx, ny, nz]);
-      if (isGeneratedLeaf(v, nx, ny, nz)) v.leafWatch.set(key2, [nx, ny, nz]);
-    }
-    frontier = next;
-  }
-}
-function tickLeaves(v, dt, rng) {
-  if (!v.leafScanned) {
-    v.leafScanned = true;
-    for (const [x, y, z] of v.leafSeedsFromEdits()) seedLeaves(v, x, y, z);
-  }
-  const pend = v.takeLeafPending();
-  for (let i = 0; i + 2 < pend.length; i += 3) seedLeaves(v, pend[i], pend[i + 1], pend[i + 2]);
-  if (!v.leafWatch.size) return false;
-  const p = 1 - Math.exp(-dt / LEAF_TICK_MEAN_S);
-  let changed = false;
-  for (const [key2, [x, y, z]] of [...v.leafWatch]) {
-    if (!isGeneratedLeaf(v, x, y, z)) {
-      v.leafWatch.delete(key2);
-      continue;
-    }
-    if (rng() >= p) continue;
-    v.leafWatch.delete(key2);
-    if (leafDistance(v, x, y, z) > LEAF_RANGE && v.remove(x, y, z)) changed = true;
-  }
-  return changed;
-}
-
 // src/titan/save.ts
 var TITAN_SAVE_VERSION = 8;
 
@@ -8672,7 +8691,7 @@ var TitanRoom = class {
     if (tickFurnaces(w, dt)) this.dirty = true;
     if (tickRegrow(w, dt)) this.dirty = true;
     stepDrops(w, dt);
-    if (tickLeaves(w.volume, dt, this.rand)) this.dirty = true;
+    if (tickLeaves(w.volume, dt, this.rand, (x, y, z, id) => dropLeafLoot(w, x, y, z, id))) this.dirty = true;
     if (w.coralWatch.size && stepCoral(w, dt)) this.dirty = true;
     const n = Math.max(1, this.players.size);
     for (const p of this.players.values()) {
