@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.306.0 (311204c) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.307.0 (7e66996) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -4683,6 +4683,24 @@ function stepErrand(n, vol, dt, ctx) {
     e.z = c.z;
   }
   e.waited += dt;
+  if (!e.planned) planErrand(n, vol, e);
+  if (n.path.length) {
+    const p = n.path[0], dx0 = p.x - b.x, dz0 = p.z - b.z, d0 = Math.hypot(dx0, dz0), sp = n.def.walk / WALK_REF3 * (e.kind === "warn" ? VILLA.runMul : 1.4);
+    n.phase = "walk";
+    e.arrived = false;
+    e.t = 0;
+    if (d0 >= ARRIVE) {
+      n.yaw = faunaYaw2(dx0 / d0, dz0 / d0);
+      stepBody(vol, b, { dirX: dx0 / d0 * sp, dirZ: dz0 / d0 * sp, jump: false }, dt);
+    } else stepBody(vol, b, { dirX: 0, dirZ: 0, jump: false }, dt);
+    n.stuck = Math.hypot(b.vx, b.vz) < 0.05 ? n.stuck + dt : 0;
+    if (d0 < ARRIVE || n.stuck > STUCK_S) {
+      n.path.shift();
+      n.stuck = 0;
+      if (p.node) n.at = p.node;
+    }
+    return { moving: Math.hypot(b.vx, b.vz) > 0.05 };
+  }
   const dx = e.x - b.x, dz = e.z - b.z, d = Math.hypot(dx, dz);
   if (d <= e.reach) {
     e.arrived = true;
@@ -4699,6 +4717,27 @@ function stepErrand(n, vol, dt, ctx) {
   n.yaw = faunaYaw2(dx / d, dz / d);
   stepBody(vol, b, { dirX: dx / d * speed, dirZ: dz / d * speed, jump: false }, dt);
   return { moving: Math.hypot(b.vx, b.vz) > 0.05 };
+}
+function straightClear(vol, b, x, z) {
+  const steps = Math.ceil(Math.hypot(x - b.x, z - b.z) / 0.25);
+  for (let i = 1; i < steps; i++) if (collides(vol, b.x + (x - b.x) * i / steps, b.y + 0.05, b.z + (z - b.z) * i / steps)) return false;
+  return true;
+}
+function planErrand(n, vol, e) {
+  e.planned = true;
+  n.path = [];
+  const g = n.graph;
+  if (!g || straightClear(vol, n.body, e.x, e.z)) return;
+  let goal = "", bd = Infinity;
+  for (const [k2, p] of Object.entries(g.nodes)) {
+    const d = Math.hypot(p.x - e.x, p.z - e.z);
+    if (d < bd) {
+      bd = d;
+      goal = k2;
+    }
+  }
+  const ids = graphPath(g, n.at, goal);
+  if (ids.length) n.path = ids.map((id) => ({ x: g.nodes[id].x, z: g.nodes[id].z, node: id }));
 }
 function endErrand(n) {
   n.errand = void 0;
@@ -6477,7 +6516,7 @@ var OrvalisGenerator = class {
     });
   }
 };
-var COSTA_GENERATOR_VERSION = 110;
+var COSTA_GENERATOR_VERSION = 111;
 var COSTA_LEGACY_VERSION = 100;
 var COSTA_BUILDS = COSTA_PLAN.bases.map((b, i) => ({ ...COSTA_BUILDINGS[i], caixa: b.caixa }));
 var COSTA_CAMP_SITES = [{ id: "oeste", x: -38, z: 4 }, { id: "sudoeste", x: -32, z: 28 }, { id: "nordeste", x: 35, z: -10 }, { id: "sudeste", x: 37, z: 26 }];
@@ -6556,6 +6595,11 @@ var COSTA_NPC_GRAPH_109 = {
   nodes: { ...COSTA_NPC_GRAPH_107.nodes, V1: { x: -5.5, z: 20.5 }, D1out: { x: -7.5, z: 20.5 }, D1in: { x: -7.5, z: 23.5 }, N1: { x: -9.5, z: 23.5 }, N2: { x: -9.5, z: 27.5 } },
   edges: [...COSTA_NPC_GRAPH_107.edges, ["H", "V1"], ["V1", "D1out"], ["D1out", "D1in"], ["D1in", "N1"], ["N1", "N2"]],
   doors: [...COSTA_NPC_GRAPH_107.doors, { a: "D1out", b: "D1in", x: -8, y: 71, z: 22 }]
+};
+var COSTA_NPC_GRAPH_111 = {
+  nodes: { ...COSTA_NPC_GRAPH_109.nodes, T3s: { x: 10.5, z: 16.5 }, T3out: { x: 10.5, z: 8.5 }, T3in: { x: 13.5, z: 8.5 }, T3a: { x: 13.5, z: 9.5 }, T3t: { x: 16.5, z: 9.5 } },
+  edges: [...COSTA_NPC_GRAPH_109.edges, ["R", "T3s"], ["T3s", "T3out"], ["T3out", "T3in"], ["T3in", "T3a"], ["T3a", "T3t"]],
+  doors: [...COSTA_NPC_GRAPH_109.doors, { a: "T3out", b: "T3in", x: 12, y: 71, z: 8 }]
 };
 var GASPAR_HOME = { via: "N2", bed: { x: -10.5, y: 71.4527, z: 28.25, yaw: 0, floorY: 71, approach: { x: -9.5, z: 28.5 } } };
 var TOME_HOME = { via: "N2", bed: { x: -8.5, y: 71.4527, z: 28.25, yaw: 0, floorY: 71, approach: { x: -9.5, z: 28.5 } } };
@@ -6653,11 +6697,12 @@ var CostaGenerator = class extends OrvalisGenerator {
       bento.graph = COSTA_NPC_GRAPH_107;
     }
     if (this.version < 108) return [bento, amelia];
-    const rota = (id, def, route, home) => ({ id, def, x: route[0].x, y: this.column(Math.floor(route[0].x), Math.floor(route[0].z)).top + 1, z: route[0].z, route: route.map((s) => ({ ...s })), ...home ? { workVia: "R", graph: COSTA_NPC_GRAPH_109, home } : {} });
+    const rota = (id, def, route, home) => ({ id, def, x: route[0].x, y: this.column(Math.floor(route[0].x), Math.floor(route[0].z)).top + 1, z: route[0].z, route: route.map((s) => ({ ...s })), ...home ? { workVia: "R", graph: this.version >= 111 ? COSTA_NPC_GRAPH_111 : COSTA_NPC_GRAPH_109, home } : {} });
     const tome = rota("npc:tome", "tome", TOME_ROUTE, this.version >= 109 ? TOME_HOME : void 0), gaspar = rota("npc:gaspar", "gaspar", GASPAR_ROUTE, this.version >= 109 ? GASPAR_HOME : void 0);
     if (this.version >= 109) {
-      bento.graph = COSTA_NPC_GRAPH_109;
-      amelia.graph = COSTA_NPC_GRAPH_109;
+      const g = this.version >= 111 ? COSTA_NPC_GRAPH_111 : COSTA_NPC_GRAPH_109;
+      bento.graph = g;
+      amelia.graph = g;
     }
     return [bento, amelia, tome, gaspar];
   }
