@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.315.0 (146bc3f) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.316.0 (86d9ebf) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -1363,7 +1363,7 @@ function canSleep(frac, raining) {
   return t >= from && t < to;
 }
 var isNightTime = (frac) => frac * DAY_TICKS >= PHASE_TICKS.nightStart;
-var FIXED_HOURS = { manha: tickFrac(720), tarde: tickFrac(9e3), crepusculo: tickFrac(12900), noite: tickFrac(18e3) };
+var FIXED_HOURS = { manha: tickFrac(720), tarde: tickFrac(9e3), crepusculo: tickFrac(12900), noite: tickFrac(18e3), entardecer: tickFrac(12500), amanhecer: tickFrac(23200) };
 function advanceDay(frac, dtSeconds) {
   const f = (frac + dtSeconds / DAY_SECONDS) % 1;
   return f < 0 ? f + 1 : f;
@@ -1378,6 +1378,10 @@ var NOITE = { zenith: hex(328714), mid: hex(722962), horizon: hex(2364440), fog:
 var MANHA_O = { zenith: hex(7316710), mid: hex(10275056), horizon: hex(16177592), fog: hex(12375790), ambient: 0.85, tint: [1, 0.98, 0.94] };
 var TARDE_O = { zenith: hex(5215720), mid: hex(8830962), horizon: hex(13625079), fog: hex(11850992), ambient: 1, tint: [1, 1, 1] };
 var NOITE_O = { zenith: hex(329752), mid: hex(659504), horizon: hex(1582150), fog: hex(791592), ambient: 0.22, tint: [0.84, 0.95, 1.22] };
+var AMANHECER_O = { zenith: hex(1844050), mid: hex(6970008), horizon: hex(16751210), fog: hex(6969464), ambient: 0.45, tint: [0.96, 0.93, 1.04] };
+var NASCER_O = { zenith: hex(5142728), mid: hex(14263972), horizon: hex(16760444), fog: hex(15250586), ambient: 0.85, tint: [1, 0.95, 0.88] };
+var DOURADA_O = { zenith: hex(4421840), mid: hex(10273e3), horizon: hex(16765066), fog: hex(15124636), ambient: 0.95, tint: [1, 0.97, 0.9] };
+var ENTARDECER_O = { zenith: hex(2764656), mid: hex(10769020), horizon: hex(16743496), fog: hex(9196146), ambient: 0.6, tint: [1, 0.9, 0.86] };
 var looksOf = (m, t, n) => [
   { t: 0, ...m },
   { t: tickFrac(6e3), ...t },
@@ -1385,12 +1389,26 @@ var looksOf = (m, t, n) => [
   { t: tickFrac(PHASE_TICKS.nightStart), ...n },
   { t: tickFrac(PHASE_TICKS.sunriseStart), ...n }
 ];
-var LOOKS_BY = { titan: looksOf(MANHA, TARDE, NOITE), orvalis: looksOf(MANHA_O, TARDE_O, NOITE_O) };
+var ORVALIS_LOOKS = [
+  { t: 0, ...NASCER_O },
+  { t: tickFrac(2400), ...MANHA_O },
+  { t: tickFrac(6e3), ...TARDE_O },
+  { t: tickFrac(10500), ...TARDE_O },
+  { t: tickFrac(PHASE_TICKS.sunsetStart), ...DOURADA_O },
+  { t: tickFrac(13e3), ...ENTARDECER_O },
+  { t: tickFrac(PHASE_TICKS.nightStart), ...NOITE_O },
+  { t: tickFrac(PHASE_TICKS.sunriseStart), ...NOITE_O },
+  { t: tickFrac(23e3), ...AMANHECER_O }
+];
+var LOOKS_BY = { titan: looksOf(MANHA, TARDE, NOITE), orvalis: ORVALIS_LOOKS };
 var mix = (a, b, k3) => [a[0] + (b[0] - a[0]) * k3, a[1] + (b[1] - a[1]) * k3, a[2] + (b[2] - a[2]) * k3];
 var ease = (k3) => k3 * k3 * (3 - 2 * k3);
 var moonPhaseOf = (days) => Number.isInteger(days) && days >= 0 ? days % 8 : 0;
-function arcDir(frac) {
-  const u = frac / tickFrac(PHASE_TICKS.sunsetStart), up = u >= 0 && u <= 1;
+var SUN_RISE_TICK = 22300;
+var SUN_SPAN_TICKS = 15402;
+var wikiArc = (frac) => ((frac * DAY_TICKS - SUN_RISE_TICK) % DAY_TICKS + DAY_TICKS) % DAY_TICKS / SUN_SPAN_TICKS;
+function arcDir(frac, wiki = false) {
+  const u = wiki ? wikiArc(frac) : frac / tickFrac(PHASE_TICKS.sunsetStart), up = u >= 0 && u <= 1;
   const elev = up ? Math.sin(Math.PI * u) : -0.2, az = Math.PI * Math.min(1, Math.max(0, u));
   const d = [Math.cos(az), Math.max(elev, -0.2) + 0.05, -0.35], m = Math.hypot(d[0], d[1], d[2]);
   return { dir: [d[0] / m, d[1] / m, d[2] / m], up, elev };
@@ -1416,7 +1434,8 @@ function skyAt(frac, palette = "titan", rain = 0, days = 0) {
   const a = LOOKS[i], b = LOOKS[(i + 1) % LOOKS.length];
   const span2 = (b.t - a.t + 1) % 1 || 1;
   const k3 = ease((f - a.t + 1) % 1 / span2);
-  const u = f / tickFrac(PHASE_TICKS.sunsetStart);
+  const ov = palette === "orvalis";
+  const u = ov ? wikiArc(f) : f / tickFrac(PHASE_TICKS.sunsetStart);
   const up = u >= 0 && u <= 1;
   const elev = up ? Math.sin(Math.PI * u) : -0.2;
   const az = Math.PI * Math.min(1, Math.max(0, u));
@@ -1443,7 +1462,13 @@ function skyAt(frac, palette = "titan", rain = 0, days = 0) {
   }
   const dayK = T2 < SUNSET ? 1 : T2 < NIGHT ? 1 - smooth(SUNSET, NIGHT, T2) * 0.7 : T2 < SUNRISE ? 0.3 - 0.2 * smooth(NIGHT, 16500, T2) : 0.1 + 0.9 * smooth(SUNRISE, DAY_TICKS, T2);
   const stars = T2 < NIGHT ? 0 : T2 < 15600 ? smooth(NIGHT, 15600, T2) : T2 < 21e3 ? 1 : T2 < 22600 ? 1 - smooth(21e3, 22600, T2) : 0;
-  const r = clamp01(rain), moon = arcDir((f + 0.5) % 1);
+  const r = clamp01(rain), moon = arcDir((f + 0.5) % 1, ov);
+  const sunA = ov ? clamp01(elev / 0.08) : Math.min(1, Math.max(0, (elev - 0.55) / 0.2)), moonA = ov ? clamp01(moon.elev / 0.08) : Math.min(1, Math.max(0, (moon.elev - 0.35) / 0.2));
+  const low = 1 - clamp01(elev / 0.45), amb = a.ambient + (b.ambient - a.ambient) * k3;
+  const warm = T2 < 6e3 ? 1 - smooth(0, 1800, T2) : T2 < SUNRISE ? smooth(10500, 12e3, T2) * (1 - smooth(13e3, 13800, T2)) : smooth(22200, 23e3, T2);
+  const lum = 0.35 + 0.65 * clamp01((amb - 0.22) / 0.78), nightK = 1 - clamp01((amb - 0.22) / 0.4);
+  const base = mix(mix([lum, lum, lum], [1 * lum, 0.62 * lum, 0.46 * lum], warm * 0.8), [0.3, 0.34, 0.52], nightK * 0.75);
+  const cloudColor = mix(base, [0.75 * lum, 0.75 * lum, 0.77 * lum], r);
   const grey = (c, kk) => {
     const l = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
     return mix(c, [l * 0.85, l * 0.88, l * 0.92], kk * r);
@@ -1462,9 +1487,12 @@ function skyAt(frac, palette = "titan", rain = 0, days = 0) {
     horizon: grey(mix(a.horizon, b.horizon, k3), 0.75),
     fog: grey(mix(a.fog, b.fog, k3), 0.8),
     ambient: (a.ambient + (b.ambient - a.ambient) * k3) * (1 - (1 - RAIN_SKY_FACTOR) * r),
-    sun: { dir: [d[0] / m, d[1] / m, d[2] / m], alpha: (up ? Math.min(1, Math.max(0, (elev - 0.55) / 0.2)) : 0) * (1 - r) },
-    moon: { dir: moon.dir, alpha: (moon.up ? Math.min(1, Math.max(0, (moon.elev - 0.35) / 0.2)) : 0) * (1 - r), phase: moonPhaseOf(days) },
-    rain: r
+    sun: { dir: [d[0] / m, d[1] / m, d[2] / m], alpha: (up ? sunA : 0) * (1 - r) },
+    moon: { dir: moon.dir, alpha: (moon.up ? moonA : 0) * (1 - r), phase: moonPhaseOf(days) },
+    rain: r,
+    starSky: { rot: 2 * Math.PI * f, rich: ov },
+    cloud: { color: cloudColor, alpha: 0.92 - 0.2 * nightK + 0.08 * r },
+    sunLook: { color: mix([1, 0.97, 0.86], [1, 0.62, 0.34], ov ? low * low : 0), scale: ov ? 1 + 0.45 * low : 1 }
   };
 }
 
