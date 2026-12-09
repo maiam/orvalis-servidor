@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.312.0 (6f0f601) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.313.0 (d174229) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -166,8 +166,8 @@ var REGION_V6 = { min: -64, max: 64 };
 var regionFor = (generatorVersion) => generatorVersion >= 6 ? REGION_V6 : REGION_LEGACY;
 var REGION_MIN = REGION_LEGACY.min;
 var REGION_MAX = REGION_LEGACY.max;
-var T = { AIR: 0, SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, LAKE: 5, BEDROCK: 6, LANTERN: 7, VEIN_ROCK: 8, VEIN_FROST: 9, WORKBENCH: 10, EMBER: 11, SLAB: 12, WORKBENCH_90: 13, WORKBENCH_180: 14, WORKBENCH_270: 15, SLAB_TOP: 16, SLAB_DOUBLE: 17, MARCO: 18, MARCO_90: 19, MARCO_180: 20, MARCO_270: 21, PAINEL: 22, PAINEL_Z: 23, VEIN_COPPER: 24, BRAZIER: 25, BRAZIER_LIT: 26, CARAPACE: 27, EMBER_VEIN: 28, EMBER_BLOCK: 29, MAT: 30, LADDER: 31, LADDER_90: 32, LADDER_180: 33, LADDER_270: 34, CHEST: 35, CHEST_90: 36, CHEST_180: 37, CHEST_270: 38, BED: 39, BED_90: 40, BED_180: 41, BED_270: 42, BED_HEAD: 43, BED_HEAD_90: 44, BED_HEAD_180: 45, BED_HEAD_270: 46, REED_BLOCK: 47, REED_SLAB: 48, REED_SLAB_TOP: 49, REED_STAIR: 50, REED_STAIR_90: 51, REED_STAIR_180: 52, REED_STAIR_270: 53, REED_CHAIR: 54, REED_CHAIR_90: 55, REED_CHAIR_180: 56, REED_CHAIR_270: 57, DOOR: 58, DOOR_LAST: 89, GRASS: 90, DIRT: 91, STONE: 92, BEACH: 93, LOG_OAK: 94, LEAVES_OAK: 95, LOG_CHERRY: 96, LEAVES_CHERRY: 97, LOG_BIRCH: 98, LEAVES_BIRCH: 99, PLANKS_OAK: 100, PLANKS_CHERRY: 101, PLANKS_BIRCH: 102, CARPENTRY: 103, CARPENTRY_90: 104, CARPENTRY_180: 105, CARPENTRY_270: 106, STONE_SMOOTH: 107, STONE_BRICK: 108, STONE_SLAB: 109, STONE_SLAB_TOP: 110, STONE_STAIR: 111, STONE_STAIR_90: 112, STONE_STAIR_180: 113, STONE_STAIR_270: 114, STONE_WALL: 115, STONE_WALL_LAST: 130, FARMLAND_DRY: 131, FARMLAND_WET: 132, PATH: 133, DIRT_INFERTILE: 134, CLAY_BLOCK: 135, BRICK_BLOCK: 136, FURNACE: 137, FURNACE_90: 138, FURNACE_180: 139, FURNACE_270: 140, FURNACE_LIT: 141, FURNACE_LIT_90: 142, FURNACE_LIT_180: 143, FURNACE_LIT_270: 144, TORCH: 145, TORCH_WALL: 146, TORCH_WALL_90: 147, TORCH_WALL_180: 148, TORCH_WALL_270: 149, COAL_ORE: 150, COAL_BLOCK: 151, MELON: 152, PUMPKIN: 153, SEAGRASS: 154, SEAGRASS_TALL: 155, SEAGRASS_TALL_TOP: 156, KELP: 157, KELP_TOP: 158, DRIED_KELP_BLOCK: 159, CORAL: 160, CORAL_FAN: 170, CORAL_BLOCK: 180, SLAB_OAK: 190, SLAB_OAK_TOP: 191, SLAB_CHERRY: 192, SLAB_CHERRY_TOP: 193, SLAB_BIRCH: 194, SLAB_BIRCH_TOP: 195, STAIR_OAK: 196, STAIR_OAK_270: 199, STAIR_CHERRY: 200, STAIR_BIRCH: 204, STAIR_BIRCH_270: 207, FENCE_OAK: 208, FENCE_BIRCH_LAST: 255, GATE_OAK: 256, GATE_BIRCH_LAST: 279, DOOR_WOOD: 280, DOOR_WOOD_LAST: 375, TRAPDOOR: 376, TRAPDOOR_LAST: 423, CAMPFIRE: 424, GLASS: 425, OBED: 426, OBED_LAST: 441, OCHEST: 442, OCHEST_LAST: 445, OBED_CHERRY: 446, OBED_CHERRY_LAST: 461, OBED_BIRCH: 462, OBED_BIRCH_LAST: 477, OCHEST_CHERRY: 478, OCHEST_CHERRY_LAST: 481, OCHEST_BIRCH: 482, OCHEST_BIRCH_LAST: 485 };
-var T_MAX = T.OCHEST_BIRCH_LAST;
+var T = { AIR: 0, SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, LAKE: 5, BEDROCK: 6, LANTERN: 7, VEIN_ROCK: 8, VEIN_FROST: 9, WORKBENCH: 10, EMBER: 11, SLAB: 12, WORKBENCH_90: 13, WORKBENCH_180: 14, WORKBENCH_270: 15, SLAB_TOP: 16, SLAB_DOUBLE: 17, MARCO: 18, MARCO_90: 19, MARCO_180: 20, MARCO_270: 21, PAINEL: 22, PAINEL_Z: 23, VEIN_COPPER: 24, BRAZIER: 25, BRAZIER_LIT: 26, CARAPACE: 27, EMBER_VEIN: 28, EMBER_BLOCK: 29, MAT: 30, LADDER: 31, LADDER_90: 32, LADDER_180: 33, LADDER_270: 34, CHEST: 35, CHEST_90: 36, CHEST_180: 37, CHEST_270: 38, BED: 39, BED_90: 40, BED_180: 41, BED_270: 42, BED_HEAD: 43, BED_HEAD_90: 44, BED_HEAD_180: 45, BED_HEAD_270: 46, REED_BLOCK: 47, REED_SLAB: 48, REED_SLAB_TOP: 49, REED_STAIR: 50, REED_STAIR_90: 51, REED_STAIR_180: 52, REED_STAIR_270: 53, REED_CHAIR: 54, REED_CHAIR_90: 55, REED_CHAIR_180: 56, REED_CHAIR_270: 57, DOOR: 58, DOOR_LAST: 89, GRASS: 90, DIRT: 91, STONE: 92, BEACH: 93, LOG_OAK: 94, LEAVES_OAK: 95, LOG_CHERRY: 96, LEAVES_CHERRY: 97, LOG_BIRCH: 98, LEAVES_BIRCH: 99, PLANKS_OAK: 100, PLANKS_CHERRY: 101, PLANKS_BIRCH: 102, CARPENTRY: 103, CARPENTRY_90: 104, CARPENTRY_180: 105, CARPENTRY_270: 106, STONE_SMOOTH: 107, STONE_BRICK: 108, STONE_SLAB: 109, STONE_SLAB_TOP: 110, STONE_STAIR: 111, STONE_STAIR_90: 112, STONE_STAIR_180: 113, STONE_STAIR_270: 114, STONE_WALL: 115, STONE_WALL_LAST: 130, FARMLAND_DRY: 131, FARMLAND_WET: 132, PATH: 133, DIRT_INFERTILE: 134, CLAY_BLOCK: 135, BRICK_BLOCK: 136, FURNACE: 137, FURNACE_90: 138, FURNACE_180: 139, FURNACE_270: 140, FURNACE_LIT: 141, FURNACE_LIT_90: 142, FURNACE_LIT_180: 143, FURNACE_LIT_270: 144, TORCH: 145, TORCH_WALL: 146, TORCH_WALL_90: 147, TORCH_WALL_180: 148, TORCH_WALL_270: 149, COAL_ORE: 150, COAL_BLOCK: 151, MELON: 152, PUMPKIN: 153, SEAGRASS: 154, SEAGRASS_TALL: 155, SEAGRASS_TALL_TOP: 156, KELP: 157, KELP_TOP: 158, DRIED_KELP_BLOCK: 159, CORAL: 160, CORAL_FAN: 170, CORAL_BLOCK: 180, SLAB_OAK: 190, SLAB_OAK_TOP: 191, SLAB_CHERRY: 192, SLAB_CHERRY_TOP: 193, SLAB_BIRCH: 194, SLAB_BIRCH_TOP: 195, STAIR_OAK: 196, STAIR_OAK_270: 199, STAIR_CHERRY: 200, STAIR_BIRCH: 204, STAIR_BIRCH_270: 207, FENCE_OAK: 208, FENCE_BIRCH_LAST: 255, GATE_OAK: 256, GATE_BIRCH_LAST: 279, DOOR_WOOD: 280, DOOR_WOOD_LAST: 375, TRAPDOOR: 376, TRAPDOOR_LAST: 423, CAMPFIRE: 424, GLASS: 425, OBED: 426, OBED_LAST: 441, OCHEST: 442, OCHEST_LAST: 445, OBED_CHERRY: 446, OBED_CHERRY_LAST: 461, OBED_BIRCH: 462, OBED_BIRCH_LAST: 477, OCHEST_CHERRY: 478, OCHEST_CHERRY_LAST: 481, OCHEST_BIRCH: 482, OCHEST_BIRCH_LAST: 485, SAPLING_OAK: 486, SAPLING_CHERRY: 487, SAPLING_BIRCH: 488 };
+var T_MAX = T.SAPLING_BIRCH;
 var BLOCK_NAMES = { 1: "Areia ocre", 2: "Areia \xFAmida", 3: "Rocha escura", 4: "Gelo fosco", 5: "Lago escuro", 6: "Rocha-m\xE3e", 7: "Lanterna da margem", 8: "Rocha com veio", 9: "Gelo com veio", 10: "Mesa de Trabalho", 11: "Brasa de \xE2mbar", 12: "Laje de rocha", 13: "Mesa de Trabalho", 14: "Mesa de Trabalho", 15: "Mesa de Trabalho", 16: "Laje de rocha", 17: "Laje dupla de rocha", 18: "Marco de Margem", 19: "Marco de Margem", 20: "Marco de Margem", 21: "Marco de Margem", 22: "Painel de Junco", 23: "Painel de Junco", 24: "Veio de Cobre de Duna", 25: "Braseiro de Rocha", 26: "Braseiro de Rocha (aceso)", 27: "Revestimento de Carapa\xE7a", 28: "Veio de \xC2mbar", 29: "Bloco de \xC2mbar Compactado", 30: "Esteira de Junco", 31: "Escada de Junco", 32: "Escada de Junco", 33: "Escada de Junco", 34: "Escada de Junco", 35: "Ba\xFA de Rocha e Junco", 36: "Ba\xFA de Rocha e Junco", 37: "Ba\xFA de Rocha e Junco", 38: "Ba\xFA de Rocha e Junco", 39: "Cama de Junco", 40: "Cama de Junco", 41: "Cama de Junco", 42: "Cama de Junco", 43: "Cama de Junco", 44: "Cama de Junco", 45: "Cama de Junco", 46: "Cama de Junco", 47: "Bloco de Junco", 48: "Laje de Junco", 49: "Laje de Junco", 50: "Degrau de Junco", 51: "Degrau de Junco", 52: "Degrau de Junco", 53: "Degrau de Junco", 54: "Cadeira de Junco", 55: "Cadeira de Junco", 56: "Cadeira de Junco", 57: "Cadeira de Junco" };
 for (let id = T.DOOR; id <= T.DOOR_LAST; id++) BLOCK_NAMES[id] = "Porta de Junco";
 for (let t = 0; t < 4; t++) {
@@ -182,6 +182,9 @@ for (let w = 0; w < 3; w++) for (let t = 0; t < 4; t++) BLOCK_NAMES[[T.OCHEST, T
 for (let w = 0; w < 3; w++) for (let b = 0; b < 16; b++) BLOCK_NAMES[[T.OBED, T.OBED_CHERRY, T.OBED_BIRCH][w] + b] = (b < 8 ? "Cama de Palha" : "Cama Branca") + (w === 0 ? "" : ` de ${WOOD_LABEL[w]}`);
 BLOCK_NAMES[T.COAL_ORE] = "Min\xE9rio de Carv\xE3o";
 BLOCK_NAMES[T.COAL_BLOCK] = "Bloco de Carv\xE3o";
+BLOCK_NAMES[T.SAPLING_OAK] = "Muda de Carvalho";
+BLOCK_NAMES[T.SAPLING_CHERRY] = "Muda de Cerejeira";
+BLOCK_NAMES[T.SAPLING_BIRCH] = "Muda de B\xE9tula";
 BLOCK_NAMES[T.SEAGRASS] = "Erva Marinha";
 BLOCK_NAMES[T.SEAGRASS_TALL] = "Erva Marinha Alta";
 BLOCK_NAMES[T.SEAGRASS_TALL_TOP] = "Erva Marinha Alta";
@@ -217,6 +220,8 @@ var isFurnace = (id) => id >= T.FURNACE && id <= T.FURNACE_LIT_270;
 var isFurnaceLit = (id) => id >= T.FURNACE_LIT && id <= T.FURNACE_LIT_270;
 var furnaceTurn = (id) => isFurnace(id) ? (id - T.FURNACE) % 4 : 0;
 var furnaceId = (turn, lit) => (lit ? T.FURNACE_LIT : T.FURNACE) + (turn % 4 + 4) % 4;
+var isSapling = (id) => id >= T.SAPLING_OAK && id <= T.SAPLING_BIRCH;
+var saplingSoil = (id) => id === T.GRASS || id === T.DIRT;
 var isTorch = (id) => id >= T.TORCH && id <= T.TORCH_WALL_270;
 var isCampfire = (id) => id === T.CAMPFIRE;
 var isGlass = (id) => id === T.GLASS;
@@ -243,8 +248,8 @@ var coralBase = (id) => isCoralPlant(id) ? T.CORAL : isCoralFan(id) ? T.CORAL_FA
 var isCoralLive = (id) => isCoral(id) && id - coralBase(id) < 5;
 var deadCoral = (id) => isCoralLive(id) ? id + 5 : id;
 var isLiquidCell = (id) => id === T.LAKE || isWaterPlant(id);
-var isSolid = (id) => id !== T.AIR && id !== T.LAKE && !isWaterPlant(id) && id !== T.LANTERN && !isMarco(id) && id !== T.MAT && !isLadder(id) && !isTorch(id) && !isCampfire(id) && !isGateOpen(id);
-var isTarget = (id) => isSolid(id) || isWaterPlant(id) || id === T.LANTERN || isMarco(id) || id === T.MAT || isLadder(id) || isTorch(id) || isCampfire(id) || isGateOpen(id);
+var isSolid = (id) => id !== T.AIR && id !== T.LAKE && !isWaterPlant(id) && id !== T.LANTERN && !isMarco(id) && id !== T.MAT && !isLadder(id) && !isTorch(id) && !isCampfire(id) && !isSapling(id) && !isGateOpen(id);
+var isTarget = (id) => isSolid(id) || isWaterPlant(id) || id === T.LANTERN || isMarco(id) || id === T.MAT || isLadder(id) || isTorch(id) || isCampfire(id) || isSapling(id) || isGateOpen(id);
 var blocksLight = (id) => isFull(id) && !isLeaves(id) && !isGlass(id);
 var isOccupied = isTarget;
 var blockHeight = (id) => blockSpan(id)[1];
@@ -403,7 +408,7 @@ var marcoTurnFacing = (yaw) => (Math.round(yaw / (Math.PI / 2)) % 4 + 4) % 4;
 var isPanel = (id) => id === T.PAINEL || id === T.PAINEL_Z;
 var PANEL_HEIGHT = 0.944;
 var panelIdFacing = (yaw) => Math.abs(Math.cos(yaw)) >= Math.abs(Math.sin(yaw)) ? T.PAINEL : T.PAINEL_Z;
-var isCollectBlock = (id) => id === T.LANTERN || isWaterPlant(id) || isMarco(id) || isPanel(id) || id === T.MAT || isLadder(id);
+var isCollectBlock = (id) => id === T.LANTERN || isWaterPlant(id) || isMarco(id) || isPanel(id) || id === T.MAT || isLadder(id) || isSapling(id);
 var isMat = (id) => id === T.MAT;
 var isLadder = (id) => id >= T.LADDER && id <= T.LADDER_270;
 var ladderTurn = (id) => isLadder(id) ? id - T.LADDER : 0;
@@ -466,6 +471,7 @@ function modelOf(id) {
   if (isDoor(id) && !isDoorUpper(id)) return { kind: doorFamily(id) === 0 ? "porta" : WOOD_DOOR_KINDS[doorFamily(id) - 1], turn: doorBits(id) & 15 };
   if (isCoralPlant(id)) return { kind: CORAL_KINDS[id - T.CORAL], turn: 0 };
   if (isCoralFan(id)) return { kind: CORAL_KINDS[10 + id - T.CORAL_FAN], turn: 0 };
+  if (isSapling(id)) return { kind: ["mudaCarvalho", "mudaCerejeira", "mudaBetula"][id - T.SAPLING_OAK], turn: 0 };
   if (id === T.SEAGRASS) return { kind: "ervaMarinha", turn: 0 };
   if (id === T.SEAGRASS_TALL) return { kind: "ervaAlta", turn: 0 };
   if (id === T.SEAGRASS_TALL_TOP) return { kind: "ervaAltaTopo", turn: 0 };
@@ -576,7 +582,7 @@ function hoeResult(v, block, x, y, z) {
 var shovelResult = (block) => block === T.GRASS || block === T.DIRT ? T.PATH : null;
 
 // src/titan/items.ts
-var Item = { SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, ROCK_SHARD: 5, FROST_SHARD: 6, CAPSULE: 7, LANTERN: 8, WORKBENCH: 9, ICE_LENS: 10, EMBER: 11, GLASS_REED: 12, SLAB: 13, MARCO: 14, PAINEL: 15, NOZ: 16, COPPER_SHARD: 17, COPPER_INGOT: 18, DRY_REED: 19, STONE_PICK: 20, BRAZIER: 21, STONE_DAGGER: 22, COPPER_PICK: 23, COPPER_DAGGER: 24, PLATE: 25, CARAPACE: 26, RAW_MEAT: 27, COOKED_MEAT: 28, EMBER_BLOCK: 29, NOZ_TORRADA: 30, ESTEIRA: 31, ESCADA: 32, BAU: 33, CAMA: 34, BALDE: 35, BALDE_CHEIO: 36, BLOCO_JUNCO: 37, LAJE_JUNCO: 38, DEGRAU_JUNCO: 39, CADEIRA_JUNCO: 40, PORTA_JUNCO: 41, GRASS: 42, DIRT: 43, STONE: 44, BEACH: 45, LOG_OAK: 46, LEAVES_OAK: 47, LOG_CHERRY: 48, LEAVES_CHERRY: 49, LOG_BIRCH: 50, LEAVES_BIRCH: 51, TABUA_CARVALHO: 52, TABUA_CEREJEIRA: 53, TABUA_BETULA: 54, HASTE: 55, MESA_CARPINTARIA: 56, PEDRA_LISA: 57, TIJOLO_PEDRA: 58, LAJE_PEDRA: 59, DEGRAU_PEDRA: 60, MURETA_PEDRA: 61, TERRA_ARADA_SECA: 62, TERRA_ARADA_UMIDA: 63, CAMINHO_TERRA: 64, TERRA_INFERTIL: 65, BLOCO_ARGILA: 66, BLOCO_TIJOLOS: 67, BOLA_ARGILA: 68, TIJOLO: 69, PICARETA_MADEIRA: 70, PICARETA_PEDRA: 71, MACHADO_MADEIRA: 72, MACHADO_PEDRA: 73, PA_MADEIRA: 74, PA_PEDRA: 75, ENXADA_MADEIRA: 76, ENXADA_PEDRA: 77, SEMENTE_TRIGO: 78, TRIGO: 79, CENOURA: 80, BATATA: 81, TOMATE: 82, FORNALHA: 83, CARVAO_VEGETAL: 84, TOCHA: 85, CARVAO: 87, BLOCO_CARVAO: 88, COURO: 89, LA: 90, PENA: 91, PORCO_CRU: 92, PORCO_ASSADO: 93, BOVINA_CRUA: 94, BIFE: 95, CARNEIRO_CRU: 96, CARNEIRO_ASSADO: 97, FRANGO_CRU: 98, FRANGO_ASSADO: 99, BETERRABA: 100, SEMENTE_BETERRABA: 101, SEMENTE_ABOBORA: 102, SEMENTE_MELANCIA: 103, FATIA_MELANCIA: 104, BLOCO_ABOBORA: 105, VARA_PESCA: 106, BACALHAU_CRU: 107, SALMAO_CRU: 108, BAIACU: 109, PEIXE_TROPICAL: 110, BACALHAU_ASSADO: 111, SALMAO_ASSADO: 112, BOIA: 113, LINHA: 114, ERVA_MARINHA: 115, ALGA: 116, ALGA_SECA: 117, BLOCO_ALGA_SECA: 118, CORAL_VIVO: 123, CORAL_MORTO: 128, GORGONIA_VIVA: 133, GORGONIA_MORTA: 138, BLOCO_CORAL_VIVO: 143, BLOCO_CORAL_MORTO: 148, BOTE_CARVALHO: 153, BOTE_BETULA: 154, BOTE_CEREJEIRA: 155, LAJE_CARVALHO: 156, LAJE_CEREJEIRA: 157, LAJE_BETULA: 158, DEGRAU_CARVALHO: 159, DEGRAU_CEREJEIRA: 160, DEGRAU_BETULA: 161, CERCA_CARVALHO: 162, CERCA_CEREJEIRA: 163, CERCA_BETULA: 164, PORTAO_CARVALHO: 165, PORTAO_CEREJEIRA: 166, PORTAO_BETULA: 167, PORTA_CARVALHO: 168, PORTA_CEREJEIRA: 169, PORTA_BETULA: 170, ALCAPAO_CARVALHO: 171, ALCAPAO_CEREJEIRA: 172, ALCAPAO_BETULA: 173, ESPADA_MADEIRA: 174, ESPADA_PEDRA: 175, FOGUEIRA: 176, CLAVA_MADEIRA: 177, VIDRO: 178, CAMA_PALHA: 179, CAMA_BRANCA: 180, BAU_CARVALHO: 181, CAMA_PALHA_CEREJEIRA: 182, CAMA_BRANCA_CEREJEIRA: 183, CAMA_PALHA_BETULA: 184, CAMA_BRANCA_BETULA: 185, BAU_CEREJEIRA: 186, BAU_BETULA: 187, ARCO: 188, FLECHA: 189, BALDE_MADEIRA: 190, BALDE_MADEIRA_CHEIO: 191, BALDE_MADEIRA_LEITE: 192, MACA: 193 };
+var Item = { SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, ROCK_SHARD: 5, FROST_SHARD: 6, CAPSULE: 7, LANTERN: 8, WORKBENCH: 9, ICE_LENS: 10, EMBER: 11, GLASS_REED: 12, SLAB: 13, MARCO: 14, PAINEL: 15, NOZ: 16, COPPER_SHARD: 17, COPPER_INGOT: 18, DRY_REED: 19, STONE_PICK: 20, BRAZIER: 21, STONE_DAGGER: 22, COPPER_PICK: 23, COPPER_DAGGER: 24, PLATE: 25, CARAPACE: 26, RAW_MEAT: 27, COOKED_MEAT: 28, EMBER_BLOCK: 29, NOZ_TORRADA: 30, ESTEIRA: 31, ESCADA: 32, BAU: 33, CAMA: 34, BALDE: 35, BALDE_CHEIO: 36, BLOCO_JUNCO: 37, LAJE_JUNCO: 38, DEGRAU_JUNCO: 39, CADEIRA_JUNCO: 40, PORTA_JUNCO: 41, GRASS: 42, DIRT: 43, STONE: 44, BEACH: 45, LOG_OAK: 46, LEAVES_OAK: 47, LOG_CHERRY: 48, LEAVES_CHERRY: 49, LOG_BIRCH: 50, LEAVES_BIRCH: 51, TABUA_CARVALHO: 52, TABUA_CEREJEIRA: 53, TABUA_BETULA: 54, HASTE: 55, MESA_CARPINTARIA: 56, PEDRA_LISA: 57, TIJOLO_PEDRA: 58, LAJE_PEDRA: 59, DEGRAU_PEDRA: 60, MURETA_PEDRA: 61, TERRA_ARADA_SECA: 62, TERRA_ARADA_UMIDA: 63, CAMINHO_TERRA: 64, TERRA_INFERTIL: 65, BLOCO_ARGILA: 66, BLOCO_TIJOLOS: 67, BOLA_ARGILA: 68, TIJOLO: 69, PICARETA_MADEIRA: 70, PICARETA_PEDRA: 71, MACHADO_MADEIRA: 72, MACHADO_PEDRA: 73, PA_MADEIRA: 74, PA_PEDRA: 75, ENXADA_MADEIRA: 76, ENXADA_PEDRA: 77, SEMENTE_TRIGO: 78, TRIGO: 79, CENOURA: 80, BATATA: 81, TOMATE: 82, FORNALHA: 83, CARVAO_VEGETAL: 84, TOCHA: 85, CARVAO: 87, BLOCO_CARVAO: 88, COURO: 89, LA: 90, PENA: 91, PORCO_CRU: 92, PORCO_ASSADO: 93, BOVINA_CRUA: 94, BIFE: 95, CARNEIRO_CRU: 96, CARNEIRO_ASSADO: 97, FRANGO_CRU: 98, FRANGO_ASSADO: 99, BETERRABA: 100, SEMENTE_BETERRABA: 101, SEMENTE_ABOBORA: 102, SEMENTE_MELANCIA: 103, FATIA_MELANCIA: 104, BLOCO_ABOBORA: 105, VARA_PESCA: 106, BACALHAU_CRU: 107, SALMAO_CRU: 108, BAIACU: 109, PEIXE_TROPICAL: 110, BACALHAU_ASSADO: 111, SALMAO_ASSADO: 112, BOIA: 113, LINHA: 114, ERVA_MARINHA: 115, ALGA: 116, ALGA_SECA: 117, BLOCO_ALGA_SECA: 118, CORAL_VIVO: 123, CORAL_MORTO: 128, GORGONIA_VIVA: 133, GORGONIA_MORTA: 138, BLOCO_CORAL_VIVO: 143, BLOCO_CORAL_MORTO: 148, BOTE_CARVALHO: 153, BOTE_BETULA: 154, BOTE_CEREJEIRA: 155, LAJE_CARVALHO: 156, LAJE_CEREJEIRA: 157, LAJE_BETULA: 158, DEGRAU_CARVALHO: 159, DEGRAU_CEREJEIRA: 160, DEGRAU_BETULA: 161, CERCA_CARVALHO: 162, CERCA_CEREJEIRA: 163, CERCA_BETULA: 164, PORTAO_CARVALHO: 165, PORTAO_CEREJEIRA: 166, PORTAO_BETULA: 167, PORTA_CARVALHO: 168, PORTA_CEREJEIRA: 169, PORTA_BETULA: 170, ALCAPAO_CARVALHO: 171, ALCAPAO_CEREJEIRA: 172, ALCAPAO_BETULA: 173, ESPADA_MADEIRA: 174, ESPADA_PEDRA: 175, FOGUEIRA: 176, CLAVA_MADEIRA: 177, VIDRO: 178, CAMA_PALHA: 179, CAMA_BRANCA: 180, BAU_CARVALHO: 181, CAMA_PALHA_CEREJEIRA: 182, CAMA_BRANCA_CEREJEIRA: 183, CAMA_PALHA_BETULA: 184, CAMA_BRANCA_BETULA: 185, BAU_CEREJEIRA: 186, BAU_BETULA: 187, ARCO: 188, FLECHA: 189, BALDE_MADEIRA: 190, BALDE_MADEIRA_CHEIO: 191, BALDE_MADEIRA_LEITE: 192, MACA: 193, MUDA_CARVALHO: 194, MUDA_CEREJEIRA: 195, MUDA_BETULA: 196 };
 var ITEM_NAMES = {
   1: "Areia ocre",
   2: "Areia \xFAmida",
@@ -621,7 +627,7 @@ var ITEM_NAMES = {
   41: "Porta de Junco"
 };
 var CORAL_ITEM_BLOCKS = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [123 + i, [T.CORAL, T.CORAL_FAN, T.CORAL_BLOCK][Math.floor(i / 10)] + i % 10]));
-var ORVALIS_ITEM_BLOCKS = { ...CORAL_ITEM_BLOCKS, [Item.GRASS]: T.GRASS, [Item.DIRT]: T.DIRT, [Item.STONE]: T.STONE, [Item.BEACH]: T.BEACH, [Item.LOG_OAK]: T.LOG_OAK, [Item.LEAVES_OAK]: T.LEAVES_OAK, [Item.LOG_CHERRY]: T.LOG_CHERRY, [Item.LEAVES_CHERRY]: T.LEAVES_CHERRY, [Item.LOG_BIRCH]: T.LOG_BIRCH, [Item.LEAVES_BIRCH]: T.LEAVES_BIRCH, [Item.TABUA_CARVALHO]: T.PLANKS_OAK, [Item.TABUA_CEREJEIRA]: T.PLANKS_CHERRY, [Item.TABUA_BETULA]: T.PLANKS_BIRCH, [Item.MESA_CARPINTARIA]: T.CARPENTRY, [Item.PEDRA_LISA]: T.STONE_SMOOTH, [Item.TIJOLO_PEDRA]: T.STONE_BRICK, [Item.LAJE_PEDRA]: T.STONE_SLAB, [Item.TERRA_ARADA_SECA]: T.FARMLAND_DRY, [Item.TERRA_ARADA_UMIDA]: T.FARMLAND_WET, [Item.CAMINHO_TERRA]: T.PATH, [Item.TERRA_INFERTIL]: T.DIRT_INFERTILE, [Item.BLOCO_ARGILA]: T.CLAY_BLOCK, [Item.BLOCO_TIJOLOS]: T.BRICK_BLOCK, [Item.FORNALHA]: T.FURNACE, [Item.TOCHA]: T.TORCH, [Item.FOGUEIRA]: T.CAMPFIRE, [Item.VIDRO]: T.GLASS, [Item.CAMA_PALHA]: T.OBED, [Item.CAMA_BRANCA]: T.OBED + 8, [Item.CAMA_PALHA_CEREJEIRA]: T.OBED_CHERRY, [Item.CAMA_BRANCA_CEREJEIRA]: T.OBED_CHERRY + 8, [Item.CAMA_PALHA_BETULA]: T.OBED_BIRCH, [Item.CAMA_BRANCA_BETULA]: T.OBED_BIRCH + 8, [Item.BAU_CEREJEIRA]: T.OCHEST_CHERRY, [Item.BAU_BETULA]: T.OCHEST_BIRCH, [Item.BLOCO_CARVAO]: T.COAL_BLOCK, [Item.BLOCO_ABOBORA]: T.PUMPKIN, [Item.ERVA_MARINHA]: T.SEAGRASS, [Item.LAJE_CARVALHO]: T.SLAB_OAK, [Item.LAJE_CEREJEIRA]: T.SLAB_CHERRY, [Item.LAJE_BETULA]: T.SLAB_BIRCH, [Item.ALGA]: T.KELP, [Item.BLOCO_ALGA_SECA]: T.DRIED_KELP_BLOCK, [Item.BAU_CARVALHO]: T.OCHEST };
+var ORVALIS_ITEM_BLOCKS = { ...CORAL_ITEM_BLOCKS, [Item.MUDA_CARVALHO]: T.SAPLING_OAK, [Item.MUDA_CEREJEIRA]: T.SAPLING_CHERRY, [Item.MUDA_BETULA]: T.SAPLING_BIRCH, [Item.GRASS]: T.GRASS, [Item.DIRT]: T.DIRT, [Item.STONE]: T.STONE, [Item.BEACH]: T.BEACH, [Item.LOG_OAK]: T.LOG_OAK, [Item.LEAVES_OAK]: T.LEAVES_OAK, [Item.LOG_CHERRY]: T.LOG_CHERRY, [Item.LEAVES_CHERRY]: T.LEAVES_CHERRY, [Item.LOG_BIRCH]: T.LOG_BIRCH, [Item.LEAVES_BIRCH]: T.LEAVES_BIRCH, [Item.TABUA_CARVALHO]: T.PLANKS_OAK, [Item.TABUA_CEREJEIRA]: T.PLANKS_CHERRY, [Item.TABUA_BETULA]: T.PLANKS_BIRCH, [Item.MESA_CARPINTARIA]: T.CARPENTRY, [Item.PEDRA_LISA]: T.STONE_SMOOTH, [Item.TIJOLO_PEDRA]: T.STONE_BRICK, [Item.LAJE_PEDRA]: T.STONE_SLAB, [Item.TERRA_ARADA_SECA]: T.FARMLAND_DRY, [Item.TERRA_ARADA_UMIDA]: T.FARMLAND_WET, [Item.CAMINHO_TERRA]: T.PATH, [Item.TERRA_INFERTIL]: T.DIRT_INFERTILE, [Item.BLOCO_ARGILA]: T.CLAY_BLOCK, [Item.BLOCO_TIJOLOS]: T.BRICK_BLOCK, [Item.FORNALHA]: T.FURNACE, [Item.TOCHA]: T.TORCH, [Item.FOGUEIRA]: T.CAMPFIRE, [Item.VIDRO]: T.GLASS, [Item.CAMA_PALHA]: T.OBED, [Item.CAMA_BRANCA]: T.OBED + 8, [Item.CAMA_PALHA_CEREJEIRA]: T.OBED_CHERRY, [Item.CAMA_BRANCA_CEREJEIRA]: T.OBED_CHERRY + 8, [Item.CAMA_PALHA_BETULA]: T.OBED_BIRCH, [Item.CAMA_BRANCA_BETULA]: T.OBED_BIRCH + 8, [Item.BAU_CEREJEIRA]: T.OCHEST_CHERRY, [Item.BAU_BETULA]: T.OCHEST_BIRCH, [Item.BLOCO_CARVAO]: T.COAL_BLOCK, [Item.BLOCO_ABOBORA]: T.PUMPKIN, [Item.ERVA_MARINHA]: T.SEAGRASS, [Item.LAJE_CARVALHO]: T.SLAB_OAK, [Item.LAJE_CEREJEIRA]: T.SLAB_CHERRY, [Item.LAJE_BETULA]: T.SLAB_BIRCH, [Item.ALGA]: T.KELP, [Item.BLOCO_ALGA_SECA]: T.DRIED_KELP_BLOCK, [Item.BAU_CARVALHO]: T.OCHEST };
 var ORVALIS_BLOCK_ITEMS = { ...Object.fromEntries(Object.entries(ORVALIS_ITEM_BLOCKS).map(([item, block]) => [block, Number(item)])), ...Object.fromEntries(Array.from({ length: 8 }, (_, t) => [T.FURNACE + t, Item.FORNALHA])), ...Object.fromEntries(Array.from({ length: 5 }, (_, t) => [T.TORCH + t, Item.TOCHA])), [T.COAL_ORE]: Item.CARVAO, [T.MELON]: Item.FATIA_MELANCIA, [T.SEAGRASS_TALL]: Item.ERVA_MARINHA, [T.SEAGRASS_TALL_TOP]: Item.ERVA_MARINHA, [T.KELP_TOP]: Item.ALGA };
 for (const [item, block] of Object.entries(ORVALIS_ITEM_BLOCKS)) ITEM_NAMES[Number(item)] = BLOCK_NAMES[block];
 var ORVALIS_CHEST_ITEMS = [Item.BAU_CARVALHO, Item.BAU_CEREJEIRA, Item.BAU_BETULA];
@@ -642,13 +648,16 @@ Object.assign(ITEM_NAMES, { 159: "Degrau de Carvalho", 160: "Degrau de Cerejeira
 ITEM_NAMES[Item.DEGRAU_PEDRA] = "Degrau de Pedra";
 ITEM_NAMES[Item.ARCO] = "Arco de Madeira";
 ITEM_NAMES[Item.FLECHA] = "Flecha";
+ITEM_NAMES[Item.MUDA_CARVALHO] = "Muda de Carvalho";
+ITEM_NAMES[Item.MUDA_CEREJEIRA] = "Muda de Cerejeira";
+ITEM_NAMES[Item.MUDA_BETULA] = "Muda de B\xE9tula";
 ITEM_NAMES[Item.MACA] = "Ma\xE7\xE3";
 ITEM_NAMES[Item.BALDE_MADEIRA] = "Balde de Madeira";
 ITEM_NAMES[Item.BALDE_MADEIRA_CHEIO] = "Balde de Madeira com \xC1gua";
 ITEM_NAMES[Item.BALDE_MADEIRA_LEITE] = "Balde de Madeira com Leite";
 ITEM_NAMES[Item.HASTE] = "Haste de Madeira";
 var maxStack = (item) => item === Item.CAPSULE || item === Item.LANTERN || item === Item.WORKBENCH || isBucket(item) || isMilkBucket(item) || isTool(item) ? 1 : 64;
-var isItem = (n) => Number.isInteger(n) && n >= 1 && (n <= 118 || n >= 123 && n <= 193) && n !== 86 && n !== 113;
+var isItem = (n) => Number.isInteger(n) && n >= 1 && (n <= 118 || n >= 123 && n <= 196) && n !== 86 && n !== 113;
 var isBoatItem = (item) => item === Item.BOTE_CARVALHO || item === Item.BOTE_BETULA || item === Item.BOTE_CEREJEIRA;
 var isBucket = (item) => item === Item.BALDE || item === Item.BALDE_CHEIO || item === Item.BALDE_MADEIRA || item === Item.BALDE_MADEIRA_CHEIO;
 var isMilkBucket = (item) => item === Item.BALDE_MADEIRA_LEITE;
@@ -2382,10 +2391,11 @@ var grunhoNearBed = (list, x, y, z) => list.some((g) => grunhoAlive(g) && Math.a
 
 // src/titan/leaves.ts
 var LEAF_RANGE = 6;
-var LEAF_DROP = { apple: 1 / 200, stick: 1 / 50 };
+var LEAF_DROP = { apple: 1 / 200, stick: 1 / 50, sapling: 1 / 20 };
 function leafLoot(seed, x, y, z, id) {
   const cell = Math.imul(x, 73856093) ^ Math.imul(z, 83492791) | 0, out = [];
   if (id === T.LEAVES_OAK && hash2(seed, cell, y) < LEAF_DROP.apple) out.push([Item.MACA, 1]);
+  if (hash2(seed + 15485863, cell, y) < LEAF_DROP.sapling) out.push([id === T.LEAVES_CHERRY ? Item.MUDA_CEREJEIRA : id === T.LEAVES_BIRCH ? Item.MUDA_BETULA : Item.MUDA_CARVALHO, 1]);
   if (hash2(seed + 7919, cell, y) < LEAF_DROP.stick) out.push([Item.HASTE, hash2(seed + 104729, cell, y) < 0.5 ? 1 : 2]);
   return out;
 }
@@ -2394,7 +2404,7 @@ var DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]
 var k = (x, y, z) => `${x},${y},${z}`;
 var isGeneratedLeaf = (v, x, y, z) => {
   const id = v.get(x, y, z);
-  return isLeaves(id) && id === v.base(x, y, z);
+  return isLeaves(id) && (id === v.base(x, y, z) || v.grownLeaves.has(k(x, y, z)));
 };
 function leafDistance(v, x, y, z) {
   const seen = /* @__PURE__ */ new Set([k(x, y, z)]);
@@ -3438,6 +3448,11 @@ function releaseWaterPlants(s, x, y, z, was) {
     if (item !== null) spillBlock(s, item, 1, x, yy, z);
   }
 }
+function releaseSapling(s, x, y, z) {
+  const id = s.volume.get(x, y, z), item = isSapling(id) ? itemOfBlock(id) : null;
+  if (item === null || !s.volume.remove(x, y, z)) return;
+  spillBlock(s, item, 1, x, y, z);
+}
 function releaseMat(s, x, y, z) {
   if (!isMat(s.volume.get(x, y, z)) || !s.volume.remove(x, y, z)) return;
   spillBlock(s, Item.ESTEIRA, 1, x, y, z);
@@ -3766,6 +3781,7 @@ function breakOrCollectBlock(s, hit) {
   releaseReed(s, reed, x, y + 1, z);
   releaseCrop(s, x, y + 1, z);
   releaseMat(s, x, y + 1, z);
+  releaseSapling(s, x, y + 1, z);
   releaseLadders(s, x, y, z);
   releaseTorches(s, x, y, z);
   releaseWaterPlants(s, x, y, z, block);
@@ -4008,6 +4024,7 @@ function placeFromSlotCore(s, hit, slot) {
     block = r.block;
   }
   const x = hit.x + hit.nx, y = hit.y + hit.ny, z = hit.z + hit.nz;
+  if (isSapling(block) && !saplingSoil(s.volume.get(x, y - 1, z))) return { ok: false, msg: "A muda precisa de grama ou terra" };
   if (block === T.MAT && !matSupported(s, x, y, z)) return { ok: false, msg: "A esteira precisa de piso firme" };
   const occupied = s.items;
   if (!canPlaceAt(s.volume, s.body, x, y, z, occupied, blockSpan(block))) return { ok: false };
@@ -6164,6 +6181,21 @@ var TitanGenerator = class {
   }
 };
 
+// src/titan/orvalis/trees.ts
+var LOG = { oak: T.LOG_OAK, birch: T.LOG_BIRCH, cherry: T.LOG_CHERRY };
+var LEAVES = { oak: T.LEAVES_OAK, birch: T.LEAVES_BIRCH, cherry: T.LEAVES_CHERRY };
+var CROWN = { oak: [2, 2, 1, 1], birch: [2, 2, 1, 1], cherry: [2, 3, 2, 1] };
+function treeBlockOf(t, x, y, z) {
+  const dx = x - t.x, dz = z - t.z, dy = y - t.top;
+  if (dx === 0 && dz === 0 && dy >= 1 && dy <= t.h) return LOG[t.sp];
+  const layer = dy - (t.h - 2);
+  if (layer < 0 || layer > 3) return 0;
+  const r = CROWN[t.sp][layer], d2 = dx * dx + dz * dz;
+  if (d2 > r * r + 0.5 || dx === 0 && dz === 0 && layer < 3) return 0;
+  if (d2 >= r * r - 0.5 && r >= 2 && hash2(t.seed, x * 31 + dy, z) < 0.14) return 0;
+  return LEAVES[t.sp];
+}
+
 // src/titan/orvalis/casas.ts
 var SIDE_TURN = { S: 0, L: 1, N: 2, O: 3 };
 var FLOOR_Y = 70;
@@ -6294,9 +6326,6 @@ var sm = (k2) => {
   const c = Math.min(1, Math.max(0, k2));
   return c * c * (3 - 2 * c);
 };
-var LOG = { oak: T.LOG_OAK, birch: T.LOG_BIRCH, cherry: T.LOG_CHERRY };
-var LEAVES = { oak: T.LEAVES_OAK, birch: T.LEAVES_BIRCH, cherry: T.LEAVES_CHERRY };
-var CROWN = { oak: [2, 2, 1, 1], birch: [2, 2, 1, 1], cherry: [2, 3, 2, 1] };
 var NO_TREES = [];
 var OrvalisGenerator = class {
   constructor(seed, version = ORVALIS_GENERATOR_VERSION) {
@@ -6531,14 +6560,7 @@ var OrvalisGenerator = class {
   }
   /** Bloco (tora ou folha) que a árvore põe na célula, ou 0. */
   treeBlock(t, x, y, z) {
-    const dx = x - t.x, dz = z - t.z, dy = y - t.top;
-    if (dx === 0 && dz === 0 && dy >= 1 && dy <= t.h) return LOG[t.sp];
-    const layer = dy - (t.h - 2);
-    if (layer < 0 || layer > 3) return 0;
-    const r = CROWN[t.sp][layer], d2 = dx * dx + dz * dz;
-    if (d2 > r * r + 0.5 || dx === 0 && dz === 0 && layer < 3) return 0;
-    if (d2 >= r * r - 0.5 && r >= 2 && hash2(t.seed, x * 31 + dy, z) < 0.14) return 0;
-    return LEAVES[t.sp];
+    return treeBlockOf(t, x, y, z);
   }
   /** O recife da coluna (v6, ADR 0136), ou null: altura do monte de coral, a planta de cima (0 = nenhuma) e a família (0–4). Só em fundo de areia, com `REEF.minDepth` a `REEF.maxDepth` de água, onde o ruído passa do limiar. */
   reefInfo(x, z, top) {
@@ -6925,7 +6947,7 @@ var orvalisGeneratorFor = (seed, version) => isCostaVersion(version) ? new Costa
 var isCostaVersion = (v) => v === COSTA_LEGACY_VERSION || Number.isInteger(v) && v >= 101 && v <= COSTA_GENERATOR_VERSION;
 
 // src/titan/save.ts
-var TITAN_SAVE_VERSION = 8;
+var TITAN_SAVE_VERSION = 9;
 
 // src/titan/light.ts
 var LIGHT_MAX = 15;
@@ -7292,6 +7314,23 @@ var TitanVolume = class _TitanVolume {
   }
   /** Gancho de edição (ADR 0104): a sala do servidor o usa para repassar cada célula mudada aos jogadores. Fora da sala fica nulo. */
   onSet = null;
+  // ---- Mudas e árvores crescidas (ADR 0217) ----
+  /** Mudas postas (chave "x,y,z"), mantidas por `set`; ao reabrir um arquivo vêm das edições (`saplingsFromEdits`). Só de execução. */
+  saplings = /* @__PURE__ */ new Map();
+  saplingScanned = false;
+  /** Folhas **crescidas de uma muda** (chave "x,y,z"): decaem como as geradas (ADR 0217); vão no save (`header.grown`). */
+  grownLeaves = /* @__PURE__ */ new Set();
+  saplingsFromEdits() {
+    const out = [];
+    for (const [key2, cells] of this.edits) {
+      const [cx, cz] = key2.split(",").map(Number);
+      for (const [idx, id] of cells) if (isSapling(id)) {
+        const u = unpackIndex(idx);
+        out.push([cx * 16 + u.lx, u.y, cz * 16 + u.lz]);
+      }
+    }
+    return out;
+  }
   // ---- Decaimento das folhas (ADR 0167; só de execução, fora do save; `titan/leaves.ts`) ----
   /** Folhas geradas a vigiar (chave "x,y,z"). */
   leafWatch = /* @__PURE__ */ new Map();
@@ -7341,6 +7380,9 @@ var TitanVolume = class _TitanVolume {
     }
     this.dirty.set(key2, ++this.chunkRev);
     if ((isLog(current) && !isLog(id) || isLeaves(current) && !isLeaves(id) && !isLog(id)) && this.leafPending.length < 6e3) this.leafPending.push(x, y, z);
+    if (this.grownLeaves.size && !isLeaves(id)) this.grownLeaves.delete(`${x},${y},${z}`);
+    if (isSapling(id)) this.saplings.set(`${x},${y},${z}`, [x, y, z]);
+    else if (isSapling(current)) this.saplings.delete(`${x},${y},${z}`);
     this.markSections(x, y, z);
     this.updateLight(x, y, z, current, id);
     this.onSet?.(x, y, z, id);
@@ -7366,7 +7408,7 @@ var TitanVolume = class _TitanVolume {
   }
   /** Coloca um sólido na célula (ar ou líquido; o líquido é deslocado, mas continua na base para voltar depois). */
   place(x, y, z, id) {
-    if (!isSolid(id) && id !== T.LANTERN && !isMarco(id) && id !== T.MAT && !isLadder(id) && !isTorch(id) && !isCampfire(id)) return false;
+    if (!isSolid(id) && id !== T.LANTERN && !isMarco(id) && id !== T.MAT && !isLadder(id) && !isTorch(id) && !isCampfire(id) && !isSapling(id)) return false;
     if (isOccupied(this.get(x, y, z))) return false;
     return this.set(x, y, z, id);
   }
@@ -7483,7 +7525,7 @@ var TitanVolume = class _TitanVolume {
   }
   // ---- Luz de lanterna ----
   /** Modelos 3D colocados (mesa, Marco de Margem, Painel de Junco): o renderer desenha uma instância por célula; `modelVersion` muda a cada peça posta, retirada ou carregada. */
-  models = { workbench: /* @__PURE__ */ new Map(), marco: /* @__PURE__ */ new Map(), painel: /* @__PURE__ */ new Map(), escada: /* @__PURE__ */ new Map(), bau: /* @__PURE__ */ new Map(), bauO: /* @__PURE__ */ new Map(), bauC: /* @__PURE__ */ new Map(), bauB: /* @__PURE__ */ new Map(), cama: /* @__PURE__ */ new Map(), camaPalha: /* @__PURE__ */ new Map(), camaBranca: /* @__PURE__ */ new Map(), camaPalhaCerejeira: /* @__PURE__ */ new Map(), camaBrancaCerejeira: /* @__PURE__ */ new Map(), camaPalhaBetula: /* @__PURE__ */ new Map(), camaBrancaBetula: /* @__PURE__ */ new Map(), braseiro: /* @__PURE__ */ new Map(), braseiroAceso: /* @__PURE__ */ new Map(), degrau: /* @__PURE__ */ new Map(), degrauPedra: /* @__PURE__ */ new Map(), cadeira: /* @__PURE__ */ new Map(), porta: /* @__PURE__ */ new Map(), tocha: /* @__PURE__ */ new Map(), tochaParede: /* @__PURE__ */ new Map(), fogueira: /* @__PURE__ */ new Map(), ervaMarinha: /* @__PURE__ */ new Map(), ervaAlta: /* @__PURE__ */ new Map(), ervaAltaTopo: /* @__PURE__ */ new Map(), alga: /* @__PURE__ */ new Map(), algaTopo: /* @__PURE__ */ new Map(), ...Object.fromEntries(CORAL_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_STAIR_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(FENCE_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_DOOR_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(TRAPDOOR_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(GATE_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(MURETA_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])) };
+  models = { mudaCarvalho: /* @__PURE__ */ new Map(), mudaCerejeira: /* @__PURE__ */ new Map(), mudaBetula: /* @__PURE__ */ new Map(), workbench: /* @__PURE__ */ new Map(), marco: /* @__PURE__ */ new Map(), painel: /* @__PURE__ */ new Map(), escada: /* @__PURE__ */ new Map(), bau: /* @__PURE__ */ new Map(), bauO: /* @__PURE__ */ new Map(), bauC: /* @__PURE__ */ new Map(), bauB: /* @__PURE__ */ new Map(), cama: /* @__PURE__ */ new Map(), camaPalha: /* @__PURE__ */ new Map(), camaBranca: /* @__PURE__ */ new Map(), camaPalhaCerejeira: /* @__PURE__ */ new Map(), camaBrancaCerejeira: /* @__PURE__ */ new Map(), camaPalhaBetula: /* @__PURE__ */ new Map(), camaBrancaBetula: /* @__PURE__ */ new Map(), braseiro: /* @__PURE__ */ new Map(), braseiroAceso: /* @__PURE__ */ new Map(), degrau: /* @__PURE__ */ new Map(), degrauPedra: /* @__PURE__ */ new Map(), cadeira: /* @__PURE__ */ new Map(), porta: /* @__PURE__ */ new Map(), tocha: /* @__PURE__ */ new Map(), tochaParede: /* @__PURE__ */ new Map(), fogueira: /* @__PURE__ */ new Map(), ervaMarinha: /* @__PURE__ */ new Map(), ervaAlta: /* @__PURE__ */ new Map(), ervaAltaTopo: /* @__PURE__ */ new Map(), alga: /* @__PURE__ */ new Map(), algaTopo: /* @__PURE__ */ new Map(), ...Object.fromEntries(CORAL_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_STAIR_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(FENCE_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_DOOR_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(TRAPDOOR_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(GATE_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(MURETA_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])) };
   modelVersion = 0;
   /** Cada peça: `[x, y, z, giro]` (giro 0–3 em quartos de volta ao redor de Y; o painel usa 0 = ao longo de X e 1 = ao longo de Z). */
   /** Registra um modelo que vem do **gerador** (a flora marinha, ADR 0135), descoberto quando a seção é malhada: os modelos editados entram por `set` e pelo carregamento; os da base, só aqui. Idempotente. */
@@ -7792,6 +7834,7 @@ function resume(gen, save) {
   const grants = {};
   const g = save.header.grants?.ember;
   if (Array.isArray(g) && g.length === 3 && g.every(Number.isInteger)) grants.ember = [g[0], g[1], g[2]];
+  loadGrown(volume, save.header.grown);
   const regrow = validRegrow(save.header.regrow);
   const crops = validCrops(save.header.crops, volume, save.header.v);
   const respawn = validRespawn(save.header.respawn, new Set(creatureSpecs(gen).map((c) => c.id)));
@@ -7903,8 +7946,77 @@ function tickCrops(s, dt, rng, near) {
   }
   return changed;
 }
+var grownOf = (v) => {
+  const out = [];
+  for (const key2 of v.grownLeaves) {
+    const [x, y, z] = key2.split(",").map(Number);
+    if (isLeaves(v.get(x, y, z))) out.push(x, y, z);
+  }
+  return out;
+};
+function loadGrown(v, raw) {
+  if (!Array.isArray(raw)) return;
+  for (let i = 0; i + 2 < raw.length && i < 3e4; i += 3) {
+    const [x, y, z] = [raw[i], raw[i + 1], raw[i + 2]];
+    if (Number.isInteger(x) && Number.isInteger(y) && Number.isInteger(z)) v.grownLeaves.add(`${x},${y},${z}`);
+  }
+}
 function headerOf(s) {
-  return { v: TITAN_SAVE_VERSION, world: s.volume.gen.world, seed: s.seed, generatorVersion: s.volume.gen.version, savedAt: Date.now(), player: { x: s.body.x, y: s.body.y, z: s.body.z, yaw: s.yaw, pitch: s.pitch }, selected: s.selected, time: s.time, days: s.days, ...hasWeather(s.volume.gen.world) ? { weather: weatherToData(s.weather) } : {}, ...hasFauna(s.volume.gen) ? { fauna: faunaToData(s.fauna) } : {}, ...s.boats.length ? { boats: boatsToData(s.boats) } : {}, inventory: { bag: s.inventory.toData(), collected: [...s.collected].sort() }, recipes: [...s.known].sort(), grants: s.grants.ember ? { ember: s.grants.ember } : void 0, drops: [...s.drops.values()].sort((a, b) => a.id < b.id ? -1 : 1), vitals: vitalsToData(s.vitals), ...s.respawn.size ? { respawn: Object.fromEntries(s.respawn) } : {}, ...s.spawn ? { spawn: s.spawn } : {}, ...s.chests.size ? { chests: Object.fromEntries([...s.chests].filter(([, c]) => !chestIsEmpty(c)).map(([k2, c]) => [k2, chestToData(c)])) } : {}, ...s.furnaces.size ? { furnaces: Object.fromEntries([...s.furnaces].map(([k2, f]) => [k2, furnaceToData(f)])) } : {}, ...s.regrow.size ? { regrow: Object.fromEntries([...s.regrow].map(([id, t]) => [id, Math.round(t * 10) / 10])) } : {}, ...s.crops.size ? { crops: cropsToData(s.crops) } : {} };
+  return { v: TITAN_SAVE_VERSION, world: s.volume.gen.world, seed: s.seed, generatorVersion: s.volume.gen.version, savedAt: Date.now(), player: { x: s.body.x, y: s.body.y, z: s.body.z, yaw: s.yaw, pitch: s.pitch }, selected: s.selected, time: s.time, days: s.days, ...hasWeather(s.volume.gen.world) ? { weather: weatherToData(s.weather) } : {}, ...hasFauna(s.volume.gen) ? { fauna: faunaToData(s.fauna) } : {}, ...s.boats.length ? { boats: boatsToData(s.boats) } : {}, inventory: { bag: s.inventory.toData(), collected: [...s.collected].sort() }, recipes: [...s.known].sort(), grants: s.grants.ember ? { ember: s.grants.ember } : void 0, drops: [...s.drops.values()].sort((a, b) => a.id < b.id ? -1 : 1), vitals: vitalsToData(s.vitals), ...s.respawn.size ? { respawn: Object.fromEntries(s.respawn) } : {}, ...s.spawn ? { spawn: s.spawn } : {}, ...s.chests.size ? { chests: Object.fromEntries([...s.chests].filter(([, c]) => !chestIsEmpty(c)).map(([k2, c]) => [k2, chestToData(c)])) } : {}, ...s.furnaces.size ? { furnaces: Object.fromEntries([...s.furnaces].map(([k2, f]) => [k2, furnaceToData(f)])) } : {}, ...s.regrow.size ? { regrow: Object.fromEntries([...s.regrow].map(([id, t]) => [id, Math.round(t * 10) / 10])) } : {}, ...s.crops.size ? { crops: cropsToData(s.crops) } : {}, ...grownOf(s.volume).length ? { grown: grownOf(s.volume) } : {} };
+}
+
+// src/titan/saplings.ts
+var SAPLING = { grow: 1 / 14, light: 9 };
+var SPECIES = ["oak", "cherry", "birch"];
+function treeOfSapling(seed, x, y, z, id) {
+  const sp = SPECIES[id - T.SAPLING_OAK], cell = Math.imul(x, 73856093) ^ Math.imul(z, 83492791) | 0;
+  return { x, z, top: y - 1, h: 4 + Math.floor(hash2(seed + 31, cell, y) * 3) + (sp === "birch" ? 1 : 0), sp, seed: Math.floor(hash2(seed + 37, cell, y) * 4294967296) };
+}
+function growTree(s, x, y, z) {
+  const v = s.volume, id = v.get(x, y, z);
+  if (!isSapling(id) || !saplingSoil(v.get(x, y - 1, z))) return false;
+  const t = treeOfSapling(s.seed, x, y, z, id);
+  for (let yy = y; yy <= t.top + t.h + 1; yy++) {
+    const c = v.get(x, yy, z);
+    if (!(c === T.AIR || isLeaves(c) || yy === y && isSapling(c))) return false;
+  }
+  const cells = [];
+  for (let dy = 1; dy <= t.h + 2; dy++) for (let dz = -3; dz <= 3; dz++) for (let dx = -3; dx <= 3; dx++) {
+    const b = treeBlockOf(t, x + dx, t.top + dy, z + dz);
+    if (!b) continue;
+    const cur = v.get(x + dx, t.top + dy, z + dz);
+    if (isLog(b) ? !(cur === T.AIR || isLeaves(cur) || isSapling(cur)) : cur !== T.AIR) continue;
+    if (!v.editable(x + dx, t.top + dy, z + dz)) {
+      if (isLog(b)) return false;
+      continue;
+    }
+    cells.push([x + dx, t.top + dy, z + dz, b]);
+  }
+  for (const [cx, cy, cz, b] of cells) {
+    if (isLog(b)) v.set(cx, cy, cz, LOG[t.sp]);
+  }
+  for (const [cx, cy, cz, b] of cells) if (!isLog(b) && v.set(cx, cy, cz, b)) v.grownLeaves.add(`${cx},${cy},${cz}`);
+  return true;
+}
+function tickSaplings(s, dt, rng, near) {
+  const v = s.volume;
+  if (!v.saplingScanned) {
+    v.saplingScanned = true;
+    for (const [x, y, z] of v.saplingsFromEdits()) v.saplings.set(`${x},${y},${z}`, [x, y, z]);
+  }
+  if (!v.saplings.size) return false;
+  const pTick = 1 - Math.exp(-dt / CROP_TICK_MEAN_S);
+  let changed = false;
+  for (const [key2, [x, y, z]] of [...v.saplings]) {
+    if (!isSapling(v.get(x, y, z))) {
+      v.saplings.delete(key2);
+      continue;
+    }
+    if (Math.hypot(x + 0.5 - near.x, z + 0.5 - near.z) > CROP_SIM_RADIUS || rng() >= pTick) continue;
+    if (cropLight(s, x, y, z) < SAPLING.light || rng() >= SAPLING.grow) continue;
+    if (growTree(s, x, y, z)) changed = true;
+  }
+  return changed;
 }
 
 // src/titan/ambient.ts
@@ -8697,6 +8809,7 @@ var TitanRoom = class {
     for (const p of this.players.values()) {
       const b = p.view.body;
       if (tickCrops(w, dt / n, this.rand, { x: b.x, z: b.z })) this.dirty = true;
+      if (tickSaplings(w, dt / n, this.rand, { x: b.x, z: b.z })) this.dirty = true;
       const c = collectNearby(p.view, b.x, b.y, b.z, dt);
       if (c.collected) this.dirty = true;
       if (c.collected) out.push({ to: p.id, msg: { t: "bag", bag: p.view.inventory.toData() } });
