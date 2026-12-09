@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.313.0 (d174229) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.314.0 (daa8c7e) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -284,7 +284,7 @@ var fenceId = (wood, mask) => T.FENCE_OAK + wood * 16 + (mask & 15);
 var isGate = (id) => id >= T.GATE_OAK && id <= T.GATE_BIRCH_LAST;
 var gateTurn = (id) => isGate(id) ? id - T.GATE_OAK & 3 : 0;
 var isGateOpen = (id) => isGate(id) && (id - T.GATE_OAK & 4) !== 0;
-var gateId = (wood, turn, open) => T.GATE_OAK + wood * 8 + (open ? 4 : 0) + (turn % 4 + 4) % 4;
+var gateId = (wood, turn, open2) => T.GATE_OAK + wood * 8 + (open2 ? 4 : 0) + (turn % 4 + 4) % 4;
 var isOpenable = (id) => isDoor(id) || isGate(id) || isTrapdoor(id);
 var gateAxisX = (id) => (gateTurn(id) & 1) === 0;
 function fenceConnects(id, bit) {
@@ -303,8 +303,8 @@ function fenceBoxes(mask) {
   if (mask & WALL_W) out.push([0, 0, 0.375, 0.375, 1, 0.625]);
   return out;
 }
-function gateBoxes(turn, open) {
-  const base = open ? [[0, 0, 0.4375, 0.125, 1, 1], [0.875, 0, 0.4375, 1, 1, 1]] : [[0, 0, 0.375, 1, 1, 0.625]];
+function gateBoxes(turn, open2) {
+  const base = open2 ? [[0, 0, 0.4375, 0.125, 1, 1], [0.875, 0, 0.4375, 1, 1, 1]] : [[0, 0, 0.375, 1, 1, 0.625]];
   return base.map((b) => rotateBox(b, turn));
 }
 function tallBoxes(belowId) {
@@ -353,24 +353,24 @@ var isDoorUpper = (id) => isDoor(id) && (doorBits(id) & 16) !== 0;
 var doorTurn = (id) => isDoor(id) ? doorBits(id) & 3 : 0;
 var isDoorOpen = (id) => isDoor(id) && (doorBits(id) & 4) !== 0;
 var isDoorHingeRight = (id) => isDoor(id) && (doorBits(id) & 8) !== 0;
-var doorId = (turn, hingeRight, open, upper, family = 0) => (family === 0 ? T.DOOR : T.DOOR_WOOD + (family - 1) * 32) + (turn % 4 + 4) % 4 + (open ? 4 : 0) + (hingeRight ? 8 : 0) + (upper ? 16 : 0);
+var doorId = (turn, hingeRight, open2, upper, family = 0) => (family === 0 ? T.DOOR : T.DOOR_WOOD + (family - 1) * 32) + (turn % 4 + 4) % 4 + (open2 ? 4 : 0) + (hingeRight ? 8 : 0) + (upper ? 16 : 0);
 var doorToggled = (id) => isDoor(id) ? isDoorOpen(id) ? id - 4 : id + 4 : id;
 var isTrapdoor = (id) => id >= T.TRAPDOOR && id <= T.TRAPDOOR_LAST;
 var trapdoorTurn = (id) => isTrapdoor(id) ? id - T.TRAPDOOR & 3 : 0;
 var isTrapdoorOpen = (id) => isTrapdoor(id) && (id - T.TRAPDOOR & 4) !== 0;
 var isTrapdoorTop = (id) => isTrapdoor(id) && (id - T.TRAPDOOR & 8) !== 0;
-var trapdoorId = (wood, turn, open, top) => T.TRAPDOOR + wood * 16 + (turn % 4 + 4) % 4 + (open ? 4 : 0) + (top ? 8 : 0);
+var trapdoorId = (wood, turn, open2, top) => T.TRAPDOOR + wood * 16 + (turn % 4 + 4) % 4 + (open2 ? 4 : 0) + (top ? 8 : 0);
 var trapdoorToggled = (id) => isTrapdoor(id) ? isTrapdoorOpen(id) ? id - 4 : id + 4 : id;
-function trapdoorBoxes(turn, open, top) {
-  const t = DOOR_THICK, b = open ? [0, 0, 0, 1, 1, t] : top ? [0, 1 - t, 0, 1, 1, 1] : [0, 0, 0, 1, t, 1];
+function trapdoorBoxes(turn, open2, top) {
+  const t = DOOR_THICK, b = open2 ? [0, 0, 0, 1, 1, t] : top ? [0, 1 - t, 0, 1, 1, 1] : [0, 0, 0, 1, t, 1];
   return [rotateBox(b, turn)];
 }
 var doorRight = (turn) => {
   const [fx, fz] = ladderFacing(turn);
   return [fz === 0 ? 0 : fz, fx === 0 ? 0 : -fx];
 };
-function doorBox(hingeRight, open) {
-  if (!open) return [0, 0, 1 - DOOR_THICK, 1, 1, 1];
+function doorBox(hingeRight, open2) {
+  if (!open2) return [0, 0, 1 - DOOR_THICK, 1, 1, 1];
   return hingeRight ? [1 - DOOR_THICK, 0, 0, 1, 1, 1] : [0, 0, 0, DOOR_THICK, 1, 1];
 }
 var BOXES = /* @__PURE__ */ new Map();
@@ -565,6 +565,82 @@ var sectionOf = (y) => Math.floor((y - Y_MIN) / SECTION);
 var columnIndex = (lx, y, lz) => ((y - Y_MIN) * 16 + lz) * 16 + lx;
 var unpackIndex = (i) => ({ lx: i & 15, lz: i >> 4 & 15, y: (i >> 8) + Y_MIN });
 var chunkKey = (cx, cz) => `${cx},${cz}`;
+
+// src/titan/water.ts
+var FLOW_RANGE = 7;
+var FLOW_STEP_S = 0.25;
+var FLOW_MAX_PER_STEP = 24;
+var MAX_STEPS = 40;
+var FALLING = FLOW_RANGE + 1;
+var DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+var k = (x, y, z) => `${x},${y},${z}`;
+var isWashable = (id) => isTorch(id) || isMat(id) || isSapling(id);
+var isWater = (v, x, y, z) => v.get(x, y, z) === T.LAKE;
+var isSource = (v, x, y, z) => isWater(v, x, y, z) && !v.flow.has(k(x, y, z));
+var levelOf = (v, x, y, z) => isSource(v, x, y, z) ? FALLING : v.flow.get(k(x, y, z)) ?? 0;
+function open(v, x, y, z) {
+  if (!v.editable(x, y, z)) return false;
+  const id = v.get(x, y, z);
+  return id === T.AIR ? true : id === T.LAKE ? v.flow.has(k(x, y, z)) : isWashable(id);
+}
+var falls = (v, x, y, z) => open(v, x, y - 1, z);
+function supply(v, x, y, z) {
+  if (isWater(v, x, y + 1, z)) return FALLING;
+  let best = 0;
+  for (const [dx, dz] of DIRS) {
+    const nx = x + dx, nz = z + dz, lv = levelOf(v, nx, y, nz);
+    if (lv > 1 && lv - 1 > best && !falls(v, nx, y, nz)) best = lv - 1;
+  }
+  return best;
+}
+function evaluate(v, x, y, z, h) {
+  const key2 = k(x, y, z), id = v.get(x, y, z);
+  if (id === T.LAKE && !v.flow.has(key2)) {
+    for (const [dx, dz] of DIRS) v.queueWater(x + dx, y, z + dz);
+    v.queueWater(x, y - 1, z);
+    return false;
+  }
+  const crop = id === T.AIR && !!h.crop?.(x, y, z);
+  if (!(id === T.LAKE || id === T.AIR || isWashable(id)) || !v.editable(x, y, z)) return false;
+  const want = supply(v, x, y, z), cur = v.flow.get(key2) ?? 0;
+  if (want === cur) return false;
+  if (want === 0) {
+    v.set(x, y, z, T.AIR);
+    return true;
+  }
+  if (id !== T.LAKE) {
+    if (isWashable(id)) h.washed?.(x, y, z, id);
+    else if (crop) h.washed?.(x, y, z, 0);
+    if (!v.set(x, y, z, T.LAKE)) return false;
+  }
+  v.flow.set(key2, want);
+  for (const [dx, dz] of DIRS) v.queueWater(x + dx, y, z + dz);
+  v.queueWater(x, y - 1, z);
+  return true;
+}
+function tickWater(v, dt, h = {}) {
+  if (!v.waterScanned) {
+    v.waterScanned = true;
+    for (const [x, y, z] of v.waterSeedsFromEdits()) {
+      v.queueWater(x, y, z);
+      for (const [dx, dz] of DIRS) v.queueWater(x + dx, y, z + dz);
+      v.queueWater(x, y - 1, z);
+    }
+  }
+  if (!v.waterPending.size) {
+    v.waterAcc = 0;
+    return false;
+  }
+  v.waterAcc += dt;
+  let changed = false;
+  for (let step = 0; step < MAX_STEPS && v.waterAcc >= FLOW_STEP_S && v.waterPending.size; step++) {
+    v.waterAcc -= FLOW_STEP_S;
+    const batch = [...v.waterPending].slice(0, FLOW_MAX_PER_STEP);
+    for (const [key2] of batch) v.waterPending.delete(key2);
+    for (const [, [x, y, z]] of batch) if (evaluate(v, x, y, z, h)) changed = true;
+  }
+  return changed;
+}
 
 // src/titan/soil.ts
 var HYDRATION_RADIUS = 4;
@@ -847,15 +923,15 @@ function watchCoral(s, x, y, z, rng = Math.random) {
 }
 function stepCoral(s, dt) {
   let died = 0;
-  for (const [k2, w] of [...s.coralWatch]) {
+  for (const [k3, w] of [...s.coralWatch]) {
     const id = s.volume.get(w.x, w.y, w.z);
     if (!isCoralBlock(id) || !isCoralLive(id) || coralWet(s, w.x, w.y, w.z)) {
-      s.coralWatch.delete(k2);
+      s.coralWatch.delete(k3);
       continue;
     }
     w.t -= Math.max(0, dt);
     if (w.t > 0) continue;
-    s.coralWatch.delete(k2);
+    s.coralWatch.delete(k3);
     if (s.volume.set(w.x, w.y, w.z, deadCoral(id))) died++;
   }
   return died;
@@ -884,8 +960,8 @@ var boatSeat = (b) => ({ x: b.x, y: b.y + BOAT_SEAT_Y, z: b.z });
 var newBoatId = (list) => {
   let n = 0;
   for (const b of list) {
-    const k2 = Number(b.id.slice(5));
-    if (Number.isInteger(k2) && k2 >= n) n = k2 + 1;
+    const k3 = Number(b.id.slice(5));
+    if (Number.isInteger(k3) && k3 >= n) n = k3 + 1;
   }
   return `boat:${n}`;
 };
@@ -896,10 +972,10 @@ function boatsFromData(raw) {
   for (const e of raw.slice(0, 64)) {
     if (!e || typeof e !== "object") continue;
     const o = e;
-    const k2 = o.k, x = o.x, y = o.y, z = o.z, r = o.r;
-    if (!Number.isInteger(k2) || k2 < 0 || k2 >= BOAT_KINDS.length) continue;
+    const k3 = o.k, x = o.x, y = o.y, z = o.z, r = o.r;
+    if (!Number.isInteger(k3) || k3 < 0 || k3 >= BOAT_KINDS.length) continue;
     if (![x, y, z, r].every((v) => typeof v === "number" && Number.isFinite(v)) || y < Y_MIN || y > Y_MAX) continue;
-    out.push({ id: `boat:${out.length}`, kind: k2, x, y, z, yaw: r });
+    out.push({ id: `boat:${out.length}`, kind: k3, x, y, z, yaw: r });
   }
   return out;
 }
@@ -1297,8 +1373,8 @@ var looksOf = (m, t, n) => [
   { t: tickFrac(PHASE_TICKS.sunriseStart), ...n }
 ];
 var LOOKS_BY = { titan: looksOf(MANHA, TARDE, NOITE), orvalis: looksOf(MANHA_O, TARDE_O, NOITE_O) };
-var mix = (a, b, k2) => [a[0] + (b[0] - a[0]) * k2, a[1] + (b[1] - a[1]) * k2, a[2] + (b[2] - a[2]) * k2];
-var ease = (k2) => k2 * k2 * (3 - 2 * k2);
+var mix = (a, b, k3) => [a[0] + (b[0] - a[0]) * k3, a[1] + (b[1] - a[1]) * k3, a[2] + (b[2] - a[2]) * k3];
+var ease = (k3) => k3 * k3 * (3 - 2 * k3);
 var moonPhaseOf = (days) => Number.isInteger(days) && days >= 0 ? days % 8 : 0;
 function arcDir(frac) {
   const u = frac / tickFrac(PHASE_TICKS.sunsetStart), up = u >= 0 && u <= 1;
@@ -1323,10 +1399,10 @@ function skyAt(frac, palette = "titan", rain = 0, days = 0) {
   const LOOKS = LOOKS_BY[palette];
   const f = (frac % 1 + 1) % 1;
   let i = LOOKS.length - 1;
-  for (let k3 = 0; k3 < LOOKS.length; k3++) if (f >= LOOKS[k3].t) i = k3;
+  for (let k4 = 0; k4 < LOOKS.length; k4++) if (f >= LOOKS[k4].t) i = k4;
   const a = LOOKS[i], b = LOOKS[(i + 1) % LOOKS.length];
   const span2 = (b.t - a.t + 1) % 1 || 1;
-  const k2 = ease((f - a.t + 1) % 1 / span2);
+  const k3 = ease((f - a.t + 1) % 1 / span2);
   const u = f / tickFrac(PHASE_TICKS.sunsetStart);
   const up = u >= 0 && u <= 1;
   const elev = up ? Math.sin(Math.PI * u) : -0.2;
@@ -1360,7 +1436,7 @@ function skyAt(frac, palette = "titan", rain = 0, days = 0) {
     return mix(c, [l * 0.85, l * 0.88, l * 0.92], kk * r);
   };
   return {
-    tint: mix(a.tint, b.tint, k2),
+    tint: mix(a.tint, b.tint, k3),
     glowDir,
     glow: grey(glow, 0.4),
     glowK: glowK * (1 - 0.4 * r),
@@ -1368,11 +1444,11 @@ function skyAt(frac, palette = "titan", rain = 0, days = 0) {
     coolK: 0.65 * dayK,
     haze: 0.45 + 0.55 * dayK,
     stars: stars * (1 - r),
-    zenith: grey(mix(a.zenith, b.zenith, k2), 0.8),
-    mid: grey(mix(a.mid, b.mid, k2), 0.8),
-    horizon: grey(mix(a.horizon, b.horizon, k2), 0.75),
-    fog: grey(mix(a.fog, b.fog, k2), 0.8),
-    ambient: (a.ambient + (b.ambient - a.ambient) * k2) * (1 - (1 - RAIN_SKY_FACTOR) * r),
+    zenith: grey(mix(a.zenith, b.zenith, k3), 0.8),
+    mid: grey(mix(a.mid, b.mid, k3), 0.8),
+    horizon: grey(mix(a.horizon, b.horizon, k3), 0.75),
+    fog: grey(mix(a.fog, b.fog, k3), 0.8),
+    ambient: (a.ambient + (b.ambient - a.ambient) * k3) * (1 - (1 - RAIN_SKY_FACTOR) * r),
     sun: { dir: [d[0] / m, d[1] / m, d[2] / m], alpha: (up ? Math.min(1, Math.max(0, (elev - 0.55) / 0.2)) : 0) * (1 - r) },
     moon: { dir: moon.dir, alpha: (moon.up ? Math.min(1, Math.max(0, (moon.elev - 0.35) / 0.2)) : 0) * (1 - r), phase: moonPhaseOf(days) },
     rain: r
@@ -1392,9 +1468,9 @@ function knockFrom(fromX, fromZ, tx, tz, speed = KNOCK_SPEED) {
 }
 function knockMob(b, fromX, fromZ, scale = 1) {
   if (fromX === void 0 || fromZ === void 0) return;
-  const k2 = knockFrom(fromX, fromZ, b.x, b.z, KNOCK_SPEED * scale);
-  b.kx = k2.kx;
-  b.kz = k2.kz;
+  const k3 = knockFrom(fromX, fromZ, b.x, b.z, KNOCK_SPEED * scale);
+  b.kx = k3.kx;
+  b.kz = k3.kz;
   if (b.onGround) {
     b.vy = Math.max(b.vy, 3.2);
     b.onGround = false;
@@ -1537,9 +1613,9 @@ function stepOnce(v, b, input, dt) {
   if (b.kx || b.kz) {
     b.vx += b.kx ?? 0;
     b.vz += b.kz ?? 0;
-    const k2 = Math.pow(KNOCK_DECAY, dt);
-    b.kx = (b.kx ?? 0) * k2;
-    b.kz = (b.kz ?? 0) * k2;
+    const k3 = Math.pow(KNOCK_DECAY, dt);
+    b.kx = (b.kx ?? 0) * k3;
+    b.kz = (b.kz ?? 0) * k3;
     if (Math.hypot(b.kx, b.kz) < 0.05) {
       b.kx = 0;
       b.kz = 0;
@@ -1558,9 +1634,9 @@ function stepOnce(v, b, input, dt) {
     b.vy = input.jump || into > 0.3 ? CLIMB_UP : -CLIMB_SLIDE;
   } else if (b.inLiquid && input.sprint && input.pitch !== void 0 && (input.dirX !== 0 || input.dirZ !== 0) && !b.hop) {
     const m = Math.min(1, Math.hypot(input.dirX, input.dirZ)), v2 = WALK_SPEED * SWIM_SPRINT_FACTOR * m, cp = Math.cos(input.pitch);
-    const k2 = m > 0 ? v2 * cp / m : 0;
-    b.vx = input.dirX * k2;
-    b.vz = input.dirZ * k2;
+    const k3 = m > 0 ? v2 * cp / m : 0;
+    b.vx = input.dirX * k3;
+    b.vz = input.dirZ * k3;
     b.vy = Math.sin(input.pitch) * v2;
   } else if (b.inLiquid) {
     b.vy = Math.max(b.vy - GRAVITY * 0.25 * dt, b.hop ? -TERMINAL : -2.5);
@@ -1641,7 +1717,7 @@ function safePosition(v, p, fallback) {
 }
 
 // src/titan/flyers.ts
-var isFlyer = (k2) => k2 === "passaro" || k2 === "morcego";
+var isFlyer = (k3) => k3 === "passaro" || k3 === "morcego";
 var FLYER = {
   passaro: { height: 0.3, wander: 10, minAlt: 1.5, maxAlt: 5, fear: 3.5, sleepFear: 2, perchRadius: 14, restS: [4, 9], lostS: 20 },
   morcego: { height: 0.9, wander: 6, minAlt: 1, maxAlt: 5, disturb: 3, roostRadius: 24, skyMax: 3, biteGapS: 1, biteRange: 1.1, damage: 1, loseRange: 16, chaseSpeed: 4.8, lostS: 20, panicS: 8 }
@@ -1660,7 +1736,7 @@ var isFlyThrough = (id) => !isSolid(id) && id !== T.LAKE;
 function flyTo(f, vol, t, speed, dt, h) {
   const b = f.body, dx = t.x - b.x, dy = t.y - b.y, dz = t.z - b.z, d = Math.hypot(dx, dy, dz);
   if (d < 1e-6) return false;
-  const k2 = Math.min(speed * dt, d) / d, sx = dx * k2, sy = dy * k2, sz = dz * k2;
+  const k3 = Math.min(speed * dt, d) / d, sx = dx * k3, sy = dy * k3, sz = dz * k3;
   if (Math.hypot(dx, dz) > 0.05) f.yaw = faunaYaw(dx, dz);
   for (const [mx, my, mz] of [[sx, sy, sz], [sx, 0, sz], [sx, sy, 0], [0, sy, sz], [sx, 0, 0], [0, 0, sz], [0, sy, 0]]) {
     if (mx === 0 && my === 0 && mz === 0) continue;
@@ -1948,15 +2024,15 @@ var isBreedFood = (kind, item) => !!item && BREED_FOOD[kind].includes(item);
 var hasFauna = (g) => g.world === "orvalis" && g.version >= 3;
 function faunaSpecs(g) {
   if (!hasFauna(g)) return [];
-  const chance = groupChanceFor(g.version), out = [], total = FAUNA_ORDER.reduce((a, k2) => a + FAUNA_KINDS[k2].weight, 0);
+  const chance = groupChanceFor(g.version), out = [], total = FAUNA_ORDER.reduce((a, k3) => a + FAUNA_KINDS[k3].weight, 0);
   for (let cx = Math.floor(g.region.min / 16); cx < Math.ceil(g.region.max / 16); cx++) for (let cz = Math.floor(g.region.min / 16); cz < Math.ceil(g.region.max / 16); cz++) {
     const key2 = Math.imul(cx + 64, 4093) + (cz + 64);
     for (let n = 0; n < 3 && hash2(g.seed, key2, 9100 + n * 17) < chance; n++) {
       let pick = hash2(g.seed, key2, 9101 + n * 17) * total, kind = FAUNA_ORDER[0];
-      for (const k2 of FAUNA_ORDER) {
-        pick -= FAUNA_KINDS[k2].weight;
+      for (const k3 of FAUNA_ORDER) {
+        pick -= FAUNA_KINDS[k3].weight;
         if (pick < 0) {
-          kind = k2;
+          kind = k3;
           break;
         }
       }
@@ -2058,8 +2134,8 @@ function hurtFauna(f, damage, fromX, fromZ, knock = 1) {
   return { dead: f.hp <= 0, dealt };
 }
 var faunaBox = (f) => {
-  const K = FAUNA_KINDS[f.kind], k2 = f.baby ? BABY_SCALE : 1, h = K.width * k2 / 2;
-  return { x0: f.body.x - h, y0: f.body.y, z0: f.body.z - h, x1: f.body.x + h, y1: f.body.y + K.height * k2, z1: f.body.z + h };
+  const K = FAUNA_KINDS[f.kind], k3 = f.baby ? BABY_SCALE : 1, h = K.width * k3 / 2;
+  return { x0: f.body.x - h, y0: f.body.y, z0: f.body.z - h, x1: f.body.x + h, y1: f.body.y + K.height * k3, z1: f.body.z + h };
 };
 function rayAabb(ox, oy, oz, dx, dy, dz, bx) {
   let t0 = 0, t1 = Infinity;
@@ -2400,22 +2476,22 @@ function leafLoot(seed, x, y, z, id) {
   return out;
 }
 var LEAF_TICK_MEAN_S = 4096 / 3 / 20;
-var DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
-var k = (x, y, z) => `${x},${y},${z}`;
+var DIRS2 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+var k2 = (x, y, z) => `${x},${y},${z}`;
 var isGeneratedLeaf = (v, x, y, z) => {
   const id = v.get(x, y, z);
-  return isLeaves(id) && (id === v.base(x, y, z) || v.grownLeaves.has(k(x, y, z)));
+  return isLeaves(id) && (id === v.base(x, y, z) || v.grownLeaves.has(k2(x, y, z)));
 };
 function leafDistance(v, x, y, z) {
-  const seen = /* @__PURE__ */ new Set([k(x, y, z)]);
+  const seen = /* @__PURE__ */ new Set([k2(x, y, z)]);
   let frontier = [[x, y, z]];
   for (let depth = 0; depth < LEAF_RANGE; depth++) {
     const next = [];
-    for (const [fx, fy, fz] of frontier) for (const [dx, dy, dz] of DIRS) {
+    for (const [fx, fy, fz] of frontier) for (const [dx, dy, dz] of DIRS2) {
       const nx = fx + dx, ny = fy + dy, nz = fz + dz, id = v.get(nx, ny, nz);
       if (isLog(id)) return depth + 1;
       if (!isLeaves(id)) continue;
-      const key2 = k(nx, ny, nz);
+      const key2 = k2(nx, ny, nz);
       if (!seen.has(key2)) {
         seen.add(key2);
         next.push([nx, ny, nz]);
@@ -2426,12 +2502,12 @@ function leafDistance(v, x, y, z) {
   return LEAF_RANGE + 1;
 }
 function seedLeaves(v, x, y, z) {
-  const seen = /* @__PURE__ */ new Set([k(x, y, z)]);
+  const seen = /* @__PURE__ */ new Set([k2(x, y, z)]);
   let frontier = [[x, y, z]];
   for (let depth = 0; depth < LEAF_RANGE; depth++) {
     const next = [];
-    for (const [fx, fy, fz] of frontier) for (const [dx, dy, dz] of DIRS) {
-      const nx = fx + dx, ny = fy + dy, nz = fz + dz, key2 = k(nx, ny, nz);
+    for (const [fx, fy, fz] of frontier) for (const [dx, dy, dz] of DIRS2) {
+      const nx = fx + dx, ny = fy + dy, nz = fz + dz, key2 = k2(nx, ny, nz);
       if (seen.has(key2) || !isLeaves(v.get(nx, ny, nz))) continue;
       seen.add(key2);
       next.push([nx, ny, nz]);
@@ -2500,9 +2576,9 @@ function creatureSpecs(g) {
   if (g.version < 12) return g.den ? [{ id: "grande", kind: "grande", ...g.den }, { id: "pequeno", kind: "pequeno", ...g.den }] : [];
   const biome = biomeAt(g.arrival.x, g.arrival.z), out = [];
   const near = (p, id, kind, r) => {
-    const k2 = [...id].reduce((a, ch) => Math.imul(a, 31) + ch.charCodeAt(0) >>> 0, 11);
+    const k3 = [...id].reduce((a, ch) => Math.imul(a, 31) + ch.charCodeAt(0) >>> 0, 11);
     for (let i = 0; i < 8; i++) {
-      const ang = (Math.floor(hash2(g.seed, k2, 3) * 8) + i) % 8 * (Math.PI / 4), x = Math.round(p.x + Math.cos(ang) * r), z = Math.round(p.z + Math.sin(ang) * r), top = g.column(x, z).top;
+      const ang = (Math.floor(hash2(g.seed, k3, 3) * 8) + i) % 8 * (Math.PI / 4), x = Math.round(p.x + Math.cos(ang) * r), z = Math.round(p.z + Math.sin(ang) * r), top = g.column(x, z).top;
       if (Math.abs(top - (p.y - 1)) <= 1 && top >= 64) return { id, kind, x, y: top + 1, z };
     }
     return { id, kind, x: p.x, y: p.y, z: p.z };
@@ -2525,7 +2601,7 @@ function creatureSpecs(g) {
   }
   g.nutPlants.forEach((p, i) => {
     if (i === free2) return;
-    for (let k2 = 0; k2 < biome.pequenoPerPlant; k2++) out.push(near(p, k2 ? `p${i}_${k2}` : `p${i}`, "pequeno", 2));
+    for (let k3 = 0; k3 < biome.pequenoPerPlant; k3++) out.push(near(p, k3 ? `p${i}_${k3}` : `p${i}`, "pequeno", 2));
   });
   return out;
 }
@@ -3119,7 +3195,7 @@ function settleDrops(s) {
   }
   return moved;
 }
-var DIRS2 = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+var DIRS3 = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 var hashId = (id) => {
   let h = 2166136261;
   for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619);
@@ -3134,7 +3210,7 @@ function planDisplace(s, cells) {
       const r = hashId(d.id) % 4;
       let spot = null;
       for (let i = 0; i < 4 && !spot; i++) {
-        const [dx, dz] = DIRS2[(i + r) % 4];
+        const [dx, dz] = DIRS3[(i + r) % 4];
         if (free2(x + dx, y, z + dz)) spot = { x: x + dx, y, z: z + dz };
       }
       for (let up = 1; up <= 2 && !spot; up++) if (free2(x, y + up, z)) spot = { x, y: y + up, z };
@@ -3256,8 +3332,8 @@ function growthPoints(soilAt) {
   let p = c === "umido" ? 4 : 2;
   for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
     if (!dx && !dz) continue;
-    const k2 = soilAt(dx, dz);
-    if (k2) p += k2 === "umido" ? 0.75 : 0.25;
+    const k3 = soilAt(dx, dz);
+    if (k3) p += k3 === "umido" ? 0.75 : 0.25;
   }
   return p;
 }
@@ -3453,6 +3529,18 @@ function releaseSapling(s, x, y, z) {
   if (item === null || !s.volume.remove(x, y, z)) return;
   spillBlock(s, item, 1, x, y, z);
 }
+function stepWater(s, dt) {
+  return tickWater(s.volume, dt, {
+    crop: (x, y, z) => s.crops.has(cropKey(x, y, z)),
+    washed: (x, y, z, id) => {
+      if (id === 0) releaseCrop(s, x, y, z);
+      else {
+        const item = itemOfBlock(id);
+        if (item !== null) spillBlock(s, item, 1, x, y, z);
+      }
+    }
+  });
+}
 function releaseMat(s, x, y, z) {
   if (!isMat(s.volume.get(x, y, z)) || !s.volume.remove(x, y, z)) return;
   spillBlock(s, Item.ESTEIRA, 1, x, y, z);
@@ -3627,11 +3715,11 @@ function eatFromSlot(s, slot) {
 function furnaceAt(s, x, y, z) {
   const id = s.volume.get(x, y, z);
   if (!rulesOf(id)) return null;
-  const k2 = furnaceKey(x, y, z);
-  let f = s.furnaces.get(k2);
+  const k3 = furnaceKey(x, y, z);
+  let f = s.furnaces.get(k3);
   if (!f) {
     f = newFurnace();
-    s.furnaces.set(k2, f);
+    s.furnaces.set(k3, f);
     s.metaRev++;
   }
   return f;
@@ -3662,11 +3750,11 @@ function furnaceTakeOut(s, x, y, z, slot) {
 function chestAt(s, x, y, z) {
   const id = s.volume.get(x, y, z);
   if (!isChest(id)) return null;
-  const k2 = furnaceKey(x, y, z);
-  let c = s.chests.get(k2);
+  const k3 = furnaceKey(x, y, z);
+  let c = s.chests.get(k3);
   if (!c) {
     c = newChest(chestSlotsOf(id));
-    s.chests.set(k2, c);
+    s.chests.set(k3, c);
   }
   return c;
 }
@@ -3689,7 +3777,7 @@ function chestTakeOut(s, x, y, z, slot) {
   return { ok: true };
 }
 function spillChest(s, x, y, z) {
-  const k2 = furnaceKey(x, y, z), c = s.chests.get(k2);
+  const k3 = furnaceKey(x, y, z), c = s.chests.get(k3);
   if (!c) return;
   const ry = y;
   c.forEach((st, n) => {
@@ -3698,11 +3786,11 @@ function spillChest(s, x, y, z) {
     s.drops.set(id, { id, item: st.item, ...st.count > 1 ? { count: st.count } : {}, ...st.wear ? { wear: st.wear } : {}, x, y: ry, z });
     s.dropsRev++;
   });
-  s.chests.delete(k2);
+  s.chests.delete(k3);
   s.metaRev++;
 }
 function spillFurnace(s, x, y, z) {
-  const k2 = furnaceKey(x, y, z), f = s.furnaces.get(k2);
+  const k3 = furnaceKey(x, y, z), f = s.furnaces.get(k3);
   if (!f) return;
   const ry = y;
   ["input", "fuel", "output"].forEach((slot, n) => {
@@ -3712,7 +3800,7 @@ function spillFurnace(s, x, y, z) {
     s.drops.set(id, { id, item: st.item, ...st.count > 1 ? { count: st.count } : {}, x, y: ry, z });
     s.dropsRev++;
   });
-  s.furnaces.delete(k2);
+  s.furnaces.delete(k3);
   s.metaRev++;
 }
 function wearHeldTool(s, action) {
@@ -3833,9 +3921,9 @@ function mergeDrops(s) {
   const cells = /* @__PURE__ */ new Map();
   for (const d of s.drops.values()) {
     if (d.wear || s.dropFx.get(d.id)?.fy !== void 0) continue;
-    const k2 = `${d.x},${d.y},${d.z},${d.item},${everLasts(d.id) ? 1 : 0}`, l = cells.get(k2);
+    const k3 = `${d.x},${d.y},${d.z},${d.item},${everLasts(d.id) ? 1 : 0}`, l = cells.get(k3);
     if (l) l.push(d);
-    else cells.set(k2, [d]);
+    else cells.set(k3, [d]);
   }
   let merged = false;
   for (const l of cells.values()) {
@@ -3905,16 +3993,19 @@ function useBucket(s, hit, slot) {
   const v = s.volume;
   if (isBucketEmpty(stack.item)) {
     if (v.get(hit.x, hit.y, hit.z) !== T.LAKE) return { ok: false, msg: "Aponte o balde para o lago" };
-    if (v.get(hit.x, hit.y + 1, hit.z) === T.LAKE) return { ok: false, msg: "O balde s\xF3 recolhe a superf\xEDcie do lago" };
+    if (v.flow.has(`${hit.x},${hit.y},${hit.z}`)) return { ok: false, msg: "O balde s\xF3 recolhe a fonte, n\xE3o a \xE1gua que corre" };
     if (!v.set(hit.x, hit.y, hit.z, T.AIR)) return { ok: false };
     const name = ITEM_NAMES[stack.item];
     s.inventory.replace(slot, bucketFilled(stack.item));
     if (s.inventory.damage(slot, maxDurability(stack.item) === null ? 0 : 1)?.broken) return { ok: true, broken: true, msg: `${name} quebrou` };
     return { ok: true, msg: "Balde cheio" };
   }
+  if (!hit.item && v.get(hit.x, hit.y, hit.z) === T.LAKE && v.makeSource(hit.x, hit.y, hit.z)) {
+    s.inventory.replace(slot, bucketEmptied(stack.item));
+    return { ok: true, msg: "L\xEDquido despejado" };
+  }
   const x = hit.x + hit.nx, y = hit.y + hit.ny, z = hit.z + hit.nz;
   if (hit.item || !v.editable(x, y, z) || v.get(x, y, z) !== T.AIR) return { ok: false, msg: "Aqui n\xE3o d\xE1 para despejar" };
-  if (y > LAKE_LAST_Y) return { ok: false, msg: "O l\xEDquido s\xF3 se despeja em cavidade abaixo da superf\xEDcie do lago" };
   const occupied = s.items.at(x, y, z) ?? [...s.drops.values()].find((d) => d.x === x && d.y === y && d.z === z)?.id ?? null;
   if (occupied || !v.set(x, y, z, T.LAKE)) return { ok: false, msg: "Aqui n\xE3o d\xE1 para despejar" };
   s.inventory.replace(slot, bucketEmptied(stack.item));
@@ -4217,7 +4308,7 @@ function tickArrows(s, dt, viewOf = () => s) {
 // src/titan/goap.ts
 var PLAN_MAX_DEPTH = 10;
 var PLAN_MAX_NODES = 4e3;
-var val = (f, k2) => f[k2] ?? 0;
+var val = (f, k3) => f[k3] ?? 0;
 function holds(c, f) {
   const v = val(f, c.key);
   switch (c.op) {
@@ -4245,17 +4336,17 @@ function plan(facts, want, actions, seed = 0) {
   if (satisfied(want, facts)) return [];
   if (!actions.length) return null;
   const keys = [.../* @__PURE__ */ new Set([...want.map((c) => c.key), ...actions.flatMap((a) => [...a.pre.map((c) => c.key), ...a.effects.map((e) => e.key)])])].sort();
-  const sig = (f) => keys.map((k2) => val(f, k2)).join(",");
+  const sig = (f) => keys.map((k3) => val(f, k3)).join(",");
   const minCost = Math.min(...actions.map((a) => a.cost));
   const h = (f) => satisfied(want, f) ? 0 : minCost;
   const nodes = [{ f: facts, g: 0, h: h(facts), parent: -1, action: null, depth: 0, order: 0 }];
   const best = /* @__PURE__ */ new Map([[sig(facts), 0]]);
-  const open = [0];
+  const open2 = [0];
   const tie = (idx) => hash2(seed, idx, 17);
   let expanded = 0;
-  while (open.length && expanded < PLAN_MAX_NODES) {
-    open.sort((a, b) => nodes[a].g + nodes[a].h - (nodes[b].g + nodes[b].h) || nodes[a].g - nodes[b].g || nodes[a].order - nodes[b].order || tie(a) - tie(b));
-    const idx = open.shift(), n = nodes[idx];
+  while (open2.length && expanded < PLAN_MAX_NODES) {
+    open2.sort((a, b) => nodes[a].g + nodes[a].h - (nodes[b].g + nodes[b].h) || nodes[a].g - nodes[b].g || nodes[a].order - nodes[b].order || tie(a) - tie(b));
+    const idx = open2.shift(), n = nodes[idx];
     if (satisfied(want, n.f)) {
       const out = [];
       for (let i = idx; nodes[i].action; i = nodes[i].parent) out.unshift(nodes[i].action);
@@ -4269,7 +4360,7 @@ function plan(facts, want, actions, seed = 0) {
       if ((best.get(s) ?? Infinity) <= g) return;
       best.set(s, g);
       nodes.push({ f, g, h: h(f), parent: idx, action: a, depth: n.depth + 1, order: n.order * 64 + ai + 1 });
-      open.push(nodes.length - 1);
+      open2.push(nodes.length - 1);
     });
   }
   return null;
@@ -4311,7 +4402,7 @@ setH(SMOOTH_H, T.STONE_SMOOTH, T.BRICK_BLOCK, T.STONE_SLAB, T.STONE_SLAB_TOP, T.
 setH(3.5, T.BRAZIER, T.BRAZIER_LIT, ...Array.from({ length: 8 }, (_, t) => T.FURNACE + t));
 setH(HARD_PLANK, T.LOG_OAK, T.LOG_CHERRY, T.LOG_BIRCH, T.PLANKS_OAK, T.PLANKS_CHERRY, T.PLANKS_BIRCH, ...Array.from({ length: 6 }, (_, i) => T.SLAB_OAK + i), ...Array.from({ length: 12 }, (_, i) => T.STAIR_OAK + i), ...Array.from({ length: 48 }, (_, i) => T.FENCE_OAK + i), ...Array.from({ length: 24 }, (_, i) => T.GATE_OAK + i));
 setH(2.5, T.CARPENTRY, T.CARPENTRY_90, T.CARPENTRY_180, T.CARPENTRY_270, T.WORKBENCH, T.WORKBENCH_90, T.WORKBENCH_180, T.WORKBENCH_270, T.CHEST, T.CHEST_90, T.CHEST_180, T.CHEST_270, ...Array.from({ length: 4 }, (_, t) => T.OCHEST + t), ...Array.from({ length: 4 }, (_, t) => T.OCHEST_CHERRY + t), ...Array.from({ length: 4 }, (_, t) => T.OCHEST_BIRCH + t));
-for (let k2 = 0; k2 < 16; k2++) for (const base of [T.OBED, T.OBED_CHERRY, T.OBED_BIRCH]) HARDNESS.set(base + k2, 0.2);
+for (let k3 = 0; k3 < 16; k3++) for (const base of [T.OBED, T.OBED_CHERRY, T.OBED_BIRCH]) HARDNESS.set(base + k3, 0.2);
 setH(0.2, T.LEAVES_OAK, T.LEAVES_CHERRY, T.LEAVES_BIRCH, T.BED, T.BED_90, T.BED_180, T.BED_270, T.BED_HEAD, T.BED_HEAD_90, T.BED_HEAD_180, T.BED_HEAD_270);
 setH(LEGACY_SAND, T.REED_BLOCK);
 setH(LEGACY_SLAB, T.REED_SLAB, T.REED_SLAB_TOP, T.REED_STAIR, T.REED_STAIR_90, T.REED_STAIR_180, T.REED_STAIR_270, T.REED_CHAIR, T.REED_CHAIR_90, T.REED_CHAIR_180, T.REED_CHAIR_270);
@@ -4863,11 +4954,11 @@ function planErrand(n, vol, e) {
   const g = n.graph;
   if (!g || straightClear(vol, n.body, e.x, e.z)) return;
   let goal = "", bd = Infinity;
-  for (const [k2, p] of Object.entries(g.nodes)) {
+  for (const [k3, p] of Object.entries(g.nodes)) {
     const d = Math.hypot(p.x - e.x, p.z - e.z);
     if (d < bd) {
       bd = d;
-      goal = k2;
+      goal = k3;
     }
   }
   const ids = graphPath(g, n.at, goal);
@@ -4881,11 +4972,11 @@ function endErrand(n) {
   n.path = [];
   if (n.graph) {
     let best = n.at, bd = Infinity;
-    for (const [k2, p] of Object.entries(n.graph.nodes)) {
+    for (const [k3, p] of Object.entries(n.graph.nodes)) {
       const d = Math.hypot(p.x - n.body.x, p.z - n.body.z);
       if (d < bd) {
         bd = d;
-        best = k2;
+        best = k3;
       }
     }
     n.at = best;
@@ -4919,13 +5010,13 @@ var reachableFrom = (feed, f) => {
 };
 function senseFeed(w, n, feed) {
   const f = {}, ready = {}, chest2 = chestTotals(w, feed);
-  for (const k2 of FEED_SPECIES) {
-    f[`n_${k2}`] = 0;
-    f[`e_${k2}`] = 0;
-    f[`l_${k2}`] = 0;
-    f[`b_${k2}`] = foodTotal(n.bag, k2);
-    f[`c_${k2}`] = foodTotal(chest2, k2);
-    ready[k2] = [];
+  for (const k3 of FEED_SPECIES) {
+    f[`n_${k3}`] = 0;
+    f[`e_${k3}`] = 0;
+    f[`l_${k3}`] = 0;
+    f[`b_${k3}`] = foodTotal(n.bag, k3);
+    f[`c_${k3}`] = foodTotal(chest2, k3);
+    ready[k3] = [];
   }
   for (const a of w.fauna) {
     if (a.hp <= 0 || !FEED_SPECIES.includes(a.kind) || !feed.pens.some((p) => inBox(p, a.body.x, a.body.z))) continue;
@@ -4937,11 +5028,11 @@ function senseFeed(w, n, feed) {
       ready[a.kind].push(a);
     }
   }
-  for (const k2 of FEED_SPECIES) {
+  for (const k3 of FEED_SPECIES) {
     const d = (a, b) => Math.hypot(a.body.x - b.body.x, a.body.z - b.body.z), near = MATE_RANGE - 1;
-    const lover = w.fauna.find((a) => a.kind === k2 && !a.baby && a.love > 0 && a.hp > 0 && feed.pens.some((p) => inBox(p, a.body.x, a.body.z)));
-    ready[k2] = lover ? ready[k2].filter((a) => d(a, lover) <= near) : ready[k2].filter((a) => ready[k2].some((b) => b !== a && d(a, b) <= near));
-    f[`e_${k2}`] = ready[k2].length;
+    const lover = w.fauna.find((a) => a.kind === k3 && !a.baby && a.love > 0 && a.hp > 0 && feed.pens.some((p) => inBox(p, a.body.x, a.body.z)));
+    ready[k3] = lover ? ready[k3].filter((a) => d(a, lover) <= near) : ready[k3].filter((a) => ready[k3].some((b) => b !== a && d(a, b) <= near));
+    f[`e_${k3}`] = ready[k3].length;
   }
   return { facts: f, ready };
 }
@@ -4952,15 +5043,15 @@ function feedHeld(n) {
   const slot = spend(n, a.sp), item = slot === null ? void 0 : n.bag.get(slot)?.item;
   return item !== void 0 && AMELIA_HANDS.has(item) ? item : void 0;
 }
-var FEED_ACTIONS = FEED_SPECIES.flatMap((k2) => [
-  { id: `alimentar:${k2}`, cost: 3, pre: [{ key: `b_${k2}`, op: ">=", value: 1 }, { key: `e_${k2}`, op: ">=", value: 1 }], effects: [{ key: `b_${k2}`, op: "add", value: -1 }, { key: `e_${k2}`, op: "add", value: -1 }, { key: `l_${k2}`, op: "add", value: 1 }], data: { kind: "alimentar", sp: k2 } },
-  { id: `pegar:${k2}`, cost: 6, pre: [{ key: `c_${k2}`, op: ">=", value: 1 }], effects: [{ key: `b_${k2}`, op: "add", value: TAKE }, { key: `c_${k2}`, op: "add", value: -TAKE }], data: { kind: "pegar", sp: k2 } }
+var FEED_ACTIONS = FEED_SPECIES.flatMap((k3) => [
+  { id: `alimentar:${k3}`, cost: 3, pre: [{ key: `b_${k3}`, op: ">=", value: 1 }, { key: `e_${k3}`, op: ">=", value: 1 }], effects: [{ key: `b_${k3}`, op: "add", value: -1 }, { key: `e_${k3}`, op: "add", value: -1 }, { key: `l_${k3}`, op: "add", value: 1 }], data: { kind: "alimentar", sp: k3 } },
+  { id: `pegar:${k3}`, cost: 6, pre: [{ key: `c_${k3}`, op: ">=", value: 1 }], effects: [{ key: `b_${k3}`, op: "add", value: TAKE }, { key: `c_${k3}`, op: "add", value: -TAKE }], data: { kind: "pegar", sp: k3 } }
 ]);
 function feedGoals(f, target) {
   const goals = [];
-  for (const k2 of FEED_SPECIES) {
-    const n = f[`n_${k2}`] ?? 0, l = f[`l_${k2}`] ?? 0;
-    if (n < target && n >= 2 && l < 2) goals.push({ id: `alimentar:${k2}`, priority: 100 + (target - n) * 10 + (l === 1 ? PAIR_BONUS : 0), want: [{ key: `l_${k2}`, op: ">=", value: l + 1 }] });
+  for (const k3 of FEED_SPECIES) {
+    const n = f[`n_${k3}`] ?? 0, l = f[`l_${k3}`] ?? 0;
+    if (n < target && n >= 2 && l < 2) goals.push({ id: `alimentar:${k3}`, priority: 100 + (target - n) * 10 + (l === 1 ? PAIR_BONUS : 0), want: [{ key: `l_${k3}`, op: ">=", value: l + 1 }] });
   }
   return goals;
 }
@@ -5613,8 +5704,8 @@ var TitanGenerator = class {
     const a = this.arrival, base = derive(this.seed, PURPOSE.brasa), reach = this.walkable();
     const key2 = (x, z) => (x + 4096) * 8192 + (z + 4096);
     const out = [];
-    for (const k2 of reach) {
-      const x = Math.floor(k2 / 8192) - 4096, z = k2 % 8192 - 4096;
+    for (const k3 of reach) {
+      const x = Math.floor(k3 / 8192) - 4096, z = k3 % 8192 - 4096;
       if (x < this.region.min + 4 || x >= this.region.max - 4 || z < this.region.min + 4 || z >= this.region.max - 4) continue;
       if (Math.hypot(x - a.x, z - a.z) > 30 || this.inClearing(x, z, 3)) continue;
       const c = this.column(x, z);
@@ -5646,9 +5737,9 @@ var TitanGenerator = class {
   reedsForSites() {
     const seen = /* @__PURE__ */ new Set(), out = [];
     for (const e of this.emberSites) for (const r of this.reedsFor(e.x, e.z)) {
-      const k2 = (r.x + 4096) * 8192 + (r.z + 4096);
-      if (seen.has(k2) || this.emberSites.some((o) => Math.abs(r.x - o.x) <= 1 && Math.abs(r.z - o.z) <= 1)) continue;
-      seen.add(k2);
+      const k3 = (r.x + 4096) * 8192 + (r.z + 4096);
+      if (seen.has(k3) || this.emberSites.some((o) => Math.abs(r.x - o.x) <= 1 && Math.abs(r.z - o.z) <= 1)) continue;
+      seen.add(k3);
       out.push(r);
     }
     const reach = this.walkable(), base = derive(this.seed, PURPOSE.junco);
@@ -5656,10 +5747,10 @@ var TitanGenerator = class {
       if (out.some((r) => Math.hypot(r.x - e.x, r.z - e.z) <= 5)) continue;
       const ring = [];
       for (let dz = -3; dz <= 3; dz++) for (let dx = -3; dx <= 3; dx++) {
-        const x = e.x + dx, z = e.z + dz, k2 = (x + 4096) * 8192 + (z + 4096), c = Math.max(Math.abs(dx), Math.abs(dz));
-        if (c < 2 || seen.has(k2) || !reach.has(k2) || !this.inRegion(x, z)) continue;
+        const x = e.x + dx, z = e.z + dz, k3 = (x + 4096) * 8192 + (z + 4096), c = Math.max(Math.abs(dx), Math.abs(dz));
+        if (c < 2 || seen.has(k3) || !reach.has(k3) || !this.inRegion(x, z)) continue;
         const col = this.column(x, z);
-        if (col.surface !== T.SAND && col.surface !== T.DAMP_SAND || this.emberKeys.has(k2) || this.copper.has(k2)) continue;
+        if (col.surface !== T.SAND && col.surface !== T.DAMP_SAND || this.emberKeys.has(k3) || this.copper.has(k3)) continue;
         ring.push({ x, z, h: hash2(base, x * 131 + z, 9) });
       }
       ring.sort((p, q) => p.h - q.h || p.x - q.x || p.z - q.z);
@@ -5703,12 +5794,12 @@ var TitanGenerator = class {
     const seen = /* @__PURE__ */ new Set(), out = [];
     for (const c of centers) {
       for (let dz = -3; dz <= 3; dz++) for (let dx = -3; dx <= 3; dx++) {
-        const x = c.x + dx, z = c.z + dz, k2 = key2(x, z);
-        if (seen.has(k2) || Math.abs(x - ex) <= 1 && Math.abs(z - ez) <= 1 || !reach.has(k2) || !this.inRegion(x, z)) continue;
+        const x = c.x + dx, z = c.z + dz, k3 = key2(x, z);
+        if (seen.has(k3) || Math.abs(x - ex) <= 1 && Math.abs(z - ez) <= 1 || !reach.has(k3) || !this.inRegion(x, z)) continue;
         const col = this.column(x, z);
         if (col.surface !== T.DAMP_SAND || col.top < 63 || col.top > 65) continue;
         if (hash2(base, x * 131 + z, 5) > 0.5) continue;
-        seen.add(k2);
+        seen.add(k3);
         out.push({ x, y: col.top + 1, z });
       }
     }
@@ -5724,8 +5815,8 @@ var TitanGenerator = class {
     const key2 = (x, z) => (x + 4096) * 8192 + (z + 4096);
     const reeds = new Set(this.reeds.map((r) => key2(r.x, r.z)));
     const cands = [];
-    for (const k2 of reach) {
-      const x = Math.floor(k2 / 8192) - 4096, z = k2 % 8192 - 4096;
+    for (const k3 of reach) {
+      const x = Math.floor(k3 / 8192) - 4096, z = k3 % 8192 - 4096;
       if (x < this.region.min + 4 || x >= this.region.max - 4 || z < this.region.min + 4 || z >= this.region.max - 4) continue;
       if (this.inClearing(x, z, 3) || reeds.has(key2(x, z))) continue;
       const c = this.column(x, z);
@@ -5791,11 +5882,11 @@ var TitanGenerator = class {
       for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const nx = x + dx, nz = z + dz;
         if (nx < this.region.min + 1 || nx >= this.region.max - 1 || nz < this.region.min + 1 || nz >= this.region.max - 1) continue;
-        const k2 = key2(nx, nz);
-        if (seen.has(k2)) continue;
+        const k3 = key2(nx, nz);
+        if (seen.has(k3)) continue;
         const nt = this.baseTop(nx, nz);
         if (nt < 63 || Math.abs(nt - t) > 1) continue;
-        seen.add(k2);
+        seen.add(k3);
         queue.push([nx, nz]);
       }
     }
@@ -5805,8 +5896,8 @@ var TitanGenerator = class {
   outcropSpot(reach, others, strict) {
     const a = this.arrival;
     const cells = [];
-    for (const k2 of reach) {
-      const x = Math.floor(k2 / 8192) - 4096, z = k2 % 8192 - 4096;
+    for (const k3 of reach) {
+      const x = Math.floor(k3 / 8192) - 4096, z = k3 % 8192 - 4096;
       cells.push({ x, z, d: Math.hypot(x - a.x, z - a.z) });
     }
     cells.sort((p, q) => p.d - q.d || p.x - q.x || p.z - q.z);
@@ -5839,8 +5930,8 @@ var TitanGenerator = class {
   /** Posições (x, y, z) dos veios naturais (v3), com o tipo. Vazio nas versões anteriores. */
   veinCells() {
     const out = [];
-    for (const [k2, kind] of this.veins) {
-      const x = Math.floor(k2 / 8192) - 4096, z = k2 % 8192 - 4096;
+    for (const [k3, kind] of this.veins) {
+      const x = Math.floor(k3 / 8192) - 4096, z = k3 % 8192 - 4096;
       out.push({ kind, x, y: this.column(x, z).top, z });
     }
     return out;
@@ -5852,8 +5943,8 @@ var TitanGenerator = class {
   placeCopper() {
     const a = this.arrival, base = derive(this.seed, PURPOSE.cobre), reach = this.walkable();
     const cands = [];
-    for (const k2 of reach) {
-      const x = Math.floor(k2 / 8192) - 4096, z = k2 % 8192 - 4096;
+    for (const k3 of reach) {
+      const x = Math.floor(k3 / 8192) - 4096, z = k3 % 8192 - 4096;
       if (x < this.region.min + 8 || x >= this.region.max - 8 || z < this.region.min + 8 || z >= this.region.max - 8) continue;
       const d = Math.hypot(x - a.x, z - a.z), t = this.rawTop(x, z);
       if (d < 18 || d > 55 || this.lakeField(x, z) > -10 || t < 64 || t > 72) continue;
@@ -5888,8 +5979,8 @@ var TitanGenerator = class {
   placeShelters() {
     const a = this.arrival, base = derive(this.seed, PURPOSE.abrigo), reach = this.walkable();
     const cands = [];
-    for (const k2 of reach) {
-      const x = Math.floor(k2 / 8192) - 4096, z = k2 % 8192 - 4096;
+    for (const k3 of reach) {
+      const x = Math.floor(k3 / 8192) - 4096, z = k3 % 8192 - 4096;
       if (x < this.region.min + 8 || x >= this.region.max - 8 || z < this.region.min + 8 || z >= this.region.max - 8) continue;
       const d = Math.hypot(x - a.x, z - a.z), t = this.rawTop(x, z);
       if (d < 16 || d > 55 || this.lakeField(x, z) > -10 || t < 64 || t > 70) continue;
@@ -5915,12 +6006,12 @@ var TitanGenerator = class {
     const cands = [];
     const seen = /* @__PURE__ */ new Set();
     for (const r of this.reeds) for (let dz = -7; dz <= 7; dz++) for (let dx = -7; dx <= 7; dx++) {
-      const x = r.x + dx, z = r.z + dz, k2 = key2(x, z);
-      if (seen.has(k2) || taken.has(k2) || !reach.has(k2) || !this.inRegion(x, z)) continue;
-      seen.add(k2);
+      const x = r.x + dx, z = r.z + dz, k3 = key2(x, z);
+      if (seen.has(k3) || taken.has(k3) || !reach.has(k3) || !this.inRegion(x, z)) continue;
+      seen.add(k3);
       const c = this.column(x, z);
       if (c.surface !== T.SAND && c.surface !== T.DAMP_SAND || c.top < 63 || c.top > 66) continue;
-      if (this.copper.has(k2) || this.emberKeys.has(k2)) continue;
+      if (this.copper.has(k3) || this.emberKeys.has(k3)) continue;
       cands.push({ x, z, top: c.top, h: hash2(base, x * 131 + z, 5) });
     }
     cands.sort((p, q) => p.h - q.h || p.x - q.x || p.z - q.z);
@@ -5979,9 +6070,9 @@ var TitanGenerator = class {
   findArrival() {
     const base = derive(this.seed, PURPOSE.chegada);
     let best = null;
-    for (let k2 = 0; k2 < 600 && !best; k2++) {
-      const x0 = Math.floor(hash2(base, k2, 11) * (this.region.max - this.region.min - 16)) + this.region.min + 8;
-      const z0 = Math.floor(hash2(base, k2, 23) * (this.region.max - this.region.min - 16)) + this.region.min + 8;
+    for (let k3 = 0; k3 < 600 && !best; k3++) {
+      const x0 = Math.floor(hash2(base, k3, 11) * (this.region.max - this.region.min - 16)) + this.region.min + 8;
+      const z0 = Math.floor(hash2(base, k3, 23) * (this.region.max - this.region.min - 16)) + this.region.min + 8;
       if (this.clearingScore(x0, z0) <= 14) best = { x0, z0 };
     }
     if (!best) {
@@ -6011,9 +6102,9 @@ var TitanGenerator = class {
     for (const [i, kind] of ["rock", "ice"].entries()) {
       const phi0 = hash2(base, i, 5) * Math.PI * 2;
       let found = false;
-      for (let k2 = 0; k2 < (v1 ? 48 : 240); k2++) {
-        const phi = phi0 + k2 * 2.399963;
-        const dist3 = v1 ? 9 + k2 % 4 * 2 : 8 + k2 % 6 * 2;
+      for (let k3 = 0; k3 < (v1 ? 48 : 240); k3++) {
+        const phi = phi0 + k3 * 2.399963;
+        const dist3 = v1 ? 9 + k3 % 4 * 2 : 8 + k3 % 6 * 2;
         const x = Math.round(a.x + Math.cos(phi) * dist3);
         const z = Math.round(a.z + Math.sin(phi) * dist3);
         const m = v1 ? 6 : 5;
@@ -6155,9 +6246,9 @@ var TitanGenerator = class {
       for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) this.genOreChunk(cx + dx, cz + dz);
       this.oreReady.add(rk);
     }
-    const k2 = ((x + 4096) * 8192 + (z + 4096)) * 512 + (y + 64);
-    if (this.amberKeys.has(k2)) return T.EMBER_VEIN;
-    return this.ores.get(k2)?.id ?? null;
+    const k3 = ((x + 4096) * 8192 + (z + 4096)) * 512 + (y + 64);
+    if (this.amberKeys.has(k3)) return T.EMBER_VEIN;
+    return this.ores.get(k3)?.id ?? null;
   }
   genOreChunk(cx, cz) {
     const ck = (cx + 512) * 1024 + (cz + 512);
@@ -6169,9 +6260,9 @@ var TitanGenerator = class {
     oreRulesFor(this.version).forEach((rule, ri) => {
       const rng = mulberry32((derive(this.seed, PURPOSE.mina) ^ Math.imul(ck + 1, 2654435761) ^ Math.imul(ri + 1, 2246822507)) >>> 0);
       const n = attemptsFor(rng, rule.veinsPerChunk);
-      for (let k2 = 0; k2 < n; k2++) {
+      for (let k3 = 0; k3 < n; k3++) {
         const x = cx * 16 + Math.floor(rng() * 16), z = cz * 16 + Math.floor(rng() * 16), y = sampleOreY(rng, rule);
-        const pri = ri * 1e10 + ck * 1e3 + k2;
+        const pri = ri * 1e10 + ck * 1e3 + k3;
         for (const [vx, vy, vz] of veinCells(rng, x, y, z, rule, replaceable, exposed)) {
           const key2 = ((vx + 4096) * 8192 + (vz + 4096)) * 512 + (vy + 64), old = this.ores.get(key2);
           if (!old || pri < old.pri) this.ores.set(key2, { id: rule.blockId, pri });
@@ -6224,10 +6315,10 @@ function buildingBlockAt(b, x, y, z) {
     const along = side === "N" || side === "S" ? lx : lz, len = side === "N" || side === "S" ? w : d;
     if (side === b.door) {
       const mid = Math.floor(len / 2), cells = b.doors === 2 ? [mid - 1, mid] : [mid];
-      const k3 = cells.indexOf(along);
-      if (k3 >= 0 && dy <= 2) {
+      const k4 = cells.indexOf(along);
+      if (k4 >= 0 && dy <= 2) {
         const turn = SIDE_TURN[side], [rx, rz] = doorRight(turn), towardRight = (side === "N" || side === "S" ? rx : rz) > 0;
-        const hingeRight = b.doors === 2 && k3 === 1 === towardRight;
+        const hingeRight = b.doors === 2 && k4 === 1 === towardRight;
         return doorId(turn, hingeRight, false, dy === 2);
       }
     } else if (b.windows.includes(side) && dy === 2 && windowOffsets(len).includes(along)) {
@@ -6237,15 +6328,15 @@ function buildingBlockAt(b, x, y, z) {
   }
   const across = b.ridge === "x" ? lz : lx, span2 = b.ridge === "x" ? d : w;
   const alongR = b.ridge === "x" ? lx : lz, lenR = b.ridge === "x" ? w : d;
-  const k2 = dy - b.wall - 1;
+  const k3 = dy - b.wall - 1;
   const kmax = Math.floor((span2 - 1) / 2);
-  if (k2 > kmax) return 0;
+  if (k3 > kmax) return 0;
   const lowSide = across <= span2 - 1 - across ? b.ridge === "x" ? "N" : "O" : b.ridge === "x" ? "S" : "L";
   const dist3 = Math.min(across, span2 - 1 - across);
   const gable = alongR === 0 || alongR === lenR - 1;
-  if (dist3 === k2 && !(span2 % 2 === 1 && k2 === kmax)) return woodStairId(0, SIDE_TURN[lowSide]);
-  if (span2 % 2 === 1 && k2 === kmax && dist3 === kmax) return T.PLANKS_OAK;
-  if (gable && dist3 > k2) return T.PLANKS_OAK;
+  if (dist3 === k3 && !(span2 % 2 === 1 && k3 === kmax)) return woodStairId(0, SIDE_TURN[lowSide]);
+  if (span2 % 2 === 1 && k3 === kmax && dist3 === kmax) return T.PLANKS_OAK;
+  if (gable && dist3 > k3) return T.PLANKS_OAK;
   return 0;
 }
 function furnishingBlockAt(b, x, y, z) {
@@ -6322,8 +6413,8 @@ var ORVALIS_ORE_RULES = [
 var CLEARING2 = 6;
 var SEA_BAND = 20;
 var GRID = 5;
-var sm = (k2) => {
-  const c = Math.min(1, Math.max(0, k2));
+var sm = (k3) => {
+  const c = Math.min(1, Math.max(0, k3));
   return c * c * (3 - 2 * c);
 };
 var NO_TREES = [];
@@ -6407,11 +6498,11 @@ var OrvalisGenerator = class {
     for (const q of this.grutaQuadrants()) {
       if (list.length >= this.grutaMax()) break;
       const qx = q & 1, qz = q >> 1;
-      for (let k2 = 0; k2 < GRUTA.attempts; k2++) {
-        const x = this.region.min + qx * w + 8 + Math.floor(hash2(seed, q * 100 + k2, 1) * (w - 16)), z = this.region.min + qz * w + 8 + Math.floor(hash2(seed, q * 100 + k2, 2) * (w - 16));
+      for (let k3 = 0; k3 < GRUTA.attempts; k3++) {
+        const x = this.region.min + qx * w + 8 + Math.floor(hash2(seed, q * 100 + k3, 1) * (w - 16)), z = this.region.min + qz * w + 8 + Math.floor(hash2(seed, q * 100 + k3, 2) * (w - 16));
         const top = this.column(x, z).top;
         if (top < GRUTA.minTop || Math.hypot(x - ax, z - az) < GRUTA.arrivalGap || !this.grutaAllowed(x, z)) continue;
-        const r = GRUTA.rMin + Math.floor(hash2(seed, q * 100 + k2, 3) * (GRUTA.rMax - GRUTA.rMin + 1)), h = GRUTA.hMin + Math.floor(hash2(seed, q * 100 + k2, 4) * (GRUTA.hMax - GRUTA.hMin + 1));
+        const r = GRUTA.rMin + Math.floor(hash2(seed, q * 100 + k3, 3) * (GRUTA.rMax - GRUTA.rMin + 1)), h = GRUTA.hMin + Math.floor(hash2(seed, q * 100 + k3, 4) * (GRUTA.hMax - GRUTA.hMin + 1));
         const gy = Math.max(65, Math.min(top - 9, 74));
         let roofOk = true;
         for (let i = 0; i < 8 && roofOk; i++) {
@@ -6419,7 +6510,7 @@ var OrvalisGenerator = class {
           roofOk = this.inRegion(rx, rz) && this.column(rx, rz).top >= gy + h + GRUTA.roof && this.grutaAllowed(rx, rz);
         }
         if (!roofOk) continue;
-        const a0 = Math.floor(hash2(seed, q * 100 + k2, 5) * 8);
+        const a0 = Math.floor(hash2(seed, q * 100 + k3, 5) * 8);
         let path = null;
         for (let d = 0; d < 8 && !path; d++) {
           const a = (a0 + d) / 8 * Math.PI * 2, dx = Math.cos(a), dz = Math.sin(a), p = [];
@@ -6505,8 +6596,8 @@ var OrvalisGenerator = class {
     };
     let pick = null;
     const span2 = this.region.max - this.region.min - 2 * (SEA_BAND + 6);
-    for (let k2 = 0; k2 < 800 && !pick; k2++) {
-      const x0 = Math.floor(hash2(base, k2, 11) * span2) + this.region.min + SEA_BAND + 6, z0 = Math.floor(hash2(base, k2, 23) * span2) + this.region.min + SEA_BAND + 6;
+    for (let k3 = 0; k3 < 800 && !pick; k3++) {
+      const x0 = Math.floor(hash2(base, k3, 11) * span2) + this.region.min + SEA_BAND + 6, z0 = Math.floor(hash2(base, k3, 23) * span2) + this.region.min + SEA_BAND + 6;
       const level = flat(x0, z0);
       if (level !== null) pick = { x0, z0, level };
     }
@@ -6576,28 +6667,28 @@ var OrvalisGenerator = class {
   }
   /** Bloco do recife na célula `(x, y, z)` acima do piso `top` (0 = nada): monte de coral vivo e, por cima, coral ou gorgônia. */
   reefBlock(x, y, z, top) {
-    const k2 = y - top;
-    if (k2 < 1 || k2 > 3) return 0;
+    const k3 = y - top;
+    if (k3 < 1 || k3 > 3) return 0;
     const r = this.reefInfo(x, z, top);
     if (!r) return 0;
-    if (k2 <= r.h) return T.CORAL_BLOCK + Math.floor(hash2(this.seed ^ 709, Math.floor(x / REEF.famCell), Math.floor(z / REEF.famCell)) * 5);
-    return k2 === r.h + 1 ? r.plant : 0;
+    if (k3 <= r.h) return T.CORAL_BLOCK + Math.floor(hash2(this.seed ^ 709, Math.floor(x / REEF.famCell), Math.floor(z / REEF.famCell)) * 5);
+    return k3 === r.h + 1 ? r.plant : 0;
   }
   /** Planta aquática da célula `(x, y, z)` acima do piso `top` (0 = só água): erva marinha, erva alta ou alga, pela regra pura `FLORA` (v5, ADR 0135). */
   floraBlock(x, y, z, top) {
-    const k2 = y - top, depth = LAKE_LAST_Y - top;
-    if (k2 < 1 || k2 > 13 || depth < 2 || top > 61) return 0;
+    const k3 = y - top, depth = LAKE_LAST_Y - top;
+    if (k3 < 1 || k3 > 13 || depth < 2 || top > 61) return 0;
     if (this.version >= 6 && this.reefInfo(x, z, top) !== null) return 0;
     const c = this.column(x, z);
     if (c.surface !== T.BEACH || this.arrival.clearing && x >= this.arrival.clearing.x0 && x < this.arrival.clearing.x0 + this.arrival.clearing.size && z >= this.arrival.clearing.z0 && z < this.arrival.clearing.z0 + this.arrival.clearing.size) return 0;
     const r = hash2(this.seed ^ 20970, x, z), r22 = hash2(this.seed ^ 2583, x, z);
     if (depth >= FLORA.kelpMinDepth && r < FLORA.kelp) {
       const h = Math.min(depth - 2, FLORA.kelpBase + Math.floor(r22 * FLORA.kelpSpread));
-      return k2 < h ? T.KELP : k2 === h ? T.KELP_TOP : 0;
+      return k3 < h ? T.KELP : k3 === h ? T.KELP_TOP : 0;
     }
     if (r >= FLORA.kelp && r < FLORA.kelp + FLORA.seagrass) {
-      if (depth >= 3 && r22 < FLORA.tallShare) return k2 === 1 ? T.SEAGRASS_TALL : k2 === 2 ? T.SEAGRASS_TALL_TOP : 0;
-      return k2 === 1 ? T.SEAGRASS : 0;
+      if (depth >= 3 && r22 < FLORA.tallShare) return k3 === 1 ? T.SEAGRASS_TALL : k3 === 2 ? T.SEAGRASS_TALL_TOP : 0;
+      return k3 === 1 ? T.SEAGRASS : 0;
     }
     return 0;
   }
@@ -6645,8 +6736,8 @@ var OrvalisGenerator = class {
     ORVALIS_ORE_RULES.forEach((rule, ri) => {
       const rng = mulberry32((derive(this.seed, PURPOSE2.mina) ^ Math.imul(ck + 1, 2654435761) ^ Math.imul(ri + 1, 2246822507)) >>> 0);
       const n = attemptsFor(rng, rule.veinsPerChunk);
-      for (let k2 = 0; k2 < n; k2++) {
-        const x = cx * 16 + Math.floor(rng() * 16), z = cz * 16 + Math.floor(rng() * 16), y = sampleOreY(rng, rule), pri = ri * 1e10 + ck * 1e3 + k2;
+      for (let k3 = 0; k3 < n; k3++) {
+        const x = cx * 16 + Math.floor(rng() * 16), z = cz * 16 + Math.floor(rng() * 16), y = sampleOreY(rng, rule), pri = ri * 1e10 + ck * 1e3 + k3;
         for (const [vx, vy, vz] of veinCells(rng, x, y, z, rule, replaceable, exposed)) {
           const key2 = ((vx + 4096) * 8192 + (vz + 4096)) * 512 + (vy + 64), old = this.ores.get(key2);
           if (!old || pri < old.pri) this.ores.set(key2, { id: rule.blockId, pri });
@@ -6889,8 +6980,8 @@ var CostaGenerator = class extends OrvalisGenerator {
         if (this.campAround(tx, tz, CAMP_TREE_R)) return;
         const t = { x: tx, z: tz, top: this.column(tx, tz).top, h: 4 + Math.floor(hash2(this.seed, n, 31) * 3), sp: "oak", seed: Math.floor(hash2(this.seed, n, 37) * 4294967296) };
         for (let dz = -3; dz <= 3; dz++) for (let dx = -3; dx <= 3; dx++) {
-          const k2 = cellKey(tx + dx, tz + dz);
-          (m.get(k2) ?? m.set(k2, []).get(k2)).push(t);
+          const k3 = cellKey(tx + dx, tz + dz);
+          (m.get(k3) ?? m.set(k3, []).get(k3)).push(t);
         }
       });
       this.costaTrees = m;
@@ -6899,22 +6990,22 @@ var CostaGenerator = class extends OrvalisGenerator {
   }
   /** Muro de pedra lisa (4 blocos), cercas e porteiras de carvalho por cima do terreno; o resto é o da base. */
   blockAt(x, y, z) {
-    const k2 = cellKey(x, z);
+    const k3 = cellKey(x, z);
     if (this.hasCamps && COSTA_CAMP_SITES.some((c) => c.x === x && c.z === z) && y === this.column(x, z).top + 1) return T.CAMPFIRE;
     if (this.version >= 102 && y > COSTA_PLAN.soloY) for (const b of COSTA_BUILDS) {
       const id = buildingBlockAt(b, x, y, z) || (this.version >= 103 ? furnishingBlockAt(b, x, y, z) : 0) || (this.version >= 104 ? furnishingExtraAt(b, x, y, z) : 0) || (this.version >= 105 ? furnishingV105At(b, x, y, z) : 0);
       if (id) return id;
     }
-    if (y >= COSTA_PLAN.muro.y[0] && y <= COSTA_PLAN.muro.y[1] && COSTA_WALL.has(k2)) return T.STONE_SMOOTH;
+    if (y >= COSTA_PLAN.muro.y[0] && y <= COSTA_PLAN.muro.y[1] && COSTA_WALL.has(k3)) return T.STONE_SMOOTH;
     if (y === COSTA_PLAN.cercas.yBase) {
-      if (COSTA_FENCE.has(k2)) {
+      if (COSTA_FENCE.has(k3)) {
         const link = (cx, cz, axisX) => {
           const kk = cellKey(cx, cz);
           return COSTA_FENCE.has(kk) || COSTA_GATES.has(kk) && COSTA_GATE_X(cx, cz) === axisX;
         };
         return fenceId(0, (link(x, z - 1, false) ? WALL_N : 0) | (link(x + 1, z, true) ? WALL_E : 0) | (link(x, z + 1, false) ? WALL_S : 0) | (link(x - 1, z, true) ? WALL_W : 0));
       }
-      if (COSTA_GATES.has(k2)) return gateId(0, COSTA_GATE_X(x, z) ? 0 : 1, false);
+      if (COSTA_GATES.has(k3)) return gateId(0, COSTA_GATE_X(x, z) ? 0 : 1, false);
     }
     return super.blockAt(x, y, z);
   }
@@ -6952,7 +7043,7 @@ var TITAN_SAVE_VERSION = 9;
 // src/titan/light.ts
 var LIGHT_MAX = 15;
 var lightKey = (x, y, z) => ((x + 2048) * 4096 + (z + 2048)) * 512 + (y - Y_MIN);
-var DIRS3 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+var DIRS4 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 var LightStore = class _LightStore {
   sections = /* @__PURE__ */ new Map();
   static key(cx, cz, sy) {
@@ -6967,12 +7058,12 @@ var LightStore = class _LightStore {
     return i & 1 ? b >> 4 : b & 15;
   }
   set(x, y, z, v) {
-    const cx = x >> 4, cz = z >> 4, yy = y - Y_MIN, sy = yy >> 4, k2 = _LightStore.key(cx, cz, sy);
-    let a = this.sections.get(k2);
+    const cx = x >> 4, cz = z >> 4, yy = y - Y_MIN, sy = yy >> 4, k3 = _LightStore.key(cx, cz, sy);
+    let a = this.sections.get(k3);
     if (!a) {
       if (v === 0) return;
       a = new Uint8Array(2048);
-      this.sections.set(k2, a);
+      this.sections.set(k3, a);
     }
     const i = ((yy & 15) << 4 | z & 15) << 4 | x & 15;
     a[i >> 1] = i & 1 ? a[i >> 1] & 15 | v << 4 : a[i >> 1] & 240 | v;
@@ -7015,7 +7106,7 @@ var LightEngine = class {
     for (let h = 0; h < q.length; h += 4) {
       const x = q[h], y = q[h + 1], z = q[h + 2], l = q[h + 3];
       if (l <= 1) continue;
-      for (const [dx, dy, dz] of DIRS3) {
+      for (const [dx, dy, dz] of DIRS4) {
         const nx = x + dx, ny = y + dy, nz = z + dz;
         if (!this.inside(nx, ny, nz) || this.isOpaque(nx, ny, nz) || this.store.get(nx, ny, nz) >= l - 1) continue;
         this.put(nx, ny, nz, l - 1);
@@ -7034,7 +7125,7 @@ var LightEngine = class {
     const rq = [x, y, z, old], aq = [];
     for (let h = 0; h < rq.length; h += 4) {
       const cx = rq[h], cy = rq[h + 1], cz = rq[h + 2], lvl = rq[h + 3];
-      for (const [dx, dy, dz] of DIRS3) {
+      for (const [dx, dy, dz] of DIRS4) {
         const nx = cx + dx, ny = cy + dy, nz = cz + dz;
         if (!this.inside(nx, ny, nz)) continue;
         const nl = this.store.get(nx, ny, nz);
@@ -7077,7 +7168,7 @@ var LightEngine = class {
   /** O sólido de (x, y, z) saiu: a luz das vizinhas entra na célula e segue. */
   blockRemoved(x, y, z) {
     const q = [];
-    for (const [dx, dy, dz] of DIRS3) {
+    for (const [dx, dy, dz] of DIRS4) {
       const nx = x + dx, ny = y + dy, nz = z + dz;
       if (!this.inside(nx, ny, nz)) continue;
       const l = this.store.get(nx, ny, nz);
@@ -7147,13 +7238,13 @@ var SkyLight = class {
   sweep(x, z, yLow, queue) {
     let level = SKY_MAX;
     for (let y = this.scanTop[this.col(x, z)]; y >= this.w.yMin; y--) {
-      const k2 = this.w.kind(x, y, z);
-      if (k2 === 2) {
+      const k3 = this.w.kind(x, y, z);
+      if (k3 === 2) {
         this.lv[this.cell(x, y, z)] = 0;
         this.base[this.cell(x, y, z)] = 0;
         return;
       }
-      if (k2 === 1 && level > 0) level--;
+      if (k3 === 1 && level > 0) level--;
       if (y >= yLow) {
         const i = this.cell(x, y, z);
         this.lv[i] = level;
@@ -7164,20 +7255,20 @@ var SkyLight = class {
   }
   /** Inundação: cada célula passa `nível − 1` aos vizinhos não opacos (para baixo, o 15 desce inteiro); filtros tiram 1 a mais. `box` limita onde se escreve (a vizinhança refeita). */
   flood(queue, box) {
-    const DIRS4 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+    const DIRS5 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
     for (let head = 0; head < queue.length; head += 3) {
       const x = queue[head], y = queue[head + 1], z = queue[head + 2], v = this.lv[this.cell(x, y, z)];
       if (v < 2) continue;
-      for (const [dx, dy, dz] of DIRS4) {
+      for (const [dx, dy, dz] of DIRS5) {
         const nx = x + dx, ny = y + dy, nz = z + dz;
         if (!this.inside(nx, nz) || ny < this.w.yMin || ny > this.w.yMax || ny > this.scanTop[this.col(nx, nz)]) continue;
         if (box && (nx < box.x0 || nx >= box.x1 || nz < box.z0 || nz >= box.z1 || ny < box.y0 || ny > box.y1)) continue;
         let nv = dy === -1 && v === SKY_MAX ? SKY_MAX : v - 1;
         const i = this.cell(nx, ny, nz);
         if (nv <= this.lv[i]) continue;
-        const k2 = this.w.kind(nx, ny, nz);
-        if (k2 === 2) continue;
-        if (k2 === 1 && nv > 0) nv -= 1;
+        const k3 = this.w.kind(nx, ny, nz);
+        if (k3 === 2) continue;
+        if (k3 === 1 && nv > 0) nv -= 1;
         if (nv > this.lv[i]) {
           this.lv[i] = nv;
           queue.push(nx, ny, nz);
@@ -7314,6 +7405,34 @@ var TitanVolume = class _TitanVolume {
   }
   /** Gancho de edição (ADR 0104): a sala do servidor o usa para repassar cada célula mudada aos jogadores. Fora da sala fica nulo. */
   onSet = null;
+  // ---- Fluxo da água (ADR 0218; só de execução, fora do save; `titan/water.ts`) ----
+  /** Células de água em fluxo (chave "x,y,z" → nível 1–8); a água de `T.LAKE` fora daqui é fonte. */
+  flow = /* @__PURE__ */ new Map();
+  /** Células a reavaliar pelo fluxo. */
+  waterPending = /* @__PURE__ */ new Map();
+  waterScanned = false;
+  waterAcc = 0;
+  queueWater(x, y, z) {
+    if (this.waterPending.size < 6e3) this.waterPending.set(`${x},${y},${z}`, [x, y, z]);
+  }
+  /** Fontes postas por edição (balde, buraco ao lado do lago): ao reabrir, voltam a fluir. */
+  waterSeedsFromEdits() {
+    const out = [];
+    for (const [key2, cells] of this.edits) {
+      const [cx, cz] = key2.split(",").map(Number);
+      for (const [idx, id] of cells) if (id === T.LAKE) {
+        const u = unpackIndex(idx);
+        out.push([cx * 16 + u.lx, u.y, cz * 16 + u.lz]);
+      }
+    }
+    return out;
+  }
+  /** Torna fonte uma célula de fluxo (balde despejado nela). */
+  makeSource(x, y, z) {
+    if (!this.flow.delete(`${x},${y},${z}`)) return false;
+    this.queueWater(x, y, z);
+    return true;
+  }
   // ---- Mudas e árvores crescidas (ADR 0217) ----
   /** Mudas postas (chave "x,y,z"), mantidas por `set`; ao reabrir um arquivo vêm das edições (`saplingsFromEdits`). Só de execução. */
   saplings = /* @__PURE__ */ new Map();
@@ -7380,6 +7499,11 @@ var TitanVolume = class _TitanVolume {
     }
     this.dirty.set(key2, ++this.chunkRev);
     if ((isLog(current) && !isLog(id) || isLeaves(current) && !isLeaves(id) && !isLog(id)) && this.leafPending.length < 6e3) this.leafPending.push(x, y, z);
+    if (this.flow.size) this.flow.delete(`${x},${y},${z}`);
+    if (current === T.LAKE || id === T.LAKE || [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].some(([a, b, c]) => this.get(x + a, y + b, z + c) === T.LAKE)) {
+      this.queueWater(x, y, z);
+      for (const [a, b, c] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) this.queueWater(x + a, y + b, z + c);
+    }
     if (this.grownLeaves.size && !isLeaves(id)) this.grownLeaves.delete(`${x},${y},${z}`);
     if (isSapling(id)) this.saplings.set(`${x},${y},${z}`, [x, y, z]);
     else if (isSapling(current)) this.saplings.delete(`${x},${y},${z}`);
@@ -7430,9 +7554,9 @@ var TitanVolume = class _TitanVolume {
     return out;
   }
   markSections(x, y, z) {
-    for (const k2 of this.sectionsAround(x, y, z)) {
-      this.touched.add(k2);
-      this.rev.set(k2, (this.rev.get(k2) ?? 0) + 1);
+    for (const k3 of this.sectionsAround(x, y, z)) {
+      this.touched.add(k3);
+      this.rev.set(k3, (this.rev.get(k3) ?? 0) + 1);
     }
   }
   /** Células editadas onde o gerador tem ar (obra posta por quem joga), com o id atual (ADR 0212: a vila adota obras de arquivos antigos). */
@@ -7442,7 +7566,7 @@ var TitanVolume = class _TitanVolume {
       const [cx, cz] = key2.split(",").map(Number);
       for (const [idx, id] of cells) {
         const u = unpackIndex(idx), x = cx * 16 + u.lx, z = cz * 16 + u.lz;
-        if (id !== T.AIR && this.gen.blockAt(x, u.y, z) === T.AIR) out.push([x, u.y, z, id]);
+        if (id !== T.AIR && id !== T.LAKE && this.gen.blockAt(x, u.y, z) === T.AIR) out.push([x, u.y, z, id]);
       }
     }
     return out;
@@ -7454,7 +7578,7 @@ var TitanVolume = class _TitanVolume {
       const [cx, cz] = key2.split(",").map(Number);
       for (const idx of cells.keys()) {
         const u = unpackIndex(idx);
-        for (const k2 of this.sectionsAround(cx * 16 + u.lx, u.y, cz * 16 + u.lz)) out.add(k2);
+        for (const k3 of this.sectionsAround(cx * 16 + u.lx, u.y, cz * 16 + u.lz)) out.add(k3);
       }
     }
     return [...out];
@@ -7466,7 +7590,7 @@ var TitanVolume = class _TitanVolume {
   takeTouched() {
     const out = [...this.touched];
     this.touched.clear();
-    for (const k2 of out) this.lightOnly.delete(k2);
+    for (const k3 of out) this.lightOnly.delete(k3);
     return out;
   }
   /** Seções em que **só a luz** mudou (sem edição de bloco): a malha pode esperar uns quadros. As já devolvidas por `takeTouched` não repetem. */
@@ -7483,14 +7607,19 @@ var TitanVolume = class _TitanVolume {
   dirtyChunks() {
     return [...this.dirty].map(([key2, rev]) => {
       const [cx, cz] = key2.split(",").map(Number);
-      return { cx, cz, rev, edits: [...this.edits.get(key2) ?? []] };
+      let edits = [...this.edits.get(key2) ?? []];
+      if (this.flow.size) edits = edits.filter(([idx]) => {
+        const u = unpackIndex(idx);
+        return !this.flow.has(`${cx * 16 + u.lx},${u.y},${cz * 16 + u.lz}`);
+      });
+      return { cx, cz, rev, edits };
     });
   }
   /** Marca como gravada a revisão confirmada; um chunk editado de novo durante a gravação (revisão maior) continua pendente. */
   markClean(saved) {
-    for (const k2 of saved) {
-      const key2 = chunkKey(k2.cx, k2.cz);
-      if (this.dirty.get(key2) === k2.rev) this.dirty.delete(key2);
+    for (const k3 of saved) {
+      const key2 = chunkKey(k3.cx, k3.cz);
+      if (this.dirty.get(key2) === k3.rev) this.dirty.delete(key2);
     }
   }
   get hasDirty() {
@@ -7525,7 +7654,7 @@ var TitanVolume = class _TitanVolume {
   }
   // ---- Luz de lanterna ----
   /** Modelos 3D colocados (mesa, Marco de Margem, Painel de Junco): o renderer desenha uma instância por célula; `modelVersion` muda a cada peça posta, retirada ou carregada. */
-  models = { mudaCarvalho: /* @__PURE__ */ new Map(), mudaCerejeira: /* @__PURE__ */ new Map(), mudaBetula: /* @__PURE__ */ new Map(), workbench: /* @__PURE__ */ new Map(), marco: /* @__PURE__ */ new Map(), painel: /* @__PURE__ */ new Map(), escada: /* @__PURE__ */ new Map(), bau: /* @__PURE__ */ new Map(), bauO: /* @__PURE__ */ new Map(), bauC: /* @__PURE__ */ new Map(), bauB: /* @__PURE__ */ new Map(), cama: /* @__PURE__ */ new Map(), camaPalha: /* @__PURE__ */ new Map(), camaBranca: /* @__PURE__ */ new Map(), camaPalhaCerejeira: /* @__PURE__ */ new Map(), camaBrancaCerejeira: /* @__PURE__ */ new Map(), camaPalhaBetula: /* @__PURE__ */ new Map(), camaBrancaBetula: /* @__PURE__ */ new Map(), braseiro: /* @__PURE__ */ new Map(), braseiroAceso: /* @__PURE__ */ new Map(), degrau: /* @__PURE__ */ new Map(), degrauPedra: /* @__PURE__ */ new Map(), cadeira: /* @__PURE__ */ new Map(), porta: /* @__PURE__ */ new Map(), tocha: /* @__PURE__ */ new Map(), tochaParede: /* @__PURE__ */ new Map(), fogueira: /* @__PURE__ */ new Map(), ervaMarinha: /* @__PURE__ */ new Map(), ervaAlta: /* @__PURE__ */ new Map(), ervaAltaTopo: /* @__PURE__ */ new Map(), alga: /* @__PURE__ */ new Map(), algaTopo: /* @__PURE__ */ new Map(), ...Object.fromEntries(CORAL_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_STAIR_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(FENCE_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_DOOR_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(TRAPDOOR_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(GATE_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])), ...Object.fromEntries(MURETA_KINDS.map((k2) => [k2, /* @__PURE__ */ new Map()])) };
+  models = { mudaCarvalho: /* @__PURE__ */ new Map(), mudaCerejeira: /* @__PURE__ */ new Map(), mudaBetula: /* @__PURE__ */ new Map(), workbench: /* @__PURE__ */ new Map(), marco: /* @__PURE__ */ new Map(), painel: /* @__PURE__ */ new Map(), escada: /* @__PURE__ */ new Map(), bau: /* @__PURE__ */ new Map(), bauO: /* @__PURE__ */ new Map(), bauC: /* @__PURE__ */ new Map(), bauB: /* @__PURE__ */ new Map(), cama: /* @__PURE__ */ new Map(), camaPalha: /* @__PURE__ */ new Map(), camaBranca: /* @__PURE__ */ new Map(), camaPalhaCerejeira: /* @__PURE__ */ new Map(), camaBrancaCerejeira: /* @__PURE__ */ new Map(), camaPalhaBetula: /* @__PURE__ */ new Map(), camaBrancaBetula: /* @__PURE__ */ new Map(), braseiro: /* @__PURE__ */ new Map(), braseiroAceso: /* @__PURE__ */ new Map(), degrau: /* @__PURE__ */ new Map(), degrauPedra: /* @__PURE__ */ new Map(), cadeira: /* @__PURE__ */ new Map(), porta: /* @__PURE__ */ new Map(), tocha: /* @__PURE__ */ new Map(), tochaParede: /* @__PURE__ */ new Map(), fogueira: /* @__PURE__ */ new Map(), ervaMarinha: /* @__PURE__ */ new Map(), ervaAlta: /* @__PURE__ */ new Map(), ervaAltaTopo: /* @__PURE__ */ new Map(), alga: /* @__PURE__ */ new Map(), algaTopo: /* @__PURE__ */ new Map(), ...Object.fromEntries(CORAL_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_STAIR_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])), ...Object.fromEntries(FENCE_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_DOOR_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])), ...Object.fromEntries(TRAPDOOR_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])), ...Object.fromEntries(GATE_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])), ...Object.fromEntries(MURETA_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])) };
   modelVersion = 0;
   /** Cada peça: `[x, y, z, giro]` (giro 0–3 em quartos de volta ao redor de Y; o painel usa 0 = ao longo de X e 1 = ao longo de Z). */
   /** Registra um modelo que vem do **gerador** (a flora marinha, ADR 0135), descoberto quando a seção é malhada: os modelos editados entram por `set` e pelo carregamento; os da base, só aqui. Idempotente. */
@@ -7659,9 +7788,9 @@ var TitanVolume = class _TitanVolume {
   flushLightTouched() {
     for (const n of this.lightTouched) {
       const s = n & 31, rest = Math.floor(n / 32), cz = rest % 4096 - 2048, cx = Math.floor(rest / 4096) - 2048;
-      const k2 = `${cx},${s},${cz}`;
-      this.rev.set(k2, (this.rev.get(k2) ?? 0) + 1);
-      this.lightOnly.add(k2);
+      const k3 = `${cx},${s},${cz}`;
+      this.rev.set(k3, (this.rev.get(k3) ?? 0) + 1);
+      this.lightOnly.add(k3);
     }
     this.lightTouched.clear();
   }
@@ -7707,12 +7836,12 @@ function makeItems(s) {
 function validFurnaces(raw, vol) {
   const out = /* @__PURE__ */ new Map();
   if (!raw || typeof raw !== "object") return out;
-  for (const [k2, v] of Object.entries(raw)) {
-    const m = /^(-?\d+),(-?\d+),(-?\d+)$/.exec(k2);
+  for (const [k3, v] of Object.entries(raw)) {
+    const m = /^(-?\d+),(-?\d+),(-?\d+)$/.exec(k3);
     if (!m) continue;
     const b = vol.get(Number(m[1]), Number(m[2]), Number(m[3]));
     const rules = rulesOf(b);
-    if (rules) out.set(k2, furnaceFromData(v, rules));
+    if (rules) out.set(k3, furnaceFromData(v, rules));
   }
   return out;
 }
@@ -7725,19 +7854,19 @@ function validSpawn(raw, vol) {
 function validChests(raw, vol) {
   const out = /* @__PURE__ */ new Map();
   if (!raw || typeof raw !== "object") return out;
-  for (const [k2, v] of Object.entries(raw)) {
-    const m = /^(-?\d+),(-?\d+),(-?\d+)$/.exec(k2);
+  for (const [k3, v] of Object.entries(raw)) {
+    const m = /^(-?\d+),(-?\d+),(-?\d+)$/.exec(k3);
     const id = m ? vol.get(Number(m[1]), Number(m[2]), Number(m[3])) : 0;
     if (!m || !isChest(id)) continue;
     const c = chestFromData(v, chestSlotsOf(id));
-    if (!chestIsEmpty(c)) out.set(k2, c);
+    if (!chestIsEmpty(c)) out.set(k3, c);
   }
   return out;
 }
 function tickFurnaces(s, dt) {
   let any = false;
-  for (const [k2, f] of s.furnaces) {
-    const [x, y, z] = k2.split(",").map(Number), cur = s.volume.get(x, y, z), rules = rulesOf(cur);
+  for (const [k3, f] of s.furnaces) {
+    const [x, y, z] = k3.split(",").map(Number), cur = s.volume.get(x, y, z), rules = rulesOf(cur);
     if (!rules) continue;
     const r = tickFurnace(f, dt, rules);
     if (!r.changed) continue;
@@ -7752,22 +7881,22 @@ function tickFurnaces(s, dt) {
 function validRespawn(raw, ids) {
   const out = /* @__PURE__ */ new Map();
   if (!raw || typeof raw !== "object") return out;
-  for (const [k2, v] of Object.entries(raw)) if (ids.has(k2) && typeof v === "number" && Number.isFinite(v) && v > 0) out.set(k2, Math.min(v, 3600));
+  for (const [k3, v] of Object.entries(raw)) if (ids.has(k3) && typeof v === "number" && Number.isFinite(v) && v > 0) out.set(k3, Math.min(v, 3600));
   return out;
 }
 var cropsToData = (crops) => Object.fromEntries([...crops.values()].map((c) => [cropKey(c.x, c.y, c.z), c.species === "junco" ? c.age : { s: c.species, a: c.age, ...c.dir !== void 0 ? { d: c.dir } : {} }]));
 function validCrops(raw, vol, saveVersion) {
   const out = /* @__PURE__ */ new Map();
   if (!raw || typeof raw !== "object") return out;
-  for (const [k2, v] of Object.entries(raw)) {
-    const m = /^(-?\d+),(-?\d+),(-?\d+)$/.exec(k2);
+  for (const [k3, v] of Object.entries(raw)) {
+    const m = /^(-?\d+),(-?\d+),(-?\d+)$/.exec(k3);
     const tag = v && typeof v === "object" ? v.s : void 0, other = typeof tag === "string" && (tag === "noz" || GARDEN_SPECIES.includes(tag));
     const age0 = other ? v.a : v;
     if (!m || typeof age0 !== "number" || !Number.isInteger(age0) || age0 < 0) continue;
     const species0 = other ? tag : "junco", age = saveVersion < 7 && isEightAge(species0) && age0 <= 2 ? [0, 3, 7][age0] : age0;
     const [x, y, z] = [Number(m[1]), Number(m[2]), Number(m[3])], species = species0, below = vol.get(x, y - 1, z), kind = soilKindFor(species, below);
     const d = other ? v.d : void 0, dir = isStem(species) && age >= STEM_MAX_AGE && typeof d === "number" && Number.isInteger(d) && d >= 0 && d <= 3 ? d : void 0;
-    if (kind && plantableSoil(species, below) && vol.get(x, y, z) === T.AIR && vol.gen.inRegion(x, z) && age <= maxAgeOf(species, kind)) out.set(k2, { x, y, z, age, species, ...dir !== void 0 ? { dir } : {} });
+    if (kind && plantableSoil(species, below) && vol.get(x, y, z) === T.AIR && vol.gen.inRegion(x, z) && age <= maxAgeOf(species, kind)) out.set(k3, { x, y, z, age, species, ...dir !== void 0 ? { dir } : {} });
   }
   return out;
 }
@@ -7962,7 +8091,7 @@ function loadGrown(v, raw) {
   }
 }
 function headerOf(s) {
-  return { v: TITAN_SAVE_VERSION, world: s.volume.gen.world, seed: s.seed, generatorVersion: s.volume.gen.version, savedAt: Date.now(), player: { x: s.body.x, y: s.body.y, z: s.body.z, yaw: s.yaw, pitch: s.pitch }, selected: s.selected, time: s.time, days: s.days, ...hasWeather(s.volume.gen.world) ? { weather: weatherToData(s.weather) } : {}, ...hasFauna(s.volume.gen) ? { fauna: faunaToData(s.fauna) } : {}, ...s.boats.length ? { boats: boatsToData(s.boats) } : {}, inventory: { bag: s.inventory.toData(), collected: [...s.collected].sort() }, recipes: [...s.known].sort(), grants: s.grants.ember ? { ember: s.grants.ember } : void 0, drops: [...s.drops.values()].sort((a, b) => a.id < b.id ? -1 : 1), vitals: vitalsToData(s.vitals), ...s.respawn.size ? { respawn: Object.fromEntries(s.respawn) } : {}, ...s.spawn ? { spawn: s.spawn } : {}, ...s.chests.size ? { chests: Object.fromEntries([...s.chests].filter(([, c]) => !chestIsEmpty(c)).map(([k2, c]) => [k2, chestToData(c)])) } : {}, ...s.furnaces.size ? { furnaces: Object.fromEntries([...s.furnaces].map(([k2, f]) => [k2, furnaceToData(f)])) } : {}, ...s.regrow.size ? { regrow: Object.fromEntries([...s.regrow].map(([id, t]) => [id, Math.round(t * 10) / 10])) } : {}, ...s.crops.size ? { crops: cropsToData(s.crops) } : {}, ...grownOf(s.volume).length ? { grown: grownOf(s.volume) } : {} };
+  return { v: TITAN_SAVE_VERSION, world: s.volume.gen.world, seed: s.seed, generatorVersion: s.volume.gen.version, savedAt: Date.now(), player: { x: s.body.x, y: s.body.y, z: s.body.z, yaw: s.yaw, pitch: s.pitch }, selected: s.selected, time: s.time, days: s.days, ...hasWeather(s.volume.gen.world) ? { weather: weatherToData(s.weather) } : {}, ...hasFauna(s.volume.gen) ? { fauna: faunaToData(s.fauna) } : {}, ...s.boats.length ? { boats: boatsToData(s.boats) } : {}, inventory: { bag: s.inventory.toData(), collected: [...s.collected].sort() }, recipes: [...s.known].sort(), grants: s.grants.ember ? { ember: s.grants.ember } : void 0, drops: [...s.drops.values()].sort((a, b) => a.id < b.id ? -1 : 1), vitals: vitalsToData(s.vitals), ...s.respawn.size ? { respawn: Object.fromEntries(s.respawn) } : {}, ...s.spawn ? { spawn: s.spawn } : {}, ...s.chests.size ? { chests: Object.fromEntries([...s.chests].filter(([, c]) => !chestIsEmpty(c)).map(([k3, c]) => [k3, chestToData(c)])) } : {}, ...s.furnaces.size ? { furnaces: Object.fromEntries([...s.furnaces].map(([k3, f]) => [k3, furnaceToData(f)])) } : {}, ...s.regrow.size ? { regrow: Object.fromEntries([...s.regrow].map(([id, t]) => [id, Math.round(t * 10) / 10])) } : {}, ...s.crops.size ? { crops: cropsToData(s.crops) } : {}, ...grownOf(s.volume).length ? { grown: grownOf(s.volume) } : {} };
 }
 
 // src/titan/saplings.ts
@@ -8236,9 +8365,9 @@ var TITAN_STRIKE_REACH = ATTACK_REACH + 2;
 function playerView(world, own) {
   const v = Object.create(world);
   Object.assign(v, own);
-  for (const k2 of ["time", "days", "dropsRev", "metaRev", "collectedRev"]) {
-    Object.defineProperty(v, k2, { get: () => world[k2], set: (x) => {
-      world[k2] = x;
+  for (const k3 of ["time", "days", "dropsRev", "metaRev", "collectedRev"]) {
+    Object.defineProperty(v, k3, { get: () => world[k3], set: (x) => {
+      world[k3] = x;
     }, enumerable: true, configurable: true });
   }
   return v;
@@ -8765,7 +8894,7 @@ var TitanRoom = class {
     return { ok: true };
   }
   furnacesMsg() {
-    return { to: "all", msg: { t: "furnaces", data: Object.fromEntries([...this.world.furnaces].map(([k2, f]) => [k2, furnaceToData(f)])) } };
+    return { to: "all", msg: { t: "furnaces", data: Object.fromEntries([...this.world.furnaces].map(([k3, f]) => [k3, furnaceToData(f)])) } };
   }
   wire(f) {
     const r = (n) => Math.round(n * 1e3) / 1e3;
@@ -8804,6 +8933,7 @@ var TitanRoom = class {
     if (tickRegrow(w, dt)) this.dirty = true;
     stepDrops(w, dt);
     if (tickLeaves(w.volume, dt, this.rand, (x, y, z, id) => dropLeafLoot(w, x, y, z, id))) this.dirty = true;
+    if (stepWater(w, dt)) this.dirty = true;
     if (w.coralWatch.size && stepCoral(w, dt)) this.dirty = true;
     const n = Math.max(1, this.players.size);
     for (const p of this.players.values()) {
@@ -8897,9 +9027,9 @@ var TitanRoom = class {
         if (!list.some((p) => Math.hypot(n2.body.x - p.view.body.x, n2.body.z - p.view.body.z) <= TITAN_NPC_SIM_RADIUS)) continue;
         this.npcMoving.set(n2.id, stepNpc(n2, w.volume, dt, { frac: w.time, players, npcs: w.npcs, village: this.villa?.box, farm: (nn, d) => (nn.farm ? stepFarm : stepFeed)(w, nn, d, () => {
           this.dirty = true;
-        }), door: (x, y, z, open) => {
+        }), door: (x, y, z, open2) => {
           const id = w.volume.get(x, y, z);
-          if (isDoor(id) && isDoorOpen(id) !== open) {
+          if (isDoor(id) && isDoorOpen(id) !== open2) {
             useDoor(w, x, y, z);
             this.dirty = true;
           }
@@ -8989,7 +9119,7 @@ var TitanRoom = class {
     if (this.kind === "orvalis" && !snap.fauna) this.world.fauna = fresh(gen).fauna;
     npcBagsFromData(this.world.npcs, snap.npcBags);
     this.saved.clear();
-    for (const [k2, v] of Object.entries(snap.players ?? {})) this.saved.set(k2, v);
+    for (const [k3, v] of Object.entries(snap.players ?? {})) this.saved.set(k3, v);
     this.pending = [];
     this.hook();
     this.villa?.fromData(snap.villa);
