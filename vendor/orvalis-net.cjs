@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.302.0 (760ccb6) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.303.0 (db58f91) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -575,7 +575,7 @@ function hoeResult(v, block, x, y, z) {
 var shovelResult = (block) => block === T.GRASS || block === T.DIRT ? T.PATH : null;
 
 // src/titan/items.ts
-var Item = { SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, ROCK_SHARD: 5, FROST_SHARD: 6, CAPSULE: 7, LANTERN: 8, WORKBENCH: 9, ICE_LENS: 10, EMBER: 11, GLASS_REED: 12, SLAB: 13, MARCO: 14, PAINEL: 15, NOZ: 16, COPPER_SHARD: 17, COPPER_INGOT: 18, DRY_REED: 19, STONE_PICK: 20, BRAZIER: 21, STONE_DAGGER: 22, COPPER_PICK: 23, COPPER_DAGGER: 24, PLATE: 25, CARAPACE: 26, RAW_MEAT: 27, COOKED_MEAT: 28, EMBER_BLOCK: 29, NOZ_TORRADA: 30, ESTEIRA: 31, ESCADA: 32, BAU: 33, CAMA: 34, BALDE: 35, BALDE_CHEIO: 36, BLOCO_JUNCO: 37, LAJE_JUNCO: 38, DEGRAU_JUNCO: 39, CADEIRA_JUNCO: 40, PORTA_JUNCO: 41, GRASS: 42, DIRT: 43, STONE: 44, BEACH: 45, LOG_OAK: 46, LEAVES_OAK: 47, LOG_CHERRY: 48, LEAVES_CHERRY: 49, LOG_BIRCH: 50, LEAVES_BIRCH: 51, TABUA_CARVALHO: 52, TABUA_CEREJEIRA: 53, TABUA_BETULA: 54, HASTE: 55, MESA_CARPINTARIA: 56, PEDRA_LISA: 57, TIJOLO_PEDRA: 58, LAJE_PEDRA: 59, DEGRAU_PEDRA: 60, MURETA_PEDRA: 61, TERRA_ARADA_SECA: 62, TERRA_ARADA_UMIDA: 63, CAMINHO_TERRA: 64, TERRA_INFERTIL: 65, BLOCO_ARGILA: 66, BLOCO_TIJOLOS: 67, BOLA_ARGILA: 68, TIJOLO: 69, PICARETA_MADEIRA: 70, PICARETA_PEDRA: 71, MACHADO_MADEIRA: 72, MACHADO_PEDRA: 73, PA_MADEIRA: 74, PA_PEDRA: 75, ENXADA_MADEIRA: 76, ENXADA_PEDRA: 77, SEMENTE_TRIGO: 78, TRIGO: 79, CENOURA: 80, BATATA: 81, TOMATE: 82, FORNALHA: 83, CARVAO_VEGETAL: 84, TOCHA: 85, CARVAO: 87, BLOCO_CARVAO: 88, COURO: 89, LA: 90, PENA: 91, PORCO_CRU: 92, PORCO_ASSADO: 93, BOVINA_CRUA: 94, BIFE: 95, CARNEIRO_CRU: 96, CARNEIRO_ASSADO: 97, FRANGO_CRU: 98, FRANGO_ASSADO: 99, BETERRABA: 100, SEMENTE_BETERRABA: 101, SEMENTE_ABOBORA: 102, SEMENTE_MELANCIA: 103, FATIA_MELANCIA: 104, BLOCO_ABOBORA: 105, VARA_PESCA: 106, BACALHAU_CRU: 107, SALMAO_CRU: 108, BAIACU: 109, PEIXE_TROPICAL: 110, BACALHAU_ASSADO: 111, SALMAO_ASSADO: 112, BOIA: 113, LINHA: 114, ERVA_MARINHA: 115, ALGA: 116, ALGA_SECA: 117, BLOCO_ALGA_SECA: 118, CORAL_VIVO: 123, CORAL_MORTO: 128, GORGONIA_VIVA: 133, GORGONIA_MORTA: 138, BLOCO_CORAL_VIVO: 143, BLOCO_CORAL_MORTO: 148, BOTE_CARVALHO: 153, BOTE_BETULA: 154, BOTE_CEREJEIRA: 155, LAJE_CARVALHO: 156, LAJE_CEREJEIRA: 157, LAJE_BETULA: 158, DEGRAU_CARVALHO: 159, DEGRAU_CEREJEIRA: 160, DEGRAU_BETULA: 161, CERCA_CARVALHO: 162, CERCA_CEREJEIRA: 163, CERCA_BETULA: 164, PORTAO_CARVALHO: 165, PORTAO_CEREJEIRA: 166, PORTAO_BETULA: 167, PORTA_CARVALHO: 168, PORTA_CEREJEIRA: 169, PORTA_BETULA: 170, ALCAPAO_CARVALHO: 171, ALCAPAO_CEREJEIRA: 172, ALCAPAO_BETULA: 173, ESPADA_MADEIRA: 174, ESPADA_PEDRA: 175, FOGUEIRA: 176, CLAVA_MADEIRA: 177, VIDRO: 178, CAMA_PALHA: 179, CAMA_BRANCA: 180, BAU_CARVALHO: 181, CAMA_PALHA_CEREJEIRA: 182, CAMA_BRANCA_CEREJEIRA: 183, CAMA_PALHA_BETULA: 184, CAMA_BRANCA_BETULA: 185, BAU_CEREJEIRA: 186, BAU_BETULA: 187, ARCO: 188, FLECHA: 189, BALDE_MADEIRA: 190, BALDE_MADEIRA_CHEIO: 191 };
+var Item = { SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, ROCK_SHARD: 5, FROST_SHARD: 6, CAPSULE: 7, LANTERN: 8, WORKBENCH: 9, ICE_LENS: 10, EMBER: 11, GLASS_REED: 12, SLAB: 13, MARCO: 14, PAINEL: 15, NOZ: 16, COPPER_SHARD: 17, COPPER_INGOT: 18, DRY_REED: 19, STONE_PICK: 20, BRAZIER: 21, STONE_DAGGER: 22, COPPER_PICK: 23, COPPER_DAGGER: 24, PLATE: 25, CARAPACE: 26, RAW_MEAT: 27, COOKED_MEAT: 28, EMBER_BLOCK: 29, NOZ_TORRADA: 30, ESTEIRA: 31, ESCADA: 32, BAU: 33, CAMA: 34, BALDE: 35, BALDE_CHEIO: 36, BLOCO_JUNCO: 37, LAJE_JUNCO: 38, DEGRAU_JUNCO: 39, CADEIRA_JUNCO: 40, PORTA_JUNCO: 41, GRASS: 42, DIRT: 43, STONE: 44, BEACH: 45, LOG_OAK: 46, LEAVES_OAK: 47, LOG_CHERRY: 48, LEAVES_CHERRY: 49, LOG_BIRCH: 50, LEAVES_BIRCH: 51, TABUA_CARVALHO: 52, TABUA_CEREJEIRA: 53, TABUA_BETULA: 54, HASTE: 55, MESA_CARPINTARIA: 56, PEDRA_LISA: 57, TIJOLO_PEDRA: 58, LAJE_PEDRA: 59, DEGRAU_PEDRA: 60, MURETA_PEDRA: 61, TERRA_ARADA_SECA: 62, TERRA_ARADA_UMIDA: 63, CAMINHO_TERRA: 64, TERRA_INFERTIL: 65, BLOCO_ARGILA: 66, BLOCO_TIJOLOS: 67, BOLA_ARGILA: 68, TIJOLO: 69, PICARETA_MADEIRA: 70, PICARETA_PEDRA: 71, MACHADO_MADEIRA: 72, MACHADO_PEDRA: 73, PA_MADEIRA: 74, PA_PEDRA: 75, ENXADA_MADEIRA: 76, ENXADA_PEDRA: 77, SEMENTE_TRIGO: 78, TRIGO: 79, CENOURA: 80, BATATA: 81, TOMATE: 82, FORNALHA: 83, CARVAO_VEGETAL: 84, TOCHA: 85, CARVAO: 87, BLOCO_CARVAO: 88, COURO: 89, LA: 90, PENA: 91, PORCO_CRU: 92, PORCO_ASSADO: 93, BOVINA_CRUA: 94, BIFE: 95, CARNEIRO_CRU: 96, CARNEIRO_ASSADO: 97, FRANGO_CRU: 98, FRANGO_ASSADO: 99, BETERRABA: 100, SEMENTE_BETERRABA: 101, SEMENTE_ABOBORA: 102, SEMENTE_MELANCIA: 103, FATIA_MELANCIA: 104, BLOCO_ABOBORA: 105, VARA_PESCA: 106, BACALHAU_CRU: 107, SALMAO_CRU: 108, BAIACU: 109, PEIXE_TROPICAL: 110, BACALHAU_ASSADO: 111, SALMAO_ASSADO: 112, BOIA: 113, LINHA: 114, ERVA_MARINHA: 115, ALGA: 116, ALGA_SECA: 117, BLOCO_ALGA_SECA: 118, CORAL_VIVO: 123, CORAL_MORTO: 128, GORGONIA_VIVA: 133, GORGONIA_MORTA: 138, BLOCO_CORAL_VIVO: 143, BLOCO_CORAL_MORTO: 148, BOTE_CARVALHO: 153, BOTE_BETULA: 154, BOTE_CEREJEIRA: 155, LAJE_CARVALHO: 156, LAJE_CEREJEIRA: 157, LAJE_BETULA: 158, DEGRAU_CARVALHO: 159, DEGRAU_CEREJEIRA: 160, DEGRAU_BETULA: 161, CERCA_CARVALHO: 162, CERCA_CEREJEIRA: 163, CERCA_BETULA: 164, PORTAO_CARVALHO: 165, PORTAO_CEREJEIRA: 166, PORTAO_BETULA: 167, PORTA_CARVALHO: 168, PORTA_CEREJEIRA: 169, PORTA_BETULA: 170, ALCAPAO_CARVALHO: 171, ALCAPAO_CEREJEIRA: 172, ALCAPAO_BETULA: 173, ESPADA_MADEIRA: 174, ESPADA_PEDRA: 175, FOGUEIRA: 176, CLAVA_MADEIRA: 177, VIDRO: 178, CAMA_PALHA: 179, CAMA_BRANCA: 180, BAU_CARVALHO: 181, CAMA_PALHA_CEREJEIRA: 182, CAMA_BRANCA_CEREJEIRA: 183, CAMA_PALHA_BETULA: 184, CAMA_BRANCA_BETULA: 185, BAU_CEREJEIRA: 186, BAU_BETULA: 187, ARCO: 188, FLECHA: 189, BALDE_MADEIRA: 190, BALDE_MADEIRA_CHEIO: 191, BALDE_MADEIRA_LEITE: 192 };
 var ITEM_NAMES = {
   1: "Areia ocre",
   2: "Areia \xFAmida",
@@ -643,11 +643,13 @@ ITEM_NAMES[Item.ARCO] = "Arco de Madeira";
 ITEM_NAMES[Item.FLECHA] = "Flecha";
 ITEM_NAMES[Item.BALDE_MADEIRA] = "Balde de Madeira";
 ITEM_NAMES[Item.BALDE_MADEIRA_CHEIO] = "Balde de Madeira com \xC1gua";
+ITEM_NAMES[Item.BALDE_MADEIRA_LEITE] = "Balde de Madeira com Leite";
 ITEM_NAMES[Item.HASTE] = "Haste de Madeira";
-var maxStack = (item) => item === Item.CAPSULE || item === Item.LANTERN || item === Item.WORKBENCH || isBucket(item) || isTool(item) ? 1 : 64;
-var isItem = (n) => Number.isInteger(n) && n >= 1 && (n <= 118 || n >= 123 && n <= 191) && n !== 86 && n !== 113;
+var maxStack = (item) => item === Item.CAPSULE || item === Item.LANTERN || item === Item.WORKBENCH || isBucket(item) || isMilkBucket(item) || isTool(item) ? 1 : 64;
+var isItem = (n) => Number.isInteger(n) && n >= 1 && (n <= 118 || n >= 123 && n <= 192) && n !== 86 && n !== 113;
 var isBoatItem = (item) => item === Item.BOTE_CARVALHO || item === Item.BOTE_BETULA || item === Item.BOTE_CEREJEIRA;
 var isBucket = (item) => item === Item.BALDE || item === Item.BALDE_CHEIO || item === Item.BALDE_MADEIRA || item === Item.BALDE_MADEIRA_CHEIO;
+var isMilkBucket = (item) => item === Item.BALDE_MADEIRA_LEITE;
 var isBucketEmpty = (item) => item === Item.BALDE || item === Item.BALDE_MADEIRA;
 var bucketFilled = (item) => item === Item.BALDE_MADEIRA ? Item.BALDE_MADEIRA_CHEIO : Item.BALDE_CHEIO;
 var bucketEmptied = (item) => item === Item.BALDE_MADEIRA_CHEIO ? Item.BALDE_MADEIRA : Item.BALDE;
@@ -2635,6 +2637,7 @@ var MAX_DURABILITY = {
   [Item.ENXADA_MADEIRA]: 59,
   [Item.BALDE_MADEIRA]: 32,
   [Item.BALDE_MADEIRA_CHEIO]: 32,
+  [Item.BALDE_MADEIRA_LEITE]: 32,
   // balde de madeira do Orvalis (ADR 0205): 32 usos, 1 por encher
   [Item.VARA_PESCA]: 64,
   // Wiki (Java): 64 usos, 1 por captura (ADR 0133)
@@ -3515,6 +3518,10 @@ function collectNut(s, id) {
 }
 function eatFromSlot(s, slot) {
   const stack = s.inventory.get(slot);
+  if (stack && isMilkBucket(stack.item)) {
+    s.inventory.replace(slot, Item.BALDE_MADEIRA);
+    return { ok: true, msg: "Voc\xEA bebeu o leite" };
+  }
   const food = stack ? foodOf(stack.item) : null;
   if (!stack || !food) return { ok: false };
   if (!eat(s.vitals, food)) return { ok: false, msg: "Sem fome agora" };
@@ -3869,7 +3876,7 @@ function placeFromSlotCore(s, hit, slot) {
   const garden = gardenSpeciesOf(stack.item);
   if (garden && hit.ny === 1 && !hit.item && plantableSoil(garden, s.volume.get(hit.x, hit.y, hit.z)) && plantSpotFree(s, hit)) return plantCrop(s, hit, slot, garden);
   if (garden && !foodOf(stack.item)) return { ok: false, msg: "A semente se planta no topo da terra arada" };
-  if (foodOf(stack.item)) return eatFromSlot(s, slot);
+  if (foodOf(stack.item) || isMilkBucket(stack.item)) return eatFromSlot(s, slot);
   if (stack.item === Item.GLASS_REED) return plantCrop(s, hit, slot, "junco");
   let block = blockOfItem(stack.item);
   if (block === null) return { ok: false, msg: "Este item n\xE3o se coloca" };
@@ -4941,6 +4948,15 @@ function feedFaunaFromSlot(s, index) {
   s.inventory.consume(s.selected);
   s.metaRev++;
   return { ok: true, consumed: true, msg: r.effect === "love" ? `${name} com vontade de cruzar` : `${name} (filhote) cresce mais r\xE1pido` };
+}
+function milkFaunaFromSlot(s, index) {
+  const f = s.fauna[index], stack = s.inventory.get(s.selected);
+  if (!f || !stack || stack.item !== Item.BALDE_MADEIRA || f.kind !== "vaca") return { ok: false, consumed: false };
+  if (f.baby) return { ok: false, consumed: false, msg: "O bezerro n\xE3o d\xE1 leite" };
+  s.inventory.replace(s.selected, Item.BALDE_MADEIRA_LEITE);
+  s.metaRev++;
+  if (maxDurability(stack.item) !== null && s.inventory.damage(s.selected, 1)?.broken) return { ok: true, consumed: true, msg: "Balde de Madeira quebrou" };
+  return { ok: true, consumed: true, msg: "Balde com leite" };
 }
 
 // src/world/noise.ts
@@ -8031,7 +8047,7 @@ var TitanRoom = class {
     if (!this.world.fauna.some((e) => e.id === id)) return { ok: false };
     const hit = this.faunaNear(p, id);
     if (!hit) return { ok: false, msg: "Longe demais" };
-    const r = feedFaunaFromSlot(p.view, hit.idx);
+    const r = p.view.inventory.get(p.view.selected)?.item === Item.BALDE_MADEIRA ? milkFaunaFromSlot(p.view, hit.idx) : feedFaunaFromSlot(p.view, hit.idx);
     this.sinceFauna = TITAN_FAUNA_EVERY;
     return { ok: r.ok, ...r.msg ? { msg: r.msg } : {} };
   }
