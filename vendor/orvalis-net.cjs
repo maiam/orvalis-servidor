@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.345.0 (256e068) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.346.0 (c5211bd) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -828,15 +828,36 @@ function gainXp(h, amount) {
   if (h.level >= MAX_LEVEL) h.xp = 0;
   return ups;
 }
+function pushFx(s, e) {
+  if (s.heroFx.length > 32) s.heroFx.splice(0, s.heroFx.length - 32);
+  s.heroFx.push(e);
+}
+var PROFESSIONS = [
+  { stat: "ores", name: "Minera\xE7\xE3o", ranks: [0, 10, 40, 120, 300], titles: ["Garimpeiro", "Minerador", "Escavador", "Mestre das Galerias", "Senhor da Rocha"] },
+  { stat: "crops", name: "Colheita", ranks: [0, 10, 40, 120, 300], titles: ["Semeador", "Lavrador", "Agricultor", "Mestre da Horta", "Guardi\xE3o da Safra"] },
+  { stat: "fish", name: "Pesca", ranks: [0, 5, 25, 80, 200], titles: ["Pescador de Margem", "Pescador", "Mestre da Vara", "Lobo das \xC1guas", "Lenda da Costa"] },
+  { stat: "kills", name: "Combate", ranks: [0, 10, 40, 120, 300], titles: ["Recruta", "Combatente", "Veterano", "Campe\xE3o", "Her\xF3i de Orvalis"] }
+];
+var professionOf = (stat) => PROFESSIONS.find((p) => p.stat === stat);
+function rankIndex(stat, count) {
+  const p = professionOf(stat);
+  if (!p) return 0;
+  let i = 0;
+  for (let k3 = 0; k3 < p.ranks.length; k3++) if (count >= p.ranks[k3]) i = k3;
+  return i;
+}
+var titleOf = (stat, count) => professionOf(stat)?.titles[rankIndex(stat, count)] ?? "";
 function awardXp(s, r, label, stat) {
   const h = s.hero;
+  const before = stat ? rankIndex(stat, h.stats[stat]) : 0;
   if (stat) h.stats[stat]++;
+  const title = stat && rankIndex(stat, h.stats[stat]) > before ? titleOf(stat, h.stats[stat]) : null;
+  if (title) pushFx(s, { t: "title", label: title });
   if (h.level >= MAX_LEVEL) return 0;
   const amount = scaledXp(r, h.level);
   const ups = gainXp(h, amount);
-  if (s.heroFx.length > 32) s.heroFx.splice(0, s.heroFx.length - 32);
-  s.heroFx.push({ t: "xp", amount, label });
-  for (const level of ups) s.heroFx.push({ t: "level", level });
+  pushFx(s, { t: "xp", amount, label });
+  for (const level of ups) pushFx(s, { t: "level", level });
   return amount;
 }
 var awardKill = (s, mob, label) => {
