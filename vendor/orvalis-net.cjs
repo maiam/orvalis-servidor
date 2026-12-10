@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.326.0 (eacba93) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.327.0 (a328366) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -704,7 +704,7 @@ function hoeResult(v, block, x, y, z) {
 var shovelResult = (block) => block === T.GRASS || block === T.DIRT ? T.PATH : null;
 
 // src/titan/items.ts
-var Item = { SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, ROCK_SHARD: 5, FROST_SHARD: 6, CAPSULE: 7, LANTERN: 8, WORKBENCH: 9, ICE_LENS: 10, EMBER: 11, GLASS_REED: 12, SLAB: 13, MARCO: 14, PAINEL: 15, NOZ: 16, COPPER_SHARD: 17, COPPER_INGOT: 18, DRY_REED: 19, STONE_PICK: 20, BRAZIER: 21, STONE_DAGGER: 22, COPPER_PICK: 23, COPPER_DAGGER: 24, PLATE: 25, CARAPACE: 26, RAW_MEAT: 27, COOKED_MEAT: 28, EMBER_BLOCK: 29, NOZ_TORRADA: 30, ESTEIRA: 31, ESCADA: 32, BAU: 33, CAMA: 34, BALDE: 35, BALDE_CHEIO: 36, BLOCO_JUNCO: 37, LAJE_JUNCO: 38, DEGRAU_JUNCO: 39, CADEIRA_JUNCO: 40, PORTA_JUNCO: 41, GRASS: 42, DIRT: 43, STONE: 44, BEACH: 45, LOG_OAK: 46, LEAVES_OAK: 47, LOG_CHERRY: 48, LEAVES_CHERRY: 49, LOG_BIRCH: 50, LEAVES_BIRCH: 51, TABUA_CARVALHO: 52, TABUA_CEREJEIRA: 53, TABUA_BETULA: 54, HASTE: 55, MESA_CARPINTARIA: 56, PEDRA_LISA: 57, TIJOLO_PEDRA: 58, LAJE_PEDRA: 59, DEGRAU_PEDRA: 60, MURETA_PEDRA: 61, TERRA_ARADA_SECA: 62, TERRA_ARADA_UMIDA: 63, CAMINHO_TERRA: 64, TERRA_INFERTIL: 65, BLOCO_ARGILA: 66, BLOCO_TIJOLOS: 67, BOLA_ARGILA: 68, TIJOLO: 69, PICARETA_MADEIRA: 70, PICARETA_PEDRA: 71, MACHADO_MADEIRA: 72, MACHADO_PEDRA: 73, PA_MADEIRA: 74, PA_PEDRA: 75, ENXADA_MADEIRA: 76, ENXADA_PEDRA: 77, SEMENTE_TRIGO: 78, TRIGO: 79, CENOURA: 80, BATATA: 81, TOMATE: 82, FORNALHA: 83, CARVAO_VEGETAL: 84, TOCHA: 85, CARVAO: 87, BLOCO_CARVAO: 88, COURO: 89, LA: 90, PENA: 91, PORCO_CRU: 92, PORCO_ASSADO: 93, BOVINA_CRUA: 94, BIFE: 95, CARNEIRO_CRU: 96, CARNEIRO_ASSADO: 97, FRANGO_CRU: 98, FRANGO_ASSADO: 99, BETERRABA: 100, SEMENTE_BETERRABA: 101, SEMENTE_ABOBORA: 102, SEMENTE_MELANCIA: 103, FATIA_MELANCIA: 104, BLOCO_ABOBORA: 105, VARA_PESCA: 106, BACALHAU_CRU: 107, SALMAO_CRU: 108, BAIACU: 109, PEIXE_TROPICAL: 110, BACALHAU_ASSADO: 111, SALMAO_ASSADO: 112, BOIA: 113, LINHA: 114, ERVA_MARINHA: 115, ALGA: 116, ALGA_SECA: 117, BLOCO_ALGA_SECA: 118, CORAL_VIVO: 123, CORAL_MORTO: 128, GORGONIA_VIVA: 133, GORGONIA_MORTA: 138, BLOCO_CORAL_VIVO: 143, BLOCO_CORAL_MORTO: 148, BOTE_CARVALHO: 153, BOTE_BETULA: 154, BOTE_CEREJEIRA: 155, LAJE_CARVALHO: 156, LAJE_CEREJEIRA: 157, LAJE_BETULA: 158, DEGRAU_CARVALHO: 159, DEGRAU_CEREJEIRA: 160, DEGRAU_BETULA: 161, CERCA_CARVALHO: 162, CERCA_CEREJEIRA: 163, CERCA_BETULA: 164, PORTAO_CARVALHO: 165, PORTAO_CEREJEIRA: 166, PORTAO_BETULA: 167, PORTA_CARVALHO: 168, PORTA_CEREJEIRA: 169, PORTA_BETULA: 170, ALCAPAO_CARVALHO: 171, ALCAPAO_CEREJEIRA: 172, ALCAPAO_BETULA: 173, ESPADA_MADEIRA: 174, ESPADA_PEDRA: 175, FOGUEIRA: 176, CLAVA_MADEIRA: 177, VIDRO: 178, CAMA_PALHA: 179, CAMA_BRANCA: 180, BAU_CARVALHO: 181, CAMA_PALHA_CEREJEIRA: 182, CAMA_BRANCA_CEREJEIRA: 183, CAMA_PALHA_BETULA: 184, CAMA_BRANCA_BETULA: 185, BAU_CEREJEIRA: 186, BAU_BETULA: 187, ARCO: 188, FLECHA: 189, BALDE_MADEIRA: 190, BALDE_MADEIRA_CHEIO: 191, BALDE_MADEIRA_LEITE: 192, MACA: 193, MUDA_CARVALHO: 194, MUDA_CEREJEIRA: 195, MUDA_BETULA: 196, COBRE_BRUTO: 197, LINGOTE_COBRE: 198, FERRO_BRUTO: 199, LINGOTE_FERRO: 200, PICARETA_COBRE: 201, MACHADO_COBRE: 202, PA_COBRE: 203, ENXADA_COBRE: 204, ESPADA_COBRE: 205, PICARETA_FERRO: 206, MACHADO_FERRO: 207, PA_FERRO: 208, ENXADA_FERRO: 209, ESPADA_FERRO: 210, OURO_BRUTO: 211, LINGOTE_OURO: 212, DIAMANTE: 213, PICARETA_OURO: 214, MACHADO_OURO: 215, PA_OURO: 216, ENXADA_OURO: 217, ESPADA_OURO: 218, PICARETA_DIAMANTE: 219, MACHADO_DIAMANTE: 220, PA_DIAMANTE: 221, ENXADA_DIAMANTE: 222, ESPADA_DIAMANTE: 223, BLOCO_FERRO: 224, BLOCO_OURO: 225, BLOCO_COBRE: 226, BLOCO_DIAMANTE: 227, BLOCO_FERRO_BRUTO: 228, BLOCO_OURO_BRUTO: 229, BLOCO_COBRE_BRUTO: 230 };
+var Item = { SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, ROCK_SHARD: 5, FROST_SHARD: 6, CAPSULE: 7, LANTERN: 8, WORKBENCH: 9, ICE_LENS: 10, EMBER: 11, GLASS_REED: 12, SLAB: 13, MARCO: 14, PAINEL: 15, NOZ: 16, COPPER_SHARD: 17, COPPER_INGOT: 18, DRY_REED: 19, STONE_PICK: 20, BRAZIER: 21, STONE_DAGGER: 22, COPPER_PICK: 23, COPPER_DAGGER: 24, PLATE: 25, CARAPACE: 26, RAW_MEAT: 27, COOKED_MEAT: 28, EMBER_BLOCK: 29, NOZ_TORRADA: 30, ESTEIRA: 31, ESCADA: 32, BAU: 33, CAMA: 34, BALDE: 35, BALDE_CHEIO: 36, BLOCO_JUNCO: 37, LAJE_JUNCO: 38, DEGRAU_JUNCO: 39, CADEIRA_JUNCO: 40, PORTA_JUNCO: 41, GRASS: 42, DIRT: 43, STONE: 44, BEACH: 45, LOG_OAK: 46, LEAVES_OAK: 47, LOG_CHERRY: 48, LEAVES_CHERRY: 49, LOG_BIRCH: 50, LEAVES_BIRCH: 51, TABUA_CARVALHO: 52, TABUA_CEREJEIRA: 53, TABUA_BETULA: 54, HASTE: 55, MESA_CARPINTARIA: 56, PEDRA_LISA: 57, TIJOLO_PEDRA: 58, LAJE_PEDRA: 59, DEGRAU_PEDRA: 60, MURETA_PEDRA: 61, TERRA_ARADA_SECA: 62, TERRA_ARADA_UMIDA: 63, CAMINHO_TERRA: 64, TERRA_INFERTIL: 65, BLOCO_ARGILA: 66, BLOCO_TIJOLOS: 67, BOLA_ARGILA: 68, TIJOLO: 69, PICARETA_MADEIRA: 70, PICARETA_PEDRA: 71, MACHADO_MADEIRA: 72, MACHADO_PEDRA: 73, PA_MADEIRA: 74, PA_PEDRA: 75, ENXADA_MADEIRA: 76, ENXADA_PEDRA: 77, SEMENTE_TRIGO: 78, TRIGO: 79, CENOURA: 80, BATATA: 81, TOMATE: 82, FORNALHA: 83, CARVAO_VEGETAL: 84, TOCHA: 85, CARVAO: 87, BLOCO_CARVAO: 88, COURO: 89, LA: 90, PENA: 91, PORCO_CRU: 92, PORCO_ASSADO: 93, BOVINA_CRUA: 94, BIFE: 95, CARNEIRO_CRU: 96, CARNEIRO_ASSADO: 97, FRANGO_CRU: 98, FRANGO_ASSADO: 99, BETERRABA: 100, SEMENTE_BETERRABA: 101, SEMENTE_ABOBORA: 102, SEMENTE_MELANCIA: 103, FATIA_MELANCIA: 104, BLOCO_ABOBORA: 105, VARA_PESCA: 106, BACALHAU_CRU: 107, SALMAO_CRU: 108, BAIACU: 109, PEIXE_TROPICAL: 110, BACALHAU_ASSADO: 111, SALMAO_ASSADO: 112, BOIA: 113, LINHA: 114, ERVA_MARINHA: 115, ALGA: 116, ALGA_SECA: 117, BLOCO_ALGA_SECA: 118, CORAL_VIVO: 123, CORAL_MORTO: 128, GORGONIA_VIVA: 133, GORGONIA_MORTA: 138, BLOCO_CORAL_VIVO: 143, BLOCO_CORAL_MORTO: 148, BOTE_CARVALHO: 153, BOTE_BETULA: 154, BOTE_CEREJEIRA: 155, LAJE_CARVALHO: 156, LAJE_CEREJEIRA: 157, LAJE_BETULA: 158, DEGRAU_CARVALHO: 159, DEGRAU_CEREJEIRA: 160, DEGRAU_BETULA: 161, CERCA_CARVALHO: 162, CERCA_CEREJEIRA: 163, CERCA_BETULA: 164, PORTAO_CARVALHO: 165, PORTAO_CEREJEIRA: 166, PORTAO_BETULA: 167, PORTA_CARVALHO: 168, PORTA_CEREJEIRA: 169, PORTA_BETULA: 170, ALCAPAO_CARVALHO: 171, ALCAPAO_CEREJEIRA: 172, ALCAPAO_BETULA: 173, ESPADA_MADEIRA: 174, ESPADA_PEDRA: 175, FOGUEIRA: 176, CLAVA_MADEIRA: 177, VIDRO: 178, CAMA_PALHA: 179, CAMA_BRANCA: 180, BAU_CARVALHO: 181, CAMA_PALHA_CEREJEIRA: 182, CAMA_BRANCA_CEREJEIRA: 183, CAMA_PALHA_BETULA: 184, CAMA_BRANCA_BETULA: 185, BAU_CEREJEIRA: 186, BAU_BETULA: 187, ARCO: 188, FLECHA: 189, BALDE_MADEIRA: 190, BALDE_MADEIRA_CHEIO: 191, BALDE_MADEIRA_LEITE: 192, MACA: 193, MUDA_CARVALHO: 194, MUDA_CEREJEIRA: 195, MUDA_BETULA: 196, COBRE_BRUTO: 197, LINGOTE_COBRE: 198, FERRO_BRUTO: 199, LINGOTE_FERRO: 200, PICARETA_COBRE: 201, MACHADO_COBRE: 202, PA_COBRE: 203, ENXADA_COBRE: 204, ESPADA_COBRE: 205, PICARETA_FERRO: 206, MACHADO_FERRO: 207, PA_FERRO: 208, ENXADA_FERRO: 209, ESPADA_FERRO: 210, OURO_BRUTO: 211, LINGOTE_OURO: 212, DIAMANTE: 213, PICARETA_OURO: 214, MACHADO_OURO: 215, PA_OURO: 216, ENXADA_OURO: 217, ESPADA_OURO: 218, PICARETA_DIAMANTE: 219, MACHADO_DIAMANTE: 220, PA_DIAMANTE: 221, ENXADA_DIAMANTE: 222, ESPADA_DIAMANTE: 223, BLOCO_FERRO: 224, BLOCO_OURO: 225, BLOCO_COBRE: 226, BLOCO_DIAMANTE: 227, BLOCO_FERRO_BRUTO: 228, BLOCO_OURO_BRUTO: 229, BLOCO_COBRE_BRUTO: 230, CAPACETE_COBRE: 231, PEITORAL_COBRE: 232, CALCAS_COBRE: 233, BOTAS_COBRE: 234, CAPACETE_FERRO: 235, PEITORAL_FERRO: 236, CALCAS_FERRO: 237, BOTAS_FERRO: 238, CAPACETE_OURO: 239, PEITORAL_OURO: 240, CALCAS_OURO: 241, BOTAS_OURO: 242, CAPACETE_DIAMANTE: 243, PEITORAL_DIAMANTE: 244, CALCAS_DIAMANTE: 245, BOTAS_DIAMANTE: 246 };
 var ITEM_NAMES = {
   1: "Areia ocre",
   2: "Areia \xFAmida",
@@ -758,7 +758,7 @@ var bedItemOf = (wood, color) => ORVALIS_BED_ITEMS[wood * 2 + color];
 Object.assign(ITEM_NAMES, { 70: "Picareta de Madeira", 71: "Picareta de Pedra", 72: "Machado de Madeira", 73: "Machado de Pedra", 74: "P\xE1 de Madeira", 75: "P\xE1 de Pedra", 76: "Enxada de Madeira", 77: "Enxada de Pedra" });
 Object.assign(ITEM_NAMES, { 78: "Semente de Trigo", 79: "Trigo", 80: "Cenoura", 81: "Batata", 82: "Tomate" });
 Object.assign(ITEM_NAMES, { 89: "Couro", 90: "L\xE3", 91: "Pena", 92: "Carne de Porco Crua", 93: "Carne de Porco Assada", 94: "Carne Bovina Crua", 95: "Bife", 96: "Carneiro Cru", 97: "Carneiro Assado", 98: "Frango Cru", 99: "Frango Assado", 100: "Beterraba", 101: "Semente de Beterraba", 102: "Semente de Ab\xF3bora", 103: "Semente de Melancia", 104: "Fatia de Melancia", 105: "Bloco de Ab\xF3bora", 106: "Vara de Pesca", 107: "Bacalhau Cru", 108: "Salm\xE3o Cru", 109: "Baiacu", 110: "Peixe Tropical", 111: "Bacalhau Assado", 112: "Salm\xE3o Assado", 114: "Linha", 115: "Erva Marinha", 116: "Alga", 117: "Alga Seca", 118: "Bloco de Alga Seca" });
-Object.assign(ITEM_NAMES, { 197: "Cobre Bruto", 198: "Lingote de Cobre", 199: "Ferro Bruto", 200: "Lingote de Ferro", 211: "Ouro Bruto", 212: "Lingote de Ouro", 213: "Diamante", 214: "Picareta de Ouro", 215: "Machado de Ouro", 216: "P\xE1 de Ouro", 217: "Enxada de Ouro", 218: "Espada de Ouro", 219: "Picareta de Diamante", 224: "Bloco de Ferro", 225: "Bloco de Ouro", 226: "Bloco de Cobre", 227: "Bloco de Diamante", 228: "Bloco de Ferro Bruto", 229: "Bloco de Ouro Bruto", 230: "Bloco de Cobre Bruto", 220: "Machado de Diamante", 221: "P\xE1 de Diamante", 222: "Enxada de Diamante", 223: "Espada de Diamante", 201: "Picareta de Cobre", 202: "Machado de Cobre", 203: "P\xE1 de Cobre", 204: "Enxada de Cobre", 205: "Espada de Cobre", 206: "Picareta de Ferro", 207: "Machado de Ferro", 208: "P\xE1 de Ferro", 209: "Enxada de Ferro", 210: "Espada de Ferro" });
+Object.assign(ITEM_NAMES, { 197: "Cobre Bruto", 198: "Lingote de Cobre", 199: "Ferro Bruto", 200: "Lingote de Ferro", 211: "Ouro Bruto", 212: "Lingote de Ouro", 213: "Diamante", 214: "Picareta de Ouro", 215: "Machado de Ouro", 216: "P\xE1 de Ouro", 217: "Enxada de Ouro", 218: "Espada de Ouro", 219: "Picareta de Diamante", 224: "Bloco de Ferro", 225: "Bloco de Ouro", 226: "Bloco de Cobre", 227: "Bloco de Diamante", 228: "Bloco de Ferro Bruto", 229: "Bloco de Ouro Bruto", 230: "Bloco de Cobre Bruto", 231: "Capacete de Cobre", 232: "Peitoral de Cobre", 233: "Cal\xE7as de Cobre", 234: "Botas de Cobre", 235: "Capacete de Ferro", 236: "Peitoral de Ferro", 237: "Cal\xE7as de Ferro", 238: "Botas de Ferro", 239: "Capacete de Ouro", 240: "Peitoral de Ouro", 241: "Cal\xE7as de Ouro", 242: "Botas de Ouro", 243: "Capacete de Diamante", 244: "Peitoral de Diamante", 245: "Cal\xE7as de Diamante", 246: "Botas de Diamante", 220: "Machado de Diamante", 221: "P\xE1 de Diamante", 222: "Enxada de Diamante", 223: "Espada de Diamante", 201: "Picareta de Cobre", 202: "Machado de Cobre", 203: "P\xE1 de Cobre", 204: "Enxada de Cobre", 205: "Espada de Cobre", 206: "Picareta de Ferro", 207: "Machado de Ferro", 208: "P\xE1 de Ferro", 209: "Enxada de Ferro", 210: "Espada de Ferro" });
 ITEM_NAMES[Item.CARVAO_VEGETAL] = "Carv\xE3o Vegetal";
 ITEM_NAMES[Item.CARVAO] = "Carv\xE3o";
 ITEM_NAMES[Item.BOLA_ARGILA] = "Bola de Argila";
@@ -779,8 +779,8 @@ ITEM_NAMES[Item.BALDE_MADEIRA] = "Balde de Madeira";
 ITEM_NAMES[Item.BALDE_MADEIRA_CHEIO] = "Balde de Madeira com \xC1gua";
 ITEM_NAMES[Item.BALDE_MADEIRA_LEITE] = "Balde de Madeira com Leite";
 ITEM_NAMES[Item.HASTE] = "Haste de Madeira";
-var maxStack = (item) => item === Item.CAPSULE || item === Item.LANTERN || item === Item.WORKBENCH || isBucket(item) || isMilkBucket(item) || isTool(item) ? 1 : 64;
-var isItem = (n) => Number.isInteger(n) && n >= 1 && (n <= 118 || n >= 123 && n <= 230) && n !== 86 && n !== 113;
+var maxStack = (item) => item === Item.CAPSULE || item === Item.LANTERN || item === Item.WORKBENCH || isBucket(item) || isMilkBucket(item) || isTool(item) || item >= Item.CAPACETE_COBRE && item <= Item.BOTAS_DIAMANTE ? 1 : 64;
+var isItem = (n) => Number.isInteger(n) && n >= 1 && (n <= 118 || n >= 123 && n <= 246) && n !== 86 && n !== 113;
 var isBoatItem = (item) => item === Item.BOTE_CARVALHO || item === Item.BOTE_BETULA || item === Item.BOTE_CEREJEIRA;
 var isBucket = (item) => item === Item.BALDE || item === Item.BALDE_CHEIO || item === Item.BALDE_MADEIRA || item === Item.BALDE_MADEIRA_CHEIO;
 var isMilkBucket = (item) => item === Item.BALDE_MADEIRA_LEITE;
@@ -1201,6 +1201,22 @@ var RECIPES = [
   { id: "pa-cobre", name: "P\xE1 de Cobre", group: "ferramentas", result: { item: Item.PA_COBRE, count: 1 }, ingredients: [{ item: Item.LINGOTE_COBRE, count: 1 }, { item: Item.HASTE, count: 2 }], station: "workbench", world: "orvalis" },
   { id: "enxada-cobre", name: "Enxada de Cobre", group: "ferramentas", result: { item: Item.ENXADA_COBRE, count: 1 }, ingredients: [{ item: Item.LINGOTE_COBRE, count: 2 }, { item: Item.HASTE, count: 2 }], station: "workbench", world: "orvalis" },
   { id: "espada-cobre", name: "Espada de Cobre", group: "ferramentas", result: { item: Item.ESPADA_COBRE, count: 1 }, ingredients: [{ item: Item.LINGOTE_COBRE, count: 2 }, { item: Item.HASTE, count: 1 }], station: "workbench", world: "orvalis" },
+  { id: "capacete-cobre", name: "Capacete de Cobre", group: "ferramentas", result: { item: Item.CAPACETE_COBRE, count: 1 }, ingredients: [{ item: Item.LINGOTE_COBRE, count: 5 }], station: "workbench", world: "orvalis" },
+  { id: "peitoral-cobre", name: "Peitoral de Cobre", group: "ferramentas", result: { item: Item.PEITORAL_COBRE, count: 1 }, ingredients: [{ item: Item.LINGOTE_COBRE, count: 8 }], station: "workbench", world: "orvalis" },
+  { id: "calcas-cobre", name: "Cal\xE7as de Cobre", group: "ferramentas", result: { item: Item.CALCAS_COBRE, count: 1 }, ingredients: [{ item: Item.LINGOTE_COBRE, count: 7 }], station: "workbench", world: "orvalis" },
+  { id: "botas-cobre", name: "Botas de Cobre", group: "ferramentas", result: { item: Item.BOTAS_COBRE, count: 1 }, ingredients: [{ item: Item.LINGOTE_COBRE, count: 4 }], station: "workbench", world: "orvalis" },
+  { id: "capacete-ferro", name: "Capacete de Ferro", group: "ferramentas", result: { item: Item.CAPACETE_FERRO, count: 1 }, ingredients: [{ item: Item.LINGOTE_FERRO, count: 5 }], station: "workbench", world: "orvalis" },
+  { id: "peitoral-ferro", name: "Peitoral de Ferro", group: "ferramentas", result: { item: Item.PEITORAL_FERRO, count: 1 }, ingredients: [{ item: Item.LINGOTE_FERRO, count: 8 }], station: "workbench", world: "orvalis" },
+  { id: "calcas-ferro", name: "Cal\xE7as de Ferro", group: "ferramentas", result: { item: Item.CALCAS_FERRO, count: 1 }, ingredients: [{ item: Item.LINGOTE_FERRO, count: 7 }], station: "workbench", world: "orvalis" },
+  { id: "botas-ferro", name: "Botas de Ferro", group: "ferramentas", result: { item: Item.BOTAS_FERRO, count: 1 }, ingredients: [{ item: Item.LINGOTE_FERRO, count: 4 }], station: "workbench", world: "orvalis" },
+  { id: "capacete-ouro", name: "Capacete de Ouro", group: "ferramentas", result: { item: Item.CAPACETE_OURO, count: 1 }, ingredients: [{ item: Item.LINGOTE_OURO, count: 5 }], station: "workbench", world: "orvalis" },
+  { id: "peitoral-ouro", name: "Peitoral de Ouro", group: "ferramentas", result: { item: Item.PEITORAL_OURO, count: 1 }, ingredients: [{ item: Item.LINGOTE_OURO, count: 8 }], station: "workbench", world: "orvalis" },
+  { id: "calcas-ouro", name: "Cal\xE7as de Ouro", group: "ferramentas", result: { item: Item.CALCAS_OURO, count: 1 }, ingredients: [{ item: Item.LINGOTE_OURO, count: 7 }], station: "workbench", world: "orvalis" },
+  { id: "botas-ouro", name: "Botas de Ouro", group: "ferramentas", result: { item: Item.BOTAS_OURO, count: 1 }, ingredients: [{ item: Item.LINGOTE_OURO, count: 4 }], station: "workbench", world: "orvalis" },
+  { id: "capacete-diamante", name: "Capacete de Diamante", group: "ferramentas", result: { item: Item.CAPACETE_DIAMANTE, count: 1 }, ingredients: [{ item: Item.DIAMANTE, count: 5 }], station: "workbench", world: "orvalis" },
+  { id: "peitoral-diamante", name: "Peitoral de Diamante", group: "ferramentas", result: { item: Item.PEITORAL_DIAMANTE, count: 1 }, ingredients: [{ item: Item.DIAMANTE, count: 8 }], station: "workbench", world: "orvalis" },
+  { id: "calcas-diamante", name: "Cal\xE7as de Diamante", group: "ferramentas", result: { item: Item.CALCAS_DIAMANTE, count: 1 }, ingredients: [{ item: Item.DIAMANTE, count: 7 }], station: "workbench", world: "orvalis" },
+  { id: "botas-diamante", name: "Botas de Diamante", group: "ferramentas", result: { item: Item.BOTAS_DIAMANTE, count: 1 }, ingredients: [{ item: Item.DIAMANTE, count: 4 }], station: "workbench", world: "orvalis" },
   { id: "picareta-ferro", name: "Picareta de Ferro", group: "ferramentas", result: { item: Item.PICARETA_FERRO, count: 1 }, ingredients: [{ item: Item.LINGOTE_FERRO, count: 3 }, { item: Item.HASTE, count: 2 }], station: "workbench", world: "orvalis" },
   { id: "machado-ferro", name: "Machado de Ferro", group: "ferramentas", result: { item: Item.MACHADO_FERRO, count: 1 }, ingredients: [{ item: Item.LINGOTE_FERRO, count: 3 }, { item: Item.HASTE, count: 2 }], station: "workbench", world: "orvalis" },
   { id: "pa-ferro", name: "P\xE1 de Ferro", group: "ferramentas", result: { item: Item.PA_FERRO, count: 1 }, ingredients: [{ item: Item.LINGOTE_FERRO, count: 1 }, { item: Item.HASTE, count: 2 }], station: "workbench", world: "orvalis" },
@@ -2956,8 +2972,67 @@ function vitalsFromData(d) {
   return v;
 }
 
+// src/titan/armor.ts
+var ARMOR_START = 51;
+var ARMOR_SLOTS = 4;
+var ARMOR_END = ARMOR_START + ARMOR_SLOTS;
+var SETS = [
+  { first: Item.CAPACETE_COBRE, points: [2, 4, 3, 1], toughness: 0 },
+  { first: Item.CAPACETE_FERRO, points: [2, 6, 5, 2], toughness: 0 },
+  { first: Item.CAPACETE_OURO, points: [2, 5, 3, 1], toughness: 0 },
+  { first: Item.CAPACETE_DIAMANTE, points: [3, 8, 6, 3], toughness: 2 }
+];
+var ARMOR = Object.fromEntries(
+  SETS.flatMap((s) => [0, 1, 2, 3].map((p) => [s.first + p, { piece: p, points: s.points[p], toughness: s.toughness }]))
+);
+var PIECE_DUR = [11, 16, 15, 13];
+var MAT_DUR = [11, 15, 7, 33];
+var ARMOR_DURABILITY = Object.fromEntries(
+  SETS.flatMap((s, m) => [0, 1, 2, 3].map((p) => [s.first + p, PIECE_DUR[p] * MAT_DUR[m]]))
+);
+var isArmor = (item) => item !== void 0 && item !== null && item in ARMOR;
+var armorPieceOf = (item) => isArmor(item) ? ARMOR[item].piece : null;
+var armorSlotFor = (item) => {
+  const p = armorPieceOf(item);
+  return p === null ? -1 : ARMOR_START + p;
+};
+var isArmorSlot = (i) => i >= ARMOR_START && i < ARMOR_END;
+function reducedDamage(damage, points, toughness) {
+  if (!(damage > 0)) return 0;
+  const ap = Math.min(30, Math.max(0, points)), t = Math.min(20, Math.max(0, toughness));
+  const r = Math.min(20, Math.max(ap / 5, ap - 4 * damage / (t + 8)));
+  return damage * (1 - r / 25);
+}
+function armorTotals(inv) {
+  let points = 0, toughness = 0;
+  for (let i = ARMOR_START; i < ARMOR_END; i++) {
+    const d = ARMOR[inv.get(i)?.item ?? -1];
+    if (d) {
+      points += d.points;
+      toughness += d.toughness;
+    }
+  }
+  return { points, toughness };
+}
+function applyArmor(inv, damage) {
+  const { points, toughness } = armorTotals(inv);
+  const broken = [];
+  if (points <= 0 || !(damage > 0)) return { damage, broken };
+  const wear = Math.max(1, Math.floor(damage / 4));
+  for (let i = ARMOR_START; i < ARMOR_END; i++) {
+    const c = inv.get(i);
+    if (c && c.item in ARMOR) {
+      const r = inv.damage(i, wear);
+      if (r?.broken) broken.push(c.item);
+    }
+  }
+  return { damage: reducedDamage(damage, points, toughness), broken };
+}
+
 // src/titan/wear.ts
 var MAX_DURABILITY = {
+  ...ARMOR_DURABILITY,
+  // armaduras do Orvalis (ADR 0231)
   [Item.STONE_PICK]: 131,
   [Item.STONE_DAGGER]: 131,
   [Item.COPPER_PICK]: 190,
@@ -3029,7 +3104,7 @@ var BENCH_OUT = BENCH_START + BENCH_SLOTS;
 var isGrid = (i) => i >= CRAFT_START && i < OUTPUT || i >= BENCH_START && i < BENCH_OUT;
 var Inventory = class _Inventory {
   /** hotbar + mochila + grade 2 × 2 + (40 sem uso) + grade 3 × 3 da mesa (índices 0–49). */
-  s = new Array(BENCH_OUT).fill(null);
+  s = new Array(ARMOR_END).fill(null);
   /** Sobe a cada mudança (o save compara com a revisão gravada). */
   rev = 0;
   /** Inventário inicial: **vazio** (ADR 0045: o jogador chega de mãos vazias; a cápsula saiu, o id 7 fica reservado). */
@@ -3092,9 +3167,9 @@ var Inventory = class _Inventory {
   /** Esvazia tudo (hotbar, mochila e as grades) e devolve as pilhas: usado ao morrer, quando os itens caem no chão (ADR 0059). */
   takeAll() {
     const out = [];
-    for (let i = 0; i < BENCH_OUT; i++) {
+    for (let i = 0; i < ARMOR_END; i++) {
       const c = this.s[i];
-      if (i === OUTPUT || !c) continue;
+      if (i === OUTPUT || i === BENCH_OUT || !c) continue;
       out.push({ ...c });
       this.s[i] = null;
     }
@@ -3138,9 +3213,12 @@ var Inventory = class _Inventory {
    * item diferente → troca. Devolve se algo mudou.
    */
   move(from, to) {
-    if (from === to || from < 0 || from >= BENCH_OUT || from === OUTPUT || to < 0 || to >= BENCH_OUT || to === OUTPUT) return false;
+    if (from === to || from < 0 || from >= ARMOR_END || from === OUTPUT || from === BENCH_OUT || to < 0 || to >= ARMOR_END || to === OUTPUT || to === BENCH_OUT) return false;
     const a = this.s[from], b = this.s[to];
     if (!a) return false;
+    if (isArmorSlot(to) && armorSlotFor(a.item) !== to) return false;
+    if (isArmorSlot(from) && b && armorSlotFor(b.item) !== from) return false;
+    if (isArmorSlot(to) && isArmorSlot(from)) return false;
     if (isGrid(to) && a.count > 1) {
       if (b && (b.item !== a.item || b.count >= maxStack(a.item))) return false;
       if (b) b.count++;
@@ -3203,6 +3281,18 @@ var Inventory = class _Inventory {
     for (let i = 0; i < SLOTS; i++) this.s[i] = d[i];
     this.add(result.item, result.count);
     return "ok";
+  }
+  /** Veste a peça do espaço `from` (troca com a que já estiver no espaço de armadura dela, que volta para `from`). Devolve se algo mudou (ADR 0231). */
+  equip(from) {
+    const c = this.s[from];
+    const to = c ? armorSlotFor(c.item) : -1;
+    return to >= 0 && from !== to && !isArmorSlot(from) && this.move(from, to);
+  }
+  /** Tira a peça vestida para o primeiro espaço livre da hotbar/mochila; devolve o espaço escolhido (ou -1 se a bolsa está cheia ou o espaço está vazio). */
+  unequip(armorSlot) {
+    if (!isArmorSlot(armorSlot) || !this.s[armorSlot]) return -1;
+    for (let i = 0; i < SLOTS; i++) if (!this.s[i]) return this.move(armorSlot, i) ? i : -1;
+    return -1;
   }
   /** Troca todas as pilhas de `from` por `to` (hotbar, mochila e grade), uma a uma e com a mesma quantidade. Devolve quantas unidades trocou. Usado na migração da cápsula (ADR 0045). */
   convertItem(from, to) {
@@ -3288,7 +3378,8 @@ var Inventory = class _Inventory {
   toData() {
     const pack2 = (c) => c ? c.wear ? [c.item, c.count, c.wear] : [c.item, c.count] : null;
     const bench = this.s.slice(BENCH_START, BENCH_OUT).map(pack2);
-    return { v: 3, slots: this.s.slice(0, SLOTS).map(pack2), craft: this.s.slice(SLOTS, SLOTS + CRAFT_SLOTS).map(pack2), ...bench.some(Boolean) ? { bench } : {} };
+    const armor = this.s.slice(ARMOR_START, ARMOR_END).map(pack2);
+    return { v: 3, slots: this.s.slice(0, SLOTS).map(pack2), craft: this.s.slice(SLOTS, SLOTS + CRAFT_SLOTS).map(pack2), ...bench.some(Boolean) ? { bench } : {}, ...armor.some(Boolean) ? { armor } : {} };
   }
   /** Lê um registro gravado, descartando o que não for válido (item desconhecido, contagem fora do limite). */
   static fromData(d) {
@@ -3310,6 +3401,10 @@ var Inventory = class _Inventory {
     } else read(o?.slots, SLOTS, 0);
     read(o?.craft, CRAFT_SLOTS, SLOTS);
     read(o?.bench, BENCH_SLOTS, BENCH_START);
+    if (Array.isArray(o?.armor)) for (let p = 0; p < ARMOR_SLOTS; p++) {
+      const e = o.armor[p];
+      if (Array.isArray(e) && armorSlotFor(e[0]) === ARMOR_START + p) read([e], 1, ARMOR_START + p);
+    }
     return inv;
   }
 };
@@ -8584,7 +8679,7 @@ function parseTitanAction(v) {
   if (a.k === "strikeFauna" || a.k === "feedFauna" || a.k === "strikeGrunho") return typeof o.id === "string" && o.id.length > 0 && o.id.length <= 40 ? { k: a.k, id: o.id, ...a.k !== "feedFauna" && o.c === 1 ? { c: 1 } : {} } : null;
   if (a.k === "die" || a.k === "closeCraft") return { k: a.k };
   const inv = v;
-  const slot = (i) => int(i, BENCH_OUT - 1) && i >= 0 && i !== OUTPUT;
+  const slot = (i) => int(i, BENCH_OUT - 1) && i >= 0 && i !== OUTPUT || int(i, ARMOR_END - 1) && isArmorSlot(i);
   if (a.k === "moveItem") return slot(inv.from) && slot(inv.to) ? { k: "moveItem", from: inv.from, to: inv.to } : null;
   if (a.k === "eat") return slot(a.slot) && a.slot < HOTBAR ? { k: "eat", slot: a.slot } : null;
   if (a.k === "craft" || a.k === "takeBench") {
@@ -8628,6 +8723,7 @@ function parseTitanClientMessage(text) {
 }
 
 // src/net/titan/room.ts
+var NO_ARMOR = { get: () => null, damage: () => null };
 var TITAN_ROOM_REACH = 8;
 var TITAN_PLAYERS_EVERY = 0.1;
 var TITAN_TIME_EVERY = 30;
@@ -9251,7 +9347,7 @@ var TitanRoom = class {
         }
         if (!near || f.phase === "wander" && nd > TITAN_SIM_RADIUS) continue;
         const ev = stepFarejador(f, w.volume, { x: near.view.body.x, y: near.view.body.y, z: near.view.body.z }, dt);
-        if (ev.hit) out.push({ to: near.id, msg: { t: "hurt", damage: ev.damage, kind: f.kind, fx: f.body.x, fz: f.body.z } });
+        if (ev.hit) out.push({ to: near.id, msg: { t: "hurt", damage: applyArmor(near.view.inventory, ev.damage).damage, kind: f.kind, fx: f.body.x, fz: f.body.z } });
       }
     }
     if (w.arrows.length || this.hadArrows) {
@@ -9292,7 +9388,7 @@ var TitanRoom = class {
         this.faunaMoving.set(f.id, ev.moving);
         if (ev.bite) {
           const t = (f.target ? list.find((q) => String(q.id) === f.target) : null) ?? np;
-          if (t) out.push({ to: t.id, msg: { t: "hurt", damage: FLYER.morcego.damage, kind: "morcego", fx: f.body.x, fz: f.body.z } });
+          if (t) out.push({ to: t.id, msg: { t: "hurt", damage: applyArmor(t.view.inventory, FLYER.morcego.damage).damage, kind: "morcego", fx: f.body.x, fz: f.body.z } });
         }
       }
       if (tickBreeding(w.fauna, this.faunaCounter).length) {
@@ -9311,7 +9407,7 @@ var TitanRoom = class {
         if (g.phase === "wander" && !targets.some((t) => Math.hypot(g.body.x - t.x, g.body.z - t.z) <= TITAN_GRUNHO_SIM_RADIUS)) continue;
         const ev = stepGrunho(g, w.volume, dt, targets);
         this.grunhoMoving.set(g.id, ev.moving);
-        for (const h of ev.hits) out.push({ to: Number(h.target), msg: { t: "hurt", damage: h.damage, kind: "grunho", fx: g.body.x, fz: g.body.z, ...h.knock && h.knock !== 1 ? { kn: h.knock } : {} } });
+        for (const h of ev.hits) out.push({ to: Number(h.target), msg: { t: "hurt", damage: applyArmor(this.players.get(Number(h.target))?.view.inventory ?? NO_ARMOR, h.damage).damage, kind: "grunho", fx: g.body.x, fz: g.body.z, ...h.knock && h.knock !== 1 ? { kn: h.knock } : {} } });
       }
     }
     if (list.length && w.npcs.length) {
