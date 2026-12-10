@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.321.0 (3680c57) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.322.0 (b472cac) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -150,7 +150,9 @@ var tiles_default = {
     "orvalis/laje-cerejeira-face",
     "orvalis/laje-betula-topo",
     "orvalis/laje-betula-face",
-    "orvalis/vidro"
+    "orvalis/vidro",
+    "orvalis/minerio-cobre",
+    "orvalis/minerio-ferro"
   ]
 };
 
@@ -166,8 +168,8 @@ var REGION_V6 = { min: -64, max: 64 };
 var regionFor = (generatorVersion) => generatorVersion >= 6 ? REGION_V6 : REGION_LEGACY;
 var REGION_MIN = REGION_LEGACY.min;
 var REGION_MAX = REGION_LEGACY.max;
-var T = { AIR: 0, SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, LAKE: 5, BEDROCK: 6, LANTERN: 7, VEIN_ROCK: 8, VEIN_FROST: 9, WORKBENCH: 10, EMBER: 11, SLAB: 12, WORKBENCH_90: 13, WORKBENCH_180: 14, WORKBENCH_270: 15, SLAB_TOP: 16, SLAB_DOUBLE: 17, MARCO: 18, MARCO_90: 19, MARCO_180: 20, MARCO_270: 21, PAINEL: 22, PAINEL_Z: 23, VEIN_COPPER: 24, BRAZIER: 25, BRAZIER_LIT: 26, CARAPACE: 27, EMBER_VEIN: 28, EMBER_BLOCK: 29, MAT: 30, LADDER: 31, LADDER_90: 32, LADDER_180: 33, LADDER_270: 34, CHEST: 35, CHEST_90: 36, CHEST_180: 37, CHEST_270: 38, BED: 39, BED_90: 40, BED_180: 41, BED_270: 42, BED_HEAD: 43, BED_HEAD_90: 44, BED_HEAD_180: 45, BED_HEAD_270: 46, REED_BLOCK: 47, REED_SLAB: 48, REED_SLAB_TOP: 49, REED_STAIR: 50, REED_STAIR_90: 51, REED_STAIR_180: 52, REED_STAIR_270: 53, REED_CHAIR: 54, REED_CHAIR_90: 55, REED_CHAIR_180: 56, REED_CHAIR_270: 57, DOOR: 58, DOOR_LAST: 89, GRASS: 90, DIRT: 91, STONE: 92, BEACH: 93, LOG_OAK: 94, LEAVES_OAK: 95, LOG_CHERRY: 96, LEAVES_CHERRY: 97, LOG_BIRCH: 98, LEAVES_BIRCH: 99, PLANKS_OAK: 100, PLANKS_CHERRY: 101, PLANKS_BIRCH: 102, CARPENTRY: 103, CARPENTRY_90: 104, CARPENTRY_180: 105, CARPENTRY_270: 106, STONE_SMOOTH: 107, STONE_BRICK: 108, STONE_SLAB: 109, STONE_SLAB_TOP: 110, STONE_STAIR: 111, STONE_STAIR_90: 112, STONE_STAIR_180: 113, STONE_STAIR_270: 114, STONE_WALL: 115, STONE_WALL_LAST: 130, FARMLAND_DRY: 131, FARMLAND_WET: 132, PATH: 133, DIRT_INFERTILE: 134, CLAY_BLOCK: 135, BRICK_BLOCK: 136, FURNACE: 137, FURNACE_90: 138, FURNACE_180: 139, FURNACE_270: 140, FURNACE_LIT: 141, FURNACE_LIT_90: 142, FURNACE_LIT_180: 143, FURNACE_LIT_270: 144, TORCH: 145, TORCH_WALL: 146, TORCH_WALL_90: 147, TORCH_WALL_180: 148, TORCH_WALL_270: 149, COAL_ORE: 150, COAL_BLOCK: 151, MELON: 152, PUMPKIN: 153, SEAGRASS: 154, SEAGRASS_TALL: 155, SEAGRASS_TALL_TOP: 156, KELP: 157, KELP_TOP: 158, DRIED_KELP_BLOCK: 159, CORAL: 160, CORAL_FAN: 170, CORAL_BLOCK: 180, SLAB_OAK: 190, SLAB_OAK_TOP: 191, SLAB_CHERRY: 192, SLAB_CHERRY_TOP: 193, SLAB_BIRCH: 194, SLAB_BIRCH_TOP: 195, STAIR_OAK: 196, STAIR_OAK_270: 199, STAIR_CHERRY: 200, STAIR_BIRCH: 204, STAIR_BIRCH_270: 207, FENCE_OAK: 208, FENCE_BIRCH_LAST: 255, GATE_OAK: 256, GATE_BIRCH_LAST: 279, DOOR_WOOD: 280, DOOR_WOOD_LAST: 375, TRAPDOOR: 376, TRAPDOOR_LAST: 423, CAMPFIRE: 424, GLASS: 425, OBED: 426, OBED_LAST: 441, OCHEST: 442, OCHEST_LAST: 445, OBED_CHERRY: 446, OBED_CHERRY_LAST: 461, OBED_BIRCH: 462, OBED_BIRCH_LAST: 477, OCHEST_CHERRY: 478, OCHEST_CHERRY_LAST: 481, OCHEST_BIRCH: 482, OCHEST_BIRCH_LAST: 485, SAPLING_OAK: 486, SAPLING_CHERRY: 487, SAPLING_BIRCH: 488 };
-var T_MAX = T.SAPLING_BIRCH;
+var T = { AIR: 0, SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, LAKE: 5, BEDROCK: 6, LANTERN: 7, VEIN_ROCK: 8, VEIN_FROST: 9, WORKBENCH: 10, EMBER: 11, SLAB: 12, WORKBENCH_90: 13, WORKBENCH_180: 14, WORKBENCH_270: 15, SLAB_TOP: 16, SLAB_DOUBLE: 17, MARCO: 18, MARCO_90: 19, MARCO_180: 20, MARCO_270: 21, PAINEL: 22, PAINEL_Z: 23, VEIN_COPPER: 24, BRAZIER: 25, BRAZIER_LIT: 26, CARAPACE: 27, EMBER_VEIN: 28, EMBER_BLOCK: 29, MAT: 30, LADDER: 31, LADDER_90: 32, LADDER_180: 33, LADDER_270: 34, CHEST: 35, CHEST_90: 36, CHEST_180: 37, CHEST_270: 38, BED: 39, BED_90: 40, BED_180: 41, BED_270: 42, BED_HEAD: 43, BED_HEAD_90: 44, BED_HEAD_180: 45, BED_HEAD_270: 46, REED_BLOCK: 47, REED_SLAB: 48, REED_SLAB_TOP: 49, REED_STAIR: 50, REED_STAIR_90: 51, REED_STAIR_180: 52, REED_STAIR_270: 53, REED_CHAIR: 54, REED_CHAIR_90: 55, REED_CHAIR_180: 56, REED_CHAIR_270: 57, DOOR: 58, DOOR_LAST: 89, GRASS: 90, DIRT: 91, STONE: 92, BEACH: 93, LOG_OAK: 94, LEAVES_OAK: 95, LOG_CHERRY: 96, LEAVES_CHERRY: 97, LOG_BIRCH: 98, LEAVES_BIRCH: 99, PLANKS_OAK: 100, PLANKS_CHERRY: 101, PLANKS_BIRCH: 102, CARPENTRY: 103, CARPENTRY_90: 104, CARPENTRY_180: 105, CARPENTRY_270: 106, STONE_SMOOTH: 107, STONE_BRICK: 108, STONE_SLAB: 109, STONE_SLAB_TOP: 110, STONE_STAIR: 111, STONE_STAIR_90: 112, STONE_STAIR_180: 113, STONE_STAIR_270: 114, STONE_WALL: 115, STONE_WALL_LAST: 130, FARMLAND_DRY: 131, FARMLAND_WET: 132, PATH: 133, DIRT_INFERTILE: 134, CLAY_BLOCK: 135, BRICK_BLOCK: 136, FURNACE: 137, FURNACE_90: 138, FURNACE_180: 139, FURNACE_270: 140, FURNACE_LIT: 141, FURNACE_LIT_90: 142, FURNACE_LIT_180: 143, FURNACE_LIT_270: 144, TORCH: 145, TORCH_WALL: 146, TORCH_WALL_90: 147, TORCH_WALL_180: 148, TORCH_WALL_270: 149, COAL_ORE: 150, COAL_BLOCK: 151, MELON: 152, PUMPKIN: 153, SEAGRASS: 154, SEAGRASS_TALL: 155, SEAGRASS_TALL_TOP: 156, KELP: 157, KELP_TOP: 158, DRIED_KELP_BLOCK: 159, CORAL: 160, CORAL_FAN: 170, CORAL_BLOCK: 180, SLAB_OAK: 190, SLAB_OAK_TOP: 191, SLAB_CHERRY: 192, SLAB_CHERRY_TOP: 193, SLAB_BIRCH: 194, SLAB_BIRCH_TOP: 195, STAIR_OAK: 196, STAIR_OAK_270: 199, STAIR_CHERRY: 200, STAIR_BIRCH: 204, STAIR_BIRCH_270: 207, FENCE_OAK: 208, FENCE_BIRCH_LAST: 255, GATE_OAK: 256, GATE_BIRCH_LAST: 279, DOOR_WOOD: 280, DOOR_WOOD_LAST: 375, TRAPDOOR: 376, TRAPDOOR_LAST: 423, CAMPFIRE: 424, GLASS: 425, OBED: 426, OBED_LAST: 441, OCHEST: 442, OCHEST_LAST: 445, OBED_CHERRY: 446, OBED_CHERRY_LAST: 461, OBED_BIRCH: 462, OBED_BIRCH_LAST: 477, OCHEST_CHERRY: 478, OCHEST_CHERRY_LAST: 481, OCHEST_BIRCH: 482, OCHEST_BIRCH_LAST: 485, SAPLING_OAK: 486, SAPLING_CHERRY: 487, SAPLING_BIRCH: 488, COPPER_ORE: 489, IRON_ORE: 490 };
+var T_MAX = T.IRON_ORE;
 var BLOCK_NAMES = { 1: "Areia ocre", 2: "Areia \xFAmida", 3: "Rocha escura", 4: "Gelo fosco", 5: "Lago escuro", 6: "Rocha-m\xE3e", 7: "Lanterna da margem", 8: "Rocha com veio", 9: "Gelo com veio", 10: "Mesa de Trabalho", 11: "Brasa de \xE2mbar", 12: "Laje de rocha", 13: "Mesa de Trabalho", 14: "Mesa de Trabalho", 15: "Mesa de Trabalho", 16: "Laje de rocha", 17: "Laje dupla de rocha", 18: "Marco de Margem", 19: "Marco de Margem", 20: "Marco de Margem", 21: "Marco de Margem", 22: "Painel de Junco", 23: "Painel de Junco", 24: "Veio de Cobre de Duna", 25: "Braseiro de Rocha", 26: "Braseiro de Rocha (aceso)", 27: "Revestimento de Carapa\xE7a", 28: "Veio de \xC2mbar", 29: "Bloco de \xC2mbar Compactado", 30: "Esteira de Junco", 31: "Escada de Junco", 32: "Escada de Junco", 33: "Escada de Junco", 34: "Escada de Junco", 35: "Ba\xFA de Rocha e Junco", 36: "Ba\xFA de Rocha e Junco", 37: "Ba\xFA de Rocha e Junco", 38: "Ba\xFA de Rocha e Junco", 39: "Cama de Junco", 40: "Cama de Junco", 41: "Cama de Junco", 42: "Cama de Junco", 43: "Cama de Junco", 44: "Cama de Junco", 45: "Cama de Junco", 46: "Cama de Junco", 47: "Bloco de Junco", 48: "Laje de Junco", 49: "Laje de Junco", 50: "Degrau de Junco", 51: "Degrau de Junco", 52: "Degrau de Junco", 53: "Degrau de Junco", 54: "Cadeira de Junco", 55: "Cadeira de Junco", 56: "Cadeira de Junco", 57: "Cadeira de Junco" };
 for (let id = T.DOOR; id <= T.DOOR_LAST; id++) BLOCK_NAMES[id] = "Porta de Junco";
 for (let t = 0; t < 4; t++) {
@@ -180,6 +182,8 @@ BLOCK_NAMES[T.GLASS] = "Vidro";
 var WOOD_LABEL = ["Carvalho", "Cerejeira", "B\xE9tula"];
 for (let w = 0; w < 3; w++) for (let t = 0; t < 4; t++) BLOCK_NAMES[[T.OCHEST, T.OCHEST_CHERRY, T.OCHEST_BIRCH][w] + t] = w === 0 ? "Ba\xFA de Carvalho" : `Ba\xFA de ${WOOD_LABEL[w]}`;
 for (let w = 0; w < 3; w++) for (let b = 0; b < 16; b++) BLOCK_NAMES[[T.OBED, T.OBED_CHERRY, T.OBED_BIRCH][w] + b] = (b < 8 ? "Cama de Palha" : "Cama Branca") + (w === 0 ? "" : ` de ${WOOD_LABEL[w]}`);
+BLOCK_NAMES[T.COPPER_ORE] = "Min\xE9rio de Cobre";
+BLOCK_NAMES[T.IRON_ORE] = "Min\xE9rio de Ferro";
 BLOCK_NAMES[T.COAL_ORE] = "Min\xE9rio de Carv\xE3o";
 BLOCK_NAMES[T.COAL_BLOCK] = "Bloco de Carv\xE3o";
 BLOCK_NAMES[T.SAPLING_OAK] = "Muda de Carvalho";
@@ -543,6 +547,8 @@ BLOCK_TILES[T.CLAY_BLOCK] = ot("bloco-argila");
 BLOCK_TILES[T.BRICK_BLOCK] = ot("bloco-tijolos");
 BLOCK_TILES[T.COAL_ORE] = ot("minerio-carvao");
 BLOCK_TILES[T.COAL_BLOCK] = ot("bloco-carvao");
+BLOCK_TILES[T.COPPER_ORE] = ot("minerio-cobre");
+BLOCK_TILES[T.IRON_ORE] = ot("minerio-ferro");
 BLOCK_TILES[T.DRIED_KELP_BLOCK] = ot("alga-seca", "alga-seca", "alga-seca");
 for (let i = 0; i < 10; i++) {
   const t = `coral-bloco-${CORAL_FAMILIES[i % 5]}-${i < 5 ? "vivo" : "morto"}`;
@@ -671,7 +677,7 @@ function hoeResult(v, block, x, y, z) {
 var shovelResult = (block) => block === T.GRASS || block === T.DIRT ? T.PATH : null;
 
 // src/titan/items.ts
-var Item = { SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, ROCK_SHARD: 5, FROST_SHARD: 6, CAPSULE: 7, LANTERN: 8, WORKBENCH: 9, ICE_LENS: 10, EMBER: 11, GLASS_REED: 12, SLAB: 13, MARCO: 14, PAINEL: 15, NOZ: 16, COPPER_SHARD: 17, COPPER_INGOT: 18, DRY_REED: 19, STONE_PICK: 20, BRAZIER: 21, STONE_DAGGER: 22, COPPER_PICK: 23, COPPER_DAGGER: 24, PLATE: 25, CARAPACE: 26, RAW_MEAT: 27, COOKED_MEAT: 28, EMBER_BLOCK: 29, NOZ_TORRADA: 30, ESTEIRA: 31, ESCADA: 32, BAU: 33, CAMA: 34, BALDE: 35, BALDE_CHEIO: 36, BLOCO_JUNCO: 37, LAJE_JUNCO: 38, DEGRAU_JUNCO: 39, CADEIRA_JUNCO: 40, PORTA_JUNCO: 41, GRASS: 42, DIRT: 43, STONE: 44, BEACH: 45, LOG_OAK: 46, LEAVES_OAK: 47, LOG_CHERRY: 48, LEAVES_CHERRY: 49, LOG_BIRCH: 50, LEAVES_BIRCH: 51, TABUA_CARVALHO: 52, TABUA_CEREJEIRA: 53, TABUA_BETULA: 54, HASTE: 55, MESA_CARPINTARIA: 56, PEDRA_LISA: 57, TIJOLO_PEDRA: 58, LAJE_PEDRA: 59, DEGRAU_PEDRA: 60, MURETA_PEDRA: 61, TERRA_ARADA_SECA: 62, TERRA_ARADA_UMIDA: 63, CAMINHO_TERRA: 64, TERRA_INFERTIL: 65, BLOCO_ARGILA: 66, BLOCO_TIJOLOS: 67, BOLA_ARGILA: 68, TIJOLO: 69, PICARETA_MADEIRA: 70, PICARETA_PEDRA: 71, MACHADO_MADEIRA: 72, MACHADO_PEDRA: 73, PA_MADEIRA: 74, PA_PEDRA: 75, ENXADA_MADEIRA: 76, ENXADA_PEDRA: 77, SEMENTE_TRIGO: 78, TRIGO: 79, CENOURA: 80, BATATA: 81, TOMATE: 82, FORNALHA: 83, CARVAO_VEGETAL: 84, TOCHA: 85, CARVAO: 87, BLOCO_CARVAO: 88, COURO: 89, LA: 90, PENA: 91, PORCO_CRU: 92, PORCO_ASSADO: 93, BOVINA_CRUA: 94, BIFE: 95, CARNEIRO_CRU: 96, CARNEIRO_ASSADO: 97, FRANGO_CRU: 98, FRANGO_ASSADO: 99, BETERRABA: 100, SEMENTE_BETERRABA: 101, SEMENTE_ABOBORA: 102, SEMENTE_MELANCIA: 103, FATIA_MELANCIA: 104, BLOCO_ABOBORA: 105, VARA_PESCA: 106, BACALHAU_CRU: 107, SALMAO_CRU: 108, BAIACU: 109, PEIXE_TROPICAL: 110, BACALHAU_ASSADO: 111, SALMAO_ASSADO: 112, BOIA: 113, LINHA: 114, ERVA_MARINHA: 115, ALGA: 116, ALGA_SECA: 117, BLOCO_ALGA_SECA: 118, CORAL_VIVO: 123, CORAL_MORTO: 128, GORGONIA_VIVA: 133, GORGONIA_MORTA: 138, BLOCO_CORAL_VIVO: 143, BLOCO_CORAL_MORTO: 148, BOTE_CARVALHO: 153, BOTE_BETULA: 154, BOTE_CEREJEIRA: 155, LAJE_CARVALHO: 156, LAJE_CEREJEIRA: 157, LAJE_BETULA: 158, DEGRAU_CARVALHO: 159, DEGRAU_CEREJEIRA: 160, DEGRAU_BETULA: 161, CERCA_CARVALHO: 162, CERCA_CEREJEIRA: 163, CERCA_BETULA: 164, PORTAO_CARVALHO: 165, PORTAO_CEREJEIRA: 166, PORTAO_BETULA: 167, PORTA_CARVALHO: 168, PORTA_CEREJEIRA: 169, PORTA_BETULA: 170, ALCAPAO_CARVALHO: 171, ALCAPAO_CEREJEIRA: 172, ALCAPAO_BETULA: 173, ESPADA_MADEIRA: 174, ESPADA_PEDRA: 175, FOGUEIRA: 176, CLAVA_MADEIRA: 177, VIDRO: 178, CAMA_PALHA: 179, CAMA_BRANCA: 180, BAU_CARVALHO: 181, CAMA_PALHA_CEREJEIRA: 182, CAMA_BRANCA_CEREJEIRA: 183, CAMA_PALHA_BETULA: 184, CAMA_BRANCA_BETULA: 185, BAU_CEREJEIRA: 186, BAU_BETULA: 187, ARCO: 188, FLECHA: 189, BALDE_MADEIRA: 190, BALDE_MADEIRA_CHEIO: 191, BALDE_MADEIRA_LEITE: 192, MACA: 193, MUDA_CARVALHO: 194, MUDA_CEREJEIRA: 195, MUDA_BETULA: 196 };
+var Item = { SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, ROCK_SHARD: 5, FROST_SHARD: 6, CAPSULE: 7, LANTERN: 8, WORKBENCH: 9, ICE_LENS: 10, EMBER: 11, GLASS_REED: 12, SLAB: 13, MARCO: 14, PAINEL: 15, NOZ: 16, COPPER_SHARD: 17, COPPER_INGOT: 18, DRY_REED: 19, STONE_PICK: 20, BRAZIER: 21, STONE_DAGGER: 22, COPPER_PICK: 23, COPPER_DAGGER: 24, PLATE: 25, CARAPACE: 26, RAW_MEAT: 27, COOKED_MEAT: 28, EMBER_BLOCK: 29, NOZ_TORRADA: 30, ESTEIRA: 31, ESCADA: 32, BAU: 33, CAMA: 34, BALDE: 35, BALDE_CHEIO: 36, BLOCO_JUNCO: 37, LAJE_JUNCO: 38, DEGRAU_JUNCO: 39, CADEIRA_JUNCO: 40, PORTA_JUNCO: 41, GRASS: 42, DIRT: 43, STONE: 44, BEACH: 45, LOG_OAK: 46, LEAVES_OAK: 47, LOG_CHERRY: 48, LEAVES_CHERRY: 49, LOG_BIRCH: 50, LEAVES_BIRCH: 51, TABUA_CARVALHO: 52, TABUA_CEREJEIRA: 53, TABUA_BETULA: 54, HASTE: 55, MESA_CARPINTARIA: 56, PEDRA_LISA: 57, TIJOLO_PEDRA: 58, LAJE_PEDRA: 59, DEGRAU_PEDRA: 60, MURETA_PEDRA: 61, TERRA_ARADA_SECA: 62, TERRA_ARADA_UMIDA: 63, CAMINHO_TERRA: 64, TERRA_INFERTIL: 65, BLOCO_ARGILA: 66, BLOCO_TIJOLOS: 67, BOLA_ARGILA: 68, TIJOLO: 69, PICARETA_MADEIRA: 70, PICARETA_PEDRA: 71, MACHADO_MADEIRA: 72, MACHADO_PEDRA: 73, PA_MADEIRA: 74, PA_PEDRA: 75, ENXADA_MADEIRA: 76, ENXADA_PEDRA: 77, SEMENTE_TRIGO: 78, TRIGO: 79, CENOURA: 80, BATATA: 81, TOMATE: 82, FORNALHA: 83, CARVAO_VEGETAL: 84, TOCHA: 85, CARVAO: 87, BLOCO_CARVAO: 88, COURO: 89, LA: 90, PENA: 91, PORCO_CRU: 92, PORCO_ASSADO: 93, BOVINA_CRUA: 94, BIFE: 95, CARNEIRO_CRU: 96, CARNEIRO_ASSADO: 97, FRANGO_CRU: 98, FRANGO_ASSADO: 99, BETERRABA: 100, SEMENTE_BETERRABA: 101, SEMENTE_ABOBORA: 102, SEMENTE_MELANCIA: 103, FATIA_MELANCIA: 104, BLOCO_ABOBORA: 105, VARA_PESCA: 106, BACALHAU_CRU: 107, SALMAO_CRU: 108, BAIACU: 109, PEIXE_TROPICAL: 110, BACALHAU_ASSADO: 111, SALMAO_ASSADO: 112, BOIA: 113, LINHA: 114, ERVA_MARINHA: 115, ALGA: 116, ALGA_SECA: 117, BLOCO_ALGA_SECA: 118, CORAL_VIVO: 123, CORAL_MORTO: 128, GORGONIA_VIVA: 133, GORGONIA_MORTA: 138, BLOCO_CORAL_VIVO: 143, BLOCO_CORAL_MORTO: 148, BOTE_CARVALHO: 153, BOTE_BETULA: 154, BOTE_CEREJEIRA: 155, LAJE_CARVALHO: 156, LAJE_CEREJEIRA: 157, LAJE_BETULA: 158, DEGRAU_CARVALHO: 159, DEGRAU_CEREJEIRA: 160, DEGRAU_BETULA: 161, CERCA_CARVALHO: 162, CERCA_CEREJEIRA: 163, CERCA_BETULA: 164, PORTAO_CARVALHO: 165, PORTAO_CEREJEIRA: 166, PORTAO_BETULA: 167, PORTA_CARVALHO: 168, PORTA_CEREJEIRA: 169, PORTA_BETULA: 170, ALCAPAO_CARVALHO: 171, ALCAPAO_CEREJEIRA: 172, ALCAPAO_BETULA: 173, ESPADA_MADEIRA: 174, ESPADA_PEDRA: 175, FOGUEIRA: 176, CLAVA_MADEIRA: 177, VIDRO: 178, CAMA_PALHA: 179, CAMA_BRANCA: 180, BAU_CARVALHO: 181, CAMA_PALHA_CEREJEIRA: 182, CAMA_BRANCA_CEREJEIRA: 183, CAMA_PALHA_BETULA: 184, CAMA_BRANCA_BETULA: 185, BAU_CEREJEIRA: 186, BAU_BETULA: 187, ARCO: 188, FLECHA: 189, BALDE_MADEIRA: 190, BALDE_MADEIRA_CHEIO: 191, BALDE_MADEIRA_LEITE: 192, MACA: 193, MUDA_CARVALHO: 194, MUDA_CEREJEIRA: 195, MUDA_BETULA: 196, COBRE_BRUTO: 197, LINGOTE_COBRE: 198, FERRO_BRUTO: 199, LINGOTE_FERRO: 200, PICARETA_COBRE: 201, MACHADO_COBRE: 202, PA_COBRE: 203, ENXADA_COBRE: 204, ESPADA_COBRE: 205, PICARETA_FERRO: 206, MACHADO_FERRO: 207, PA_FERRO: 208, ENXADA_FERRO: 209, ESPADA_FERRO: 210 };
 var ITEM_NAMES = {
   1: "Areia ocre",
   2: "Areia \xFAmida",
@@ -717,7 +723,7 @@ var ITEM_NAMES = {
 };
 var CORAL_ITEM_BLOCKS = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [123 + i, [T.CORAL, T.CORAL_FAN, T.CORAL_BLOCK][Math.floor(i / 10)] + i % 10]));
 var ORVALIS_ITEM_BLOCKS = { ...CORAL_ITEM_BLOCKS, [Item.MUDA_CARVALHO]: T.SAPLING_OAK, [Item.MUDA_CEREJEIRA]: T.SAPLING_CHERRY, [Item.MUDA_BETULA]: T.SAPLING_BIRCH, [Item.GRASS]: T.GRASS, [Item.DIRT]: T.DIRT, [Item.STONE]: T.STONE, [Item.BEACH]: T.BEACH, [Item.LOG_OAK]: T.LOG_OAK, [Item.LEAVES_OAK]: T.LEAVES_OAK, [Item.LOG_CHERRY]: T.LOG_CHERRY, [Item.LEAVES_CHERRY]: T.LEAVES_CHERRY, [Item.LOG_BIRCH]: T.LOG_BIRCH, [Item.LEAVES_BIRCH]: T.LEAVES_BIRCH, [Item.TABUA_CARVALHO]: T.PLANKS_OAK, [Item.TABUA_CEREJEIRA]: T.PLANKS_CHERRY, [Item.TABUA_BETULA]: T.PLANKS_BIRCH, [Item.MESA_CARPINTARIA]: T.CARPENTRY, [Item.PEDRA_LISA]: T.STONE_SMOOTH, [Item.TIJOLO_PEDRA]: T.STONE_BRICK, [Item.LAJE_PEDRA]: T.STONE_SLAB, [Item.TERRA_ARADA_SECA]: T.FARMLAND_DRY, [Item.TERRA_ARADA_UMIDA]: T.FARMLAND_WET, [Item.CAMINHO_TERRA]: T.PATH, [Item.TERRA_INFERTIL]: T.DIRT_INFERTILE, [Item.BLOCO_ARGILA]: T.CLAY_BLOCK, [Item.BLOCO_TIJOLOS]: T.BRICK_BLOCK, [Item.FORNALHA]: T.FURNACE, [Item.TOCHA]: T.TORCH, [Item.FOGUEIRA]: T.CAMPFIRE, [Item.VIDRO]: T.GLASS, [Item.CAMA_PALHA]: T.OBED, [Item.CAMA_BRANCA]: T.OBED + 8, [Item.CAMA_PALHA_CEREJEIRA]: T.OBED_CHERRY, [Item.CAMA_BRANCA_CEREJEIRA]: T.OBED_CHERRY + 8, [Item.CAMA_PALHA_BETULA]: T.OBED_BIRCH, [Item.CAMA_BRANCA_BETULA]: T.OBED_BIRCH + 8, [Item.BAU_CEREJEIRA]: T.OCHEST_CHERRY, [Item.BAU_BETULA]: T.OCHEST_BIRCH, [Item.BLOCO_CARVAO]: T.COAL_BLOCK, [Item.BLOCO_ABOBORA]: T.PUMPKIN, [Item.ERVA_MARINHA]: T.SEAGRASS, [Item.LAJE_CARVALHO]: T.SLAB_OAK, [Item.LAJE_CEREJEIRA]: T.SLAB_CHERRY, [Item.LAJE_BETULA]: T.SLAB_BIRCH, [Item.ALGA]: T.KELP, [Item.BLOCO_ALGA_SECA]: T.DRIED_KELP_BLOCK, [Item.BAU_CARVALHO]: T.OCHEST };
-var ORVALIS_BLOCK_ITEMS = { ...Object.fromEntries(Object.entries(ORVALIS_ITEM_BLOCKS).map(([item, block]) => [block, Number(item)])), ...Object.fromEntries(Array.from({ length: 8 }, (_, t) => [T.FURNACE + t, Item.FORNALHA])), ...Object.fromEntries(Array.from({ length: 5 }, (_, t) => [T.TORCH + t, Item.TOCHA])), [T.COAL_ORE]: Item.CARVAO, [T.MELON]: Item.FATIA_MELANCIA, [T.SEAGRASS_TALL]: Item.ERVA_MARINHA, [T.SEAGRASS_TALL_TOP]: Item.ERVA_MARINHA, [T.KELP_TOP]: Item.ALGA };
+var ORVALIS_BLOCK_ITEMS = { ...Object.fromEntries(Object.entries(ORVALIS_ITEM_BLOCKS).map(([item, block]) => [block, Number(item)])), ...Object.fromEntries(Array.from({ length: 8 }, (_, t) => [T.FURNACE + t, Item.FORNALHA])), ...Object.fromEntries(Array.from({ length: 5 }, (_, t) => [T.TORCH + t, Item.TOCHA])), [T.COAL_ORE]: Item.CARVAO, [T.COPPER_ORE]: Item.COBRE_BRUTO, [T.IRON_ORE]: Item.FERRO_BRUTO, [T.MELON]: Item.FATIA_MELANCIA, [T.SEAGRASS_TALL]: Item.ERVA_MARINHA, [T.SEAGRASS_TALL_TOP]: Item.ERVA_MARINHA, [T.KELP_TOP]: Item.ALGA };
 for (const [item, block] of Object.entries(ORVALIS_ITEM_BLOCKS)) ITEM_NAMES[Number(item)] = BLOCK_NAMES[block];
 var ORVALIS_CHEST_ITEMS = [Item.BAU_CARVALHO, Item.BAU_CEREJEIRA, Item.BAU_BETULA];
 var ORVALIS_BED_ITEMS = [Item.CAMA_PALHA, Item.CAMA_BRANCA, Item.CAMA_PALHA_CEREJEIRA, Item.CAMA_BRANCA_CEREJEIRA, Item.CAMA_PALHA_BETULA, Item.CAMA_BRANCA_BETULA];
@@ -725,6 +731,7 @@ var bedItemOf = (wood, color) => ORVALIS_BED_ITEMS[wood * 2 + color];
 Object.assign(ITEM_NAMES, { 70: "Picareta de Madeira", 71: "Picareta de Pedra", 72: "Machado de Madeira", 73: "Machado de Pedra", 74: "P\xE1 de Madeira", 75: "P\xE1 de Pedra", 76: "Enxada de Madeira", 77: "Enxada de Pedra" });
 Object.assign(ITEM_NAMES, { 78: "Semente de Trigo", 79: "Trigo", 80: "Cenoura", 81: "Batata", 82: "Tomate" });
 Object.assign(ITEM_NAMES, { 89: "Couro", 90: "L\xE3", 91: "Pena", 92: "Carne de Porco Crua", 93: "Carne de Porco Assada", 94: "Carne Bovina Crua", 95: "Bife", 96: "Carneiro Cru", 97: "Carneiro Assado", 98: "Frango Cru", 99: "Frango Assado", 100: "Beterraba", 101: "Semente de Beterraba", 102: "Semente de Ab\xF3bora", 103: "Semente de Melancia", 104: "Fatia de Melancia", 105: "Bloco de Ab\xF3bora", 106: "Vara de Pesca", 107: "Bacalhau Cru", 108: "Salm\xE3o Cru", 109: "Baiacu", 110: "Peixe Tropical", 111: "Bacalhau Assado", 112: "Salm\xE3o Assado", 114: "Linha", 115: "Erva Marinha", 116: "Alga", 117: "Alga Seca", 118: "Bloco de Alga Seca" });
+Object.assign(ITEM_NAMES, { 197: "Cobre Bruto", 198: "Lingote de Cobre", 199: "Ferro Bruto", 200: "Lingote de Ferro", 201: "Picareta de Cobre", 202: "Machado de Cobre", 203: "P\xE1 de Cobre", 204: "Enxada de Cobre", 205: "Espada de Cobre", 206: "Picareta de Ferro", 207: "Machado de Ferro", 208: "P\xE1 de Ferro", 209: "Enxada de Ferro", 210: "Espada de Ferro" });
 ITEM_NAMES[Item.CARVAO_VEGETAL] = "Carv\xE3o Vegetal";
 ITEM_NAMES[Item.CARVAO] = "Carv\xE3o";
 ITEM_NAMES[Item.BOLA_ARGILA] = "Bola de Argila";
@@ -746,7 +753,7 @@ ITEM_NAMES[Item.BALDE_MADEIRA_CHEIO] = "Balde de Madeira com \xC1gua";
 ITEM_NAMES[Item.BALDE_MADEIRA_LEITE] = "Balde de Madeira com Leite";
 ITEM_NAMES[Item.HASTE] = "Haste de Madeira";
 var maxStack = (item) => item === Item.CAPSULE || item === Item.LANTERN || item === Item.WORKBENCH || isBucket(item) || isMilkBucket(item) || isTool(item) ? 1 : 64;
-var isItem = (n) => Number.isInteger(n) && n >= 1 && (n <= 118 || n >= 123 && n <= 196) && n !== 86 && n !== 113;
+var isItem = (n) => Number.isInteger(n) && n >= 1 && (n <= 118 || n >= 123 && n <= 210) && n !== 86 && n !== 113;
 var isBoatItem = (item) => item === Item.BOTE_CARVALHO || item === Item.BOTE_BETULA || item === Item.BOTE_CEREJEIRA;
 var isBucket = (item) => item === Item.BALDE || item === Item.BALDE_CHEIO || item === Item.BALDE_MADEIRA || item === Item.BALDE_MADEIRA_CHEIO;
 var isMilkBucket = (item) => item === Item.BALDE_MADEIRA_LEITE;
@@ -847,6 +854,7 @@ var FOOD = {
   [Item.ALGA_SECA]: { hunger: 1, saturation: 0.6 }
 };
 var foodOf = (item) => FOOD[item] ?? null;
+var TIER_LEVEL = { wood: 0, rock: 1, copper: 1, iron: 2 };
 var TOOLS = {
   [Item.STONE_PICK]: { kind: "pick", tier: "rock" },
   [Item.COPPER_PICK]: { kind: "pick", tier: "copper" },
@@ -866,8 +874,19 @@ var TOOLS = {
   [Item.CLAVA_MADEIRA]: { kind: "club", tier: "wood" },
   // clava de madeira (ADR 0148)
   [Item.ESPADA_MADEIRA]: { kind: "sword", tier: "wood" },
-  [Item.ESPADA_PEDRA]: { kind: "sword", tier: "rock" }
+  [Item.ESPADA_PEDRA]: { kind: "sword", tier: "rock" },
   // espadas do Orvalis (ADR 0145)
+  // cobre e ferro do Orvalis (ADR 0226)
+  [Item.PICARETA_COBRE]: { kind: "pick", tier: "copper" },
+  [Item.MACHADO_COBRE]: { kind: "axe", tier: "copper" },
+  [Item.PA_COBRE]: { kind: "shovel", tier: "copper" },
+  [Item.ENXADA_COBRE]: { kind: "hoe", tier: "copper" },
+  [Item.ESPADA_COBRE]: { kind: "sword", tier: "copper" },
+  [Item.PICARETA_FERRO]: { kind: "pick", tier: "iron" },
+  [Item.MACHADO_FERRO]: { kind: "axe", tier: "iron" },
+  [Item.PA_FERRO]: { kind: "shovel", tier: "iron" },
+  [Item.ENXADA_FERRO]: { kind: "hoe", tier: "iron" },
+  [Item.ESPADA_FERRO]: { kind: "sword", tier: "iron" }
 };
 var toolOf = (item) => item ? TOOLS[item] ?? null : null;
 var isTool = (item) => item in TOOLS;
@@ -1111,6 +1130,19 @@ var RECIPES = [
   // Ferramentas do Orvalis em voxel (ADR 0112), na Mesa de Carpintaria; a de madeira só de tábuas de carvalho por ora (pendência: "qualquer tábua")
   { id: "picareta-madeira", name: "Picareta de Madeira", group: "ferramentas", result: { item: Item.PICARETA_MADEIRA, count: 1 }, ingredients: [{ item: Item.TABUA_CARVALHO, count: 3 }, { item: Item.HASTE, count: 2 }], station: "workbench", world: "orvalis" },
   { id: "picareta-pedra", name: "Picareta de Pedra", group: "ferramentas", result: { item: Item.PICARETA_PEDRA, count: 1 }, ingredients: [{ item: Item.STONE, count: 3 }, { item: Item.HASTE, count: 2 }], station: "workbench", world: "orvalis" },
+  // Cobre e ferro do Orvalis (ADR 0226): fundição na Fornalha (10 s) e ferramentas na Mesa de Carpintaria, receitas da Wiki (Java)
+  { id: "lingote-cobre-orvalis", name: "Lingote de Cobre", group: "materiais", result: { item: Item.LINGOTE_COBRE, count: 1 }, ingredients: [{ item: Item.COBRE_BRUTO, count: 1 }], station: "furnace", world: "orvalis" },
+  { id: "lingote-ferro", name: "Lingote de Ferro", group: "materiais", result: { item: Item.LINGOTE_FERRO, count: 1 }, ingredients: [{ item: Item.FERRO_BRUTO, count: 1 }], station: "furnace", world: "orvalis" },
+  { id: "picareta-cobre-orvalis", name: "Picareta de Cobre", group: "ferramentas", result: { item: Item.PICARETA_COBRE, count: 1 }, ingredients: [{ item: Item.LINGOTE_COBRE, count: 3 }, { item: Item.HASTE, count: 2 }], station: "workbench", world: "orvalis" },
+  { id: "machado-cobre", name: "Machado de Cobre", group: "ferramentas", result: { item: Item.MACHADO_COBRE, count: 1 }, ingredients: [{ item: Item.LINGOTE_COBRE, count: 3 }, { item: Item.HASTE, count: 2 }], station: "workbench", world: "orvalis" },
+  { id: "pa-cobre", name: "P\xE1 de Cobre", group: "ferramentas", result: { item: Item.PA_COBRE, count: 1 }, ingredients: [{ item: Item.LINGOTE_COBRE, count: 1 }, { item: Item.HASTE, count: 2 }], station: "workbench", world: "orvalis" },
+  { id: "enxada-cobre", name: "Enxada de Cobre", group: "ferramentas", result: { item: Item.ENXADA_COBRE, count: 1 }, ingredients: [{ item: Item.LINGOTE_COBRE, count: 2 }, { item: Item.HASTE, count: 2 }], station: "workbench", world: "orvalis" },
+  { id: "espada-cobre", name: "Espada de Cobre", group: "ferramentas", result: { item: Item.ESPADA_COBRE, count: 1 }, ingredients: [{ item: Item.LINGOTE_COBRE, count: 2 }, { item: Item.HASTE, count: 1 }], station: "workbench", world: "orvalis" },
+  { id: "picareta-ferro", name: "Picareta de Ferro", group: "ferramentas", result: { item: Item.PICARETA_FERRO, count: 1 }, ingredients: [{ item: Item.LINGOTE_FERRO, count: 3 }, { item: Item.HASTE, count: 2 }], station: "workbench", world: "orvalis" },
+  { id: "machado-ferro", name: "Machado de Ferro", group: "ferramentas", result: { item: Item.MACHADO_FERRO, count: 1 }, ingredients: [{ item: Item.LINGOTE_FERRO, count: 3 }, { item: Item.HASTE, count: 2 }], station: "workbench", world: "orvalis" },
+  { id: "pa-ferro", name: "P\xE1 de Ferro", group: "ferramentas", result: { item: Item.PA_FERRO, count: 1 }, ingredients: [{ item: Item.LINGOTE_FERRO, count: 1 }, { item: Item.HASTE, count: 2 }], station: "workbench", world: "orvalis" },
+  { id: "enxada-ferro", name: "Enxada de Ferro", group: "ferramentas", result: { item: Item.ENXADA_FERRO, count: 1 }, ingredients: [{ item: Item.LINGOTE_FERRO, count: 2 }, { item: Item.HASTE, count: 2 }], station: "workbench", world: "orvalis" },
+  { id: "espada-ferro", name: "Espada de Ferro", group: "ferramentas", result: { item: Item.ESPADA_FERRO, count: 1 }, ingredients: [{ item: Item.LINGOTE_FERRO, count: 2 }, { item: Item.HASTE, count: 1 }], station: "workbench", world: "orvalis" },
   { id: "balde-madeira", name: "Balde de Madeira", group: "ferramentas", result: { item: Item.BALDE_MADEIRA, count: 1 }, ingredients: [{ item: Item.TABUA_CARVALHO, count: 3 }], station: "workbench", world: "orvalis" },
   // 3 tábuas em V (ADR 0205); balde de ferro da Wiki não existe aqui
   { id: "arco-madeira", name: "Arco de Madeira", group: "ferramentas", result: { item: Item.ARCO, count: 1 }, ingredients: [{ item: Item.HASTE, count: 3 }, { item: Item.LINHA, count: 3 }], station: "workbench", world: "orvalis" },
@@ -2884,6 +2916,17 @@ var MAX_DURABILITY = {
   [Item.ENXADA_PEDRA]: 131,
   [Item.ARCO]: 385,
   // Wiki: 385 usos, 1 por disparo (ADR 0190)
+  [Item.PICARETA_COBRE]: 190,
+  [Item.MACHADO_COBRE]: 190,
+  [Item.PA_COBRE]: 190,
+  [Item.ENXADA_COBRE]: 190,
+  [Item.ESPADA_COBRE]: 190,
+  // Wiki (Java): cobre 190, ferro 250 (ADR 0226)
+  [Item.PICARETA_FERRO]: 250,
+  [Item.MACHADO_FERRO]: 250,
+  [Item.PA_FERRO]: 250,
+  [Item.ENXADA_FERRO]: 250,
+  [Item.ESPADA_FERRO]: 250,
   [Item.CLAVA_MADEIRA]: 59,
   [Item.ESPADA_MADEIRA]: 59,
   [Item.ESPADA_PEDRA]: 131
@@ -3344,6 +3387,24 @@ function chestFromData(d, slots = CHEST_SLOTS) {
   return c;
 }
 var chestIsEmpty = (c) => c.every((s) => !s);
+
+// src/titan/oreDrops.ts
+var ORE_DROPS = {
+  [T.COAL_ORE]: { item: Item.CARVAO, min: 1, max: 1, level: 0 },
+  [T.COPPER_ORE]: { item: Item.COBRE_BRUTO, min: 2, max: 5, level: 1 },
+  // Wiki: 2 a 5 cobre bruto, pedra ou melhor
+  [T.IRON_ORE]: { item: Item.FERRO_BRUTO, min: 1, max: 1, level: 1 }
+  // Wiki: 1 ferro bruto, pedra ou melhor
+};
+var isOre = (block) => block in ORE_DROPS;
+function oreDropFor(block, held, x, y, z) {
+  const d = ORE_DROPS[block];
+  if (!d) return void 0;
+  const t = toolOf(held);
+  if (t?.kind !== "pick" || TIER_LEVEL[t.tier] < d.level) return null;
+  const h = (Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791)) >>> 0;
+  return { item: d.item, count: d.min + h % (d.max - d.min + 1) };
+}
 
 // src/titan/crops.ts
 var GARDEN_SPECIES = ["trigo", "cenoura", "batata", "tomate", "beterraba", "abobora", "melancia"];
@@ -3927,7 +3988,9 @@ function breakOrCollectBlock(s, hit) {
   if (direct) s.inventory.add(item, count);
   else if (isLeaves(block)) dropLeafLoot(s, x, y, z, block);
   else if (block === T.GLASS) {
-  } else if (block === T.COAL_ORE && !isPick(s.inventory.get(s.selected)?.item)) {
+  } else if (isOre(block)) {
+    const d = oreDropFor(block, s.inventory.get(s.selected)?.item, x, y, z);
+    if (d) spillBlock(s, d.item, d.count, x, y, z);
   } else spillBlock(s, item, count, x, y, z);
   if (block === T.GRASS) {
     const seed = wildSeedAt(x, y, z);
@@ -4282,6 +4345,18 @@ var WEAPON_DAMAGE = {
   [Item.ENXADA_MADEIRA]: 1,
   [Item.ENXADA_PEDRA]: 1,
   // Wiki (ADR 0170)
+  [Item.PICARETA_COBRE]: 3,
+  [Item.MACHADO_COBRE]: 9,
+  [Item.PA_COBRE]: 3.5,
+  [Item.ENXADA_COBRE]: 1,
+  [Item.ESPADA_COBRE]: 5,
+  // Wiki (ADR 0226): cobre
+  [Item.PICARETA_FERRO]: 4,
+  [Item.MACHADO_FERRO]: 9,
+  [Item.PA_FERRO]: 4.5,
+  [Item.ENXADA_FERRO]: 1,
+  [Item.ESPADA_FERRO]: 6,
+  // e ferro
   [Item.ESPADA_MADEIRA]: 4,
   [Item.ESPADA_PEDRA]: 5,
   [Item.CLAVA_MADEIRA]: 5
@@ -4451,7 +4526,7 @@ var COLLECT_MS = 350;
 var BASE_MS = 1500;
 var NEEDS_TOOL_MS = 5e3;
 var TICK_MS = 50;
-var TOOL_SPEED = { wood: 2, rock: 4, copper: 5 };
+var TOOL_SPEED = { wood: 2, rock: 4, copper: 5, iron: 6 };
 var SOIL_SOFT = 0.5;
 var SOIL = 0.6;
 var HARD_PLANK = 2;
@@ -4483,7 +4558,7 @@ for (let i = 0; i < 10; i++) setH(1.5, T.CORAL_BLOCK + i);
 setH(0.5, T.DRIED_KELP_BLOCK);
 setH(1, T.MELON);
 setH(1, T.PUMPKIN);
-setH(3, T.COAL_ORE);
+setH(3, T.COAL_ORE, T.COPPER_ORE, T.IRON_ORE);
 setH(5, T.COAL_BLOCK);
 setH(0.3, T.GLASS);
 setH(2, T.CAMPFIRE);
@@ -4503,7 +4578,7 @@ function breakTotalMs(kind, block, pick = false) {
   const ms = right && tier ? h * BASE_MS / TOOL_SPEED[tier] : h * (needsTool ? NEEDS_TOOL_MS : BASE_MS);
   return HOLD_MS + toTick(ms);
 }
-var ROCK_CLASS = /* @__PURE__ */ new Set([T.DARK_ROCK, T.VEIN_ROCK, T.SLAB, T.SLAB_TOP, T.SLAB_DOUBLE, T.BRAZIER, T.BRAZIER_LIT, ...Array.from({ length: 8 }, (_, t) => T.FURNACE + t), T.CARAPACE, T.EMBER_BLOCK, T.COAL_ORE, T.COAL_BLOCK, T.STONE, T.STONE_SMOOTH, T.STONE_BRICK, T.STONE_STAIR, T.STONE_STAIR_90, T.STONE_STAIR_180, T.STONE_STAIR_270, T.BRICK_BLOCK, ...Array.from({ length: 16 }, (_, m) => T.STONE_WALL + m), T.STONE_SLAB, T.STONE_SLAB_TOP]);
+var ROCK_CLASS = /* @__PURE__ */ new Set([T.DARK_ROCK, T.VEIN_ROCK, T.SLAB, T.SLAB_TOP, T.SLAB_DOUBLE, T.BRAZIER, T.BRAZIER_LIT, ...Array.from({ length: 8 }, (_, t) => T.FURNACE + t), T.CARAPACE, T.EMBER_BLOCK, T.COAL_ORE, T.COPPER_ORE, T.IRON_ORE, T.COAL_BLOCK, T.STONE, T.STONE_SMOOTH, T.STONE_BRICK, T.STONE_STAIR, T.STONE_STAIR_90, T.STONE_STAIR_180, T.STONE_STAIR_270, T.BRICK_BLOCK, ...Array.from({ length: 16 }, (_, m) => T.STONE_WALL + m), T.STONE_SLAB, T.STONE_SLAB_TOP]);
 var WOOD_CLASS = /* @__PURE__ */ new Set([T.CAMPFIRE, T.OCHEST, T.OCHEST + 1, T.OCHEST + 2, T.OCHEST + 3, ...Array.from({ length: 4 }, (_, t) => T.OCHEST_CHERRY + t), ...Array.from({ length: 4 }, (_, t) => T.OCHEST_BIRCH + t), ...Array.from({ length: T.TRAPDOOR_LAST - T.DOOR_WOOD + 1 }, (_, i) => T.DOOR_WOOD + i), ...Array.from({ length: 6 }, (_, i) => T.SLAB_OAK + i), ...Array.from({ length: 12 }, (_, i) => T.STAIR_OAK + i), ...Array.from({ length: 48 }, (_, i) => T.FENCE_OAK + i), ...Array.from({ length: 24 }, (_, i) => T.GATE_OAK + i), T.LOG_OAK, T.LOG_CHERRY, T.LOG_BIRCH, T.PLANKS_OAK, T.PLANKS_CHERRY, T.PLANKS_BIRCH, T.CARPENTRY, T.CARPENTRY_90, T.CARPENTRY_180, T.CARPENTRY_270, T.WORKBENCH, T.WORKBENCH_90, T.WORKBENCH_180, T.WORKBENCH_270, T.CHEST, T.CHEST_90, T.CHEST_180, T.CHEST_270]);
 var SOIL_CLASS = /* @__PURE__ */ new Set([T.GRASS, T.DIRT, T.BEACH, T.PATH, T.FARMLAND_DRY, T.FARMLAND_WET, T.DIRT_INFERTILE, T.CLAY_BLOCK, T.SAND, T.DAMP_SAND]);
 function blockToolOf(block) {
@@ -6472,11 +6547,17 @@ var COSTA_MASK_B64 = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 var COSTA_PLAN = { "muro": { "y": [71, 74], "celulas": [[-15, -1], [-14, -1], [-13, -1], [-12, -1], [-11, -1], [-10, -1], [-9, -1], [-8, -1], [-7, -1], [-6, -1], [-5, -1], [-4, -1], [-3, -1], [-2, -1], [-1, -1], [0, -1], [1, -1], [2, -1], [3, -1], [4, -1], [10, -1], [11, -1], [12, -1], [13, -1], [14, -1], [15, -1], [16, -1], [17, -1], [18, -1], [19, -1], [20, -1], [21, -1], [22, -1], [23, -1], [24, -1], [25, -1], [26, -1], [27, -1], [28, -1], [29, -1], [-15, 0], [29, 0], [-15, 1], [29, 1], [-15, 2], [29, 2], [-15, 3], [29, 3], [-15, 4], [29, 4], [-15, 5], [29, 5], [-15, 6], [29, 6], [-15, 7], [29, 7], [-15, 8], [29, 8], [-15, 9], [29, 9], [-15, 10], [29, 10], [-15, 11], [29, 11], [-15, 12], [29, 12], [-15, 13], [29, 13], [-15, 14], [29, 14], [-15, 15], [29, 15], [-15, 16], [29, 16], [-15, 17], [29, 17], [-15, 18], [29, 18], [-15, 19], [29, 19], [-15, 20], [29, 20], [-15, 21], [29, 21], [-15, 22], [29, 22], [-15, 23], [29, 23], [-15, 24], [29, 24], [-15, 25], [29, 25], [-15, 26], [29, 26], [-15, 27], [29, 27], [-15, 28], [29, 28], [-15, 29], [29, 29], [-15, 30], [29, 30], [-15, 31], [29, 31], [-15, 32], [29, 32], [-15, 33], [29, 33], [-15, 34], [29, 34], [-15, 35], [-14, 35], [-13, 35], [-12, 35], [-11, 35], [-10, 35], [-9, 35], [-8, 35], [-7, 35], [-6, 35], [-5, 35], [-4, 35], [-3, 35], [-2, 35], [-1, 35], [0, 35], [1, 35], [2, 35], [3, 35], [4, 35], [10, 35], [11, 35], [12, 35], [13, 35], [14, 35], [15, 35], [16, 35], [17, 35], [18, 35], [19, 35], [20, 35], [21, 35], [22, 35], [23, 35], [24, 35], [25, 35], [26, 35], [27, 35], [28, 35], [29, 35]] }, "portoes": [{ "nome": "Port\xE3o norte", "x": [5, 9], "z": -1 }, { "nome": "Port\xE3o da praia", "x": [5, 9], "z": 35 }], "cercas": { "yBase": 71, "celulas": [[12, 25], [13, 25], [14, 25], [16, 25], [17, 25], [18, 25], [12, 26], [18, 26], [12, 27], [18, 27], [12, 28], [18, 28], [12, 29], [18, 29], [12, 30], [18, 30], [12, 31], [18, 31], [12, 32], [13, 32], [14, 32], [15, 32], [16, 32], [17, 32], [18, 32], [21, 20], [22, 20], [23, 20], [25, 20], [26, 20], [27, 20], [21, 21], [27, 21], [21, 22], [27, 22], [21, 23], [27, 23], [21, 24], [27, 24], [21, 25], [27, 25], [21, 26], [27, 26], [21, 27], [27, 27], [21, 28], [27, 28], [21, 29], [27, 29], [21, 30], [27, 30], [21, 31], [27, 31], [21, 32], [22, 32], [23, 32], [24, 32], [25, 32], [26, 32], [27, 32]] }, "cercados": [{ "nome": "Cercado A", "caixa": [12, 25, 18, 32], "porteira": [15, 25] }, { "nome": "Cercado B", "caixa": [21, 20, 27, 32], "porteira": [24, 20] }], "talhoes": [{ "nome": "Talh\xE3o 1", "caixa": [-12, 3, -7, 12] }, { "nome": "Talh\xE3o 2", "caixa": [-5, 3, 0, 12] }, { "nome": "Talh\xE3o 3", "caixa": [12, 18, 17, 23] }], "bases": [{ "nome": "Casa 1", "caixa": [-12, 22, -4, 30] }, { "nome": "Casa 2", "caixa": [-1, 22, 3, 30] }, { "nome": "Casa 3", "caixa": [12, 5, 18, 11] }, { "nome": "Celeiro", "caixa": [21, 5, 27, 11] }], "arvores": [[35, 13], [39, 22], [-22, -43], [-24, 2], [-20, 37], [6, -42], [-36, -29], [6, -9], [32, -4], [1, -41], [4, 37], [-17, 1], [13, -14], [31, 29], [-2, -8], [-11, -4], [24, -18], [-30, -44], [-24, 16], [30, 5], [46, 11], [14, -22], [12, -7], [16, 39], [41, -1], [23, -25], [-28, 5], [-2, 42], [-3, -22], [-13, -8], [5, -22], [36, -2], [34, 3], [24, -35], [-24, 31], [3, -48], [-2, -14], [17, -37], [12, -42], [-42, 26], [37, -10], [42, -10], [33, 22], [-16, 23], [40, 28], [-18, -7], [-4, -43], [28, -26], [-36, -34], [36, 31], [-5, -34], [-11, 40], [-15, -13], [40, 11], [18, -32], [-30, -39], [-36, 29], [29, -32], [-27, -11], [-34, -42], [-18, 14], [0, -36], [9, 42], [9, -25], [-48, 16], [-19, 27], [24, -30], [19, -14], [-26, -2], [-23, -6], [17, -42], [-23, 9], [9, -47], [32, -9], [31, 15], [4, -16], [-28, 34], [-32, 31], [-3, -49], [-6, -5], [-9, -11], [-4, 36], [-45, 20], [44, 15], [-18, 33], [-25, 26], [-21, 22], [-3, -29], [-15, 38], [17, -18], [43, 20], [-9, -18], [12, -37], [-20, -11], [17, -9], [12, 37], [3, 43], [36, 8], [38, 17], [14, -46], [39, 3], [10, -20], [34, 35], [-34, -25], [39, -6], [2, -6], [-28, -6], [-19, 6], [7, -4], [44, -6], [-28, 10], [1, -20], [8, -13], [48, 17], [-26, -41], [30, 0], [35, 26], [-7, 42], [-16, 10]], "soloY": 70 };
 
 // src/titan/orvalis/generator.ts
-var ORVALIS_GENERATOR_VERSION = 7;
+var ORVALIS_GENERATOR_VERSION = 8;
 var GRUTA = { attempts: 80, rMin: 5, rMax: 8, hMin: 3, hMax: 4, roof: 4, minTop: 75, maxSteps: 70, run: 2, arrivalGap: 24 };
 var REEF = { threshold: 0.3, scale: 16, famCell: 9, minDepth: 3, maxDepth: 10, h0: 0.35, h1: 0.75, plant: 0.35, fan: 0.6 };
 var FLORA = { kelp: 0.05, seagrass: 0.2, tallShare: 0.4, kelpMinDepth: 5, kelpBase: 3, kelpSpread: 10 };
 var PURPOSE2 = { recife: 11, relevo: 1, colinas: 2, mar: 3, rio: 4, montanha: 5, bioma: 6, bosque: 7, arvore: 8, chegada: 9, mina: 10 };
+var ORVALIS_METAL_RULES = [
+  { blockId: T.COPPER_ORE, veinsPerChunk: 16, veinSize: 3, veinSizeMax: 16, minY: -16, maxY: 112, peakY: 48, airDiscardChance: 0.5 },
+  { blockId: T.IRON_ORE, veinsPerChunk: 10, veinSize: 2, veinSizeMax: 13, minY: -24, maxY: 56, peakY: 16, airDiscardChance: 0.5 },
+  { blockId: T.IRON_ORE, veinsPerChunk: 10, veinSize: 1, veinSizeMax: 5, minY: -64, maxY: 72, airDiscardChance: 0.5 }
+];
+var hasMetalOres = (version) => version >= 100 ? version >= 114 : version >= 8;
 var ORVALIS_ORE_RULES = [
   { blockId: T.COAL_ORE, veinsPerChunk: 20, veinSize: 4, veinSizeMax: 30, minY: -60, maxY: 90, peakY: 40, airDiscardChance: 0.5 }
 ];
@@ -6803,7 +6884,7 @@ var OrvalisGenerator = class {
     if (!this.inRegion(cx * 16 + 8, cz * 16 + 8) && !this.inRegion(cx * 16, cz * 16) && !this.inRegion(cx * 16 + 15, cz * 16 + 15)) return;
     const replaceable = (x, y, z) => y > Y_MIN && this.inRegion(x, z) && y < this.column(x, z).top - 3;
     const exposed = (x, y, z) => [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].some(([dx, dy, dz]) => y + dy > this.column(x + dx, z + dz).top && y + dy > LAKE_LAST_Y);
-    ORVALIS_ORE_RULES.forEach((rule, ri) => {
+    (hasMetalOres(this.version) ? [...ORVALIS_ORE_RULES, ...ORVALIS_METAL_RULES] : ORVALIS_ORE_RULES).forEach((rule, ri) => {
       const rng = mulberry32((derive(this.seed, PURPOSE2.mina) ^ Math.imul(ck + 1, 2654435761) ^ Math.imul(ri + 1, 2246822507)) >>> 0);
       const n = attemptsFor(rng, rule.veinsPerChunk);
       for (let k3 = 0; k3 < n; k3++) {
@@ -6816,7 +6897,7 @@ var OrvalisGenerator = class {
     });
   }
 };
-var COSTA_GENERATOR_VERSION = 113;
+var COSTA_GENERATOR_VERSION = 114;
 var COSTA_LEGACY_VERSION = 100;
 var COSTA_BUILDS = COSTA_PLAN.bases.map((b, i) => ({ ...COSTA_BUILDINGS[i], caixa: b.caixa }));
 var COSTA_CAMP_SITES = [{ id: "oeste", x: -38, z: 4 }, { id: "sudoeste", x: -32, z: 28 }, { id: "nordeste", x: 35, z: -10 }, { id: "sudeste", x: 37, z: 26 }];
