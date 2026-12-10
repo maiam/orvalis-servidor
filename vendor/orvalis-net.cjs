@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.318.0 (13e6de3) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.321.0 (3680c57) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -1395,6 +1395,8 @@ var AMANHECER_O = { zenith: hex(1844050), mid: hex(6970008), horizon: hex(167512
 var NASCER_O = { zenith: hex(5142728), mid: hex(14263972), horizon: hex(16760444), fog: hex(15250586), ambient: 0.85, tint: [1, 0.95, 0.88] };
 var DOURADA_O = { zenith: hex(4421840), mid: hex(10273e3), horizon: hex(16765066), fog: hex(15124636), ambient: 0.95, tint: [1, 0.97, 0.9] };
 var ENTARDECER_O = { zenith: hex(2764656), mid: hex(10769020), horizon: hex(16743496), fog: hex(9196146), ambient: 0.6, tint: [1, 0.9, 0.86] };
+var STORM_DIM = 0.45;
+var STORM_CLOUD = 0.8;
 var looksOf = (m, t, n) => [
   { t: 0, ...m },
   { t: tickFrac(6e3), ...t },
@@ -1439,7 +1441,7 @@ var COOL = [0.86, 0.93, 1.06];
 var SUNSET = PHASE_TICKS.sunsetStart;
 var NIGHT = PHASE_TICKS.nightStart;
 var SUNRISE = PHASE_TICKS.sunriseStart;
-function skyAt(frac, palette = "titan", rain = 0, days = 0) {
+function skyAt(frac, palette = "titan", rain = 0, days = 0, storm = 0) {
   const LOOKS = LOOKS_BY[palette];
   const f = (frac % 1 + 1) % 1;
   let i = LOOKS.length - 1;
@@ -1482,9 +1484,10 @@ function skyAt(frac, palette = "titan", rain = 0, days = 0) {
   const lum = 0.35 + 0.65 * clamp01((amb - 0.22) / 0.78), nightK = 1 - clamp01((amb - 0.22) / 0.4);
   const base = mix(mix([lum, lum, lum], [1 * lum, 0.62 * lum, 0.46 * lum], warm * 0.8), [0.3, 0.34, 0.52], nightK * 0.75);
   const cloudColor = mix(base, [0.75 * lum, 0.75 * lum, 0.77 * lum], r);
+  const st = clamp01(storm) * r, dim = (c) => [c[0] * (1 - STORM_DIM * st), c[1] * (1 - STORM_DIM * st), c[2] * (1 - STORM_DIM * st)];
   const grey = (c, kk) => {
     const l = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
-    return mix(c, [l * 0.85, l * 0.88, l * 0.92], kk * r);
+    return dim(mix(c, [l * 0.85, l * 0.88, l * 0.92], kk * r));
   };
   return {
     tint: mix(a.tint, b.tint, k3),
@@ -1504,7 +1507,7 @@ function skyAt(frac, palette = "titan", rain = 0, days = 0) {
     moon: { dir: moon.dir, alpha: (moon.up ? moonA : 0) * (1 - r), phase: moonPhaseOf(days) },
     rain: r,
     starSky: { rot: 2 * Math.PI * f, rich: ov },
-    cloud: { color: cloudColor, alpha: 0.92 - 0.2 * nightK + 0.08 * r },
+    cloud: { color: mix(cloudColor, [0.1 * lum, 0.1 * lum, 0.12 * lum], STORM_CLOUD * st), alpha: Math.min(1, 0.92 - 0.2 * nightK + 0.08 * r + 0.08 * st) },
     sunLook: { color: mix([1, 0.97, 0.86], [1, 0.62, 0.34], ov ? low * low : 0), scale: ov ? 1 + 0.45 * low : 1 }
   };
 }
@@ -1742,12 +1745,25 @@ function moveAxis(v, b, axis, d) {
       return false;
     }
   }
-  if (axis === "x") {
-    b.x = d > 0 ? Math.floor(nx + BODY_HALF - EPS2) - BODY_HALF - EPS2 : Math.floor(nx - BODY_HALF + EPS2) + 1 + BODY_HALF + EPS2;
-    b.vx = 0;
-  } else if (axis === "z") {
-    b.z = d > 0 ? Math.floor(nz + BODY_HALF - EPS2) - BODY_HALF - EPS2 : Math.floor(nz - BODY_HALF + EPS2) + 1 + BODY_HALF + EPS2;
-    b.vz = 0;
+  if (axis !== "y") {
+    if (collides(v, b.x, b.y, b.z)) {
+      b.x = nx;
+      b.z = nz;
+      return false;
+    }
+    let lo = 0, hi = d;
+    for (let i = 0; i < 14; i++) {
+      const mid = (lo + hi) / 2;
+      if (collides(v, axis === "x" ? b.x + mid : b.x, b.y, axis === "z" ? b.z + mid : b.z)) hi = mid;
+      else lo = mid;
+    }
+    if (axis === "x") {
+      b.x += lo;
+      b.vx = 0;
+    } else {
+      b.z += lo;
+      b.vz = 0;
+    }
   } else if (d > 0) {
     b.y = ceilingY(v, b.x, b.z, ny, b.y) - BODY_HEIGHT - EPS2;
     b.vy = 0;
@@ -6356,7 +6372,7 @@ function windowOffsets(len) {
   if (len >= 5) return [Math.floor(len / 2)];
   return [];
 }
-function buildingBlockAt(b, x, y, z) {
+function buildingBlockAt(b, x, y, z, doorFamily2 = 1) {
   const [x0, z0, x1, z1] = b.caixa;
   const dy = y - FLOOR_Y;
   if (dy < 1 || x < x0 || x > x1 || z < z0 || z > z1) return 0;
@@ -6373,7 +6389,7 @@ function buildingBlockAt(b, x, y, z) {
       if (k4 >= 0 && dy <= 2) {
         const turn = SIDE_TURN[side], [rx, rz] = doorRight(turn), towardRight = (side === "N" || side === "S" ? rx : rz) > 0;
         const hingeRight = b.doors === 2 && k4 === 1 === towardRight;
-        return doorId(turn, hingeRight, false, dy === 2);
+        return doorId(turn, hingeRight, false, dy === 2, doorFamily2);
       }
     } else if (b.windows.includes(side) && dy === 2 && windowOffsets(len).includes(along)) {
       return trapdoorId(0, (SIDE_TURN[side] + 2) % 4, true, false);
@@ -6800,7 +6816,7 @@ var OrvalisGenerator = class {
     });
   }
 };
-var COSTA_GENERATOR_VERSION = 112;
+var COSTA_GENERATOR_VERSION = 113;
 var COSTA_LEGACY_VERSION = 100;
 var COSTA_BUILDS = COSTA_PLAN.bases.map((b, i) => ({ ...COSTA_BUILDINGS[i], caixa: b.caixa }));
 var COSTA_CAMP_SITES = [{ id: "oeste", x: -38, z: 4 }, { id: "sudoeste", x: -32, z: 28 }, { id: "nordeste", x: 35, z: -10 }, { id: "sudeste", x: 37, z: 26 }];
@@ -7047,7 +7063,7 @@ var CostaGenerator = class extends OrvalisGenerator {
     const k3 = cellKey(x, z);
     if (this.hasCamps && COSTA_CAMP_SITES.some((c) => c.x === x && c.z === z) && y === this.column(x, z).top + 1) return T.CAMPFIRE;
     if (this.version >= 102 && y > COSTA_PLAN.soloY) for (const b of COSTA_BUILDS) {
-      const id = buildingBlockAt(b, x, y, z) || (this.version >= 103 ? furnishingBlockAt(b, x, y, z) : 0) || (this.version >= 104 ? furnishingExtraAt(b, x, y, z) : 0) || (this.version >= 105 ? furnishingV105At(b, x, y, z) : 0);
+      const id = buildingBlockAt(b, x, y, z, this.version >= 113 ? 1 : 0) || (this.version >= 103 ? furnishingBlockAt(b, x, y, z) : 0) || (this.version >= 104 ? furnishingExtraAt(b, x, y, z) : 0) || (this.version >= 105 ? furnishingV105At(b, x, y, z) : 0);
       if (id) return id;
     }
     if (y >= COSTA_PLAN.muro.y[0] && y <= COSTA_PLAN.muro.y[1] && COSTA_WALL.has(k3)) return T.STONE_SMOOTH;
