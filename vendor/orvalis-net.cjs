@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.327.0 (a328366) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.333.0 (19faa9a) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -235,7 +235,7 @@ for (const [i, w] of ["Carvalho", "Cerejeira", "B\xE9tula"].entries()) {
 }
 BLOCK_NAMES[T.MELON] = "Melancia";
 BLOCK_NAMES[T.PUMPKIN] = "Ab\xF3bora";
-Object.assign(BLOCK_NAMES, { 90: "Terra com Grama", 91: "Terra", 92: "Pedra", 93: "Areia da Praia", 94: "Tora de Carvalho", 95: "Folhas de Carvalho", 96: "Tora de Cerejeira", 97: "Folhas de Cerejeira", 98: "Tora de B\xE9tula", 99: "Folhas de B\xE9tula" });
+Object.assign(BLOCK_NAMES, { 90: "Terra com Grama", 91: "Terra", 92: "Pedregulho", 93: "Areia da Praia", 94: "Tora de Carvalho", 95: "Folhas de Carvalho", 96: "Tora de Cerejeira", 97: "Folhas de Cerejeira", 98: "Tora de B\xE9tula", 99: "Folhas de B\xE9tula" });
 Object.assign(BLOCK_NAMES, { 100: "T\xE1buas de Carvalho", 101: "T\xE1buas de Cerejeira", 102: "T\xE1buas de B\xE9tula", 103: "Mesa de Carpintaria", 104: "Mesa de Carpintaria", 105: "Mesa de Carpintaria", 106: "Mesa de Carpintaria" });
 var isCarpentry = (id) => id >= T.CARPENTRY && id <= T.CARPENTRY_270;
 var isFurnace = (id) => id >= T.FURNACE && id <= T.FURNACE_LIT_270;
@@ -628,6 +628,49 @@ function supply(v, x, y, z) {
   }
   return best;
 }
+function purge(v, x, y, z) {
+  const comp = /* @__PURE__ */ new Map(), todo = [[x, y, z]];
+  while (todo.length && comp.size < 4e3) {
+    const [a, b, c] = todo.pop(), key2 = k(a, b, c);
+    if (comp.has(key2) || !v.flow.has(key2) || !isWater(v, a, b, c)) continue;
+    comp.set(key2, [a, b, c]);
+    for (const [dx, dy, dz] of [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, 1, 0], [0, -1, 0]]) todo.push([a + dx, b + dy, c + dz]);
+  }
+  const fresh2 = /* @__PURE__ */ new Map(), buckets = Array.from({ length: FALLING + 1 }, () => []);
+  const give = (a, b, c, lv) => {
+    const key2 = k(a, b, c);
+    if (lv > 0 && comp.has(key2) && (fresh2.get(key2) ?? 0) < lv) {
+      fresh2.set(key2, lv);
+      buckets[lv].push([a, b, c]);
+    }
+  };
+  for (const [a, b, c] of comp.values()) {
+    if (isSource(v, a, b + 1, c)) give(a, b, c, FALLING);
+    for (const [dx, dz] of DIRS) if (isSource(v, a + dx, b, c + dz) && !falls(v, a + dx, b, c + dz)) give(a, b, c, FALLING - 1);
+  }
+  for (let lv = FALLING; lv >= 1; lv--) {
+    for (let i = 0; i < buckets[lv].length; i++) {
+      const [a, b, c] = buckets[lv][i];
+      if (fresh2.get(k(a, b, c)) !== lv) continue;
+      give(a, b - 1, c, FALLING);
+      if (lv > 1 && !falls(v, a, b, c)) for (const [dx, dz] of DIRS) give(a + dx, b, c + dz, lv - 1);
+    }
+  }
+  let any = false;
+  for (const [key2, [a, b, c]] of comp) {
+    const lv = fresh2.get(key2);
+    if (lv === void 0) {
+      v.set(a, b, c, T.AIR);
+      any = true;
+    } else if (lv !== v.flow.get(key2)) {
+      v.flow.set(key2, lv);
+      v.markSections(a, b, c);
+      v.queueWater(a, b, c);
+      any = true;
+    }
+  }
+  return any;
+}
 function evaluate(v, x, y, z, h) {
   const key2 = k(x, y, z), id = v.get(x, y, z);
   if (id === T.LAKE && !v.flow.has(key2)) {
@@ -650,6 +693,10 @@ function evaluate(v, x, y, z, h) {
     return true;
   }
   if (want === cur) return false;
+  if (cur > 0 && want < cur && purge(v, x, y, z)) {
+    v.queueWater(x, y, z);
+    return true;
+  }
   if (want === 0) {
     v.set(x, y, z, T.AIR);
     return true;
@@ -660,6 +707,7 @@ function evaluate(v, x, y, z, h) {
     if (!v.set(x, y, z, T.LAKE)) return false;
   }
   v.flow.set(key2, want);
+  if (id === T.LAKE) v.markSections(x, y, z);
   for (const [dx, dz] of DIRS) v.queueWater(x + dx, y, z + dz);
   v.queueWater(x, y - 1, z);
   return true;
@@ -7931,6 +7979,7 @@ var TitanVolume = class _TitanVolume {
     if (ly === 15) add(0, 1, 0);
     return out;
   }
+  /** Marca as seções ao redor para refazer a malha (também quando só o nível do fluxo muda, ADR 0234). */
   markSections(x, y, z) {
     for (const k3 of this.sectionsAround(x, y, z)) {
       this.touched.add(k3);
