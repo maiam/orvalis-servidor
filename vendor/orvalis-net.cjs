@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.347.0 (773aa4d) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.348.0 (ec4d7bc) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -9024,7 +9024,7 @@ function spawn(counter, kind, x, y, z, rng) {
 }
 
 // src/net/titan/protocol.ts
-var TITAN_PROTOCOL_VERSION = 20;
+var TITAN_PROTOCOL_VERSION = 21;
 var TITAN_MAX_PLAYERS = 10;
 var TITAN_NAME_MIN = 2;
 var TITAN_NAME_MAX = 16;
@@ -9034,6 +9034,7 @@ var TITAN_ROOMS = [
   // a Aldeia da Costa (ADR 0142); antes, seed 20261127 com relevo por ruído // Orvalis em sala (ADR 0138): o mesmo motor, o gerador e as regras do Orvalis
 ];
 var titanRoomById = (id) => TITAN_ROOMS.find((r) => r.id === id);
+var TITAN_MAX_SKIN = 31;
 var num2 = (v, lim = 1e6) => typeof v === "number" && Number.isFinite(v) && Math.abs(v) <= lim;
 var int = (v, lim = 1e6) => num2(v, lim) && Number.isInteger(v);
 function sanitizeTitanName(text) {
@@ -9122,7 +9123,7 @@ function parseTitanClientMessage(text) {
   switch (m.t) {
     case "hello": {
       const name = sanitizeTitanName(m.name);
-      return name && int(m.v, 1e3) && int(m.room, 1e6) ? { t: "hello", v: m.v, name, room: m.room } : null;
+      return name && int(m.v, 1e3) && int(m.room, 1e6) ? { t: "hello", v: m.v, name, room: m.room, ...int(m.skin, TITAN_MAX_SKIN) && m.skin >= 0 ? { skin: m.skin } : {} } : null;
     }
     case "state": {
       const s = parseTitanState(m.s), v = m.v === void 0 ? void 0 : parseVitals(m.v);
@@ -9152,6 +9153,7 @@ var TITAN_SHOW_RADIUS = 64;
 var TITAN_CREATURES_EVERY = 0.1;
 var TITAN_FURNACES_EVERY = 1;
 var TITAN_CROPS_EVERY = 0.5;
+var TITAN_FLOW_EVERY = 0.5;
 var TITAN_NPC_SIM_RADIUS = 48;
 var TITAN_NPC_SHOW_RADIUS = 64;
 var TITAN_NPC_EVERY = 0.15;
@@ -9207,6 +9209,25 @@ var TitanRoom = class {
   sinceCrops = 0;
   /** Assinatura das plantas na última conferência (ADR 0161): `null` até a primeira, que só a guarda (quem entrou já recebeu as plantas no `welcome`). */
   cropsSig = null;
+  /** Níveis da água em fluxo já mandados aos jogadores (ADR 0244) e o relógio da conferência. */
+  flowSent = /* @__PURE__ */ new Map();
+  sinceFlow = 0;
+  pendingFlow = null;
+  /** Diferença entre o fluxo da sala e o que já foi mandado; `null` se nada mudou. */
+  flowDiff() {
+    const flow = this.world.volume.flow, s = [], d = [];
+    for (const [key2, lv] of flow) if (this.flowSent.get(key2) !== lv) {
+      const [x, y, z] = key2.split(",").map(Number);
+      s.push([x, y, z, lv]);
+      this.flowSent.set(key2, lv);
+    }
+    for (const key2 of [...this.flowSent.keys()]) if (!flow.has(key2)) {
+      const [x, y, z] = key2.split(",").map(Number);
+      d.push([x, y, z]);
+      this.flowSent.delete(key2);
+    }
+    return s.length || d.length ? { t: "flow", s, d } : null;
+  }
   clock = 0;
   arrowSeq = 0;
   hadArrows = false;
@@ -9258,7 +9279,7 @@ var TitanRoom = class {
   }
   info(p) {
     const b = p.view.body;
-    return { id: p.id, name: p.name, lv: p.view.hero.level, x: b.x, y: b.y, z: b.z, yaw: p.view.yaw, pitch: p.view.pitch, sel: p.view.selected };
+    return { id: p.id, name: p.name, lv: p.view.hero.level, ...p.skin !== void 0 ? { sk: p.skin } : {}, x: b.x, y: b.y, z: b.z, yaw: p.view.yaw, pitch: p.view.pitch, sel: p.view.selected };
   }
   join(hello) {
     const err = (code, message) => ({ id: null, out: [{ to: 0, msg: { t: "error", code, message } }] });
@@ -9285,14 +9306,14 @@ var TitanRoom = class {
       // a pesca e o bote em que se está são de cada jogador (ADR 0138, entrega C)
     });
     applyHeroBonuses(view);
-    const p = { id: this.nextId++, name, view, heroSig: heroSignature(view.hero), moved: false, struckAt: -1e9, shotAt: -1e9, combo: 0, bed: null, lastBoatAt: -1e9 };
+    const p = { id: this.nextId++, name, ...hello.skin !== void 0 ? { skin: hello.skin } : {}, view, heroSig: heroSignature(view.hero), moved: false, struckAt: -1e9, shotAt: -1e9, combo: 0, bed: null, lastBoatAt: -1e9 };
     this.players.set(p.id, p);
     const header = headerOf(this.world);
     delete header.fauna;
     const chunks = this.world.volume.dirtyChunks().map(({ cx, cz, edits }) => ({ cx, cz, edits }));
     const me = this.info(p);
     return { id: p.id, out: [
-      { to: p.id, msg: { t: "welcome", id: p.id, header, chunks, players: [...this.players.values()].filter((o) => o !== p).map((o) => this.info(o)), you: { x: me.x, y: me.y, z: me.z, yaw: me.yaw, pitch: me.pitch, sel: me.sel, bag: inventory.toData(), vitals: vitalsToData(view.vitals), spawn: view.spawn, hero: heroToData(view.hero) } } },
+      { to: p.id, msg: { t: "welcome", id: p.id, header, chunks, ...this.world.volume.flow.size ? { flow: [...this.world.volume.flow].map(([key2, lv]) => [...key2.split(",").map(Number), lv]) } : {}, players: [...this.players.values()].filter((o) => o !== p).map((o) => this.info(o)), you: { x: me.x, y: me.y, z: me.z, yaw: me.yaw, pitch: me.pitch, sel: me.sel, bag: inventory.toData(), vitals: vitalsToData(view.vitals), spawn: view.spawn, hero: heroToData(view.hero) } } },
       { to: { except: p.id }, msg: { t: "joined", p: me } }
     ] };
   }
@@ -9908,6 +9929,11 @@ var TitanRoom = class {
       if (this.cropsSig !== null && sig !== this.cropsSig) out.push({ to: "all", msg: { t: "crops", data } });
       this.cropsSig = sig;
     }
+    this.sinceFlow += dt;
+    if (this.sinceFlow >= TITAN_FLOW_EVERY && list.length) {
+      this.sinceFlow = 0;
+      this.pendingFlow = this.flowDiff();
+    }
     if (this.sinceFurnaces >= TITAN_FURNACES_EVERY && w.furnaces.size) {
       this.sinceFurnaces = 0;
       out.push(this.furnacesMsg());
@@ -9929,7 +9955,9 @@ var TitanRoom = class {
       out.push({ to: "all", msg: { t: "time", time: w.time, days: w.days, rain: isRaining(w), thunder: w.weather.thunder } });
     }
     for (const p of this.players.values()) out.push(...this.heroMsgs(p));
-    return [...out, ...this.flush()];
+    const fl = this.pendingFlow;
+    this.pendingFlow = null;
+    return [...out, ...this.flush(), ...fl ? [{ to: "all", msg: fl }] : []];
   }
   /** Estado para gravar: cabeçalho do mundo (mesmo formato do save local), chunks editados e os jogadores por nome (quem está na sala entra com o estado atual). */
   snapshot() {
