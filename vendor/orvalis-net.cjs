@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.353.0 (6a297ba) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.354.0 (4ef8ea1) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -7302,6 +7302,8 @@ var CAVE = {
   tower: { x: 7, z: -36, top: 67, foot: 10, pitch: 14, rIn: 3.5, rOut: 7, rWall: 9, height: 4, calm: 22 },
   /** Poças em platôs (aquífero, v120): onde o piso fica ≥ `minAbove` acima do nível dos lagos e o ruído de escala `scale` passa de `threshold`, o piso afunda `depth` blocos e a água sobe até 1 abaixo do piso de antes. */
   pool: { scale: 9, threshold: 0.72, minAbove: 3, depth: 2 },
+  /** Espiral funda (v121, ADR 0250): a mesma escada segue além da porta do salão até `deepBottom` (o piso do labirinto). */
+  deepBottom: -40,
   /** Fim das tochas: uma a cada 1/`torchTurn` de volta. */
   torchTurn: 5
 };
@@ -7314,7 +7316,7 @@ var smooth2 = (t) => {
   return u * u * (3 - 2 * u);
 };
 var n01 = (n, x, z) => Math.min(1, Math.max(0, 0.5 + 0.5 * n.noise2(x, z) / 0.75));
-function buildCave(seed, topAt, pools = false) {
+function buildCave(seed, topAt, pools = false, deep = false) {
   const { tower: t } = CAVE;
   const nF = new Noise((seed ^ 1374496523) >>> 0), nH = new Noise((seed ^ 739982445) >>> 0), nM = new Noise((seed ^ 1779033703) >>> 0), nP = new Noise((seed ^ 1013904242) >>> 0), nQ = new Noise((seed ^ 528734635) >>> 0);
   const level = new Int16Array(N * N).fill(CAVE.water), floor = new Int16Array(N * N).fill(0), ceil = new Int16Array(N * N).fill(-1), has = new Uint8Array(N * N);
@@ -7360,14 +7362,14 @@ function buildCave(seed, topAt, pools = false) {
     const dx = x + 0.5 - cx, dz = z + 0.5 - cz;
     return { r: Math.hypot(dx, dz), s: ((Math.atan2(dz, dx) - phi0) / (2 * Math.PI) % 1 + 1) % 1 };
   };
-  const total = (t.top - t.foot) / t.pitch, endS = total % 1;
+  const bottom = deep ? CAVE.deepBottom : t.foot, total = (t.top - bottom) / t.pitch, endS = (t.top - t.foot) / t.pitch % 1;
   const ramp = (x, y, z) => {
     const { r, s } = turn(x, z);
     if (r < t.rIn || r >= t.rOut) return false;
     const k0 = Math.floor((t.top - y) / t.pitch - s);
     for (let k3 = Math.max(0, k0 - 1); k3 <= k0 + 1; k3++) {
       const f = Math.round(t.top - (s + k3) * t.pitch);
-      if (f < t.foot) continue;
+      if (f < bottom) continue;
       if (y >= f && y < f + t.height) return true;
     }
     return false;
@@ -7390,7 +7392,7 @@ function buildCave(seed, topAt, pools = false) {
     torches.push({ x, y, z, id: wallTorchId(xDom ? dx > 0 ? 3 : 1 : dz > 0 ? 2 : 0) });
   }
   const torchAt = new Map(torches.map((c) => [`${c.x},${c.y},${c.z}`, c.id]));
-  const yLo = CAVE.floorBase - CAVE.floorAmp - 1 - CAVE.pool.depth, yHi = t.top + t.height;
+  const yLo = Math.min(CAVE.floorBase - CAVE.floorAmp - 1 - CAVE.pool.depth, bottom), yHi = t.top + t.height;
   return {
     torches,
     hall: (x, z) => inGrid(x, z) && has[idx(x, z)] ? { floor: floor[idx(x, z)], ceil: ceil[idx(x, z)] } : null,
@@ -7401,6 +7403,196 @@ function buildCave(seed, topAt, pools = false) {
       if (Math.abs(x - t.x) <= t.rWall + 2 && Math.abs(z - t.z) <= t.rWall + 2 && carvedHere(x, y, z)) return T.AIR;
       if (inGrid(x, z) && has[idx(x, z)] && y >= floor[idx(x, z)] && y <= ceil[idx(x, z)]) return y <= level[idx(x, z)] ? T.LAKE : T.AIR;
       return -1;
+    }
+  };
+}
+
+// src/titan/orvalis/labirinto.ts
+var MAZE = {
+  x0: -24,
+  z0: -60,
+  nx: 16,
+  nz: 12,
+  pitch: 4,
+  open: 3,
+  floor: -40,
+  height: 4,
+  chamberHeight: 6,
+  hubR: 12,
+  hubInner: 3.5,
+  // salão redondo em volta da torre: raio e pilar central (a rampa da torre é o anel de 3,5 a 7)
+  loops: 0.09,
+  rooms: 3,
+  entranceChance: 0.35,
+  torchChance: 0.1,
+  chamberNodes: 3
+  // a câmara da Rainha ocupa 3 × 3 nós (11 × 11 blocos)
+};
+var K_MAZE = 0;
+var K_HUB = 1;
+var K_CHAMBER = 2;
+function buildMaze(seed, hubX, hubZ) {
+  const M = MAZE, { nx, nz, pitch } = M, N2 = nx * nz, s0 = (seed ^ 1835104869) >>> 0;
+  const rnd = (a, b = 0) => hash2(s0, a, b);
+  const nid = (i, j) => j * nx + i, inG = (i, j) => i >= 0 && j >= 0 && i < nx && j < nz;
+  const ox0 = (i) => M.x0 + i * pitch, oz0 = (j) => M.z0 + j * pitch;
+  const kind = new Uint8Array(N2);
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) for (let dz = 0; dz < M.open; dz++) for (let dx = 0; dx < M.open; dx++) if (Math.hypot(ox0(i) + dx + 0.5 - hubX, oz0(j) + dz + 0.5 - hubZ) <= M.hubR) kind[nid(i, j)] = K_HUB;
+  const cn = M.chamberNodes, corners = [[0, 0], [nx - cn, 0], [0, nz - cn], [nx - cn, nz - cn]];
+  let best = -1, ci = 0, cj = 0;
+  corners.forEach(([i, j], k3) => {
+    const d = Math.hypot(ox0(i) + 5.5 - hubX, oz0(j) + 5.5 - hubZ) + rnd(900 + k3) * 0.01;
+    if (d > best) {
+      best = d;
+      ci = i;
+      cj = j;
+    }
+  });
+  for (let j = cj; j < cj + cn; j++) for (let i = ci; i < ci + cn; i++) kind[nid(i, j)] = K_CHAMBER;
+  const east = new Uint8Array(N2), south = new Uint8Array(N2);
+  const link = (a, b) => {
+    if (b === a + 1) east[a] = 1;
+    else if (b === a - 1) east[b] = 1;
+    else if (b === a + nx) south[a] = 1;
+    else south[b] = 1;
+  };
+  const linked = (a, b) => b === a + 1 ? !!east[a] : b === a - 1 ? !!east[b] : b === a + nx ? !!south[a] : !!south[b];
+  const nbrs = (i, j) => [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]].filter(([a, b]) => inG(a, b));
+  const valid = (i, j) => kind[nid(i, j)] === K_MAZE;
+  const adj = [];
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) if (valid(i, j)) {
+    for (const [a, b] of nbrs(i, j)) if (kind[nid(a, b)] === K_HUB) {
+      adj.push({ i, j, h: nid(a, b) });
+      break;
+    }
+  }
+  if (!adj.length) throw new Error("labirinto sem encontro com o sal\xE3o");
+  const first = adj[Math.floor(rnd(1) * adj.length)];
+  const depth = new Int16Array(N2).fill(-1), order = [nid(first.i, first.j)];
+  depth[order[0]] = 0;
+  const active = [order[0]];
+  let step = 0, nodes = 1;
+  while (active.length) {
+    step++;
+    const k3 = rnd(10, step) < 0.75 ? active.length - 1 : Math.floor(rnd(11, step) * active.length), id = active[k3], i = id % nx, j = id / nx | 0;
+    const cand = nbrs(i, j).filter(([a2, b2]) => valid(a2, b2) && depth[nid(a2, b2)] < 0);
+    if (!cand.length) {
+      active.splice(k3, 1);
+      continue;
+    }
+    const [a, b] = cand[Math.floor(rnd(12, step) * cand.length)], t = nid(a, b);
+    link(id, t);
+    depth[t] = depth[id] + 1;
+    active.push(t);
+    nodes++;
+  }
+  const entrances = [], hubEdge = (e) => {
+    link(nid(e.i, e.j), e.h);
+    entrances.push({ x: ox0(e.i) + 1, z: oz0(e.j) + 1 });
+  };
+  hubEdge(first);
+  adj.forEach((e, k3) => {
+    if ((e.i !== first.i || e.j !== first.j) && depth[nid(e.i, e.j)] >= 0 && rnd(20, k3) < M.entranceChance) hubEdge(e);
+  });
+  let pass = null, pd = -1;
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) if (valid(i, j) && depth[nid(i, j)] >= 0) {
+    for (const [a, b] of nbrs(i, j)) if (kind[nid(a, b)] === K_CHAMBER && depth[nid(i, j)] > pd) {
+      pd = depth[nid(i, j)];
+      pass = { a: nid(i, j), b: nid(a, b) };
+    }
+  }
+  if (!pass) throw new Error("c\xE2mara da Rainha sem vizinho");
+  link(pass.a, pass.b);
+  let loops = 0, rooms = 0;
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) if (valid(i, j) && depth[nid(i, j)] >= 0) for (const [a, b] of [[i + 1, j], [i, j + 1]]) {
+    if (!inG(a, b) || !valid(a, b) || depth[nid(a, b)] < 0 || linked(nid(i, j), nid(a, b)) || rnd(30 + (a > i ? 0 : 1), nid(i, j)) >= M.loops) continue;
+    link(nid(i, j), nid(a, b));
+    loops++;
+  }
+  for (let r = 0, tries = 0; r < M.rooms && tries < 60; tries++) {
+    const i = Math.floor(rnd(40, tries) * (nx - 1)), j = Math.floor(rnd(41, tries) * (nz - 1));
+    if (![[i, j], [i + 1, j], [i, j + 1], [i + 1, j + 1]].every(([a, b]) => valid(a, b) && depth[nid(a, b)] >= 0)) continue;
+    link(nid(i, j), nid(i + 1, j));
+    link(nid(i, j + 1), nid(i + 1, j + 1));
+    link(nid(i, j), nid(i, j + 1));
+    link(nid(i + 1, j), nid(i + 1, j + 1));
+    r++;
+    rooms++;
+  }
+  const isOpenEdge = (a, b) => kind[a] === K_HUB && kind[b] === K_HUB || kind[a] === K_CHAMBER && kind[b] === K_CHAMBER || linked(a, b);
+  const nodeOpen = (id) => kind[id] !== K_MAZE || depth[id] >= 0;
+  let deadEnds = 0, maxDepth = 0;
+  for (let id = 0; id < N2; id++) {
+    if (kind[id] !== K_MAZE || depth[id] < 0) continue;
+    maxDepth = Math.max(maxDepth, depth[id]);
+    const i = id % nx, j = id / nx | 0;
+    if (nbrs(i, j).filter(([a, b]) => linked(id, nid(a, b))).length + (adj.some((e) => e.i === i && e.j === j && entrances.some((q) => q.x === ox0(i) + 1 && q.z === oz0(j) + 1)) ? 0 : 0) === 1) deadEnds++;
+  }
+  const chamber = { x0: ox0(ci), x1: ox0(ci) + cn * pitch - 2, z0: oz0(cj), z1: oz0(cj) + cn * pitch - 2, floor: M.floor, height: M.chamberHeight, cx: ox0(ci) + (cn * pitch - 1) / 2, cz: oz0(cj) + (cn * pitch - 1) / 2, passage: { x: ox0(pass.a % nx) + 1, z: oz0(pass.a / nx | 0) + 1 } };
+  const rOf = (x, z) => Math.hypot(x + 0.5 - hubX, z + 0.5 - hubZ);
+  const heightAt = (id, id2) => kind[id] === K_CHAMBER || kind[id2] === K_CHAMBER ? M.chamberHeight : M.height;
+  const colHeight = (x, z) => {
+    const dx = x - M.x0, dz = z - M.z0;
+    if (dx < 0 || dz < 0 || dx >= nx * pitch || dz >= nz * pitch) return 0;
+    const i = Math.floor(dx / pitch), j = Math.floor(dz / pitch), ox = dx - i * pitch, oz = dz - j * pitch, id = nid(i, j);
+    let h = 0;
+    const r = rOf(x, z);
+    if (r <= M.hubR && r >= M.hubInner) h = M.height;
+    if (ox < M.open && oz < M.open) {
+      if (nodeOpen(id) && !(kind[id] === K_HUB && r < M.hubInner)) h = Math.max(h, kind[id] === K_CHAMBER ? M.chamberHeight : M.height);
+    } else if (ox === M.open && oz < M.open) {
+      if (i + 1 < nx && isOpenEdge(id, id + 1) && nodeOpen(id) && nodeOpen(id + 1) && !(r < M.hubInner)) h = Math.max(h, heightAt(id, id + 1));
+    } else if (oz === M.open && ox < M.open) {
+      if (j + 1 < nz && isOpenEdge(id, id + nx) && nodeOpen(id) && nodeOpen(id + nx) && !(r < M.hubInner)) h = Math.max(h, heightAt(id, id + nx));
+    } else if (i + 1 < nx && j + 1 < nz) {
+      const a = id, b = id + 1, c = id + nx, d = id + nx + 1;
+      if (isOpenEdge(a, b) && isOpenEdge(a, c) && isOpenEdge(b, d) && isOpenEdge(c, d) && nodeOpen(a) && nodeOpen(b) && nodeOpen(c) && nodeOpen(d) && r >= M.hubInner) h = Math.max(h, Math.max(heightAt(a, b), heightAt(c, d)));
+    }
+    return h;
+  };
+  const carved = (x, y, z) => {
+    const h = colHeight(x, z);
+    return h > 0 && y >= M.floor && y < M.floor + h;
+  };
+  const inChamber = (x, z) => x >= chamber.x0 && x <= chamber.x1 && z >= chamber.z0 && z <= chamber.z1;
+  const torches = [], ty = M.floor + 1, seen = /* @__PURE__ */ new Set();
+  const tryTorch = (x, z, ox, oz) => {
+    const k3 = `${x},${z}`;
+    if (seen.has(k3) || !carved(x, ty, z) || carved(x + ox, ty, z + oz) || carved(x + ox, ty - 1, z + oz) || !carved(x, ty + 1, z)) return false;
+    seen.add(k3);
+    torches.push({ x, y: ty, z, id: wallTorchId(ox > 0 ? 3 : ox < 0 ? 1 : oz > 0 ? 2 : 0) });
+    return true;
+  };
+  for (let a = 0; a < 8; a++) {
+    const phi = a / 8 * Math.PI * 2 + 0.3;
+    for (let r = M.hubR; r > M.hubInner + 1; r -= 0.5) {
+      const x = Math.floor(hubX + r * Math.cos(phi)), z = Math.floor(hubZ + r * Math.sin(phi));
+      if (!carved(x, ty, z)) continue;
+      const xDom = Math.abs(Math.cos(phi)) >= Math.abs(Math.sin(phi));
+      if (!tryTorch(x, z, xDom ? Math.sign(Math.cos(phi)) : 0, xDom ? 0 : Math.sign(Math.sin(phi)))) {
+      }
+      break;
+    }
+  }
+  for (let id = 0; id < N2; id++) {
+    if (kind[id] !== K_MAZE || depth[id] < 0 || rnd(50, id) >= M.torchChance) continue;
+    const i = id % nx, j = id / nx | 0, side = Math.floor(rnd(51, id) * 4), x = ox0(i), z = oz0(j);
+    for (let q = 0; q < 4; q++) {
+      const sd = (side + q) % 4, [px, pz, wx, wz] = sd === 0 ? [x + 2, z + 1, 1, 0] : sd === 1 ? [x, z + 1, -1, 0] : sd === 2 ? [x + 1, z + 2, 0, 1] : [x + 1, z, 0, -1];
+      if (!inChamber(px, pz) && tryTorch(px, pz, wx, wz)) break;
+    }
+  }
+  return {
+    torches,
+    chamber,
+    entrances,
+    carved,
+    stats: { nodes, deadEnds, loops, rooms, depth: maxDepth },
+    spawnable: (x, y, z) => carved(x, y, z) && !inChamber(x, z),
+    blockAt(x, y, z) {
+      if (y < M.floor || y >= M.floor + M.chamberHeight) return -1;
+      for (const t of torches) if (t.x === x && t.y === y && t.z === z) return t.id;
+      return carved(x, y, z) ? 0 : -1;
     }
   };
 }
@@ -7793,7 +7985,7 @@ var OrvalisGenerator = class {
     });
   }
 };
-var COSTA_GENERATOR_VERSION = 120;
+var COSTA_GENERATOR_VERSION = 121;
 var COSTA_LEGACY_VERSION = 100;
 var COSTA_BUILDS = COSTA_PLAN.bases.map((b, i) => ({ ...COSTA_BUILDINGS[i], caixa: b.caixa }));
 var COSTA_CAMP_SITES = [{ id: "oeste", x: -38, z: 4 }, { id: "sudoeste", x: -32, z: 28 }, { id: "nordeste", x: 35, z: -10 }, { id: "sudeste", x: 37, z: 26 }];
@@ -7933,13 +8125,21 @@ var CostaGenerator = class extends OrvalisGenerator {
   /** A grande caverna (v119, ADR 0248): salão por mapa de altura sob a ilha, ligado à antecâmara por uma escada em espiral. */
   caveCache = null;
   get cave() {
-    return this.caveCache ??= buildCave(this.seed, (x, z) => costaIn(x, z) ? COSTA_H[costaIdx(x, z)] : 0, this.version >= 120);
+    return this.caveCache ??= buildCave(this.seed, (x, z) => costaIn(x, z) ? COSTA_H[costaIdx(x, z)] : 0, this.version >= 120, this.version >= 121);
+  }
+  mazeCache;
+  get maze() {
+    return this.mazeCache ??= buildMaze(this.seed, 7.5, -35.5);
+  }
+  get hasMaze() {
+    return this.version >= 121;
   }
   get hasCave() {
     return this.version >= 119;
   }
   /** Dentro do salão da caverna (ADR 0249): onde as aranhas nascem; a escada e a torre não contam. */
   inHall(x, y, z) {
+    if (this.hasMaze && this.maze.spawnable(x, y, z)) return true;
     if (!this.hasCave) return false;
     const h = this.cave.hall(x, z);
     return !!h && y >= h.floor && y < h.ceil;
@@ -7969,7 +8169,7 @@ var CostaGenerator = class extends OrvalisGenerator {
   /** Os acampamentos (ADR 0147): a Fogueira (`x, y, z` = a célula dela) e os `CAMP_SIZE` lugares dos goblins na roda, nos pés (sobre a clareira). */
   /** As tochas das casas (ADR 0158), a partir da v105. */
   get lights() {
-    return this.version >= 119 ? [...HOUSE_LIGHTS, ...this.mine.torches, ...this.cave.torches] : this.version >= 118 ? [...HOUSE_LIGHTS, ...this.mine.torches] : this.version >= 105 ? HOUSE_LIGHTS : void 0;
+    return this.version >= 121 ? [...HOUSE_LIGHTS, ...this.mine.torches, ...this.cave.torches, ...this.maze.torches] : this.version >= 119 ? [...HOUSE_LIGHTS, ...this.mine.torches, ...this.cave.torches] : this.version >= 118 ? [...HOUSE_LIGHTS, ...this.mine.torches] : this.version >= 105 ? HOUSE_LIGHTS : void 0;
   }
   get camps() {
     if (!this.hasCamps) return void 0;
@@ -8074,6 +8274,10 @@ var CostaGenerator = class extends OrvalisGenerator {
     if (this.hasCave && y <= 70) {
       const c = this.cave.blockAt(x, y, z);
       if (c !== -1) return c;
+    }
+    if (this.hasMaze && y <= MAZE.floor + MAZE.chamberHeight) {
+      const m = this.maze.blockAt(x, y, z);
+      if (m !== -1) return m;
     }
     if (inMine && (mineId !== 0 || this.mine.carved(x, y, z))) return mineId;
     if (y === COSTA_PLAN.cercas.yBase) {
