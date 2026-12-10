@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.346.0 (c5211bd) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.347.0 (773aa4d) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -877,12 +877,16 @@ function awardCraft(s, recipeId, label) {
 var awardFish = (s, label) => awardXp(s, FISH_XP, label, "fish");
 var ATTR_CAP = 10;
 var ATTR_BONUS = { vigorHealth: 1, forcaDamage: 0.02, forcaBreak: 0.02, destrezaSpeed: 0.01, destrezaDash: 0.05 };
+var PROF_BONUS = { oreBreak: 0.02, cropExtraChance: 0.05, fishWait: 0.03, killDamage: 0.01 };
 var bonusOf = (h) => ({
   maxHealth: h.attrs.vigor * ATTR_BONUS.vigorHealth,
-  damageMult: 1 + h.attrs.forca * ATTR_BONUS.forcaDamage,
+  damageMult: (1 + h.attrs.forca * ATTR_BONUS.forcaDamage) * (1 + rankIndex("kills", h.stats.kills) * PROF_BONUS.killDamage),
   breakMult: 1 + h.attrs.forca * ATTR_BONUS.forcaBreak,
   speedMult: 1 + h.attrs.destreza * ATTR_BONUS.destrezaSpeed,
-  dashMult: 1 - h.attrs.destreza * ATTR_BONUS.destrezaDash
+  dashMult: 1 - h.attrs.destreza * ATTR_BONUS.destrezaDash,
+  oreBreakMult: 1 + rankIndex("ores", h.stats.ores) * PROF_BONUS.oreBreak,
+  cropExtraChance: rankIndex("crops", h.stats.crops) * PROF_BONUS.cropExtraChance,
+  fishWaitMult: 1 - rankIndex("fish", h.stats.fish) * PROF_BONUS.fishWait
 });
 function spendPoint(h, a) {
   if (h.points < 1 || h.attrs[a] >= ATTR_CAP) return false;
@@ -1175,7 +1179,7 @@ var FISH_TABLE = [
   { item: Item.PEIXE_TROPICAL, weight: 2 }
 ];
 var span = (min, max, rng) => min + (max - min) * rng();
-var newBobber = (x, y, z, rng = Math.random) => ({ x, y, z, phase: "wait", t: span(FISH_WAIT_MIN_S, FISH_WAIT_MAX_S, rng) });
+var newBobber = (x, y, z, rng = Math.random, waitMult = 1) => ({ x, y, z, phase: "wait", t: span(FISH_WAIT_MIN_S, FISH_WAIT_MAX_S, rng) * waitMult });
 function rollFish(rng = Math.random) {
   const total = FISH_TABLE.reduce((a, e) => a + e.weight, 0);
   let r = rng() * total;
@@ -4032,7 +4036,8 @@ function collectCrop(s, id) {
   }
   const h = harvestOf(crop.species, kind);
   const cell = Math.imul(crop.x, 73856093) ^ Math.imul(crop.z, 83492791) | 0, salt = crop.y + s.days * 1009 + Math.floor(s.time * 1e3);
-  const count = h.countMax ? h.count + Math.floor(hash2(s.seed, cell, salt + 77) * (h.countMax - h.count + 1)) : h.count;
+  const base = h.countMax ? h.count + Math.floor(hash2(s.seed, cell, salt + 77) * (h.countMax - h.count + 1)) : h.count;
+  const count = base + (hash2(s.seed, cell, salt + 991) < bonusOf(s.hero).cropExtraChance ? 1 : 0);
   const key2 = `${crop.x},${crop.y},${crop.z}:s${s.days}:${Math.floor(s.time * 1e3)}`;
   s.crops.delete(cropKey(crop.x, crop.y, crop.z));
   restDrop(s, `colheita:${key2}`, h.item, crop.x, crop.y, crop.z, count);
@@ -4686,7 +4691,7 @@ function useRod(s, hit, slot, rng = Math.random) {
   let y = hit.y;
   while (v.get(hit.x, y + 1, hit.z) === T.LAKE) y++;
   if (v.get(hit.x, y + 1, hit.z) !== T.AIR) return { ok: false, msg: "Falta espa\xE7o livre sobre a \xE1gua" };
-  s.fishing = newBobber(hit.x, y + 1, hit.z, rng);
+  s.fishing = newBobber(hit.x, y + 1, hit.z, rng, bonusOf(s.hero).fishWaitMult);
   s.dropsRev++;
   return { ok: true, msg: "Vara lan\xE7ada" };
 }
