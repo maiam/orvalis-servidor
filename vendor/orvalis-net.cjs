@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.342.0 (b083644) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.345.0 (256e068) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -742,6 +742,156 @@ function tickWater(v, dt, h = {}) {
   return changed;
 }
 
+// src/titan/vitals.ts
+var MAX_HEALTH = 20;
+var MAX_HUNGER = 20;
+var MAX_AIR = 15;
+var MAX_HEALTH_CAP = 30;
+var AIR_RECOVERY_PER_S = MAX_AIR / 2;
+var SHIELD_MAX = 10;
+var newVitals = () => ({ health: MAX_HEALTH, maxHealth: MAX_HEALTH, hunger: MAX_HUNGER, maxHunger: MAX_HUNGER, saturation: 5, exhaustion: 0, air: MAX_AIR, maxAir: MAX_AIR, regenTimer: 0, starveTimer: 0, drownTimer: 0, shield: SHIELD_MAX, shieldTimer: 0 });
+var isDead = (v) => v.health <= 0;
+function eat(v, food) {
+  if (v.hunger >= v.maxHunger) return false;
+  v.hunger = Math.min(v.maxHunger, v.hunger + food.hunger);
+  v.saturation = Math.min(v.hunger, v.saturation + food.saturation);
+  return true;
+}
+function revive(v) {
+  Object.assign(v, newVitals());
+}
+var vitalsToData = (v) => ({ health: v.health, hunger: v.hunger, saturation: v.saturation, air: v.air });
+function vitalsFromData(d) {
+  const v = newVitals();
+  if (!d || typeof d !== "object") return v;
+  const o = d;
+  const num3 = (x, max, min = 0) => typeof x === "number" && Number.isFinite(x) ? Math.min(max, Math.max(min, x)) : null;
+  v.health = num3(o.health, MAX_HEALTH_CAP, 1) ?? v.health;
+  v.hunger = num3(o.hunger, MAX_HUNGER) ?? v.hunger;
+  v.saturation = Math.min(v.hunger, num3(o.saturation, MAX_HUNGER) ?? v.saturation);
+  v.air = num3(o.air, MAX_AIR) ?? v.air;
+  return v;
+}
+
+// src/titan/progress.ts
+var MAX_LEVEL = 30;
+var MILESTONE_EVERY = 5;
+var POINTS_PER_LEVEL = 1;
+var MILESTONE_POINTS = 1;
+var pointsAt = (level) => POINTS_PER_LEVEL + (level % MILESTONE_EVERY === 0 ? MILESTONE_POINTS : 0);
+var pointsEarned = (level) => {
+  let n = 0;
+  for (let l = 2; l <= level; l++) n += pointsAt(l);
+  return n;
+};
+var xpToNext = (level) => level >= MAX_LEVEL ? 0 : 40 + 20 * level;
+var newHero = () => ({ level: 1, xp: 0, points: 0, attrs: { vigor: 0, forca: 0, destreza: 0 }, stats: { kills: 0, ores: 0, crops: 0, fish: 0, crafts: 0 }, crafted: /* @__PURE__ */ new Set() });
+var KILL_XP = {
+  grunho: { xp: 24, level: 5 },
+  farejador: { xp: 12, level: 3 },
+  cobra: { xp: 8, level: 3 },
+  morcego: { xp: 6, level: 2 },
+  passaro: { xp: 2, level: 1 },
+  porco: { xp: 3, level: 1 },
+  vaca: { xp: 3, level: 1 },
+  ovelha: { xp: 3, level: 1 },
+  galinha: { xp: 2, level: 1 }
+};
+var ORE_XP = {
+  [T.COAL_ORE]: { xp: 3, level: 1 },
+  [T.COPPER_ORE]: { xp: 6, level: 4 },
+  [T.IRON_ORE]: { xp: 9, level: 8 },
+  [T.GOLD_ORE]: { xp: 14, level: 12 },
+  [T.DIAMOND_ORE]: { xp: 24, level: 16 }
+};
+var CROP_XP = { xp: 3, level: 1 };
+var FISH_XP = { xp: 4, level: 1 };
+var CRAFT_XP = { xp: 5, level: 3 };
+var GRACE_LEVELS = 2;
+var FALLOFF_PER_LEVEL = 0.15;
+var MIN_FACTOR = 0.1;
+function scaledXp(r, level) {
+  const over = level - (r.level + GRACE_LEVELS);
+  const f = over <= 0 ? 1 : Math.max(MIN_FACTOR, 1 - over * FALLOFF_PER_LEVEL);
+  return Math.max(1, Math.ceil(r.xp * f));
+}
+function gainXp(h, amount) {
+  const ups = [];
+  if (h.level >= MAX_LEVEL || !(amount > 0)) return ups;
+  h.xp += Math.floor(amount);
+  while (h.level < MAX_LEVEL && h.xp >= xpToNext(h.level)) {
+    h.xp -= xpToNext(h.level);
+    h.level++;
+    h.points += pointsAt(h.level);
+    ups.push(h.level);
+  }
+  if (h.level >= MAX_LEVEL) h.xp = 0;
+  return ups;
+}
+function awardXp(s, r, label, stat) {
+  const h = s.hero;
+  if (stat) h.stats[stat]++;
+  if (h.level >= MAX_LEVEL) return 0;
+  const amount = scaledXp(r, h.level);
+  const ups = gainXp(h, amount);
+  if (s.heroFx.length > 32) s.heroFx.splice(0, s.heroFx.length - 32);
+  s.heroFx.push({ t: "xp", amount, label });
+  for (const level of ups) s.heroFx.push({ t: "level", level });
+  return amount;
+}
+var awardKill = (s, mob, label) => {
+  const r = KILL_XP[mob];
+  return r ? awardXp(s, r, label, "kills") : 0;
+};
+var awardOre = (s, block, label) => {
+  const r = ORE_XP[block];
+  return r ? awardXp(s, r, label, "ores") : 0;
+};
+var awardCrop = (s, label) => awardXp(s, CROP_XP, label, "crops");
+function awardCraft(s, recipeId, label) {
+  if (s.hero.crafted.has(recipeId)) return 0;
+  s.hero.crafted.add(recipeId);
+  return awardXp(s, CRAFT_XP, label, "crafts");
+}
+var awardFish = (s, label) => awardXp(s, FISH_XP, label, "fish");
+var ATTR_CAP = 10;
+var ATTR_BONUS = { vigorHealth: 1, forcaDamage: 0.02, forcaBreak: 0.02, destrezaSpeed: 0.01, destrezaDash: 0.05 };
+var bonusOf = (h) => ({
+  maxHealth: h.attrs.vigor * ATTR_BONUS.vigorHealth,
+  damageMult: 1 + h.attrs.forca * ATTR_BONUS.forcaDamage,
+  breakMult: 1 + h.attrs.forca * ATTR_BONUS.forcaBreak,
+  speedMult: 1 + h.attrs.destreza * ATTR_BONUS.destrezaSpeed,
+  dashMult: 1 - h.attrs.destreza * ATTR_BONUS.destrezaDash
+});
+function spendPoint(h, a) {
+  if (h.points < 1 || h.attrs[a] >= ATTR_CAP) return false;
+  h.points--;
+  h.attrs[a]++;
+  return true;
+}
+function applyHeroBonuses(s) {
+  s.vitals.maxHealth = MAX_HEALTH + bonusOf(s.hero).maxHealth;
+  if (s.vitals.health > s.vitals.maxHealth) s.vitals.health = s.vitals.maxHealth;
+}
+var heroSignature = (h) => `${h.level}:${h.xp}:${h.points}:${h.attrs.vigor},${h.attrs.forca},${h.attrs.destreza}:${h.stats.kills},${h.stats.ores},${h.stats.crops},${h.stats.fish},${h.stats.crafts}:${h.crafted.size}`;
+var heroToData = (h) => ({ lv: h.level, xp: h.xp, pt: h.points, at: [h.attrs.vigor, h.attrs.forca, h.attrs.destreza], st: [h.stats.kills, h.stats.ores, h.stats.crops, h.stats.fish, h.stats.crafts], ...h.crafted.size ? { cr: [...h.crafted].sort() } : {} });
+var nat = (x, max) => typeof x === "number" && Number.isFinite(x) ? Math.max(0, Math.min(max, Math.floor(x))) : 0;
+function heroFromData(raw) {
+  const h = newHero();
+  if (!raw || typeof raw !== "object") return h;
+  const d = raw;
+  h.level = Math.max(1, nat(d.lv, MAX_LEVEL));
+  h.xp = h.level >= MAX_LEVEL ? 0 : Math.min(nat(d.xp, 1e9), xpToNext(h.level) - 1);
+  const at = Array.isArray(d.at) ? d.at : [], st = Array.isArray(d.st) ? d.st : [];
+  h.attrs = { vigor: nat(at[0], ATTR_CAP), forca: nat(at[1], ATTR_CAP), destreza: nat(at[2], ATTR_CAP) };
+  const spent = h.attrs.vigor + h.attrs.forca + h.attrs.destreza, earned = pointsEarned(h.level);
+  if (spent > earned) h.attrs = { vigor: 0, forca: 0, destreza: 0 };
+  h.points = Math.min(nat(d.pt, 1e6), earned - (spent > earned ? 0 : spent));
+  h.stats = { kills: nat(st[0], 1e9), ores: nat(st[1], 1e9), crops: nat(st[2], 1e9), fish: nat(st[3], 1e9), crafts: nat(st[4], 1e9) };
+  h.crafted = new Set(Array.isArray(d.cr) ? d.cr.filter((x) => typeof x === "string").slice(0, 2e3) : []);
+  return h;
+}
+
 // src/titan/soil.ts
 var HYDRATION_RADIUS = 4;
 function isHydrated(v, x, y, z) {
@@ -1371,6 +1521,17 @@ function craft(inv, r, at) {
   const res = inv.tryCraft(r.ingredients, r.result);
   return { ok: res === "ok", reason: res };
 }
+function craftFor(s, r, at) {
+  const res = craft(s.inventory, r, at);
+  if (res.ok) awardCraft(s, r.id, r.name);
+  return res;
+}
+function takeBenchFor(s, at) {
+  const r = s.inventory.benchRecipe();
+  const res = s.inventory.takeBenchResult(at);
+  if (res === "ok" && r) awardCraft(s, r.id, r.name);
+  return res;
+}
 function matchBench(totals) {
   for (const r of RECIPES) {
     if (r.ingredients.length === totals.size && r.ingredients.every((g) => totals.get(g.item) === g.count)) return r;
@@ -1834,7 +1995,7 @@ function stepOnce(v, b, input, dt) {
   b.inLiquid = isLiquidCell(feetCell);
   const ladder = b.inLiquid ? null : ladderUnder(v, b);
   b.onLadder = !!ladder;
-  const speed = WALK_SPEED * (b.inLiquid ? SWIM_FACTOR : ladder ? LADDER_WALK : input.sprint ? SPRINT_FACTOR : 1);
+  const speed = WALK_SPEED * (input.speedMult ?? 1) * (b.inLiquid ? SWIM_FACTOR : ladder ? LADDER_WALK : input.sprint ? SPRINT_FACTOR : 1);
   b.vx = input.dirX * speed;
   b.vz = input.dirZ * speed;
   if (b.kx || b.kz) {
@@ -3106,36 +3267,6 @@ function stepArrow(a, dt, vol, targets) {
   return { state: "fly" };
 }
 
-// src/titan/vitals.ts
-var MAX_HEALTH = 20;
-var MAX_HUNGER = 20;
-var MAX_AIR = 15;
-var AIR_RECOVERY_PER_S = MAX_AIR / 2;
-var SHIELD_MAX = 10;
-var newVitals = () => ({ health: MAX_HEALTH, maxHealth: MAX_HEALTH, hunger: MAX_HUNGER, maxHunger: MAX_HUNGER, saturation: 5, exhaustion: 0, air: MAX_AIR, maxAir: MAX_AIR, regenTimer: 0, starveTimer: 0, drownTimer: 0, shield: SHIELD_MAX, shieldTimer: 0 });
-var isDead = (v) => v.health <= 0;
-function eat(v, food) {
-  if (v.hunger >= v.maxHunger) return false;
-  v.hunger = Math.min(v.maxHunger, v.hunger + food.hunger);
-  v.saturation = Math.min(v.hunger, v.saturation + food.saturation);
-  return true;
-}
-function revive(v) {
-  Object.assign(v, newVitals());
-}
-var vitalsToData = (v) => ({ health: v.health, hunger: v.hunger, saturation: v.saturation, air: v.air });
-function vitalsFromData(d) {
-  const v = newVitals();
-  if (!d || typeof d !== "object") return v;
-  const o = d;
-  const num3 = (x, max, min = 0) => typeof x === "number" && Number.isFinite(x) ? Math.min(max, Math.max(min, x)) : null;
-  v.health = num3(o.health, MAX_HEALTH, 1) ?? v.health;
-  v.hunger = num3(o.hunger, MAX_HUNGER) ?? v.hunger;
-  v.saturation = Math.min(v.hunger, num3(o.saturation, MAX_HUNGER) ?? v.saturation);
-  v.air = num3(o.air, MAX_AIR) ?? v.air;
-  return v;
-}
-
 // src/titan/armor.ts
 var ARMOR_START = 51;
 var ARMOR_SLOTS = 4;
@@ -3890,6 +4021,7 @@ function collectCrop(s, id) {
     restDrop(s, `colheita-semente:${key2}`, h.extra.item, crop.x, crop.y, crop.z, extraN);
   }
   s.metaRev++;
+  awardCrop(s, h.label);
   return { ok: true, msg: `${count} ${h.label}${extraN ? ` e ${extraN} ${extraN > 1 ? "sementes" : "semente"}` : ""} no ch\xE3o` };
 }
 function canPlantHeld(s, hit, item) {
@@ -4353,7 +4485,10 @@ function breakOrCollectBlock(s, hit) {
   } else if (!metalBlockDrops(block, s.inventory.get(s.selected)?.item)) {
   } else if (isOre(block)) {
     const d = oreDropFor(block, s.inventory.get(s.selected)?.item, x, y, z);
-    if (d) spillBlock(s, d.item, d.count, x, y, z);
+    if (d) {
+      spillBlock(s, d.item, d.count, x, y, z);
+      awardOre(s, block, BLOCK_NAMES[block] ?? "Min\xE9rio");
+    }
   } else spillBlock(s, item, count, x, y, z);
   if (block === T.GRASS) {
     const seed = wildSeedAt(x, y, z);
@@ -4513,6 +4648,7 @@ function reelIn(s, slot, rng = Math.random) {
   s.dropsRev++;
   if (!f || f.phase !== "bite") return { ok: true, msg: "Linha recolhida" };
   const fish = rollFish(rng);
+  awardFish(s, ITEM_NAMES[fish] ?? "Peixe");
   if (s.inventory.canAdd(fish, 1)) s.inventory.add(fish, 1);
   else {
     let n = 0;
@@ -4638,6 +4774,8 @@ function dieAndRespawn(s) {
   s.yaw = a.yaw;
   s.pitch = -0.12;
   revive(s.vitals);
+  applyHeroBonuses(s);
+  s.vitals.health = s.vitals.maxHealth;
   return stacks.length;
 }
 function shootBow(s, dir, sinceS, owner, id) {
@@ -4742,11 +4880,12 @@ var RESPAWN_S = 600;
 function attackCreature(s, index, o = {}) {
   const f = s.creatures[index];
   if (!f) return { ok: false, damage: 0, dead: false, broken: false };
-  const { damage: raw, crit } = o.damage !== void 0 ? { damage: o.damage, crit: !!o.crit } : strikeDamage(s.inventory.get(s.selected)?.item, o);
+  const { damage: raw, crit } = meleeStrike(s, o);
   const w = o.ranged ? { broken: false, name: void 0 } : wearHeldTool(s, { type: "attack" });
   const r = hurtFarejador(f, raw, s.body.x, s.body.z, o.knock), damage = r.dealt;
   if (!r.dead) return { ok: true, crit, damage, dead: false, broken: w.broken, toolName: w.name, msg: w.broken ? `${w.name} quebrou` : void 0 };
   const loot = LOOT[f.kind];
+  awardKill(s, "farejador", KINDS[f.kind].name);
   s.creatures.splice(index, 1);
   s.respawn.set(f.id, RESPAWN_S);
   s.metaRev++;
@@ -4780,13 +4919,14 @@ function tickRespawn(s, dt) {
 function attackFauna(s, index, o = {}) {
   const f = s.fauna[index];
   if (!f) return { ok: false, damage: 0, dead: false, broken: false };
-  const { damage: raw, crit } = o.damage !== void 0 ? { damage: o.damage, crit: !!o.crit } : strikeDamage(s.inventory.get(s.selected)?.item, o);
+  const { damage: raw, crit } = meleeStrike(s, o);
   const w = o.ranged ? { broken: false, name: void 0 } : wearHeldTool(s, { type: "attack" });
   const r = hurtFauna(f, raw, s.body.x, s.body.z, o.knock), damage = r.dealt;
   const broke = w.broken ? `${w.name} quebrou` : void 0;
   if (!r.dead) return { ok: true, crit, damage, dead: false, broken: w.broken, toolName: w.name, msg: broke };
   s.fauna.splice(index, 1);
   s.metaRev++;
+  if (!f.baby) awardKill(s, f.kind, FAUNA_KINDS[f.kind].name);
   const loot = faunaLoot(f.kind, s.seed, Math.floor(f.clock * 10) + index * 7919, f.baby), base = `m:${f.id}`;
   let n = 0;
   while (loot.some((_, i) => s.drops.has(`${base}:${n}:${i}`))) n++;
@@ -4797,17 +4937,23 @@ function attackFauna(s, index, o = {}) {
 function attackGrunho(s, index, by = null, o = {}) {
   const g = s.grunhos[index];
   if (!g || !grunhoAlive(g)) return { ok: false, damage: 0, dead: false, broken: false };
-  const { damage: raw, crit } = o.damage !== void 0 ? { damage: o.damage, crit: !!o.crit } : strikeDamage(s.inventory.get(s.selected)?.item, o);
+  const { damage: raw, crit } = meleeStrike(s, o);
   const w = o.ranged ? { broken: false, name: void 0 } : wearHeldTool(s, { type: "attack" });
   const r = hurtGrunho(g, raw, by, s.body.x, s.body.z, o.knock), damage = r.dealt;
   const broke = w.broken ? `${w.name} quebrou` : void 0;
   if (!r.dead) return { ok: true, crit, damage, dead: false, broken: w.broken, toolName: w.name, msg: broke };
+  awardKill(s, "grunho", "Grunho");
   const loot = grunhoDrops(g, s.seed), base = `m:${g.id}`;
   let n = 0;
   while (s.drops.has(`${base}:${n}`)) n++;
   loot.forEach((l, i) => restDrop(s, `${base}:${n}:${i}`, l.item, g.body.x, g.body.y, g.body.z, l.count));
   const txt = loot.map((l) => `${l.count} ${ITEM_NAMES[l.item]}`).join(", ");
   return { ok: true, crit, damage, dead: true, broken: w.broken, toolName: w.name, msg: `Grunho abatido${txt ? `: ${txt}` : ""}${broke ? `; ${broke}` : ""}` };
+}
+function meleeStrike(s, o) {
+  if (o.damage !== void 0) return { damage: o.damage, crit: !!o.crit };
+  const r = strikeDamage(s.inventory.get(s.selected)?.item, o);
+  return { damage: r.damage * bonusOf(s.hero).damageMult, crit: r.crit };
 }
 function tickArrows(s, dt, viewOf = () => s) {
   const hits = [];
@@ -7616,7 +7762,7 @@ function stepLightning(st, dt, storm, rng, centers, topY) {
 }
 
 // src/titan/save.ts
-var TITAN_SAVE_VERSION = 9;
+var TITAN_SAVE_VERSION = 10;
 
 // src/titan/light.ts
 var LIGHT_MAX = 15;
@@ -8523,7 +8669,7 @@ function fresh(gen) {
   const crops = /* @__PURE__ */ new Map();
   for (const c of gen.startCrops ?? []) crops.set(cropKey(c.x, c.y, c.z), { x: c.x, y: c.y, z: c.z, age: c.age, species: c.species });
   const grants = {};
-  const s = { seed: gen.seed, volume, body: newBody(a.x, a.y, a.z), yaw: a.yaw, pitch: -0.12, selected: 0, resumed: false, relocated: false, time: START_FRAC, days: 0, weather: newWeather(Math.random), inventory: Inventory.starting(), collected, collectedRev: 0, regrow, crops, furnaces: /* @__PURE__ */ new Map(), chests: /* @__PURE__ */ new Map(), spawn: null, respawn: /* @__PURE__ */ new Map(), creatures: creaturesFor(gen), fauna: faunaFor(gen), arrows: [], grunhos: newGrunhosFromSpecs(grunhoSpecs(gen), gen.seed), npcs: newNpcsFromSpecs(npcSpecs(gen), gen.seed, START_FRAC), savedStateRev: -1, drops: /* @__PURE__ */ new Map(), dropFx: /* @__PURE__ */ new Map(), fishing: null, coralWatch: /* @__PURE__ */ new Map(), boats: [], boatRide: null, dropsRev: 0, vitals: newVitals(), known: /* @__PURE__ */ new Set(), grants, metaRev: 0, items: makeItems({ volume, collected, grants, regrow, crops }) };
+  const s = { seed: gen.seed, volume, body: newBody(a.x, a.y, a.z), yaw: a.yaw, pitch: -0.12, selected: 0, resumed: false, relocated: false, time: START_FRAC, days: 0, weather: newWeather(Math.random), inventory: Inventory.starting(), collected, collectedRev: 0, regrow, crops, furnaces: /* @__PURE__ */ new Map(), chests: /* @__PURE__ */ new Map(), spawn: null, respawn: /* @__PURE__ */ new Map(), creatures: creaturesFor(gen), fauna: faunaFor(gen), arrows: [], grunhos: newGrunhosFromSpecs(grunhoSpecs(gen), gen.seed), npcs: newNpcsFromSpecs(npcSpecs(gen), gen.seed, START_FRAC), savedStateRev: -1, drops: /* @__PURE__ */ new Map(), dropFx: /* @__PURE__ */ new Map(), fishing: null, coralWatch: /* @__PURE__ */ new Map(), boats: [], boatRide: null, dropsRev: 0, vitals: newVitals(), hero: newHero(), heroFx: [], known: /* @__PURE__ */ new Set(), grants, metaRev: 0, items: makeItems({ volume, collected, grants, regrow, crops }) };
   return s;
 }
 function resume(gen, save) {
@@ -8547,11 +8693,12 @@ function resume(gen, save) {
   const crops = validCrops(save.header.crops, volume, save.header.v);
   const respawn = validRespawn(save.header.respawn, new Set(creatureSpecs(gen).map((c) => c.id)));
   const known = new Set((save.header.recipes ?? []).filter((x) => typeof x === "string"));
-  const s = { seed: gen.seed, volume, body: newBody(safe.x, safe.y, safe.z), yaw: p.yaw, pitch: p.pitch, selected: Math.max(0, Math.min(HOTBAR - 1, save.header.selected | 0)), resumed: true, relocated: moved, time: validDay(save.header.time), days: Number.isInteger(save.header.days) && save.header.days >= 0 ? save.header.days : 0, weather: weatherFromData(save.header.weather, Math.random), inventory: inv, collected, collectedRev: 0, regrow, crops, furnaces: validFurnaces(save.header.furnaces, volume), chests: validChests(save.header.chests, volume), spawn: validSpawn(save.header.spawn, volume), respawn, creatures: creaturesFor(gen).filter((c) => !respawn.has(c.id)), fauna: faunaFromSave(save.header.fauna, gen, volume), arrows: [], grunhos: newGrunhosFromSpecs(grunhoSpecs(gen), gen.seed), npcs: newNpcsFromSpecs(npcSpecs(gen), gen.seed, validDay(save.header.time)), savedStateRev: -1, drops: validDrops(save.header.drops, gen), dropFx: /* @__PURE__ */ new Map(), fishing: null, coralWatch: /* @__PURE__ */ new Map(), boats: boatsFromData(save.header.boats), boatRide: null, dropsRev: 0, known, grants, metaRev: 0, vitals: vitalsFromData(save.header.vitals), items: makeItems({ volume, collected, grants, regrow, crops }) };
+  const s = { seed: gen.seed, volume, body: newBody(safe.x, safe.y, safe.z), yaw: p.yaw, pitch: p.pitch, selected: Math.max(0, Math.min(HOTBAR - 1, save.header.selected | 0)), resumed: true, relocated: moved, time: validDay(save.header.time), days: Number.isInteger(save.header.days) && save.header.days >= 0 ? save.header.days : 0, weather: weatherFromData(save.header.weather, Math.random), inventory: inv, collected, collectedRev: 0, regrow, crops, furnaces: validFurnaces(save.header.furnaces, volume), chests: validChests(save.header.chests, volume), spawn: validSpawn(save.header.spawn, volume), respawn, creatures: creaturesFor(gen).filter((c) => !respawn.has(c.id)), fauna: faunaFromSave(save.header.fauna, gen, volume), arrows: [], grunhos: newGrunhosFromSpecs(grunhoSpecs(gen), gen.seed), npcs: newNpcsFromSpecs(npcSpecs(gen), gen.seed, validDay(save.header.time)), savedStateRev: -1, drops: validDrops(save.header.drops, gen), dropFx: /* @__PURE__ */ new Map(), fishing: null, coralWatch: /* @__PURE__ */ new Map(), boats: boatsFromData(save.header.boats), boatRide: null, dropsRev: 0, known, grants, metaRev: 0, vitals: vitalsFromData(save.header.vitals), hero: heroFromData(save.header.hero), heroFx: [], items: makeItems({ volume, collected, grants, regrow, crops }) };
   const granted = gen.version < 4 && !grants.ember ? grantEmber(s) : false;
   discoverRecipes(s);
   const clean = save.header.inventory && inv.rev === revBefore && !converted && !granted && save.header.v >= TITAN_SAVE_VERSION;
   s.savedStateRev = clean ? stateRev(s) : -1;
+  applyHeroBonuses(s);
   return s;
 }
 function grantEmber(s) {
@@ -8675,7 +8822,7 @@ function loadGrown(v, raw) {
   }
 }
 function headerOf(s) {
-  return { v: TITAN_SAVE_VERSION, world: s.volume.gen.world, seed: s.seed, generatorVersion: s.volume.gen.version, savedAt: Date.now(), player: { x: s.body.x, y: s.body.y, z: s.body.z, yaw: s.yaw, pitch: s.pitch }, selected: s.selected, time: s.time, days: s.days, ...hasWeather(s.volume.gen.world) ? { weather: weatherToData(s.weather) } : {}, ...hasFauna(s.volume.gen) ? { fauna: faunaToData(s.fauna) } : {}, ...s.boats.length ? { boats: boatsToData(s.boats) } : {}, inventory: { bag: s.inventory.toData(), collected: [...s.collected].sort() }, recipes: [...s.known].sort(), grants: s.grants.ember ? { ember: s.grants.ember } : void 0, drops: [...s.drops.values()].sort((a, b) => a.id < b.id ? -1 : 1), vitals: vitalsToData(s.vitals), ...s.respawn.size ? { respawn: Object.fromEntries(s.respawn) } : {}, ...s.spawn ? { spawn: s.spawn } : {}, ...s.chests.size ? { chests: Object.fromEntries([...s.chests].filter(([, c]) => !chestIsEmpty(c)).map(([k3, c]) => [k3, chestToData(c)])) } : {}, ...s.furnaces.size ? { furnaces: Object.fromEntries([...s.furnaces].map(([k3, f]) => [k3, furnaceToData(f)])) } : {}, ...s.regrow.size ? { regrow: Object.fromEntries([...s.regrow].map(([id, t]) => [id, Math.round(t * 10) / 10])) } : {}, ...s.crops.size ? { crops: cropsToData(s.crops) } : {}, ...grownOf(s.volume).length ? { grown: grownOf(s.volume) } : {} };
+  return { v: TITAN_SAVE_VERSION, world: s.volume.gen.world, seed: s.seed, generatorVersion: s.volume.gen.version, savedAt: Date.now(), player: { x: s.body.x, y: s.body.y, z: s.body.z, yaw: s.yaw, pitch: s.pitch }, selected: s.selected, time: s.time, days: s.days, ...hasWeather(s.volume.gen.world) ? { weather: weatherToData(s.weather) } : {}, ...hasFauna(s.volume.gen) ? { fauna: faunaToData(s.fauna) } : {}, ...s.boats.length ? { boats: boatsToData(s.boats) } : {}, inventory: { bag: s.inventory.toData(), collected: [...s.collected].sort() }, recipes: [...s.known].sort(), grants: s.grants.ember ? { ember: s.grants.ember } : void 0, drops: [...s.drops.values()].sort((a, b) => a.id < b.id ? -1 : 1), vitals: vitalsToData(s.vitals), ...s.hero.level > 1 || s.hero.xp > 0 || s.hero.stats.kills + s.hero.stats.ores + s.hero.stats.crops + s.hero.stats.fish + s.hero.stats.crafts > 0 ? { hero: heroToData(s.hero) } : {}, ...s.respawn.size ? { respawn: Object.fromEntries(s.respawn) } : {}, ...s.spawn ? { spawn: s.spawn } : {}, ...s.chests.size ? { chests: Object.fromEntries([...s.chests].filter(([, c]) => !chestIsEmpty(c)).map(([k3, c]) => [k3, chestToData(c)])) } : {}, ...s.furnaces.size ? { furnaces: Object.fromEntries([...s.furnaces].map(([k3, f]) => [k3, furnaceToData(f)])) } : {}, ...s.regrow.size ? { regrow: Object.fromEntries([...s.regrow].map(([id, t]) => [id, Math.round(t * 10) / 10])) } : {}, ...s.crops.size ? { crops: cropsToData(s.crops) } : {}, ...grownOf(s.volume).length ? { grown: grownOf(s.volume) } : {} };
 }
 
 // src/titan/saplings.ts
@@ -8851,7 +8998,7 @@ function spawn(counter, kind, x, y, z, rng) {
 }
 
 // src/net/titan/protocol.ts
-var TITAN_PROTOCOL_VERSION = 19;
+var TITAN_PROTOCOL_VERSION = 20;
 var TITAN_MAX_PLAYERS = 10;
 var TITAN_NAME_MIN = 2;
 var TITAN_NAME_MAX = 16;
@@ -8924,6 +9071,10 @@ function parseTitanAction(v) {
   const slot = (i) => int(i, BENCH_OUT - 1) && i >= 0 && i !== OUTPUT || int(i, ARMOR_END - 1) && isArmorSlot(i);
   if (a.k === "moveItem") return slot(inv.from) && slot(inv.to) ? { k: "moveItem", from: inv.from, to: inv.to } : null;
   if (a.k === "eat") return slot(a.slot) && a.slot < HOTBAR ? { k: "eat", slot: a.slot } : null;
+  if (a.k === "spend") {
+    const at = v.attr;
+    return at === "vigor" || at === "forca" || at === "destreza" ? { k: "spend", attr: at } : null;
+  }
   if (a.k === "craft" || a.k === "takeBench") {
     const s = inv.station;
     if (s !== void 0 && (!s || !int(s.x) || !int(s.y, 1e3) || !int(s.z))) return null;
@@ -9081,7 +9232,7 @@ var TitanRoom = class {
   }
   info(p) {
     const b = p.view.body;
-    return { id: p.id, name: p.name, x: b.x, y: b.y, z: b.z, yaw: p.view.yaw, pitch: p.view.pitch, sel: p.view.selected };
+    return { id: p.id, name: p.name, lv: p.view.hero.level, x: b.x, y: b.y, z: b.z, yaw: p.view.yaw, pitch: p.view.pitch, sel: p.view.selected };
   }
   join(hello) {
     const err = (code, message) => ({ id: null, out: [{ to: 0, msg: { t: "error", code, message } }] });
@@ -9099,20 +9250,23 @@ var TitanRoom = class {
       selected: sv?.sel ?? 0,
       inventory,
       vitals: sv ? vitalsFromData(sv.vitals) : newVitals(),
+      hero: heroFromData(sv?.hero),
+      heroFx: [],
       spawn: sv?.spawn ?? null,
       known: new Set(sv?.known ?? []),
       fishing: null,
       boatRide: null
       // a pesca e o bote em que se está são de cada jogador (ADR 0138, entrega C)
     });
-    const p = { id: this.nextId++, name, view, moved: false, struckAt: -1e9, shotAt: -1e9, combo: 0, bed: null, lastBoatAt: -1e9 };
+    applyHeroBonuses(view);
+    const p = { id: this.nextId++, name, view, heroSig: heroSignature(view.hero), moved: false, struckAt: -1e9, shotAt: -1e9, combo: 0, bed: null, lastBoatAt: -1e9 };
     this.players.set(p.id, p);
     const header = headerOf(this.world);
     delete header.fauna;
     const chunks = this.world.volume.dirtyChunks().map(({ cx, cz, edits }) => ({ cx, cz, edits }));
     const me = this.info(p);
     return { id: p.id, out: [
-      { to: p.id, msg: { t: "welcome", id: p.id, header, chunks, players: [...this.players.values()].filter((o) => o !== p).map((o) => this.info(o)), you: { x: me.x, y: me.y, z: me.z, yaw: me.yaw, pitch: me.pitch, sel: me.sel, bag: inventory.toData(), vitals: vitalsToData(view.vitals), spawn: view.spawn } } },
+      { to: p.id, msg: { t: "welcome", id: p.id, header, chunks, players: [...this.players.values()].filter((o) => o !== p).map((o) => this.info(o)), you: { x: me.x, y: me.y, z: me.z, yaw: me.yaw, pitch: me.pitch, sel: me.sel, bag: inventory.toData(), vitals: vitalsToData(view.vitals), spawn: view.spawn, hero: heroToData(view.hero) } } },
       { to: { except: p.id }, msg: { t: "joined", p: me } }
     ] };
   }
@@ -9134,9 +9288,22 @@ var TitanRoom = class {
   }
   keep(p) {
     const b = p.view.body;
-    this.saved.set(p.name.toLowerCase(), { x: b.x, y: b.y, z: b.z, yaw: p.view.yaw, pitch: p.view.pitch, sel: p.view.selected, bag: p.view.inventory.toData(), vitals: vitalsToData(p.view.vitals), spawn: p.view.spawn, known: [...p.view.known] });
+    this.saved.set(p.name.toLowerCase(), { x: b.x, y: b.y, z: b.z, yaw: p.view.yaw, pitch: p.view.pitch, sel: p.view.selected, bag: p.view.inventory.toData(), vitals: vitalsToData(p.view.vitals), spawn: p.view.spawn, known: [...p.view.known], hero: heroToData(p.view.hero) });
   }
+  /** Tudo que um jogador manda; depois, se o personagem dele mudou (XP, nível, ponto gasto), a mensagem `hero` vai junto (ADR 0241). */
   handle(id, m) {
+    const out = this.handleCore(id, m), p = this.players.get(id);
+    if (p) out.push(...this.heroMsgs(p));
+    return out;
+  }
+  /** `hero` a quem teve o personagem alterado desde a última vez (a assinatura compara o que a ficha mostra) ou tem avisos de XP pendentes. */
+  heroMsgs(p) {
+    const h = p.view.hero, sig = heroSignature(h);
+    if (sig === p.heroSig && !p.view.heroFx.length) return [];
+    p.heroSig = sig;
+    return [{ to: p.id, msg: { t: "hero", d: heroToData(h), ...p.view.heroFx.length ? { fx: p.view.heroFx.splice(0, 16) } : {} } }];
+  }
+  handleCore(id, m) {
     const p = this.players.get(id);
     if (!p) return [];
     switch (m.t) {
@@ -9195,6 +9362,11 @@ var TitanRoom = class {
     if (near) {
       r = { ok: false };
       switch (a.k) {
+        case "spend":
+          r = spendPoint(v.hero, a.attr) ? { ok: true } : { ok: false, msg: "Sem pontos de atributo" };
+          if (r.ok) applyHeroBonuses(v);
+          break;
+        // ADR 0241
         case "place":
           this.placing = [];
           r = placeFromSlot(v, a.hit, a.slot);
@@ -9277,7 +9449,7 @@ var TitanRoom = class {
             r = { ok: false, msg: "Receita indispon\xEDvel" };
             break;
           }
-          const result = a.k === "craft" ? craft(v.inventory, recipe, at).reason : v.inventory.takeBenchResult(at);
+          const result = a.k === "craft" ? craftFor(v, recipe, at).reason : takeBenchFor(v, at);
           r = result === "ok" ? { ok: true } : { ok: false, msg: result === "full" ? CRAFT_MESSAGES.full : result === "station" ? CRAFT_MESSAGES.station : CRAFT_MESSAGES.missing };
           break;
         }
@@ -9309,7 +9481,7 @@ var TitanRoom = class {
   }
   /** A visão de um NPC: a mesma `TitanSession` que o jogador usa nas ações, com a bolsa e o corpo dele (as regras são as mesmas de `actions.ts`, ADR 0210). */
   npcView(n, selected) {
-    return playerView(this.world, { body: n.body, yaw: n.yaw, pitch: 0, selected, inventory: n.bag, vitals: newVitals() });
+    return playerView(this.world, { body: n.body, yaw: n.yaw, pitch: 0, selected, inventory: n.bag, vitals: newVitals(), hero: newHero(), heroFx: [] });
   }
   /** O que o NPC faz a cada passo além do roteiro: concluir o aviso e o Tomé desfazer obra de jogador (ir à bancada se faltar ferramenta, quebrar com a certa; o item cai no chão). */
   villageWork(n, dt, out) {
@@ -9730,6 +9902,7 @@ var TitanRoom = class {
       this.sinceTime = 0;
       out.push({ to: "all", msg: { t: "time", time: w.time, days: w.days, rain: isRaining(w), thunder: w.weather.thunder } });
     }
+    for (const p of this.players.values()) out.push(...this.heroMsgs(p));
     return [...out, ...this.flush()];
   }
   /** Estado para gravar: cabeçalho do mundo (mesmo formato do save local), chunks editados e os jogadores por nome (quem está na sala entra com o estado atual). */
