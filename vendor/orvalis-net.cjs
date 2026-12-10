@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.351.0 (4aa9765) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.352.0 (139363d) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -5034,14 +5034,14 @@ function plan(facts, want, actions, seed = 0) {
   const nodes = [{ f: facts, g: 0, h: h(facts), parent: -1, action: null, depth: 0, order: 0 }];
   const best = /* @__PURE__ */ new Map([[sig(facts), 0]]);
   const open2 = [0];
-  const tie = (idx) => hash2(seed, idx, 17);
+  const tie = (idx2) => hash2(seed, idx2, 17);
   let expanded = 0;
   while (open2.length && expanded < PLAN_MAX_NODES) {
     open2.sort((a, b) => nodes[a].g + nodes[a].h - (nodes[b].g + nodes[b].h) || nodes[a].g - nodes[b].g || nodes[a].order - nodes[b].order || tie(a) - tie(b));
-    const idx = open2.shift(), n = nodes[idx];
+    const idx2 = open2.shift(), n = nodes[idx2];
     if (satisfied(want, n.f)) {
       const out = [];
-      for (let i = idx; nodes[i].action; i = nodes[i].parent) out.unshift(nodes[i].action);
+      for (let i = idx2; nodes[i].action; i = nodes[i].parent) out.unshift(nodes[i].action);
       return out;
     }
     if (n.depth >= PLAN_MAX_DEPTH) continue;
@@ -5051,7 +5051,7 @@ function plan(facts, want, actions, seed = 0) {
       const f = applyAction(a, n.f), g = n.g + a.cost, s = sig(f);
       if ((best.get(s) ?? Infinity) <= g) return;
       best.set(s, g);
-      nodes.push({ f, g, h: h(f), parent: idx, action: a, depth: n.depth + 1, order: n.order * 64 + ai + 1 });
+      nodes.push({ f, g, h: h(f), parent: idx2, action: a, depth: n.depth + 1, order: n.order * 64 + ai + 1 });
       open2.push(nodes.length - 1);
     });
   }
@@ -7155,6 +7155,128 @@ function buildMine(groundY) {
   };
 }
 
+// src/titan/orvalis/caverna.ts
+var CAVE = {
+  /** Elipse do salão (centro e raios) e a borda: a máscara vai de 1 (centro) a 0; só se escava acima de `edge`, e a altura chega cheia em `edge + soft`. */
+  center: { x: 0, z: -22 },
+  rx: 44,
+  rz: 34,
+  edge: 0.12,
+  soft: 0.3,
+  /** Piso: `floorBase ± floorAmp` (Y); altura livre: `heightBase + heightAmp × ruído`; mínimo para valer como salão. */
+  floorBase: 5,
+  floorAmp: 11,
+  heightBase: 16,
+  heightAmp: 10,
+  minHeight: 4,
+  /** Rocha mínima entre o teto e a superfície; só colunas com chão natural ≥ `minTop` depois de erodir `erode` blocos (nunca fura a costa). */
+  roof: 8,
+  minTop: 70,
+  erode: 5,
+  /** Nível dos lagos (a água ocupa o ar com Y ≤ `water`). */
+  water: 2,
+  /** Pilares: ruído de escala `scale`; onde passa de `threshold` (e a máscara de `minMask`), a coluna fica de pé. */
+  pillar: { scale: 11, threshold: 0.55, minMask: 0.4 },
+  /** A torre da escada: centro (célula), Y do piso da antecâmara (topo) e do salão (pé), subida por volta, raios interno e externo da rampa, parede da torre, altura livre e raio de calma em volta. */
+  tower: { x: 7, z: -36, top: 67, foot: 10, pitch: 14, rIn: 3.5, rOut: 7, rWall: 9, height: 4, calm: 22 },
+  /** Fim das tochas: uma a cada 1/`torchTurn` de volta. */
+  torchTurn: 5
+};
+var N = 128;
+var MIN = -64;
+var idx = (x, z) => (z - MIN) * N + (x - MIN);
+var inGrid = (x, z) => x >= MIN && x < MIN + N && z >= MIN && z < MIN + N;
+var smooth2 = (t) => {
+  const u = Math.min(1, Math.max(0, t));
+  return u * u * (3 - 2 * u);
+};
+var n01 = (n, x, z) => Math.min(1, Math.max(0, 0.5 + 0.5 * n.noise2(x, z) / 0.75));
+function buildCave(seed, topAt) {
+  const { tower: t } = CAVE;
+  const nF = new Noise((seed ^ 1374496523) >>> 0), nH = new Noise((seed ^ 739982445) >>> 0), nM = new Noise((seed ^ 1779033703) >>> 0), nP = new Noise((seed ^ 1013904242) >>> 0);
+  const floor = new Int16Array(N * N).fill(0), ceil = new Int16Array(N * N).fill(-1), has = new Uint8Array(N * N);
+  const cx = t.x + 0.5, cz = t.z + 0.5;
+  const tops = new Int16Array(N * N);
+  for (let z = MIN; z < MIN + N; z++) for (let x = MIN; x < MIN + N; x++) tops[idx(x, z)] = topAt(x, z);
+  const eroded = (x, z) => {
+    let m = 9999;
+    for (let dz = -CAVE.erode; dz <= CAVE.erode; dz++) for (let dx = -CAVE.erode; dx <= CAVE.erode; dx++) {
+      const xx = x + dx, zz = z + dz;
+      m = Math.min(m, inGrid(xx, zz) ? tops[idx(xx, zz)] : 0);
+    }
+    return m;
+  };
+  for (let z = MIN; z < MIN + N; z++) for (let x = MIN; x < MIN + N; x++) {
+    const e = ((x - CAVE.center.x) / CAVE.rx) ** 2 + ((z - CAVE.center.z) / CAVE.rz) ** 2;
+    const m = 1 - e + 0.25 * (n01(nM, x / 23 + 7.3, z / 23 + 3.1) - 0.5);
+    if (m <= CAVE.edge) continue;
+    const r = Math.hypot(x + 0.5 - cx, z + 0.5 - cz);
+    if (r <= t.rWall) continue;
+    const mt = eroded(x, z);
+    if (mt < CAVE.minTop) continue;
+    let f = CAVE.floorBase + CAVE.floorAmp * (2 * n01(nF, x / 29 + 1.7, z / 29 + 9.2) - 1);
+    let h = CAVE.heightBase + CAVE.heightAmp * n01(nH, x / 17 + 4.4, z / 17 + 2.6);
+    const w = smooth2((r - (t.calm - 10)) / 10);
+    f = t.foot * (1 - w) + f * w;
+    h = 18 * (1 - w) + h * w;
+    h *= smooth2((m - CAVE.edge) / CAVE.soft);
+    const fl = Math.round(f), ce = Math.min(Math.round(f + h), mt - CAVE.roof);
+    if (ce - fl < CAVE.minHeight) continue;
+    if (r > t.calm + 2 && m > CAVE.pillar.minMask && n01(nP, x / CAVE.pillar.scale + 5.5, z / CAVE.pillar.scale + 8.8) > CAVE.pillar.threshold) continue;
+    floor[idx(x, z)] = fl;
+    ceil[idx(x, z)] = ce;
+    has[idx(x, z)] = 1;
+  }
+  const phi0 = Math.PI / 2;
+  const turn = (x, z) => {
+    const dx = x + 0.5 - cx, dz = z + 0.5 - cz;
+    return { r: Math.hypot(dx, dz), s: ((Math.atan2(dz, dx) - phi0) / (2 * Math.PI) % 1 + 1) % 1 };
+  };
+  const total = (t.top - t.foot) / t.pitch, endS = total % 1;
+  const ramp = (x, y, z) => {
+    const { r, s } = turn(x, z);
+    if (r < t.rIn || r >= t.rOut) return false;
+    const k0 = Math.floor((t.top - y) / t.pitch - s);
+    for (let k3 = Math.max(0, k0 - 1); k3 <= k0 + 1; k3++) {
+      const f = Math.round(t.top - (s + k3) * t.pitch);
+      if (f < t.foot) continue;
+      if (y >= f && y < f + t.height) return true;
+    }
+    return false;
+  };
+  const door = (x, y, z) => {
+    const { r, s } = turn(x, z), ds = Math.min(Math.abs(s - endS), 1 - Math.abs(s - endS));
+    return r >= t.rOut && r <= t.rWall + 1.5 && ds <= 0.06 && y >= t.foot && y < t.foot + t.height;
+  };
+  const torches = [];
+  const carvedHere = (x, y, z) => ramp(x, y, z) || door(x, y, z);
+  const seen = /* @__PURE__ */ new Set();
+  for (let step = 1; step < total * CAVE.torchTurn; step++) {
+    const sTot = step / CAVE.torchTurn, phi = phi0 + sTot * 2 * Math.PI;
+    const x = Math.round(cx + (t.rOut - 1) * Math.cos(phi) - 0.5), z = Math.round(cz + (t.rOut - 1) * Math.sin(phi) - 0.5), y = Math.round(t.top - sTot * t.pitch) + 2;
+    const dx = x + 0.5 - cx, dz = z + 0.5 - cz, xDom = Math.abs(dx) >= Math.abs(dz);
+    const ox = xDom ? Math.sign(dx) : 0, oz = xDom ? 0 : Math.sign(dz);
+    const key2 = `${x},${y},${z}`;
+    if (seen.has(key2) || !ramp(x, y, z) || carvedHere(x + ox, y, z + oz) || ramp(x, y - 2, z) === false) continue;
+    seen.add(key2);
+    torches.push({ x, y, z, id: wallTorchId(xDom ? dx > 0 ? 3 : 1 : dz > 0 ? 2 : 0) });
+  }
+  const torchAt = new Map(torches.map((c) => [`${c.x},${c.y},${c.z}`, c.id]));
+  const yLo = CAVE.floorBase - CAVE.floorAmp - 1, yHi = t.top + t.height;
+  return {
+    torches,
+    hall: (x, z) => inGrid(x, z) && has[idx(x, z)] ? { floor: floor[idx(x, z)], ceil: ceil[idx(x, z)] } : null,
+    blockAt(x, y, z) {
+      if (y < yLo || y > yHi) return -1;
+      const tc = torchAt.get(`${x},${y},${z}`);
+      if (tc) return tc;
+      if (Math.abs(x - t.x) <= t.rWall + 2 && Math.abs(z - t.z) <= t.rWall + 2 && carvedHere(x, y, z)) return T.AIR;
+      if (inGrid(x, z) && has[idx(x, z)] && y >= floor[idx(x, z)] && y <= ceil[idx(x, z)]) return y <= CAVE.water ? T.LAKE : T.AIR;
+      return -1;
+    }
+  };
+}
+
 // src/titan/orvalis/generator.ts
 var ORVALIS_GENERATOR_VERSION = 11;
 var GRUTA = { attempts: 80, rMin: 5, rMax: 8, hMin: 3, hMax: 4, roof: 4, minTop: 75, maxSteps: 70, run: 2, arrivalGap: 24 };
@@ -7543,7 +7665,7 @@ var OrvalisGenerator = class {
     });
   }
 };
-var COSTA_GENERATOR_VERSION = 118;
+var COSTA_GENERATOR_VERSION = 119;
 var COSTA_LEGACY_VERSION = 100;
 var COSTA_BUILDS = COSTA_PLAN.bases.map((b, i) => ({ ...COSTA_BUILDINGS[i], caixa: b.caixa }));
 var COSTA_CAMP_SITES = [{ id: "oeste", x: -38, z: 4 }, { id: "sudoeste", x: -32, z: 28 }, { id: "nordeste", x: 35, z: -10 }, { id: "sudeste", x: 37, z: 26 }];
@@ -7680,6 +7802,14 @@ var CostaGenerator = class extends OrvalisGenerator {
   get hasMine() {
     return this.version >= 118;
   }
+  /** A grande caverna (v119, ADR 0248): salão por mapa de altura sob a ilha, ligado à antecâmara por uma escada em espiral. */
+  caveCache = null;
+  get cave() {
+    return this.caveCache ??= buildCave(this.seed, (x, z) => costaIn(x, z) ? COSTA_H[costaIdx(x, z)] : 0);
+  }
+  get hasCave() {
+    return this.version >= 119;
+  }
   grutaAllowed(x, z) {
     if (this.hasMine && this.mine.inArea(x, z, 1)) return false;
     const [x0, z0, x1, z1] = COSTA_WALL_BOX;
@@ -7705,7 +7835,7 @@ var CostaGenerator = class extends OrvalisGenerator {
   /** Os acampamentos (ADR 0147): a Fogueira (`x, y, z` = a célula dela) e os `CAMP_SIZE` lugares dos goblins na roda, nos pés (sobre a clareira). */
   /** As tochas das casas (ADR 0158), a partir da v105. */
   get lights() {
-    return this.version >= 118 ? [...HOUSE_LIGHTS, ...this.mine.torches] : this.version >= 105 ? HOUSE_LIGHTS : void 0;
+    return this.version >= 119 ? [...HOUSE_LIGHTS, ...this.mine.torches, ...this.cave.torches] : this.version >= 118 ? [...HOUSE_LIGHTS, ...this.mine.torches] : this.version >= 105 ? HOUSE_LIGHTS : void 0;
   }
   get camps() {
     if (!this.hasCamps) return void 0;
@@ -7805,10 +7935,13 @@ var CostaGenerator = class extends OrvalisGenerator {
       if (id) return id;
     }
     if (y >= COSTA_PLAN.muro.y[0] && y <= COSTA_PLAN.muro.y[1] && COSTA_WALL.has(k3)) return T.STONE_SMOOTH;
-    if (this.hasMine && this.mine.inArea(x, z, 1)) {
-      const id = this.mine.blockAt(x, y, z);
-      if (id !== 0 || this.mine.carved(x, y, z)) return id;
+    const inMine = this.hasMine && this.mine.inArea(x, z, 1), mineId = inMine ? this.mine.blockAt(x, y, z) : 0;
+    if (isWallTorch(mineId)) return mineId;
+    if (this.hasCave && y <= 70) {
+      const c = this.cave.blockAt(x, y, z);
+      if (c !== -1) return c;
     }
+    if (inMine && (mineId !== 0 || this.mine.carved(x, y, z))) return mineId;
     if (y === COSTA_PLAN.cercas.yBase) {
       if (COSTA_FENCE.has(k3)) {
         const link = (cx, cz, axisX) => {
@@ -8246,8 +8379,8 @@ var TitanVolume = class _TitanVolume {
     const out = [];
     for (const [key2, cells] of this.edits) {
       const [cx, cz] = key2.split(",").map(Number);
-      for (const [idx, id] of cells) if (id === T.LAKE) {
-        const u = unpackIndex(idx);
+      for (const [idx2, id] of cells) if (id === T.LAKE) {
+        const u = unpackIndex(idx2);
         out.push([cx * 16 + u.lx, u.y, cz * 16 + u.lz]);
       }
     }
@@ -8269,8 +8402,8 @@ var TitanVolume = class _TitanVolume {
     const out = [];
     for (const [key2, cells] of this.edits) {
       const [cx, cz] = key2.split(",").map(Number);
-      for (const [idx, id] of cells) if (isSapling(id)) {
-        const u = unpackIndex(idx);
+      for (const [idx2, id] of cells) if (isSapling(id)) {
+        const u = unpackIndex(idx2);
         out.push([cx * 16 + u.lx, u.y, cz * 16 + u.lz]);
       }
     }
@@ -8293,9 +8426,9 @@ var TitanVolume = class _TitanVolume {
     const out = [];
     for (const [key2, cells] of this.edits) {
       const [cx, cz] = key2.split(",").map(Number);
-      for (const [idx, id] of cells) {
+      for (const [idx2, id] of cells) {
         if (isLog(id) || isLeaves(id)) continue;
-        const u = unpackIndex(idx), x = cx * 16 + u.lx, z = cz * 16 + u.lz, b = this.gen.blockAt(x, u.y, z);
+        const u = unpackIndex(idx2), x = cx * 16 + u.lx, z = cz * 16 + u.lz, b = this.gen.blockAt(x, u.y, z);
         if (isLog(b) || isLeaves(b)) out.push([x, u.y, z]);
       }
     }
@@ -8308,20 +8441,20 @@ var TitanVolume = class _TitanVolume {
     if (isFence(id)) id = fenceId(woodOf(id), fenceMaskFor((a, b, c) => this.get(a, b, c), x, y, z));
     const cx = chunkOf(x), cz = chunkOf(z);
     const key2 = chunkKey(cx, cz);
-    const idx = columnIndex(localOf(x), y, localOf(z));
+    const idx2 = columnIndex(localOf(x), y, localOf(z));
     const baseId = this.gen.blockAt(x, y, z);
     let e = this.edits.get(key2);
-    const current = e?.get(idx) ?? baseId;
+    const current = e?.get(idx2) ?? baseId;
     if (current === id) return false;
     if (id === baseId) {
-      e?.delete(idx);
+      e?.delete(idx2);
       if (e && e.size === 0) this.edits.delete(key2);
     } else {
       if (!e) {
         e = /* @__PURE__ */ new Map();
         this.edits.set(key2, e);
       }
-      e.set(idx, id);
+      e.set(idx2, id);
     }
     this.dirty.set(key2, ++this.chunkRev);
     if ((isLog(current) && !isLog(id) || isLeaves(current) && !isLeaves(id) && !isLog(id)) && this.leafPending.length < 6e3) this.leafPending.push(x, y, z);
@@ -8391,8 +8524,8 @@ var TitanVolume = class _TitanVolume {
     const out = [];
     for (const [key2, cells] of this.edits) {
       const [cx, cz] = key2.split(",").map(Number);
-      for (const [idx, id] of cells) {
-        const u = unpackIndex(idx), x = cx * 16 + u.lx, z = cz * 16 + u.lz;
+      for (const [idx2, id] of cells) {
+        const u = unpackIndex(idx2), x = cx * 16 + u.lx, z = cz * 16 + u.lz;
         if (id !== T.AIR && id !== T.LAKE && this.gen.blockAt(x, u.y, z) === T.AIR) out.push([x, u.y, z, id]);
       }
     }
@@ -8403,8 +8536,8 @@ var TitanVolume = class _TitanVolume {
     const out = /* @__PURE__ */ new Set();
     for (const [key2, cells] of this.edits) {
       const [cx, cz] = key2.split(",").map(Number);
-      for (const idx of cells.keys()) {
-        const u = unpackIndex(idx);
+      for (const idx2 of cells.keys()) {
+        const u = unpackIndex(idx2);
         for (const k3 of this.sectionsAround(cx * 16 + u.lx, u.y, cz * 16 + u.lz)) out.add(k3);
       }
     }
@@ -8435,8 +8568,8 @@ var TitanVolume = class _TitanVolume {
     return [...this.dirty].map(([key2, rev]) => {
       const [cx, cz] = key2.split(",").map(Number);
       let edits = [...this.edits.get(key2) ?? []];
-      if (this.flow.size) edits = edits.filter(([idx]) => {
-        const u = unpackIndex(idx);
+      if (this.flow.size) edits = edits.filter(([idx2]) => {
+        const u = unpackIndex(idx2);
         return !this.flow.has(`${cx * 16 + u.lx},${u.y},${cz * 16 + u.lz}`);
       });
       return { cx, cz, rev, edits };
@@ -8456,20 +8589,20 @@ var TitanVolume = class _TitanVolume {
   load(chunks) {
     for (const c of chunks) {
       const m = /* @__PURE__ */ new Map();
-      for (const [idx, id] of c.edits) if (Number.isInteger(idx) && idx >= 0 && idx < 384 * 256 && Number.isInteger(id) && id >= 0 && id <= T_MAX) m.set(idx, id);
+      for (const [idx2, id] of c.edits) if (Number.isInteger(idx2) && idx2 >= 0 && idx2 < 384 * 256 && Number.isInteger(id) && id >= 0 && id <= T_MAX) m.set(idx2, id);
       if (m.size) this.edits.set(chunkKey(c.cx, c.cz), m);
-      for (const [idx, id] of m) {
+      for (const [idx2, id] of m) {
         const md = modelOf(id);
         if (md) {
-          const u = unpackIndex(idx);
+          const u = unpackIndex(idx2);
           const x = c.cx * 16 + u.lx, z = c.cz * 16 + u.lz;
           this.models[md.kind].set(lightKey(x, u.y, z), [x, u.y, z, md.turn]);
         }
       }
-      for (const [idx, id] of m) {
+      for (const [idx2, id] of m) {
         const lv = lightLevelOf(id);
         if (!lv) continue;
-        const u = unpackIndex(idx);
+        const u = unpackIndex(idx2);
         const x = c.cx * 16 + u.lx, z = c.cz * 16 + u.lz;
         this.emitters.set(lightKey(x, u.y, z), [x, u.y, z, lv]);
         if (id === T.LANTERN) this.lanterns.set(lightKey(x, u.y, z), [x, u.y, z]);
@@ -8528,8 +8661,8 @@ var TitanVolume = class _TitanVolume {
   buildSky() {
     const r = this.gen.region, sky = new SkyLight({ kind: (x, y, z) => _TitanVolume.skyKind(this.get(x, y, z)), x0: r.min, x1: r.max, z0: r.min, z1: r.max, yMin: Y_MIN, yMax: Y_MAX });
     const edited = [];
-    for (const c of this.dirtyChunks()) for (const [idx] of c.edits) {
-      const u = unpackIndex(idx);
+    for (const c of this.dirtyChunks()) for (const [idx2] of c.edits) {
+      const u = unpackIndex(idx2);
       edited.push([c.cx * 16 + u.lx, u.y, c.cz * 16 + u.lz]);
     }
     sky.compute((x, z) => this.gen.column(x, z).top, edited);
@@ -9729,12 +9862,12 @@ var TitanRoom = class {
   }
   /** Golpe num Farejador pelo id: alcance, pausa entre golpes (0,6 s por jogador) e as regras de `titan/combat.ts`. */
   strike(p, id, crit = false) {
-    const idx = this.world.creatures.findIndex((c) => c.id === id), f = this.world.creatures[idx], b = p.view.body;
+    const idx2 = this.world.creatures.findIndex((c) => c.id === id), f = this.world.creatures[idx2], b = p.view.body;
     if (!f) return { ok: false };
     if (Math.hypot(f.body.x - b.x, f.body.y - (b.y + EYE_HEIGHT), f.body.z - b.z) > TITAN_STRIKE_REACH) return { ok: false, msg: "Longe demais" };
     const o = this.strikeOpts(p, crit);
     if (!o) return { ok: false };
-    const r = attackCreature(p.view, idx, o);
+    const r = attackCreature(p.view, idx2, o);
     this.sinceCreatures = TITAN_CREATURES_EVERY;
     return { ok: r.ok, ...r.msg ? { msg: r.msg } : {}, ...r.ok ? { hit: { damage: r.damage, crit: !!r.crit, dead: r.dead } } : {} };
   }
@@ -9761,12 +9894,12 @@ var TitanRoom = class {
   /** Animal de fazenda pelo id, ao alcance de `p` (o olho até o centro do corpo). */
   /** Golpe num Grunho (ADR 0147): alcance, pausa entre golpes e `attackGrunho` (a Clava de Madeira, se sair, cai no chão da sala; o goblin passa a perseguir quem bateu). */
   strikeGrunho(p, id, crit = false) {
-    const idx = this.world.grunhos.findIndex((e) => e.id === id), g = this.world.grunhos[idx], b = p.view.body;
+    const idx2 = this.world.grunhos.findIndex((e) => e.id === id), g = this.world.grunhos[idx2], b = p.view.body;
     if (!g || !grunhoAlive(g)) return { ok: false };
     if (Math.hypot(g.body.x - b.x, g.body.y + 0.7 - (b.y + EYE_HEIGHT), g.body.z - b.z) > TITAN_STRIKE_REACH) return { ok: false, msg: "Longe demais" };
     const o = this.strikeOpts(p, crit);
     if (!o) return { ok: false };
-    const r = attackGrunho(p.view, idx, String(p.id), o);
+    const r = attackGrunho(p.view, idx2, String(p.id), o);
     this.sinceGrunhos = TITAN_GRUNHO_EVERY;
     return { ok: r.ok, ...r.msg ? { msg: r.msg } : {}, ...r.ok ? { hit: { damage: r.damage, crit: !!r.crit, dead: r.dead } } : {} };
   }
@@ -9780,8 +9913,8 @@ var TitanRoom = class {
     return { id: g.id, x: r22(g.body.x), y: r22(g.body.y), z: r22(g.body.z), yaw: r22(g.yaw), ph: g.phase === "dead" ? "wander" : g.phase, hp: g.hp, sw: g.swing < 0 ? -1 : r22(g.swing), hu: Math.round(Math.min(g.hurt, 9) * 10) / 10, m: this.grunhoMoving.get(g.id) ? 1 : 0, c: r22(g.clock), ...(g.lunge ?? -1) >= 0 ? { lu: r22(g.lunge) } : {} };
   }
   faunaNear(p, id) {
-    const idx = this.world.fauna.findIndex((e) => e.id === id), f = this.world.fauna[idx], b = p.view.body;
-    return f && Math.hypot(f.body.x - b.x, f.body.y - (b.y + EYE_HEIGHT), f.body.z - b.z) <= TITAN_STRIKE_REACH ? { idx, f } : null;
+    const idx2 = this.world.fauna.findIndex((e) => e.id === id), f = this.world.fauna[idx2], b = p.view.body;
+    return f && Math.hypot(f.body.x - b.x, f.body.y - (b.y + EYE_HEIGHT), f.body.z - b.z) <= TITAN_STRIKE_REACH ? { idx: idx2, f } : null;
   }
   /** Golpe num animal de fazenda (ADR 0138): alcance, pausa entre golpes e `attackFauna` (o espólio cai no chão da sala). */
   strikeFauna(p, id, crit = false) {
