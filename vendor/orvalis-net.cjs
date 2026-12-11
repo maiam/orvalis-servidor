@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.354.0 (4ef8ea1) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.355.0 (b193c3b) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -792,7 +792,8 @@ var KILL_XP = {
   cobra: { xp: 8, level: 3 },
   aranha: { xp: 5, level: 3 },
   aranhaCaverna: { xp: 5, level: 3 },
-  // Wiki: 5 de XP (ADR 0249)
+  rainha: { xp: 60, level: 8 },
+  // rainha: ADR 0251; aranhas: Wiki, 5 de XP (ADR 0249)
   morcego: { xp: 6, level: 2 },
   passaro: { xp: 2, level: 1 },
   porco: { xp: 3, level: 1 },
@@ -2510,7 +2511,8 @@ function findSnakeSpot(vol, x, z, y0) {
 }
 
 // src/titan/spider.ts
-var isSpider = (k3) => k3 === "aranha" || k3 === "aranhaCaverna";
+var isSpider = (k3) => k3 === "aranha" || k3 === "aranhaCaverna" || k3 === "rainha";
+var QUEEN = { hp: 100, width: 2.2, height: 1.2, biteRange: 2.4, damage: 6, biteGapS: 1.5, chaseSpeed: 3.6, sight: 20, leash: 14, respawnS: 600, awake: 40, minSpawnDist: 12, rageS: 30 };
 var SPIDER = {
   aranha: { hp: 16, width: 1.4, height: 0.9, biteRange: 1.5 },
   aranhaCaverna: { hp: 12, width: 0.7, height: 0.5, biteRange: 1 },
@@ -2550,10 +2552,11 @@ function stepSpider(f, vol, dt, env) {
   f.hurt += dt;
   if (f.baby) f.baby = false;
   if (f.bite !== void 0 && f.bite > 0) f.bite -= dt;
-  const b = f.body, pl = env.player, K = SPIDER[f.kind];
-  const dark = spiderLight(vol, Math.floor(b.x), Math.floor(b.y + 0.1), Math.floor(b.z)) <= SPIDER.darkMax;
+  const b = f.body, pl = env.player, queen = f.kind === "rainha", K = queen ? QUEEN : SPIDER[f.kind];
+  const dark = queen || spiderLight(vol, Math.floor(b.x), Math.floor(b.y + 0.1), Math.floor(b.z)) <= SPIDER.darkMax;
   const d = pl ? Math.hypot(b.x - pl.x, b.z - pl.z) : Infinity;
-  const sees = !!pl && dark && d <= SPIDER.sight && Math.abs(b.y - pl.y) < 6;
+  const sight = queen ? QUEEN.sight : SPIDER.sight, leashed = queen && Math.hypot(b.x - f.home.x, b.z - f.home.z) > QUEEN.leash;
+  const sees = !!pl && dark && !leashed && d <= sight && Math.abs(b.y - pl.y) < 6;
   if (sees && f.phase !== "chase") {
     f.phase = "chase";
     f.rage = SPIDER.keepS;
@@ -2570,19 +2573,19 @@ function stepSpider(f, vol, dt, env) {
   if (f.phase === "chase") {
     if (sees) f.rage = Math.max(f.rage ?? 0, SPIDER.keepS);
     f.rage = (f.rage ?? 0) - dt;
-    if (!pl || f.rage <= 0 || d > SPIDER.loseRange) {
+    if (!pl || f.rage <= 0 || d > SPIDER.loseRange || leashed) {
       f.phase = "wander";
       f.rage = 0;
       f.target = void 0;
-      f.home = { x: b.x, z: b.z };
-      f.pause = 2;
-      f.goal = { x: b.x, z: b.z };
+      if (!queen) f.home = { x: b.x, z: b.z };
+      f.pause = 0;
+      f.goal = queen ? { x: f.home.x, z: f.home.z } : { x: b.x, z: b.z };
     } else {
-      walkTo(pl.x, pl.z, SPIDER.chaseSpeed);
+      walkTo(pl.x, pl.z, queen ? QUEEN.chaseSpeed : SPIDER.chaseSpeed);
       jump = b.onGround && Math.hypot(b.vx, b.vz) < 0.3;
       if (d < K.biteRange && Math.abs(b.y - pl.y) < 1.4 && (f.bite ?? 0) <= 0) {
         bite = true;
-        f.bite = SPIDER.biteGapS;
+        f.bite = queen ? QUEEN.biteGapS : SPIDER.biteGapS;
       }
     }
   } else {
@@ -2628,7 +2631,9 @@ var FAUNA_KINDS = {
   // ADR 0238: ambiente de floresta no chão (`snake.ts`); não é da Wiki
   // Aranhas (ADR 0249, Wiki): ambiente das profundezas da Costa (`spider.ts`); vida e caixa da Wiki
   aranha: { name: "Aranha", hp: SPIDER.aranha.hp, width: SPIDER.aranha.width, height: SPIDER.aranha.height, walk: SPIDER.walk, panic: 1, weight: 0 },
-  aranhaCaverna: { name: "Aranha-da-caverna", hp: SPIDER.aranhaCaverna.hp, width: SPIDER.aranhaCaverna.width, height: SPIDER.aranhaCaverna.height, walk: SPIDER.walk, panic: 1, weight: 0 }
+  aranhaCaverna: { name: "Aranha-da-caverna", hp: SPIDER.aranhaCaverna.hp, width: SPIDER.aranhaCaverna.width, height: SPIDER.aranhaCaverna.height, walk: SPIDER.walk, panic: 1, weight: 0 },
+  rainha: { name: "Rainha das Aranhas", hp: QUEEN.hp, width: QUEEN.width, height: QUEEN.height, walk: SPIDER.walk, panic: 1, weight: 0 }
+  // ADR 0251: chefe da câmara do labirinto
 };
 var FAUNA_ORDER = ["ovelha", "galinha", "porco", "vaca"];
 var GROUP_SIZE = 4;
@@ -2640,7 +2645,7 @@ var PANIC_S = 5;
 var BAT_RAGE_S = 10;
 var isAmbient = (k3) => isFlyer(k3) || isSnake(k3) || isSpider(k3);
 var revides = (k3) => k3 === "morcego" || isSnake(k3) || isSpider(k3);
-var biteOf = (k3) => isSpider(k3) ? { damage: SPIDER.damage, hurt: "aranha", msg: k3 === "aranha" ? "A aranha te mordeu." : "A aranha-da-caverna te mordeu." } : isSnake(k3) ? { damage: SNAKE.damage, hurt: "cobra", msg: "A cobra te mordeu." } : { damage: FLYER.morcego.damage, hurt: "morcego", msg: "O morcego te mordeu." };
+var biteOf = (k3) => k3 === "rainha" ? { damage: QUEEN.damage, hurt: "rainha", msg: "A Rainha das Aranhas te mordeu." } : isSpider(k3) ? { damage: SPIDER.damage, hurt: "aranha", msg: k3 === "aranha" ? "A aranha te mordeu." : "A aranha-da-caverna te mordeu." } : isSnake(k3) ? { damage: SNAKE.damage, hurt: "cobra", msg: "A cobra te mordeu." } : { damage: FLYER.morcego.damage, hurt: "morcego", msg: "O morcego te mordeu." };
 var WALK_REF3 = 4.3;
 var WANDER_RADIUS = 6;
 var SPAWN_MIN_Y = 64;
@@ -2661,6 +2666,7 @@ var BREED_FOOD = {
   cobra: [],
   aranha: [],
   aranhaCaverna: [],
+  rainha: [],
   // voadores e a cobra não cruzam (Wiki: morcego não se reproduz; ADR 0206)
   galinha: [Item.SEMENTE_TRIGO, Item.SEMENTE_BETERRABA, Item.SEMENTE_ABOBORA, Item.SEMENTE_MELANCIA]
   // Wiki: sementes de trigo, beterraba, abóbora e melancia (ADR 0160, Fase 4)
@@ -2807,6 +2813,11 @@ function faunaLoot(kind, seed, roll2, baby = false) {
     if (count > 0) out.push({ item, count });
   };
   if (kind === "morcego" || kind === "cobra") return out;
+  if (kind === "rainha") {
+    add(Item.FIO, r(3, 6, 10));
+    add(Item.OLHO_ARANHA, r(4, 2, 4));
+    return out;
+  }
   if (isSpider(kind)) {
     add(Item.FIO, r(2, 0, 2));
     if (hash2(seed, roll2, 711) < 1 / 3) add(Item.OLHO_ARANHA, 1);
@@ -7985,7 +7996,7 @@ var OrvalisGenerator = class {
     });
   }
 };
-var COSTA_GENERATOR_VERSION = 121;
+var COSTA_GENERATOR_VERSION = 122;
 var COSTA_LEGACY_VERSION = 100;
 var COSTA_BUILDS = COSTA_PLAN.bases.map((b, i) => ({ ...COSTA_BUILDINGS[i], caixa: b.caixa }));
 var COSTA_CAMP_SITES = [{ id: "oeste", x: -38, z: 4 }, { id: "sudoeste", x: -32, z: 28 }, { id: "nordeste", x: 35, z: -10 }, { id: "sudeste", x: 37, z: 26 }];
@@ -8133,6 +8144,12 @@ var CostaGenerator = class extends OrvalisGenerator {
   }
   get hasMaze() {
     return this.version >= 121;
+  }
+  /** Onde a Rainha das Aranhas nasce e volta (centro da câmara do labirinto, pés; v122, ADR 0251). */
+  get queen() {
+    if (this.version < 122) return void 0;
+    const c = this.maze.chamber;
+    return { x: c.cx, y: c.floor, z: c.cz };
   }
   get hasCave() {
     return this.version >= 119;
@@ -9516,10 +9533,20 @@ function tickAmbient(list, players, vol, night, rng, counter, dt, st) {
   for (let i = list.length - 1; i >= 0; i--) {
     const f = list[i];
     if (!isAmbient(f.kind)) continue;
+    if (f.kind === "rainha" && f.gone) st.queenWait = QUEEN.respawnS;
     if (f.gone || !players.some((p) => Math.hypot(f.body.x - p.x, f.body.z - p.z) <= AMBIENT.despawn)) list.splice(i, 1);
   }
   let born = 0;
-  let total = list.reduce((n, f) => n + (isFlyer(f.kind) ? 1 : 0), 0), snakes = list.reduce((n, f) => n + (isSnake(f.kind) ? 1 : 0), 0), spiders = list.reduce((n, f) => n + (isSpider(f.kind) ? 1 : 0), 0);
+  st.queenWait = Math.max(0, (st.queenWait ?? 0) - AMBIENT.everyS);
+  const qs = vol.gen.queen;
+  if (qs && st.queenWait <= 0 && !list.some((f) => f.kind === "rainha")) {
+    const dists = players.map((p) => Math.hypot(p.x - qs.x, p.z - qs.z)), near = dists.some((d) => d <= QUEEN.awake && Math.abs(players[dists.indexOf(d)].y - qs.y) < 8);
+    if (near && dists.every((d) => d > QUEEN.minSpawnDist)) {
+      list.push(spawn(counter, "rainha", qs.x, qs.y, qs.z, rng));
+      born++;
+    }
+  }
+  let total = list.reduce((n, f) => n + (isFlyer(f.kind) ? 1 : 0), 0), snakes = list.reduce((n, f) => n + (isSnake(f.kind) ? 1 : 0), 0), spiders = list.reduce((n, f) => n + (isSpider(f.kind) && f.kind !== "rainha" ? 1 : 0), 0);
   for (const p of players) {
     if (snakes < AMBIENT.snakeTotal && list.reduce((n, f) => n + (isSnake(f.kind) && Math.hypot(f.body.x - p.x, f.body.z - p.z) <= AMBIENT.count ? 1 : 0), 0) < AMBIENT.snakeCap && rng() < AMBIENT.snakeChance) {
       for (let t = 0; t < AMBIENT.tries; t++) {
@@ -9589,7 +9616,7 @@ function spawn(counter, kind, x, y, z, rng) {
 }
 
 // src/net/titan/protocol.ts
-var TITAN_PROTOCOL_VERSION = 22;
+var TITAN_PROTOCOL_VERSION = 23;
 var TITAN_MAX_PLAYERS = 10;
 var TITAN_NAME_MIN = 2;
 var TITAN_NAME_MAX = 16;
