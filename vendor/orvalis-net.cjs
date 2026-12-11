@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.364.0 (d58784e) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.365.0 (b38ee6f) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -30,6 +30,25 @@ __export(index_exports, {
   titanRoomById: () => titanRoomById
 });
 module.exports = __toCommonJS(index_exports);
+
+// src/world/random.ts
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = a + 1831565813 >>> 0;
+    let t = a;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function hash2(seed, x, y) {
+  let h = (seed ^ Math.imul(x | 0, 668265261) ^ Math.imul(y | 0, 374761393)) >>> 0;
+  h = Math.imul(h ^ h >>> 15, 2246822507);
+  h = Math.imul(h ^ h >>> 13, 3266489909);
+  h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
 
 // src/titan/tiles.json
 var tiles_default = {
@@ -607,6 +626,407 @@ var sectionOf = (y) => Math.floor((y - Y_MIN) / SECTION);
 var columnIndex = (lx, y, lz) => ((y - Y_MIN) * 16 + lz) * 16 + lx;
 var unpackIndex = (i) => ({ lx: i & 15, lz: i >> 4 & 15, y: (i >> 8) + Y_MIN });
 var chunkKey = (cx, cz) => `${cx},${cz}`;
+
+// src/titan/physics.ts
+var BODY_HALF = 0.3;
+var BODY_HEIGHT = 1.8;
+var EYE_HEIGHT = 1.62;
+var GRAVITY = 32;
+var JUMP_SPEED = Math.sqrt(2 * GRAVITY * 1.2522);
+var WALK_SPEED = 4.317;
+var SPRINT_FACTOR = 1.3;
+var SWIM_SPRINT_FACTOR = 0.9;
+var COBWEB_SLOW = 0.25;
+function inCobweb(v, x, y, z) {
+  const cx = Math.floor(x), cz = Math.floor(z);
+  return isCobweb(v.get(cx, Math.floor(y + 0.2), cz)) || isCobweb(v.get(cx, Math.floor(y + 0.9), cz));
+}
+var SWIM_FACTOR = 2.2 / 4.317;
+var TERMINAL = 20;
+var CLIMB_UP = 2.35;
+var CLIMB_SLIDE = 3;
+var LADDER_WALK = 0.6;
+var EPS = 1e-4;
+var KNOCK_DECAY = 2e-3;
+var newBody = (x, y, z) => ({ x, y, z, vx: 0, vy: 0, vz: 0, onGround: false, inLiquid: false });
+function collides(v, x, y, z) {
+  const x0 = Math.floor(x - BODY_HALF + EPS), x1 = Math.floor(x + BODY_HALF - EPS);
+  const y0 = Math.floor(y + EPS), y1 = Math.floor(y + BODY_HEIGHT - EPS);
+  const z0 = Math.floor(z - BODY_HALF + EPS), z1 = Math.floor(z + BODY_HALF - EPS);
+  for (let yy = y0; yy <= y1; yy++) for (let zz = z0; zz <= z1; zz++) for (let xx = x0; xx <= x1; xx++) {
+    const boxes = v.bodyBoxes(xx, yy, zz);
+    if (boxes) {
+      for (const b of boxes) if (x - BODY_HALF < xx + b[3] - EPS && x + BODY_HALF > xx + b[0] + EPS && y < yy + b[4] - EPS && y + BODY_HEIGHT > yy + b[1] + EPS && z - BODY_HALF < zz + b[5] - EPS && z + BODY_HALF > zz + b[2] + EPS) return true;
+      continue;
+    }
+    const [lo, hi] = v.bodySpan(xx, yy, zz);
+    if (hi <= lo) continue;
+    if (lo === 0 && hi === 1) return true;
+    if (y < yy + hi - EPS && y + BODY_HEIGHT > yy + lo + EPS) return true;
+  }
+  return false;
+}
+var STEP_HEIGHT = 0.6;
+var STEP_SMOOTH_RATE = 22;
+var AUTO_JUMP_PROBE = 0.35;
+var AUTO_JUMP_MIN_INPUT = 0.35;
+function landingY(v, x, z, ny, oldY) {
+  const x0 = Math.floor(x - BODY_HALF + EPS), x1 = Math.floor(x + BODY_HALF - EPS);
+  const z0 = Math.floor(z - BODY_HALF + EPS), z1 = Math.floor(z + BODY_HALF - EPS);
+  let best = -Infinity;
+  for (let yy = Math.floor(ny + EPS); yy <= Math.floor(oldY + EPS); yy++) for (let zz = z0; zz <= z1; zz++) for (let xx = x0; xx <= x1; xx++) {
+    const boxes = v.bodyBoxes(xx, yy, zz);
+    if (boxes) {
+      for (const b of boxes) {
+        if (!(x - BODY_HALF < xx + b[3] - EPS && x + BODY_HALF > xx + b[0] + EPS && z - BODY_HALF < zz + b[5] - EPS && z + BODY_HALF > zz + b[2] + EPS)) continue;
+        const top = yy + b[4];
+        if (top > ny + EPS && top <= oldY + 2 * EPS) best = Math.max(best, top);
+      }
+      continue;
+    }
+    const h = v.bodyHeight(xx, yy, zz);
+    if (h > 0 && yy + h > ny + EPS && yy + h <= oldY + 2 * EPS) best = Math.max(best, yy + h);
+  }
+  return best === -Infinity ? Math.floor(ny + EPS) + 1 : best;
+}
+function ceilingY(v, x, z, ny, oldY) {
+  const x0 = Math.floor(x - BODY_HALF + EPS), x1 = Math.floor(x + BODY_HALF - EPS);
+  const z0 = Math.floor(z - BODY_HALF + EPS), z1 = Math.floor(z + BODY_HALF - EPS);
+  const oldHead = oldY + BODY_HEIGHT;
+  let best = Infinity;
+  for (let yy = Math.floor(oldHead - 1 + EPS); yy <= Math.floor(ny + BODY_HEIGHT - EPS); yy++) for (let zz = z0; zz <= z1; zz++) for (let xx = x0; xx <= x1; xx++) {
+    const boxes = v.bodyBoxes(xx, yy, zz);
+    if (boxes) {
+      for (const b of boxes) {
+        if (!(x - BODY_HALF < xx + b[3] - EPS && x + BODY_HALF > xx + b[0] + EPS && z - BODY_HALF < zz + b[5] - EPS && z + BODY_HALF > zz + b[2] + EPS)) continue;
+        const cand2 = yy + b[1];
+        if (cand2 >= oldHead - 2 * EPS && ny + BODY_HEIGHT > cand2 + EPS && ny < yy + b[4] - EPS) best = Math.min(best, cand2);
+      }
+      continue;
+    }
+    const [lo, hi] = v.bodySpan(xx, yy, zz);
+    if (hi <= lo) continue;
+    const cand = yy + lo;
+    if (cand >= oldHead - 2 * EPS && ny + BODY_HEIGHT > cand + EPS && ny < yy + hi - EPS) best = Math.min(best, cand);
+  }
+  return best === Infinity ? Math.floor(ny + BODY_HEIGHT - EPS) : best;
+}
+var LEDGE_REACH = 1;
+var HOP_TIME = 0.7;
+var HOP_PUSH = 1.8;
+function waterLedge(v, b, dirX, dirZ) {
+  if (!b.inLiquid) return null;
+  const ax = Math.abs(dirX), az = Math.abs(dirZ), sx = Math.sign(dirX), sz = Math.sign(dirZ);
+  const order = ax > 0.2 || az > 0.2 ? ax >= az ? [[sx, 0], [0, sz]] : [[0, sz], [sx, 0]] : [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  const reach = BODY_HALF + 0.15;
+  for (const [dx, dz] of order) {
+    if (!dx && !dz) continue;
+    const cx = Math.floor(b.x + dx * reach), cz = Math.floor(b.z + dz * reach);
+    if (cx === Math.floor(b.x) && cz === Math.floor(b.z)) continue;
+    let best = null;
+    const cellTop = Math.floor(b.y + 0.2) + 1;
+    for (let yy = Math.floor(b.y + EPS); yy <= cellTop + LEDGE_REACH; yy++) {
+      const id = v.get(cx, yy, cz), h = v.bodyHeight(cx, yy, cz);
+      if (h <= 0 || isLiquidCell(id)) continue;
+      const top = yy + h;
+      if (top - cellTop > LEDGE_REACH + EPS || top - b.y < 0.05) continue;
+      if (collides(v, cx + 0.5, top, cz + 0.5)) continue;
+      if (best === null || top > best) best = top;
+    }
+    if (best !== null) return { dx, dz, ledge: best };
+  }
+  return null;
+}
+function stepBody(v, b, input, dt) {
+  let left = Math.min(dt, 0.25);
+  while (left > 0) {
+    const h = Math.min(left, 1 / 40);
+    stepOnce(v, b, input, h);
+    left -= h;
+  }
+  if (b.stepSmooth) {
+    b.stepSmooth *= Math.exp(-STEP_SMOOTH_RATE * dt);
+    if (Math.abs(b.stepSmooth) < 1e-3) b.stepSmooth = 0;
+  }
+}
+function ladderUnder(v, b) {
+  const cx = Math.floor(b.x), cz = Math.floor(b.z);
+  for (const dy of [0.2, 1, 1.7]) {
+    const id = v.get(cx, Math.floor(b.y + dy), cz);
+    if (isLadder(id)) return ladderFacing(ladderTurn(id));
+  }
+  return null;
+}
+function stepOnce(v, b, input, dt) {
+  const feetCell = v.get(Math.floor(b.x), Math.floor(b.y + 0.2), Math.floor(b.z));
+  b.inLiquid = isLiquidCell(feetCell);
+  const ladder = b.inLiquid ? null : ladderUnder(v, b);
+  b.onLadder = !!ladder;
+  const speed = WALK_SPEED * (input.speedMult ?? 1) * (b.inLiquid ? SWIM_FACTOR : ladder ? LADDER_WALK : input.sprint ? SPRINT_FACTOR : 1);
+  b.vx = input.dirX * speed;
+  b.vz = input.dirZ * speed;
+  if (b.kx || b.kz) {
+    b.vx += b.kx ?? 0;
+    b.vz += b.kz ?? 0;
+    const k3 = Math.pow(KNOCK_DECAY, dt);
+    b.kx = (b.kx ?? 0) * k3;
+    b.kz = (b.kz ?? 0) * k3;
+    if (Math.hypot(b.kx, b.kz) < 0.05) {
+      b.kx = 0;
+      b.kz = 0;
+    }
+  }
+  if (b.hop) {
+    b.hop.t -= dt;
+    if (b.hop.t <= 0 || b.onGround && !b.inLiquid) b.hop = void 0;
+    else if (input.dirX * b.hop.dx + input.dirZ * b.hop.dz < 0.3) {
+      b.vx = b.hop.dx * HOP_PUSH;
+      b.vz = b.hop.dz * HOP_PUSH;
+    }
+  }
+  if (ladder) {
+    const into = -(input.dirX * ladder[0] + input.dirZ * ladder[1]);
+    b.vy = input.jump || into > 0.3 ? CLIMB_UP : -CLIMB_SLIDE;
+  } else if (b.inLiquid && input.sprint && input.pitch !== void 0 && (input.dirX !== 0 || input.dirZ !== 0) && !b.hop) {
+    const m = Math.min(1, Math.hypot(input.dirX, input.dirZ)), v2 = WALK_SPEED * SWIM_SPRINT_FACTOR * m, cp = Math.cos(input.pitch);
+    const k3 = m > 0 ? v2 * cp / m : 0;
+    b.vx = input.dirX * k3;
+    b.vz = input.dirZ * k3;
+    b.vy = Math.sin(input.pitch) * v2;
+  } else if (b.inLiquid) {
+    b.vy = Math.max(b.vy - GRAVITY * 0.25 * dt, b.hop ? -TERMINAL : -2.5);
+    if (input.jump && !b.hop) {
+      const l = waterLedge(v, b, input.dirX, input.dirZ);
+      if (l) {
+        b.vy = Math.sqrt(2 * GRAVITY * (l.ledge - b.y + 0.3));
+        b.hop = { dx: l.dx, dz: l.dz, ledge: l.ledge, t: HOP_TIME };
+      } else b.vy = 3;
+    }
+  } else {
+    const grounded = b.onGround;
+    b.vy = Math.max(b.vy - GRAVITY * dt, -TERMINAL);
+    if (input.jump && grounded) b.vy = JUMP_SPEED;
+  }
+  if (inCobweb(v, b.x, b.y, b.z)) {
+    b.vx *= COBWEB_SLOW;
+    b.vz *= COBWEB_SLOW;
+    b.vy *= b.vy < 0 ? COBWEB_SLOW : 0.5;
+  }
+  const wasGrounded = b.onGround && !b.inLiquid;
+  const blockedX = moveAxis(v, b, "x", b.vx * dt);
+  const blockedZ = moveAxis(v, b, "z", b.vz * dt);
+  if (wasGrounded && !input.jump && (blockedX && Math.abs(input.dirX) >= AUTO_JUMP_MIN_INPUT || blockedZ && Math.abs(input.dirZ) >= AUTO_JUMP_MIN_INPUT)) {
+    const m = Math.hypot(input.dirX, input.dirZ) || 1;
+    if (!collides(v, b.x + input.dirX / m * AUTO_JUMP_PROBE, b.y + 1, b.z + input.dirZ / m * AUTO_JUMP_PROBE)) b.vy = JUMP_SPEED;
+  }
+  b.onGround = false;
+  moveAxis(v, b, "y", b.vy * dt);
+}
+function autoStepUp(v, b, nx, nz) {
+  if (collides(v, b.x, b.y + STEP_HEIGHT, b.z) || collides(v, nx, b.y + STEP_HEIGHT, nz)) return 0;
+  const top = landingY(v, nx, nz, b.y, b.y + STEP_HEIGHT);
+  const up = top - b.y;
+  if (up <= 0.01 || up > STEP_HEIGHT + 1e-4 || collides(v, nx, top, nz)) return 0;
+  return up;
+}
+function moveAxis(v, b, axis, d) {
+  if (d === 0) return false;
+  const nx = axis === "x" ? b.x + d : b.x, ny = axis === "y" ? b.y + d : b.y, nz = axis === "z" ? b.z + d : b.z;
+  if (!collides(v, nx, ny, nz)) {
+    b.x = nx;
+    b.y = ny;
+    b.z = nz;
+    return false;
+  }
+  if (axis !== "y" && b.onGround) {
+    const up = autoStepUp(v, b, nx, nz);
+    if (up > 0) {
+      b.x = nx;
+      b.z = nz;
+      b.y += up;
+      b.stepSmooth = (b.stepSmooth ?? 0) - up;
+      return false;
+    }
+  }
+  if (axis !== "y") {
+    if (collides(v, b.x, b.y, b.z)) {
+      b.x = nx;
+      b.z = nz;
+      return false;
+    }
+    let lo = 0, hi = d;
+    for (let i = 0; i < 14; i++) {
+      const mid = (lo + hi) / 2;
+      if (collides(v, axis === "x" ? b.x + mid : b.x, b.y, axis === "z" ? b.z + mid : b.z)) hi = mid;
+      else lo = mid;
+    }
+    if (axis === "x") {
+      b.x += lo;
+      b.vx = 0;
+    } else {
+      b.z += lo;
+      b.vz = 0;
+    }
+  } else if (d > 0) {
+    b.y = ceilingY(v, b.x, b.z, ny, b.y) - BODY_HEIGHT - EPS;
+    b.vy = 0;
+  } else {
+    b.y = landingY(v, b.x, b.z, ny, b.y);
+    b.vy = 0;
+    b.onGround = true;
+  }
+  return true;
+}
+function canPlaceAt(v, b, x, y, z, items, span2 = [0, 1]) {
+  if (!v.editable(x, y, z) || isOccupied(v.get(x, y, z)) || items?.at(x, y, z)) return false;
+  const overlap = x + 1 > b.x - BODY_HALF && x < b.x + BODY_HALF && z + 1 > b.z - BODY_HALF && z < b.z + BODY_HALF && y + span2[1] > b.y + EPS && y + span2[0] < b.y + BODY_HEIGHT;
+  return !overlap;
+}
+function safePosition(v, p, fallback) {
+  if (![p.x, p.y, p.z].every(Number.isFinite) || p.y < Y_MIN || p.y > Y_MAX - 3) return { x: fallback.x, y: fallback.y, z: fallback.z };
+  if (!collides(v, p.x, p.y, p.z)) return p;
+  for (let y = Math.ceil(p.y); y <= Y_MAX - 3; y++) if (!collides(v, p.x, y, p.z)) return { x: p.x, y, z: p.z };
+  return { x: fallback.x, y: fallback.y, z: fallback.z };
+}
+
+// src/titan/critters.ts
+var isCritter = (k3) => k3 === "esquilo" || k3 === "gato";
+var TAME = { chance: 1 / 3, follow: 12, teleportTries: 8, stay: 2.2, run: 1.6, walk: 1.5, fish: [108] };
+var CAT_GIFT = { range: 10, chance: 0.7, table: [{ item: 251, w: 5 }, { item: 91, w: 3 }, { item: 89, w: 2 }] };
+function giftFor(roll2) {
+  const total = CAT_GIFT.table.reduce((a, g) => a + g.w, 0);
+  let r = roll2 * total;
+  for (const g of CAT_GIFT.table) {
+    r -= g.w;
+    if (r < 0) return g.item;
+  }
+  return CAT_GIFT.table[0].item;
+}
+var isTamed = (f) => f.kind === "gato" && f.owner !== void 0;
+var canTame = (f, item) => !!f && f.kind === "gato" && f.owner === void 0 && !!item && TAME.fish.includes(item);
+var canPet = (f, owner) => !!f && isTamed(f) && f.owner === owner;
+function tryTame(f, owner, roll2) {
+  if (f.kind !== "gato" || f.owner !== void 0) return false;
+  if (roll2 >= TAME.chance) return false;
+  f.owner = owner;
+  f.sit = false;
+  f.phase = "wander";
+  f.pause = 0;
+  return true;
+}
+var CRITTER = {
+  esquilo: { hp: 4, width: 0.4, height: 0.5, walk: 1.2, flee: 3.6, shy: 4, wander: 7 },
+  // m/s e m (adaptação; sem Wiki)
+  gato: { hp: 10, width: 0.6, height: 0.7, walk: 1.1, flee: 3.6, shy: 7, wander: 7 },
+  // vida e caixa da Wiki (Cat); foge a 7 blocos
+  panicS: 4,
+  // segundos de fuga depois de um golpe
+  skyMax: 14
+  // floresta: luz do céu no chão ≤ 14 (copa por cima), como a cobra
+};
+var WALK_REF = 4.3;
+var faunaYaw = (dx, dz) => Math.atan2(-dx, -dz);
+var inBox = (b, x, z) => x >= b.x0 && x <= b.x1 + 1 && z >= b.z0 && z <= b.z1 + 1;
+var leash = (f, vol) => f.kind === "gato" && f.owner === void 0 ? vol.gen.village ?? null : null;
+var clampTo = (b, x, z) => ({ x: Math.min(Math.max(x, b.x0 + 0.5), b.x1 + 0.5), z: Math.min(Math.max(z, b.z0 + 0.5), b.z1 + 0.5) });
+function pickGoal(f, vol) {
+  const K = CRITTER[f.kind], box = leash(f, vol), k0 = Math.floor(f.clock * 0.37) + 1, y = Math.floor(f.body.y + 0.01);
+  for (let i = 0; i < 8; i++) {
+    const a = hash2(f.seed, k0 + i * 31, 11) * Math.PI * 2, r = K.wander * (0.3 + 0.7 * hash2(f.seed, k0 + i * 31, 23));
+    const x = f.home.x + Math.cos(a) * r, z = f.home.z + Math.sin(a) * r, cx = Math.floor(x), cz = Math.floor(z);
+    if (box && !inBox(box, x, z)) continue;
+    const below = vol.get(cx, y - 1, cz);
+    if (isSolid(below) && !isLiquidCell(below) && vol.get(cx, y, cz) === T.AIR && vol.get(cx, y + 1, cz) === T.AIR) return { x, z };
+  }
+  return { x: f.body.x, z: f.body.z };
+}
+function stepCritter(f, vol, dt, env) {
+  const K = CRITTER[f.kind], b = f.body, pl = env.player, box = leash(f, vol);
+  f.clock += dt;
+  f.t += dt;
+  f.hurt += dt;
+  if (f.baby) f.baby = false;
+  let dirX = 0, dirZ = 0, speed = 0;
+  const walkTo = (tx, tz, mps) => {
+    if (box) {
+      const c = clampTo(box, tx, tz);
+      tx = c.x;
+      tz = c.z;
+    }
+    const dx = tx - b.x, dz = tz - b.z, d = Math.hypot(dx, dz);
+    if (d < 0.05) return;
+    dirX = dx / d;
+    dirZ = dz / d;
+    speed = mps / WALK_REF;
+    f.yaw = faunaYaw(dirX, dirZ);
+  };
+  if (f.owner !== void 0) {
+    if (f.sit) {
+      stepBody(vol, b, { dirX: 0, dirZ: 0, jump: false }, dt);
+      return { moving: false };
+    }
+    if (pl) {
+      const d = Math.hypot(pl.x - b.x, pl.z - b.z);
+      if (d > TAME.follow) {
+        for (let i = 0; i < TAME.teleportTries; i++) {
+          const a = hash2(f.seed, Math.floor(f.clock * 7) + i * 13, 41) * Math.PI * 2, x = Math.floor(pl.x + Math.cos(a) * 2.5), z = Math.floor(pl.z + Math.sin(a) * 2.5), y = findCritterSpot(vol, x, z, pl.y, true);
+          if (y !== null) {
+            b.x = x + 0.5;
+            b.y = y;
+            b.z = z + 0.5;
+            b.vx = 0;
+            b.vy = 0;
+            b.vz = 0;
+            f.stuck = 0;
+            return { moving: false };
+          }
+        }
+      }
+      if (d > TAME.stay && Math.abs(b.y - pl.y) < 6) {
+        walkTo(pl.x, pl.z, d > 5 ? TAME.run * K.walk * 2 : TAME.walk * K.walk);
+        f.stuck += dt;
+      } else f.stuck = 0;
+    }
+    const jump2 = speed > 0 && Math.hypot(b.vx, b.vz) < 0.05 && b.onGround && f.stuck > 1.5;
+    stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump: jump2 }, dt);
+    return { moving: speed > 0 && Math.hypot(b.vx, b.vz) > 0.05 };
+  }
+  if (f.phase === "panic") {
+    if (f.t >= CRITTER.panicS) {
+      f.home = { x: b.x, z: b.z };
+      f.pause = 0.8;
+      f.phase = "wander";
+      f.t = 0;
+    } else walkTo(b.x + (b.x - f.from.x) * 4, b.z + (b.z - f.from.z) * 4, K.flee);
+  } else if (pl && Math.hypot(b.x - pl.x, b.z - pl.z) < K.shy && Math.abs(b.y - pl.y) < 3) {
+    walkTo(b.x + (b.x - pl.x) * 4, b.z + (b.z - pl.z) * 4, K.flee);
+    f.home = { x: b.x, z: b.z };
+    f.pause = 0;
+  } else if (f.pause > 0) {
+    f.pause -= dt;
+    f.stuck = 0;
+  } else if (Math.hypot(b.x - f.goal.x, b.z - f.goal.z) < 0.4 || f.stuck > 5) {
+    f.pause = 1.5 + 3 * hash2(f.seed, Math.floor(f.clock), 5);
+    f.goal = pickGoal(f, vol);
+    f.stuck = 0;
+  } else {
+    walkTo(f.goal.x, f.goal.z, K.walk);
+    f.stuck += dt;
+  }
+  const jump = speed > 0 && Math.hypot(b.vx, b.vz) < 0.05 && b.onGround && f.stuck > 1.5;
+  stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump }, dt);
+  return { moving: speed > 0 && Math.hypot(b.vx, b.vz) > 0.05 };
+}
+function findCritterSpot(vol, x, z, y0, anySky) {
+  for (let y = Math.floor(y0) + 12; y >= Math.floor(y0) - 12; y--) {
+    const below = vol.get(x, y - 1, z);
+    if (!isSolid(below) || isLiquidCell(below)) continue;
+    if (below !== T.GRASS && !anySky) continue;
+    if (vol.get(x, y, z) !== T.AIR || vol.get(x, y + 1, z) !== T.AIR) return null;
+    return anySky || vol.skyLight(x, y, z) <= CRITTER.skyMax ? y : null;
+  }
+  return null;
+}
 
 // src/titan/water.ts
 var FLOW_RANGE = 7;
@@ -1314,25 +1734,6 @@ function boatsFromData(raw) {
   return out;
 }
 
-// src/world/random.ts
-function mulberry32(seed) {
-  let a = seed >>> 0;
-  return () => {
-    a = a + 1831565813 >>> 0;
-    let t = a;
-    t = Math.imul(t ^ t >>> 15, t | 1);
-    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-function hash2(seed, x, y) {
-  let h = (seed ^ Math.imul(x | 0, 668265261) ^ Math.imul(y | 0, 374761393)) >>> 0;
-  h = Math.imul(h ^ h >>> 15, 2246822507);
-  h = Math.imul(h ^ h >>> 13, 3266489909);
-  h ^= h >>> 16;
-  return (h >>> 0) / 4294967296;
-}
-
 // src/titan/nuts.ts
 var NUT_YIELD = 4;
 var NUT_REGROW_S = 300;
@@ -1648,37 +2049,37 @@ function tickFurnace(f, dt, rules = BRAZIER_RULES) {
   let changed = false;
   const was = showsLit(f, rules);
   let rest = dt;
-  for (let guard = 0; rest > EPS && guard < 64; guard++) {
+  for (let guard = 0; rest > EPS2 && guard < 64; guard++) {
     const can = canSmelt(f, rules);
-    if (f.burnLeft <= EPS && can && f.fuel && isFuel(f.fuel.item)) {
+    if (f.burnLeft <= EPS2 && can && f.fuel && isFuel(f.fuel.item)) {
       f.burnTotal = f.burnLeft = FUEL_TIME_S[f.fuel.item];
       if (--f.fuel.count <= 0) f.fuel = null;
       changed = true;
     }
-    if (rules.continuous && f.burnLeft > EPS) {
+    if (rules.continuous && f.burnLeft > EPS2) {
       const step2 = Math.min(rest, f.burnLeft, can ? COOK_TIME_S - f.cook : Infinity);
       f.burnLeft -= step2;
       rest -= step2;
       if (can) f.cook += step2;
       else if (f.cook > 0) f.cook = Math.max(0, f.cook - step2 * 2);
-      if (f.burnLeft <= EPS) f.burnLeft = 0;
-      if (can && f.cook >= COOK_TIME_S - EPS) {
+      if (f.burnLeft <= EPS2) f.burnLeft = 0;
+      if (can && f.cook >= COOK_TIME_S - EPS2) {
         finishItem(f, rules);
         changed = true;
       }
       continue;
     }
-    if (!(f.burnLeft > EPS && can)) {
+    if (!(f.burnLeft > EPS2 && can)) {
       if (f.cook > 0) f.cook = Math.max(0, f.cook - rest * 2);
-      f.burnLeft = f.burnLeft > EPS ? f.burnLeft : 0;
+      f.burnLeft = f.burnLeft > EPS2 ? f.burnLeft : 0;
       break;
     }
     const step = Math.min(rest, f.burnLeft, COOK_TIME_S - f.cook);
     f.burnLeft -= step;
     f.cook += step;
     rest -= step;
-    if (f.burnLeft <= EPS) f.burnLeft = 0;
-    if (f.cook >= COOK_TIME_S - EPS) {
+    if (f.burnLeft <= EPS2) f.burnLeft = 0;
+    if (f.cook >= COOK_TIME_S - EPS2) {
       finishItem(f, rules);
       changed = true;
     }
@@ -1686,7 +2087,7 @@ function tickFurnace(f, dt, rules = BRAZIER_RULES) {
   if (was !== showsLit(f, rules)) changed = true;
   return { changed };
 }
-var EPS = 1e-6;
+var EPS2 = 1e-6;
 var pack = (s) => s ? [s.item, s.count] : void 0;
 function furnaceToData(f) {
   const d = { b: Math.round(f.burnLeft * 10) / 10, t: f.burnTotal, c: Math.round(f.cook * 10) / 10 };
@@ -1925,275 +2326,13 @@ function knockMob(b, fromX, fromZ, scale = 1) {
   }
 }
 
-// src/titan/physics.ts
-var BODY_HALF = 0.3;
-var BODY_HEIGHT = 1.8;
-var EYE_HEIGHT = 1.62;
-var GRAVITY = 32;
-var JUMP_SPEED = Math.sqrt(2 * GRAVITY * 1.2522);
-var WALK_SPEED = 4.317;
-var SPRINT_FACTOR = 1.3;
-var SWIM_SPRINT_FACTOR = 0.9;
-var COBWEB_SLOW = 0.25;
-function inCobweb(v, x, y, z) {
-  const cx = Math.floor(x), cz = Math.floor(z);
-  return isCobweb(v.get(cx, Math.floor(y + 0.2), cz)) || isCobweb(v.get(cx, Math.floor(y + 0.9), cz));
-}
-var SWIM_FACTOR = 2.2 / 4.317;
-var TERMINAL = 20;
-var CLIMB_UP = 2.35;
-var CLIMB_SLIDE = 3;
-var LADDER_WALK = 0.6;
-var EPS2 = 1e-4;
-var KNOCK_DECAY = 2e-3;
-var newBody = (x, y, z) => ({ x, y, z, vx: 0, vy: 0, vz: 0, onGround: false, inLiquid: false });
-function collides(v, x, y, z) {
-  const x0 = Math.floor(x - BODY_HALF + EPS2), x1 = Math.floor(x + BODY_HALF - EPS2);
-  const y0 = Math.floor(y + EPS2), y1 = Math.floor(y + BODY_HEIGHT - EPS2);
-  const z0 = Math.floor(z - BODY_HALF + EPS2), z1 = Math.floor(z + BODY_HALF - EPS2);
-  for (let yy = y0; yy <= y1; yy++) for (let zz = z0; zz <= z1; zz++) for (let xx = x0; xx <= x1; xx++) {
-    const boxes = v.bodyBoxes(xx, yy, zz);
-    if (boxes) {
-      for (const b of boxes) if (x - BODY_HALF < xx + b[3] - EPS2 && x + BODY_HALF > xx + b[0] + EPS2 && y < yy + b[4] - EPS2 && y + BODY_HEIGHT > yy + b[1] + EPS2 && z - BODY_HALF < zz + b[5] - EPS2 && z + BODY_HALF > zz + b[2] + EPS2) return true;
-      continue;
-    }
-    const [lo, hi] = v.bodySpan(xx, yy, zz);
-    if (hi <= lo) continue;
-    if (lo === 0 && hi === 1) return true;
-    if (y < yy + hi - EPS2 && y + BODY_HEIGHT > yy + lo + EPS2) return true;
-  }
-  return false;
-}
-var STEP_HEIGHT = 0.6;
-var STEP_SMOOTH_RATE = 22;
-var AUTO_JUMP_PROBE = 0.35;
-var AUTO_JUMP_MIN_INPUT = 0.35;
-function landingY(v, x, z, ny, oldY) {
-  const x0 = Math.floor(x - BODY_HALF + EPS2), x1 = Math.floor(x + BODY_HALF - EPS2);
-  const z0 = Math.floor(z - BODY_HALF + EPS2), z1 = Math.floor(z + BODY_HALF - EPS2);
-  let best = -Infinity;
-  for (let yy = Math.floor(ny + EPS2); yy <= Math.floor(oldY + EPS2); yy++) for (let zz = z0; zz <= z1; zz++) for (let xx = x0; xx <= x1; xx++) {
-    const boxes = v.bodyBoxes(xx, yy, zz);
-    if (boxes) {
-      for (const b of boxes) {
-        if (!(x - BODY_HALF < xx + b[3] - EPS2 && x + BODY_HALF > xx + b[0] + EPS2 && z - BODY_HALF < zz + b[5] - EPS2 && z + BODY_HALF > zz + b[2] + EPS2)) continue;
-        const top = yy + b[4];
-        if (top > ny + EPS2 && top <= oldY + 2 * EPS2) best = Math.max(best, top);
-      }
-      continue;
-    }
-    const h = v.bodyHeight(xx, yy, zz);
-    if (h > 0 && yy + h > ny + EPS2 && yy + h <= oldY + 2 * EPS2) best = Math.max(best, yy + h);
-  }
-  return best === -Infinity ? Math.floor(ny + EPS2) + 1 : best;
-}
-function ceilingY(v, x, z, ny, oldY) {
-  const x0 = Math.floor(x - BODY_HALF + EPS2), x1 = Math.floor(x + BODY_HALF - EPS2);
-  const z0 = Math.floor(z - BODY_HALF + EPS2), z1 = Math.floor(z + BODY_HALF - EPS2);
-  const oldHead = oldY + BODY_HEIGHT;
-  let best = Infinity;
-  for (let yy = Math.floor(oldHead - 1 + EPS2); yy <= Math.floor(ny + BODY_HEIGHT - EPS2); yy++) for (let zz = z0; zz <= z1; zz++) for (let xx = x0; xx <= x1; xx++) {
-    const boxes = v.bodyBoxes(xx, yy, zz);
-    if (boxes) {
-      for (const b of boxes) {
-        if (!(x - BODY_HALF < xx + b[3] - EPS2 && x + BODY_HALF > xx + b[0] + EPS2 && z - BODY_HALF < zz + b[5] - EPS2 && z + BODY_HALF > zz + b[2] + EPS2)) continue;
-        const cand2 = yy + b[1];
-        if (cand2 >= oldHead - 2 * EPS2 && ny + BODY_HEIGHT > cand2 + EPS2 && ny < yy + b[4] - EPS2) best = Math.min(best, cand2);
-      }
-      continue;
-    }
-    const [lo, hi] = v.bodySpan(xx, yy, zz);
-    if (hi <= lo) continue;
-    const cand = yy + lo;
-    if (cand >= oldHead - 2 * EPS2 && ny + BODY_HEIGHT > cand + EPS2 && ny < yy + hi - EPS2) best = Math.min(best, cand);
-  }
-  return best === Infinity ? Math.floor(ny + BODY_HEIGHT - EPS2) : best;
-}
-var LEDGE_REACH = 1;
-var HOP_TIME = 0.7;
-var HOP_PUSH = 1.8;
-function waterLedge(v, b, dirX, dirZ) {
-  if (!b.inLiquid) return null;
-  const ax = Math.abs(dirX), az = Math.abs(dirZ), sx = Math.sign(dirX), sz = Math.sign(dirZ);
-  const order = ax > 0.2 || az > 0.2 ? ax >= az ? [[sx, 0], [0, sz]] : [[0, sz], [sx, 0]] : [[1, 0], [-1, 0], [0, 1], [0, -1]];
-  const reach = BODY_HALF + 0.15;
-  for (const [dx, dz] of order) {
-    if (!dx && !dz) continue;
-    const cx = Math.floor(b.x + dx * reach), cz = Math.floor(b.z + dz * reach);
-    if (cx === Math.floor(b.x) && cz === Math.floor(b.z)) continue;
-    let best = null;
-    const cellTop = Math.floor(b.y + 0.2) + 1;
-    for (let yy = Math.floor(b.y + EPS2); yy <= cellTop + LEDGE_REACH; yy++) {
-      const id = v.get(cx, yy, cz), h = v.bodyHeight(cx, yy, cz);
-      if (h <= 0 || isLiquidCell(id)) continue;
-      const top = yy + h;
-      if (top - cellTop > LEDGE_REACH + EPS2 || top - b.y < 0.05) continue;
-      if (collides(v, cx + 0.5, top, cz + 0.5)) continue;
-      if (best === null || top > best) best = top;
-    }
-    if (best !== null) return { dx, dz, ledge: best };
-  }
-  return null;
-}
-function stepBody(v, b, input, dt) {
-  let left = Math.min(dt, 0.25);
-  while (left > 0) {
-    const h = Math.min(left, 1 / 40);
-    stepOnce(v, b, input, h);
-    left -= h;
-  }
-  if (b.stepSmooth) {
-    b.stepSmooth *= Math.exp(-STEP_SMOOTH_RATE * dt);
-    if (Math.abs(b.stepSmooth) < 1e-3) b.stepSmooth = 0;
-  }
-}
-function ladderUnder(v, b) {
-  const cx = Math.floor(b.x), cz = Math.floor(b.z);
-  for (const dy of [0.2, 1, 1.7]) {
-    const id = v.get(cx, Math.floor(b.y + dy), cz);
-    if (isLadder(id)) return ladderFacing(ladderTurn(id));
-  }
-  return null;
-}
-function stepOnce(v, b, input, dt) {
-  const feetCell = v.get(Math.floor(b.x), Math.floor(b.y + 0.2), Math.floor(b.z));
-  b.inLiquid = isLiquidCell(feetCell);
-  const ladder = b.inLiquid ? null : ladderUnder(v, b);
-  b.onLadder = !!ladder;
-  const speed = WALK_SPEED * (input.speedMult ?? 1) * (b.inLiquid ? SWIM_FACTOR : ladder ? LADDER_WALK : input.sprint ? SPRINT_FACTOR : 1);
-  b.vx = input.dirX * speed;
-  b.vz = input.dirZ * speed;
-  if (b.kx || b.kz) {
-    b.vx += b.kx ?? 0;
-    b.vz += b.kz ?? 0;
-    const k3 = Math.pow(KNOCK_DECAY, dt);
-    b.kx = (b.kx ?? 0) * k3;
-    b.kz = (b.kz ?? 0) * k3;
-    if (Math.hypot(b.kx, b.kz) < 0.05) {
-      b.kx = 0;
-      b.kz = 0;
-    }
-  }
-  if (b.hop) {
-    b.hop.t -= dt;
-    if (b.hop.t <= 0 || b.onGround && !b.inLiquid) b.hop = void 0;
-    else if (input.dirX * b.hop.dx + input.dirZ * b.hop.dz < 0.3) {
-      b.vx = b.hop.dx * HOP_PUSH;
-      b.vz = b.hop.dz * HOP_PUSH;
-    }
-  }
-  if (ladder) {
-    const into = -(input.dirX * ladder[0] + input.dirZ * ladder[1]);
-    b.vy = input.jump || into > 0.3 ? CLIMB_UP : -CLIMB_SLIDE;
-  } else if (b.inLiquid && input.sprint && input.pitch !== void 0 && (input.dirX !== 0 || input.dirZ !== 0) && !b.hop) {
-    const m = Math.min(1, Math.hypot(input.dirX, input.dirZ)), v2 = WALK_SPEED * SWIM_SPRINT_FACTOR * m, cp = Math.cos(input.pitch);
-    const k3 = m > 0 ? v2 * cp / m : 0;
-    b.vx = input.dirX * k3;
-    b.vz = input.dirZ * k3;
-    b.vy = Math.sin(input.pitch) * v2;
-  } else if (b.inLiquid) {
-    b.vy = Math.max(b.vy - GRAVITY * 0.25 * dt, b.hop ? -TERMINAL : -2.5);
-    if (input.jump && !b.hop) {
-      const l = waterLedge(v, b, input.dirX, input.dirZ);
-      if (l) {
-        b.vy = Math.sqrt(2 * GRAVITY * (l.ledge - b.y + 0.3));
-        b.hop = { dx: l.dx, dz: l.dz, ledge: l.ledge, t: HOP_TIME };
-      } else b.vy = 3;
-    }
-  } else {
-    const grounded = b.onGround;
-    b.vy = Math.max(b.vy - GRAVITY * dt, -TERMINAL);
-    if (input.jump && grounded) b.vy = JUMP_SPEED;
-  }
-  if (inCobweb(v, b.x, b.y, b.z)) {
-    b.vx *= COBWEB_SLOW;
-    b.vz *= COBWEB_SLOW;
-    b.vy *= b.vy < 0 ? COBWEB_SLOW : 0.5;
-  }
-  const wasGrounded = b.onGround && !b.inLiquid;
-  const blockedX = moveAxis(v, b, "x", b.vx * dt);
-  const blockedZ = moveAxis(v, b, "z", b.vz * dt);
-  if (wasGrounded && !input.jump && (blockedX && Math.abs(input.dirX) >= AUTO_JUMP_MIN_INPUT || blockedZ && Math.abs(input.dirZ) >= AUTO_JUMP_MIN_INPUT)) {
-    const m = Math.hypot(input.dirX, input.dirZ) || 1;
-    if (!collides(v, b.x + input.dirX / m * AUTO_JUMP_PROBE, b.y + 1, b.z + input.dirZ / m * AUTO_JUMP_PROBE)) b.vy = JUMP_SPEED;
-  }
-  b.onGround = false;
-  moveAxis(v, b, "y", b.vy * dt);
-}
-function autoStepUp(v, b, nx, nz) {
-  if (collides(v, b.x, b.y + STEP_HEIGHT, b.z) || collides(v, nx, b.y + STEP_HEIGHT, nz)) return 0;
-  const top = landingY(v, nx, nz, b.y, b.y + STEP_HEIGHT);
-  const up = top - b.y;
-  if (up <= 0.01 || up > STEP_HEIGHT + 1e-4 || collides(v, nx, top, nz)) return 0;
-  return up;
-}
-function moveAxis(v, b, axis, d) {
-  if (d === 0) return false;
-  const nx = axis === "x" ? b.x + d : b.x, ny = axis === "y" ? b.y + d : b.y, nz = axis === "z" ? b.z + d : b.z;
-  if (!collides(v, nx, ny, nz)) {
-    b.x = nx;
-    b.y = ny;
-    b.z = nz;
-    return false;
-  }
-  if (axis !== "y" && b.onGround) {
-    const up = autoStepUp(v, b, nx, nz);
-    if (up > 0) {
-      b.x = nx;
-      b.z = nz;
-      b.y += up;
-      b.stepSmooth = (b.stepSmooth ?? 0) - up;
-      return false;
-    }
-  }
-  if (axis !== "y") {
-    if (collides(v, b.x, b.y, b.z)) {
-      b.x = nx;
-      b.z = nz;
-      return false;
-    }
-    let lo = 0, hi = d;
-    for (let i = 0; i < 14; i++) {
-      const mid = (lo + hi) / 2;
-      if (collides(v, axis === "x" ? b.x + mid : b.x, b.y, axis === "z" ? b.z + mid : b.z)) hi = mid;
-      else lo = mid;
-    }
-    if (axis === "x") {
-      b.x += lo;
-      b.vx = 0;
-    } else {
-      b.z += lo;
-      b.vz = 0;
-    }
-  } else if (d > 0) {
-    b.y = ceilingY(v, b.x, b.z, ny, b.y) - BODY_HEIGHT - EPS2;
-    b.vy = 0;
-  } else {
-    b.y = landingY(v, b.x, b.z, ny, b.y);
-    b.vy = 0;
-    b.onGround = true;
-  }
-  return true;
-}
-function canPlaceAt(v, b, x, y, z, items, span2 = [0, 1]) {
-  if (!v.editable(x, y, z) || isOccupied(v.get(x, y, z)) || items?.at(x, y, z)) return false;
-  const overlap = x + 1 > b.x - BODY_HALF && x < b.x + BODY_HALF && z + 1 > b.z - BODY_HALF && z < b.z + BODY_HALF && y + span2[1] > b.y + EPS2 && y + span2[0] < b.y + BODY_HEIGHT;
-  return !overlap;
-}
-function safePosition(v, p, fallback) {
-  if (![p.x, p.y, p.z].every(Number.isFinite) || p.y < Y_MIN || p.y > Y_MAX - 3) return { x: fallback.x, y: fallback.y, z: fallback.z };
-  if (!collides(v, p.x, p.y, p.z)) return p;
-  for (let y = Math.ceil(p.y); y <= Y_MAX - 3; y++) if (!collides(v, p.x, y, p.z)) return { x: p.x, y, z: p.z };
-  return { x: fallback.x, y: fallback.y, z: fallback.z };
-}
-
 // src/titan/flyers.ts
 var isFlyer = (k3) => k3 === "passaro" || k3 === "morcego";
 var FLYER = {
   passaro: { height: 0.3, wander: 10, minAlt: 1.5, maxAlt: 5, fear: 3.5, sleepFear: 2, perchRadius: 14, restS: [4, 9], lostS: 20 },
   morcego: { height: 0.9, wander: 6, minAlt: 1, maxAlt: 5, disturb: 3, roostRadius: 24, skyMax: 3, biteGapS: 1, biteRange: 1.1, damage: 1, loseRange: 16, chaseSpeed: 4.8, lostS: 20, panicS: 8 }
 };
-var faunaYaw = (dx, dz) => Math.atan2(-dx, -dz);
+var faunaYaw2 = (dx, dz) => Math.atan2(-dx, -dz);
 var PERCH_RETRY_S = 5;
 var FOREVER = 1e9;
 var free = (vol, x, y, z) => !isSolid(vol.get(Math.floor(x), Math.floor(y), Math.floor(z)));
@@ -2208,7 +2347,7 @@ function flyTo(f, vol, t, speed, dt, h) {
   const b = f.body, dx = t.x - b.x, dy = t.y - b.y, dz = t.z - b.z, d = Math.hypot(dx, dy, dz);
   if (d < 1e-6) return false;
   const k3 = Math.min(speed * dt, d) / d, sx = dx * k3, sy = dy * k3, sz = dz * k3;
-  if (Math.hypot(dx, dz) > 0.05) f.yaw = faunaYaw(dx, dz);
+  if (Math.hypot(dx, dz) > 0.05) f.yaw = faunaYaw2(dx, dz);
   for (const [mx, my, mz] of [[sx, sy, sz], [sx, 0, sz], [sx, sy, 0], [0, sy, sz], [sx, 0, 0], [0, 0, sz], [0, sy, 0]]) {
     if (mx === 0 && my === 0 && mz === 0) continue;
     if (fits(vol, b.x + mx, b.y + my, b.z + mz, h)) {
@@ -2476,9 +2615,9 @@ var SNAKE = {
   skyMax: 14
   // floresta: luz do céu no chão ≤ 14 (copa de folhas por cima)
 };
-var WALK_REF = 4.3;
-var faunaYaw2 = (dx, dz) => Math.atan2(-dx, -dz);
-function pickGoal(f, vol) {
+var WALK_REF2 = 4.3;
+var faunaYaw3 = (dx, dz) => Math.atan2(-dx, -dz);
+function pickGoal2(f, vol) {
   const k0 = Math.floor(f.clock * 0.37) + 1, y = Math.floor(f.body.y + 0.01);
   for (let i = 0; i < 8; i++) {
     const a = hash2(f.seed, k0 + i * 31, 11) * Math.PI * 2, r = SNAKE.wander * (0.3 + 0.7 * hash2(f.seed, k0 + i * 31, 23));
@@ -2500,8 +2639,8 @@ function stepSnake(f, vol, dt, env) {
     if (d < 1e-6) return;
     dirX = dx / d;
     dirZ = dz / d;
-    speed = mps / WALK_REF;
-    f.yaw = faunaYaw2(dirX, dirZ);
+    speed = mps / WALK_REF2;
+    f.yaw = faunaYaw3(dirX, dirZ);
   };
   if (f.phase === "chase") {
     f.rage = (f.rage ?? 0) - dt;
@@ -2530,7 +2669,7 @@ function stepSnake(f, vol, dt, env) {
       f.stuck = 0;
     } else if (Math.hypot(b.x - f.goal.x, b.z - f.goal.z) < 0.4 || f.stuck > 5) {
       f.pause = 1.5 + 3 * hash2(f.seed, Math.floor(f.clock), 5);
-      f.goal = pickGoal(f, vol);
+      f.goal = pickGoal2(f, vol);
       f.stuck = 0;
     } else {
       walkTo(f.goal.x, f.goal.z, SNAKE.walk);
@@ -2575,10 +2714,10 @@ var SPIDER = {
   spawnLightMax: 3
   // nasce no escuro (a Wiki pede luz 0; folga para uma tocha longe)
 };
-var WALK_REF2 = 4.3;
-var faunaYaw3 = (dx, dz) => Math.atan2(-dx, -dz);
+var WALK_REF3 = 4.3;
+var faunaYaw4 = (dx, dz) => Math.atan2(-dx, -dz);
 var spiderLight = (vol, x, y, z) => Math.max(vol.skyLight(x, y, z), vol.light(x, y, z));
-function pickGoal2(f, vol) {
+function pickGoal3(f, vol) {
   const k0 = Math.floor(f.clock * 0.37) + 1, y = Math.floor(f.body.y + 0.01);
   for (let i = 0; i < 8; i++) {
     const a = hash2(f.seed, k0 + i * 31, 11) * Math.PI * 2, r = SPIDER.wander * (0.3 + 0.7 * hash2(f.seed, k0 + i * 31, 23));
@@ -2608,8 +2747,8 @@ function stepSpider(f, vol, dt, env) {
     if (dd < 1e-6) return;
     dirX = dx / dd;
     dirZ = dz / dd;
-    speed = mps / WALK_REF2;
-    f.yaw = faunaYaw3(dirX, dirZ);
+    speed = mps / WALK_REF3;
+    f.yaw = faunaYaw4(dirX, dirZ);
   };
   if (f.phase === "chase") {
     if (sees) f.rage = Math.max(f.rage ?? 0, SPIDER.keepS);
@@ -2636,7 +2775,7 @@ function stepSpider(f, vol, dt, env) {
       f.stuck = 0;
     } else if (Math.hypot(b.x - f.goal.x, b.z - f.goal.z) < 0.4 || f.stuck > 5) {
       f.pause = 1.5 + 3 * hash2(f.seed, Math.floor(f.clock), 5);
-      f.goal = pickGoal2(f, vol);
+      f.goal = pickGoal3(f, vol);
       f.stuck = 0;
     } else {
       walkTo(f.goal.x, f.goal.z, SPIDER.walk);
@@ -2693,9 +2832,9 @@ var FISH = {
   spawnDepth: 2
   // profundidade mínima de água para nascer (células)
 };
-var faunaYaw4 = (dx, dz) => Math.atan2(-dx, -dz);
+var faunaYaw5 = (dx, dz) => Math.atan2(-dx, -dz);
 var wet = (vol, x, y, z) => isLiquidCell(vol.get(Math.floor(x), Math.floor(y), Math.floor(z)));
-function pickGoal3(f, vol, r0) {
+function pickGoal4(f, vol, r0) {
   const k0 = Math.floor(f.clock * 0.37) + 1;
   for (let i = 0; i < 8; i++) {
     const a = hash2(f.seed, k0 + i * 31, 11) * Math.PI * 2, r = r0 * (0.3 + 0.7 * hash2(f.seed, k0 + i * 31, 23));
@@ -2786,7 +2925,7 @@ function stepFish(f, vol, dt, env) {
     if (Math.hypot(b.x - f.goal.x, b.z - f.goal.z) < 0.4 && Math.abs(b.y - gy) < 0.4 || f.stuck > 5) {
       f.pause = FISH.pauseS * (0.5 + hash2(f.seed, Math.floor(f.clock), 5));
       f.stuck = 0;
-      const g = pickGoal3(f, vol, K.wander);
+      const g = pickGoal4(f, vol, K.wander);
       if (g) {
         f.goal = { x: g.x, z: g.z };
         f.gy = g.y;
@@ -2802,7 +2941,7 @@ function stepFish(f, vol, dt, env) {
   const d = Math.hypot(dx, dy, dz);
   if (d < 1e-6 || mps <= 0) return { moving: false, bite };
   const sx = dx / d * mps * dt, sy = dy / d * mps * dt, sz = dz / d * mps * dt;
-  if (Math.hypot(dx, dz) > 1e-6) f.yaw = faunaYaw4(dx, dz);
+  if (Math.hypot(dx, dz) > 1e-6) f.yaw = faunaYaw5(dx, dz);
   let moved = false;
   const cy = K.height / 2;
   if (wet(vol, b.x + sx, b.y + cy, b.z)) {
@@ -2837,120 +2976,6 @@ function findWaterSpot(vol, x, z, y0, minDepth, below) {
     let depth = 0;
     while (isLiquidCell(vol.get(x, y - depth, z)) && depth < 64) depth++;
     return depth >= minDepth ? y - Math.min(below, depth - 1) : null;
-  }
-  return null;
-}
-
-// src/titan/critters.ts
-var isCritter = (k3) => k3 === "esquilo" || k3 === "gato";
-var TAME = { chance: 1 / 3, follow: 12, stay: 2.2, run: 1.6, walk: 1.5, fish: [108] };
-var isTamed = (f) => f.kind === "gato" && f.owner !== void 0;
-var canTame = (f, item) => !!f && f.kind === "gato" && f.owner === void 0 && !!item && TAME.fish.includes(item);
-var canPet = (f, owner) => !!f && isTamed(f) && f.owner === owner;
-function tryTame(f, owner, roll2) {
-  if (f.kind !== "gato" || f.owner !== void 0) return false;
-  if (roll2 >= TAME.chance) return false;
-  f.owner = owner;
-  f.sit = false;
-  f.phase = "wander";
-  f.pause = 0;
-  return true;
-}
-var CRITTER = {
-  esquilo: { hp: 4, width: 0.4, height: 0.5, walk: 1.2, flee: 3.6, shy: 4, wander: 7 },
-  // m/s e m (adaptação; sem Wiki)
-  gato: { hp: 10, width: 0.6, height: 0.7, walk: 1.1, flee: 3.6, shy: 7, wander: 7 },
-  // vida e caixa da Wiki (Cat); foge a 7 blocos
-  panicS: 4,
-  // segundos de fuga depois de um golpe
-  skyMax: 14
-  // floresta: luz do céu no chão ≤ 14 (copa por cima), como a cobra
-};
-var WALK_REF3 = 4.3;
-var faunaYaw5 = (dx, dz) => Math.atan2(-dx, -dz);
-var inBox = (b, x, z) => x >= b.x0 && x <= b.x1 + 1 && z >= b.z0 && z <= b.z1 + 1;
-var leash = (f, vol) => f.kind === "gato" && f.owner === void 0 ? vol.gen.village ?? null : null;
-var clampTo = (b, x, z) => ({ x: Math.min(Math.max(x, b.x0 + 0.5), b.x1 + 0.5), z: Math.min(Math.max(z, b.z0 + 0.5), b.z1 + 0.5) });
-function pickGoal4(f, vol) {
-  const K = CRITTER[f.kind], box = leash(f, vol), k0 = Math.floor(f.clock * 0.37) + 1, y = Math.floor(f.body.y + 0.01);
-  for (let i = 0; i < 8; i++) {
-    const a = hash2(f.seed, k0 + i * 31, 11) * Math.PI * 2, r = K.wander * (0.3 + 0.7 * hash2(f.seed, k0 + i * 31, 23));
-    const x = f.home.x + Math.cos(a) * r, z = f.home.z + Math.sin(a) * r, cx = Math.floor(x), cz = Math.floor(z);
-    if (box && !inBox(box, x, z)) continue;
-    const below = vol.get(cx, y - 1, cz);
-    if (isSolid(below) && !isLiquidCell(below) && vol.get(cx, y, cz) === T.AIR && vol.get(cx, y + 1, cz) === T.AIR) return { x, z };
-  }
-  return { x: f.body.x, z: f.body.z };
-}
-function stepCritter(f, vol, dt, env) {
-  const K = CRITTER[f.kind], b = f.body, pl = env.player, box = leash(f, vol);
-  f.clock += dt;
-  f.t += dt;
-  f.hurt += dt;
-  if (f.baby) f.baby = false;
-  let dirX = 0, dirZ = 0, speed = 0;
-  const walkTo = (tx, tz, mps) => {
-    if (box) {
-      const c = clampTo(box, tx, tz);
-      tx = c.x;
-      tz = c.z;
-    }
-    const dx = tx - b.x, dz = tz - b.z, d = Math.hypot(dx, dz);
-    if (d < 0.05) return;
-    dirX = dx / d;
-    dirZ = dz / d;
-    speed = mps / WALK_REF3;
-    f.yaw = faunaYaw5(dirX, dirZ);
-  };
-  if (f.owner !== void 0) {
-    if (f.sit) {
-      stepBody(vol, b, { dirX: 0, dirZ: 0, jump: false }, dt);
-      return { moving: false };
-    }
-    if (pl) {
-      const d = Math.hypot(pl.x - b.x, pl.z - b.z);
-      if (d > TAME.stay && Math.abs(b.y - pl.y) < 6) {
-        walkTo(pl.x, pl.z, d > 5 ? TAME.run * K.walk * 2 : TAME.walk * K.walk);
-        f.stuck += dt;
-      } else f.stuck = 0;
-    }
-    const jump2 = speed > 0 && Math.hypot(b.vx, b.vz) < 0.05 && b.onGround && f.stuck > 1.5;
-    stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump: jump2 }, dt);
-    return { moving: speed > 0 && Math.hypot(b.vx, b.vz) > 0.05 };
-  }
-  if (f.phase === "panic") {
-    if (f.t >= CRITTER.panicS) {
-      f.home = { x: b.x, z: b.z };
-      f.pause = 0.8;
-      f.phase = "wander";
-      f.t = 0;
-    } else walkTo(b.x + (b.x - f.from.x) * 4, b.z + (b.z - f.from.z) * 4, K.flee);
-  } else if (pl && Math.hypot(b.x - pl.x, b.z - pl.z) < K.shy && Math.abs(b.y - pl.y) < 3) {
-    walkTo(b.x + (b.x - pl.x) * 4, b.z + (b.z - pl.z) * 4, K.flee);
-    f.home = { x: b.x, z: b.z };
-    f.pause = 0;
-  } else if (f.pause > 0) {
-    f.pause -= dt;
-    f.stuck = 0;
-  } else if (Math.hypot(b.x - f.goal.x, b.z - f.goal.z) < 0.4 || f.stuck > 5) {
-    f.pause = 1.5 + 3 * hash2(f.seed, Math.floor(f.clock), 5);
-    f.goal = pickGoal4(f, vol);
-    f.stuck = 0;
-  } else {
-    walkTo(f.goal.x, f.goal.z, K.walk);
-    f.stuck += dt;
-  }
-  const jump = speed > 0 && Math.hypot(b.vx, b.vz) < 0.05 && b.onGround && f.stuck > 1.5;
-  stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump }, dt);
-  return { moving: speed > 0 && Math.hypot(b.vx, b.vz) > 0.05 };
-}
-function findCritterSpot(vol, x, z, y0, anySky) {
-  for (let y = Math.floor(y0) + 12; y >= Math.floor(y0) - 12; y--) {
-    const below = vol.get(x, y - 1, z);
-    if (!isSolid(below) || isLiquidCell(below)) continue;
-    if (below !== T.GRASS && !anySky) continue;
-    if (vol.get(x, y, z) !== T.AIR || vol.get(x, y + 1, z) !== T.AIR) return null;
-    return anySky || vol.skyLight(x, y, z) <= CRITTER.skyMax ? y : null;
   }
   return null;
 }
@@ -3267,7 +3292,7 @@ function tickBreeding(list, counter) {
   return born;
 }
 var r2 = (n) => Math.round(n * 100) / 100;
-var faunaToData = (list) => list.filter((f) => !isAmbient(f.kind) || f.kind === "gato" && f.owner !== void 0).map((f) => ({ id: f.id, k: f.kind, x: r2(f.body.x), y: r2(f.body.y), z: r2(f.body.z), hp: f.hp, ...f.baby ? { b: 1, g: r2(f.grow) } : {}, ...f.rest > 0 ? { r: r2(f.rest) } : {}, ...f.kind === "gato" && f.owner !== void 0 ? { o: 1, ...f.sit ? { s: 1 } : {} } : {} }));
+var faunaToData = (list) => list.filter((f) => !isAmbient(f.kind) || f.kind === "gato" && f.owner !== void 0).map((f) => ({ id: f.id, k: f.kind, x: r2(f.body.x), y: r2(f.body.y), z: r2(f.body.z), hp: f.hp, ...f.baby ? { b: 1, g: r2(f.grow) } : {}, ...f.rest > 0 ? { r: r2(f.rest) } : {}, ...f.kind === "gato" && f.owner !== void 0 ? { o: f.owner === "eu" ? 1 : f.owner, ...f.sit ? { s: 1 } : {} } : {} }));
 function faunaFromData(raw, seed, inRegion2) {
   if (!Array.isArray(raw)) return null;
   const out = [], ids = /* @__PURE__ */ new Set(), num3 = (v) => typeof v === "number" && Number.isFinite(v);
@@ -3283,8 +3308,8 @@ function faunaFromData(raw, seed, inRegion2) {
       f.grow = num3(d.g) ? Math.min(GROW_S, Math.max(1, d.g)) : GROW_S;
     }
     f.hp = num3(d.hp) ? Math.min(maxHp(f), Math.max(1, Math.round(d.hp))) : maxHp(f);
-    if (d.k === "gato" && d.o === 1) {
-      f.owner = "eu";
+    if (d.k === "gato" && (d.o === 1 || typeof d.o === "string" && d.o.length > 0 && d.o.length <= 40)) {
+      f.owner = d.o === 1 ? "eu" : d.o;
       if (d.s === 1) f.sit = true;
     } else if (isAmbient(d.k)) continue;
     if (num3(d.r)) f.rest = Math.min(BREED_COOLDOWN_S, Math.max(0, d.r));
@@ -4814,7 +4839,18 @@ function useBed(s, x, y, z, sleep = true) {
   if (s.time > wake) s.days++;
   s.time = wake;
   clearWeather(s.weather);
-  return { ok: true, msg: "Voc\xEA dormiu at\xE9 o amanhecer. Ponto de retorno marcado." };
+  const gifts = catGifts(s, { x: footX, y, z: footZ }, "eu", Math.random);
+  return { ok: true, msg: gifts ? "Voc\xEA dormiu at\xE9 o amanhecer. Seu gato deixou um presente." : "Voc\xEA dormiu at\xE9 o amanhecer. Ponto de retorno marcado." };
+}
+function catGifts(s, bed, owner, rng) {
+  let n = 0;
+  for (const f of s.fauna) {
+    if (f.kind !== "gato" || f.owner !== owner || Math.hypot(f.body.x - bed.x, f.body.z - bed.z) > CAT_GIFT.range || Math.abs(f.body.y - bed.y) > 6) continue;
+    if (rng() >= CAT_GIFT.chance) continue;
+    restDrop(s, `presente:${f.id}:${s.days}`, giftFor(rng()), f.body.x, f.body.y, f.body.z, 1);
+    n++;
+  }
+  return n;
 }
 function bedSpawn(s) {
   const p = s.spawn;
@@ -10425,6 +10461,7 @@ var TitanRoom = class {
     if (rest.length && rest.every((o) => o.bed) && canSleep(this.world.time, isRaining(this.world))) {
       const o = rest[0];
       useBed(o.view, o.bed.x, o.bed.y, o.bed.z, true);
+      for (const q of rest) catGifts(q.view, q.bed, q.name.toLowerCase(), this.rand);
       for (const q of rest) q.bed = null;
       this.timeDirty = true;
     }
@@ -10735,6 +10772,7 @@ var TitanRoom = class {
     const asleep = [...this.players.values()].filter((o) => o.bed).length, total = this.players.size;
     if (asleep < total) return { ok: true, msg: `Na cama: ${asleep} de ${total}. A noite passa quando todos dormirem.` };
     const w = useBed(p.view, x, y, z, true);
+    for (const o of this.players.values()) if (o.bed) catGifts(o.view, o.bed, o.name.toLowerCase(), this.rand);
     for (const o of this.players.values()) o.bed = null;
     this.timeDirty = true;
     return { ok: true, msg: w.msg };
@@ -10821,7 +10859,7 @@ var TitanRoom = class {
     if (!this.world.fauna.some((e) => e.id === id)) return { ok: false };
     const hit = this.faunaNear(p, id);
     if (!hit) return { ok: false, msg: "Longe demais" };
-    const me = String(p.id), r = canPet(hit.f, me) ? petCat(p.view, hit.idx, me) : p.view.inventory.get(p.view.selected)?.item === Item.BALDE_MADEIRA ? milkFaunaFromSlot(p.view, hit.idx) : feedFaunaFromSlot(p.view, hit.idx, me, this.rand);
+    const me = p.name.toLowerCase(), r = canPet(hit.f, me) ? petCat(p.view, hit.idx, me) : p.view.inventory.get(p.view.selected)?.item === Item.BALDE_MADEIRA ? milkFaunaFromSlot(p.view, hit.idx) : feedFaunaFromSlot(p.view, hit.idx, me, this.rand);
     this.sinceFauna = TITAN_FAUNA_EVERY;
     return { ok: r.ok, ...r.msg ? { msg: r.msg } : {} };
   }
@@ -10927,10 +10965,6 @@ var TitanRoom = class {
       if (ev === "bite") out.push(this.bobberMsg(p, "bite"));
       else if (ev === "lost") out.push(this.bobberMsg(p, "lost"));
     }
-    for (const f of w.fauna) if (f.owner !== void 0 && !list.some((q) => String(q.id) === f.owner)) {
-      f.owner = void 0;
-      f.sit = false;
-    }
     const night = isNightTime(w.time);
     if (list.length && this.kind === "orvalis" && tickAmbient(w.fauna, list.map((p) => ({ x: p.view.body.x, y: p.view.body.y, z: p.view.body.z })), w.volume, night, this.rand, this.ambientCounter, dt, this.ambientState)) this.sinceFauna = TITAN_FAUNA_EVERY;
     if (list.length && w.fauna.length) {
@@ -10943,9 +10977,9 @@ var TitanRoom = class {
             np = p;
           }
         }
-        if (f.phase === "wander" && nd > TITAN_FAUNA_SIM_RADIUS) continue;
+        if (f.phase === "wander" && nd > TITAN_FAUNA_SIM_RADIUS && f.owner === void 0) continue;
         const ev = stepFauna(f, w.volume, dt, isAmbient(f.kind) ? { night, player: (() => {
-          const t = (f.owner ?? f.target ? list.find((q) => String(q.id) === (f.owner ?? f.target)) : null) ?? np;
+          const t = f.owner !== void 0 ? list.find((q) => q.name.toLowerCase() === f.owner) ?? null : (f.target ? list.find((q) => String(q.id) === f.target) : null) ?? np;
           return t ? { x: t.view.body.x, y: t.view.body.y, z: t.view.body.z } : null;
         })() } : void 0);
         this.faunaMoving.set(f.id, ev.moving);
@@ -11013,7 +11047,7 @@ var TitanRoom = class {
       this.sinceFauna = 0;
       for (const p of list) {
         const near = w.fauna.map((f) => ({ f, d: Math.hypot(f.body.x - p.view.body.x, f.body.z - p.view.body.z) })).filter((e) => e.d <= TITAN_FAUNA_SHOW_RADIUS).sort((a, b) => a.d - b.d).slice(0, TITAN_FAUNA_SHOW_MAX);
-        out.push({ to: p.id, msg: { t: "fauna", list: near.map((e) => this.wireFauna(e.f, String(p.id))) } });
+        out.push({ to: p.id, msg: { t: "fauna", list: near.map((e) => this.wireFauna(e.f, p.name.toLowerCase())) } });
       }
     }
     this.sinceCreatures += dt;
