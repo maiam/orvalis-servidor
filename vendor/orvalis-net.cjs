@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.360.0 (657113f) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.361.0 (77bffe3) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -806,7 +806,8 @@ var KILL_XP = {
   morcego: { xp: 6, level: 2 },
   passaro: { xp: 2, level: 1 },
   salmao: { xp: 2, level: 1 },
-  // salmão: ADR 0255
+  hiena: { xp: 5, level: 3 },
+  // hiena = aranha comum (ADR 0255) // salmão: ADR 0255
   porco: { xp: 3, level: 1 },
   vaca: { xp: 3, level: 1 },
   ovelha: { xp: 3, level: 1 },
@@ -948,7 +949,7 @@ function hoeResult(v, block, x, y, z) {
 var shovelResult = (block) => block === T.GRASS || block === T.DIRT ? T.PATH : null;
 
 // src/titan/items.ts
-var Item = { SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, ROCK_SHARD: 5, FROST_SHARD: 6, CAPSULE: 7, LANTERN: 8, WORKBENCH: 9, ICE_LENS: 10, EMBER: 11, GLASS_REED: 12, SLAB: 13, MARCO: 14, PAINEL: 15, NOZ: 16, COPPER_SHARD: 17, COPPER_INGOT: 18, DRY_REED: 19, STONE_PICK: 20, BRAZIER: 21, STONE_DAGGER: 22, COPPER_PICK: 23, COPPER_DAGGER: 24, PLATE: 25, CARAPACE: 26, RAW_MEAT: 27, COOKED_MEAT: 28, EMBER_BLOCK: 29, NOZ_TORRADA: 30, ESTEIRA: 31, ESCADA: 32, BAU: 33, CAMA: 34, BALDE: 35, BALDE_CHEIO: 36, BLOCO_JUNCO: 37, LAJE_JUNCO: 38, DEGRAU_JUNCO: 39, CADEIRA_JUNCO: 40, PORTA_JUNCO: 41, GRASS: 42, DIRT: 43, STONE: 44, BEACH: 45, LOG_OAK: 46, LEAVES_OAK: 47, LOG_CHERRY: 48, LEAVES_CHERRY: 49, LOG_BIRCH: 50, LEAVES_BIRCH: 51, TABUA_CARVALHO: 52, TABUA_CEREJEIRA: 53, TABUA_BETULA: 54, HASTE: 55, MESA_CARPINTARIA: 56, PEDRA_LISA: 57, TIJOLO_PEDRA: 58, LAJE_PEDRA: 59, DEGRAU_PEDRA: 60, MURETA_PEDRA: 61, TERRA_ARADA_SECA: 62, TERRA_ARADA_UMIDA: 63, CAMINHO_TERRA: 64, TERRA_INFERTIL: 65, BLOCO_ARGILA: 66, BLOCO_TIJOLOS: 67, BOLA_ARGILA: 68, TIJOLO: 69, PICARETA_MADEIRA: 70, PICARETA_PEDRA: 71, MACHADO_MADEIRA: 72, MACHADO_PEDRA: 73, PA_MADEIRA: 74, PA_PEDRA: 75, ENXADA_MADEIRA: 76, ENXADA_PEDRA: 77, SEMENTE_TRIGO: 78, TRIGO: 79, CENOURA: 80, BATATA: 81, TOMATE: 82, FORNALHA: 83, CARVAO_VEGETAL: 84, TOCHA: 85, CARVAO: 87, BLOCO_CARVAO: 88, COURO: 89, LA: 90, PENA: 91, PORCO_CRU: 92, PORCO_ASSADO: 93, BOVINA_CRUA: 94, BIFE: 95, CARNEIRO_CRU: 96, CARNEIRO_ASSADO: 97, FRANGO_CRU: 98, FRANGO_ASSADO: 99, BETERRABA: 100, SEMENTE_BETERRABA: 101, SEMENTE_ABOBORA: 102, SEMENTE_MELANCIA: 103, FATIA_MELANCIA: 104, BLOCO_ABOBORA: 105, VARA_PESCA: 106, BACALHAU_CRU: 107, SALMAO_CRU: 108, BAIACU: 109, PEIXE_TROPICAL: 110, BACALHAU_ASSADO: 111, SALMAO_ASSADO: 112, BOIA: 113, LINHA: 114, ERVA_MARINHA: 115, ALGA: 116, ALGA_SECA: 117, BLOCO_ALGA_SECA: 118, CORAL_VIVO: 123, CORAL_MORTO: 128, GORGONIA_VIVA: 133, GORGONIA_MORTA: 138, BLOCO_CORAL_VIVO: 143, BLOCO_CORAL_MORTO: 148, BOTE_CARVALHO: 153, BOTE_BETULA: 154, BOTE_CEREJEIRA: 155, LAJE_CARVALHO: 156, LAJE_CEREJEIRA: 157, LAJE_BETULA: 158, DEGRAU_CARVALHO: 159, DEGRAU_CEREJEIRA: 160, DEGRAU_BETULA: 161, CERCA_CARVALHO: 162, CERCA_CEREJEIRA: 163, CERCA_BETULA: 164, PORTAO_CARVALHO: 165, PORTAO_CEREJEIRA: 166, PORTAO_BETULA: 167, PORTA_CARVALHO: 168, PORTA_CEREJEIRA: 169, PORTA_BETULA: 170, ALCAPAO_CARVALHO: 171, ALCAPAO_CEREJEIRA: 172, ALCAPAO_BETULA: 173, ESPADA_MADEIRA: 174, ESPADA_PEDRA: 175, FOGUEIRA: 176, CLAVA_MADEIRA: 177, VIDRO: 178, CAMA_PALHA: 179, CAMA_BRANCA: 180, BAU_CARVALHO: 181, CAMA_PALHA_CEREJEIRA: 182, CAMA_BRANCA_CEREJEIRA: 183, CAMA_PALHA_BETULA: 184, CAMA_BRANCA_BETULA: 185, BAU_CEREJEIRA: 186, BAU_BETULA: 187, ARCO: 188, FLECHA: 189, BALDE_MADEIRA: 190, BALDE_MADEIRA_CHEIO: 191, BALDE_MADEIRA_LEITE: 192, MACA: 193, MUDA_CARVALHO: 194, MUDA_CEREJEIRA: 195, MUDA_BETULA: 196, COBRE_BRUTO: 197, LINGOTE_COBRE: 198, FERRO_BRUTO: 199, LINGOTE_FERRO: 200, PICARETA_COBRE: 201, MACHADO_COBRE: 202, PA_COBRE: 203, ENXADA_COBRE: 204, ESPADA_COBRE: 205, PICARETA_FERRO: 206, MACHADO_FERRO: 207, PA_FERRO: 208, ENXADA_FERRO: 209, ESPADA_FERRO: 210, OURO_BRUTO: 211, LINGOTE_OURO: 212, DIAMANTE: 213, PICARETA_OURO: 214, MACHADO_OURO: 215, PA_OURO: 216, ENXADA_OURO: 217, ESPADA_OURO: 218, PICARETA_DIAMANTE: 219, MACHADO_DIAMANTE: 220, PA_DIAMANTE: 221, ENXADA_DIAMANTE: 222, ESPADA_DIAMANTE: 223, BLOCO_FERRO: 224, BLOCO_OURO: 225, BLOCO_COBRE: 226, BLOCO_DIAMANTE: 227, BLOCO_FERRO_BRUTO: 228, BLOCO_OURO_BRUTO: 229, BLOCO_COBRE_BRUTO: 230, CAPACETE_COBRE: 231, PEITORAL_COBRE: 232, CALCAS_COBRE: 233, BOTAS_COBRE: 234, CAPACETE_FERRO: 235, PEITORAL_FERRO: 236, CALCAS_FERRO: 237, BOTAS_FERRO: 238, CAPACETE_OURO: 239, PEITORAL_OURO: 240, CALCAS_OURO: 241, BOTAS_OURO: 242, CAPACETE_DIAMANTE: 243, PEITORAL_DIAMANTE: 244, CALCAS_DIAMANTE: 245, BOTAS_DIAMANTE: 246, COGUMELO_VERMELHO: 247, COGUMELO_AZUL: 248, FIO: 251, OLHO_ARANHA: 252 };
+var Item = { SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, ROCK_SHARD: 5, FROST_SHARD: 6, CAPSULE: 7, LANTERN: 8, WORKBENCH: 9, ICE_LENS: 10, EMBER: 11, GLASS_REED: 12, SLAB: 13, MARCO: 14, PAINEL: 15, NOZ: 16, COPPER_SHARD: 17, COPPER_INGOT: 18, DRY_REED: 19, STONE_PICK: 20, BRAZIER: 21, STONE_DAGGER: 22, COPPER_PICK: 23, COPPER_DAGGER: 24, PLATE: 25, CARAPACE: 26, RAW_MEAT: 27, COOKED_MEAT: 28, EMBER_BLOCK: 29, NOZ_TORRADA: 30, ESTEIRA: 31, ESCADA: 32, BAU: 33, CAMA: 34, BALDE: 35, BALDE_CHEIO: 36, BLOCO_JUNCO: 37, LAJE_JUNCO: 38, DEGRAU_JUNCO: 39, CADEIRA_JUNCO: 40, PORTA_JUNCO: 41, GRASS: 42, DIRT: 43, STONE: 44, BEACH: 45, LOG_OAK: 46, LEAVES_OAK: 47, LOG_CHERRY: 48, LEAVES_CHERRY: 49, LOG_BIRCH: 50, LEAVES_BIRCH: 51, TABUA_CARVALHO: 52, TABUA_CEREJEIRA: 53, TABUA_BETULA: 54, HASTE: 55, MESA_CARPINTARIA: 56, PEDRA_LISA: 57, TIJOLO_PEDRA: 58, LAJE_PEDRA: 59, DEGRAU_PEDRA: 60, MURETA_PEDRA: 61, TERRA_ARADA_SECA: 62, TERRA_ARADA_UMIDA: 63, CAMINHO_TERRA: 64, TERRA_INFERTIL: 65, BLOCO_ARGILA: 66, BLOCO_TIJOLOS: 67, BOLA_ARGILA: 68, TIJOLO: 69, PICARETA_MADEIRA: 70, PICARETA_PEDRA: 71, MACHADO_MADEIRA: 72, MACHADO_PEDRA: 73, PA_MADEIRA: 74, PA_PEDRA: 75, ENXADA_MADEIRA: 76, ENXADA_PEDRA: 77, SEMENTE_TRIGO: 78, TRIGO: 79, CENOURA: 80, BATATA: 81, TOMATE: 82, FORNALHA: 83, CARVAO_VEGETAL: 84, TOCHA: 85, CARVAO: 87, BLOCO_CARVAO: 88, COURO: 89, LA: 90, PENA: 91, PORCO_CRU: 92, PORCO_ASSADO: 93, BOVINA_CRUA: 94, BIFE: 95, CARNEIRO_CRU: 96, CARNEIRO_ASSADO: 97, FRANGO_CRU: 98, FRANGO_ASSADO: 99, BETERRABA: 100, SEMENTE_BETERRABA: 101, SEMENTE_ABOBORA: 102, SEMENTE_MELANCIA: 103, FATIA_MELANCIA: 104, BLOCO_ABOBORA: 105, VARA_PESCA: 106, BACALHAU_CRU: 107, SALMAO_CRU: 108, BAIACU: 109, PEIXE_TROPICAL: 110, BACALHAU_ASSADO: 111, SALMAO_ASSADO: 112, BOIA: 113, LINHA: 114, ERVA_MARINHA: 115, ALGA: 116, ALGA_SECA: 117, BLOCO_ALGA_SECA: 118, CORAL_VIVO: 123, CORAL_MORTO: 128, GORGONIA_VIVA: 133, GORGONIA_MORTA: 138, BLOCO_CORAL_VIVO: 143, BLOCO_CORAL_MORTO: 148, BOTE_CARVALHO: 153, BOTE_BETULA: 154, BOTE_CEREJEIRA: 155, LAJE_CARVALHO: 156, LAJE_CEREJEIRA: 157, LAJE_BETULA: 158, DEGRAU_CARVALHO: 159, DEGRAU_CEREJEIRA: 160, DEGRAU_BETULA: 161, CERCA_CARVALHO: 162, CERCA_CEREJEIRA: 163, CERCA_BETULA: 164, PORTAO_CARVALHO: 165, PORTAO_CEREJEIRA: 166, PORTAO_BETULA: 167, PORTA_CARVALHO: 168, PORTA_CEREJEIRA: 169, PORTA_BETULA: 170, ALCAPAO_CARVALHO: 171, ALCAPAO_CEREJEIRA: 172, ALCAPAO_BETULA: 173, ESPADA_MADEIRA: 174, ESPADA_PEDRA: 175, FOGUEIRA: 176, CLAVA_MADEIRA: 177, VIDRO: 178, CAMA_PALHA: 179, CAMA_BRANCA: 180, BAU_CARVALHO: 181, CAMA_PALHA_CEREJEIRA: 182, CAMA_BRANCA_CEREJEIRA: 183, CAMA_PALHA_BETULA: 184, CAMA_BRANCA_BETULA: 185, BAU_CEREJEIRA: 186, BAU_BETULA: 187, ARCO: 188, FLECHA: 189, BALDE_MADEIRA: 190, BALDE_MADEIRA_CHEIO: 191, BALDE_MADEIRA_LEITE: 192, MACA: 193, MUDA_CARVALHO: 194, MUDA_CEREJEIRA: 195, MUDA_BETULA: 196, COBRE_BRUTO: 197, LINGOTE_COBRE: 198, FERRO_BRUTO: 199, LINGOTE_FERRO: 200, PICARETA_COBRE: 201, MACHADO_COBRE: 202, PA_COBRE: 203, ENXADA_COBRE: 204, ESPADA_COBRE: 205, PICARETA_FERRO: 206, MACHADO_FERRO: 207, PA_FERRO: 208, ENXADA_FERRO: 209, ESPADA_FERRO: 210, OURO_BRUTO: 211, LINGOTE_OURO: 212, DIAMANTE: 213, PICARETA_OURO: 214, MACHADO_OURO: 215, PA_OURO: 216, ENXADA_OURO: 217, ESPADA_OURO: 218, PICARETA_DIAMANTE: 219, MACHADO_DIAMANTE: 220, PA_DIAMANTE: 221, ENXADA_DIAMANTE: 222, ESPADA_DIAMANTE: 223, BLOCO_FERRO: 224, BLOCO_OURO: 225, BLOCO_COBRE: 226, BLOCO_DIAMANTE: 227, BLOCO_FERRO_BRUTO: 228, BLOCO_OURO_BRUTO: 229, BLOCO_COBRE_BRUTO: 230, CAPACETE_COBRE: 231, PEITORAL_COBRE: 232, CALCAS_COBRE: 233, BOTAS_COBRE: 234, CAPACETE_FERRO: 235, PEITORAL_FERRO: 236, CALCAS_FERRO: 237, BOTAS_FERRO: 238, CAPACETE_OURO: 239, PEITORAL_OURO: 240, CALCAS_OURO: 241, BOTAS_OURO: 242, CAPACETE_DIAMANTE: 243, PEITORAL_DIAMANTE: 244, CALCAS_DIAMANTE: 245, BOTAS_DIAMANTE: 246, COGUMELO_VERMELHO: 247, COGUMELO_AZUL: 248, FIO: 251, OLHO_ARANHA: 252, CARNE_HIENA: 254 };
 var ITEM_NAMES = {
   1: "Areia ocre",
   2: "Areia \xFAmida",
@@ -1022,13 +1023,14 @@ ITEM_NAMES[Item.COGUMELO_VERMELHO] = "Cogumelo Vermelho";
 ITEM_NAMES[Item.COGUMELO_AZUL] = "Cogumelo Azul";
 ITEM_NAMES[Item.FIO] = "Fio";
 ITEM_NAMES[Item.OLHO_ARANHA] = "Olho de Aranha";
+ITEM_NAMES[Item.CARNE_HIENA] = "Carne de Hiena";
 ITEM_NAMES[Item.MACA] = "Ma\xE7\xE3";
 ITEM_NAMES[Item.BALDE_MADEIRA] = "Balde de Madeira";
 ITEM_NAMES[Item.BALDE_MADEIRA_CHEIO] = "Balde de Madeira com \xC1gua";
 ITEM_NAMES[Item.BALDE_MADEIRA_LEITE] = "Balde de Madeira com Leite";
 ITEM_NAMES[Item.HASTE] = "Haste de Madeira";
 var maxStack = (item) => item === Item.CAPSULE || item === Item.LANTERN || item === Item.WORKBENCH || isBucket(item) || isMilkBucket(item) || isTool(item) || item >= Item.CAPACETE_COBRE && item <= Item.BOTAS_DIAMANTE ? 1 : 64;
-var isItem = (n) => Number.isInteger(n) && n >= 1 && (n <= 118 || n >= 123 && n <= 248 || n === 251 || n === 252) && n !== 86 && n !== 113;
+var isItem = (n) => Number.isInteger(n) && n >= 1 && (n <= 118 || n >= 123 && n <= 248 || n === 251 || n === 252 || n === 254) && n !== 86 && n !== 113;
 var isBoatItem = (item) => item === Item.BOTE_CARVALHO || item === Item.BOTE_BETULA || item === Item.BOTE_CEREJEIRA;
 var isBucket = (item) => item === Item.BALDE || item === Item.BALDE_CHEIO || item === Item.BALDE_MADEIRA || item === Item.BALDE_MADEIRA_CHEIO;
 var isMilkBucket = (item) => item === Item.BALDE_MADEIRA_LEITE;
@@ -1113,6 +1115,7 @@ var FOOD = {
   [Item.BATATA]: { hunger: 1, saturation: 0.6 },
   [Item.TOMATE]: { hunger: 2, saturation: 2.4 },
   [Item.PORCO_CRU]: { hunger: 3, saturation: 1.8 },
+  [Item.CARNE_HIENA]: { hunger: 3, saturation: 1.8 },
   [Item.PORCO_ASSADO]: { hunger: 8, saturation: 12.8 },
   [Item.BOVINA_CRUA]: { hunger: 3, saturation: 1.8 },
   [Item.BIFE]: { hunger: 8, saturation: 12.8 },
@@ -2540,6 +2543,8 @@ function findSnakeSpot(vol, x, z, y0) {
 // src/titan/spider.ts
 var isSpider = (k3) => k3 === "aranha" || k3 === "aranhaCaverna" || k3 === "rainha";
 var QUEEN = { hp: 100, width: 2.2, height: 1.2, biteRange: 2.4, damage: 6, biteGapS: 1.5, chaseSpeed: 3.6, sight: 20, leash: 14, respawnS: 600, awake: 40, minSpawnDist: 12, rageS: 30 };
+var isHyena = (k3) => k3 === "hiena";
+var HYENA = { hp: 16, width: 0.9, height: 1.1, biteRange: 1.5 };
 var SPIDER = {
   aranha: { hp: 16, width: 1.4, height: 0.9, biteRange: 1.5 },
   aranhaCaverna: { hp: 12, width: 0.7, height: 0.5, biteRange: 1 },
@@ -2579,8 +2584,8 @@ function stepSpider(f, vol, dt, env) {
   f.hurt += dt;
   if (f.baby) f.baby = false;
   if (f.bite !== void 0 && f.bite > 0) f.bite -= dt;
-  const b = f.body, pl = env.player, queen = f.kind === "rainha", K = queen ? QUEEN : SPIDER[f.kind];
-  const dark = queen || spiderLight(vol, Math.floor(b.x), Math.floor(b.y + 0.1), Math.floor(b.z)) <= SPIDER.darkMax;
+  const b = f.body, pl = env.player, queen = f.kind === "rainha", hyena = isHyena(f.kind), K = queen ? QUEEN : hyena ? HYENA : SPIDER[f.kind];
+  const dark = queen || hyena || spiderLight(vol, Math.floor(b.x), Math.floor(b.y + 0.1), Math.floor(b.z)) <= SPIDER.darkMax;
   const d = pl ? Math.hypot(b.x - pl.x, b.z - pl.z) : Infinity;
   const sight = queen ? QUEEN.sight : SPIDER.sight, leashed = queen && Math.hypot(b.x - f.home.x, b.z - f.home.z) > QUEEN.leash;
   const sees = !!pl && dark && !leashed && d <= sight && Math.abs(b.y - pl.y) < 6;
@@ -2632,14 +2637,14 @@ function stepSpider(f, vol, dt, env) {
   stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump }, dt);
   return { moving: speed > 0 && Math.hypot(b.vx, b.vz) > 0.05, bite };
 }
-function findSpiderSpot(vol, x, z, y0) {
+function findSpiderSpot(vol, x, z, y0, lightMax = SPIDER.spawnLightMax) {
   const inHall = vol.gen.inHall;
   if (!inHall) return null;
   for (let y = Math.floor(y0) + 10; y >= Math.floor(y0) - 10; y--) {
     const below = vol.get(x, y - 1, z);
     if (!isSolid(below) || below === T.LAKE) continue;
     if (vol.get(x, y, z) !== T.AIR || vol.get(x, y + 1, z) !== T.AIR || !inHall.call(vol.gen, x, y, z)) return null;
-    return spiderLight(vol, x, y, z) <= SPIDER.spawnLightMax ? y : null;
+    return spiderLight(vol, x, y, z) <= lightMax ? y : null;
   }
   return null;
 }
@@ -2883,6 +2888,8 @@ var FAUNA_KINDS = {
   // ADR 0255: ambiente de floresta e vila (`critters.ts`)
   gato: { name: "Gato", hp: CRITTER.gato.hp, width: CRITTER.gato.width, height: CRITTER.gato.height, walk: CRITTER.gato.walk, panic: 1, weight: 0 },
   // ADR 0255: só na vila; vida e caixa da Wiki
+  hiena: { name: "Hiena", hp: HYENA.hp, width: HYENA.width, height: HYENA.height, walk: SPIDER.walk, panic: 1, weight: 0 },
+  // ADR 0255: da caverna, vida e dano da aranha comum
   rainha: { name: "Rainha das Aranhas", hp: QUEEN.hp, width: QUEEN.width, height: QUEEN.height, walk: SPIDER.walk, panic: 1, weight: 0 }
   // ADR 0251: chefe da câmara do labirinto
 };
@@ -2894,9 +2901,9 @@ var GROUP_CHANCE_V3 = 0.4;
 var groupChanceFor = (version) => version >= 4 ? GROUP_CHANCE : GROUP_CHANCE_V3;
 var PANIC_S = 5;
 var BAT_RAGE_S = 10;
-var isAmbient = (k3) => isFlyer(k3) || isSnake(k3) || isSpider(k3) || isFish(k3) || isCritter(k3);
-var revides = (k3) => k3 === "morcego" || isSnake(k3) || isSpider(k3);
-var biteOf = (k3) => k3 === "rainha" ? { damage: QUEEN.damage, hurt: "rainha", msg: "A Rainha das Aranhas te mordeu." } : isSpider(k3) ? { damage: SPIDER.damage, hurt: "aranha", msg: k3 === "aranha" ? "A aranha te mordeu." : "A aranha-da-caverna te mordeu." } : isSnake(k3) ? { damage: SNAKE.damage, hurt: "cobra", msg: "A cobra te mordeu." } : { damage: FLYER.morcego.damage, hurt: "morcego", msg: "O morcego te mordeu." };
+var isAmbient = (k3) => isFlyer(k3) || isSnake(k3) || isSpider(k3) || isFish(k3) || isCritter(k3) || isHyena(k3);
+var revides = (k3) => k3 === "morcego" || isSnake(k3) || isSpider(k3) || isHyena(k3);
+var biteOf = (k3) => isHyena(k3) ? { damage: SPIDER.damage, hurt: "hiena", msg: "A hiena te mordeu." } : k3 === "rainha" ? { damage: QUEEN.damage, hurt: "rainha", msg: "A Rainha das Aranhas te mordeu." } : isSpider(k3) ? { damage: SPIDER.damage, hurt: "aranha", msg: k3 === "aranha" ? "A aranha te mordeu." : "A aranha-da-caverna te mordeu." } : isSnake(k3) ? { damage: SNAKE.damage, hurt: "cobra", msg: "A cobra te mordeu." } : { damage: FLYER.morcego.damage, hurt: "morcego", msg: "O morcego te mordeu." };
 var WALK_REF4 = 4.3;
 var WANDER_RADIUS = 6;
 var SPAWN_MIN_Y = 64;
@@ -2921,6 +2928,7 @@ var BREED_FOOD = {
   salmao: [],
   esquilo: [],
   gato: [],
+  hiena: [],
   // voadores e a cobra não cruzam (Wiki: morcego não se reproduz; ADR 0206)
   galinha: [Item.SEMENTE_TRIGO, Item.SEMENTE_BETERRABA, Item.SEMENTE_ABOBORA, Item.SEMENTE_MELANCIA]
   // Wiki: sementes de trigo, beterraba, abóbora e melancia (ADR 0160, Fase 4)
@@ -2972,7 +2980,7 @@ function pickGoal5(f, vol) {
 function stepFauna(f, vol, dt, env) {
   if (isFlyer(f.kind)) return stepFlyer(f, vol, dt, env ?? { night: false, player: null });
   if (isSnake(f.kind)) return stepSnake(f, vol, dt, env ?? { night: false, player: null });
-  if (isSpider(f.kind)) return stepSpider(f, vol, dt, env ?? { night: false, player: null });
+  if (isSpider(f.kind) || isHyena(f.kind)) return stepSpider(f, vol, dt, env ?? { night: false, player: null });
   if (isCritter(f.kind)) return stepCritter(f, vol, dt, env ?? { night: false, player: null });
   if (isFish(f.kind)) return stepFish(f, vol, dt, env ?? { night: false, player: null });
   const K = FAUNA_KINDS[f.kind];
@@ -3034,7 +3042,7 @@ function hurtFauna(f, damage, fromX, fromZ, knock = 1) {
   f.from = { x: fromX, z: fromZ };
   if (revides(f.kind)) {
     f.phase = "chase";
-    f.rage = isSpider(f.kind) ? SPIDER.rageS : isSnake(f.kind) ? SNAKE.rageS : BAT_RAGE_S;
+    f.rage = isSpider(f.kind) || isHyena(f.kind) ? SPIDER.rageS : isSnake(f.kind) ? SNAKE.rageS : BAT_RAGE_S;
     f.roost = void 0;
   } else {
     f.phase = "panic";
@@ -3077,6 +3085,10 @@ function faunaLoot(kind, seed, roll2, baby = false) {
   if (isSpider(kind)) {
     add(Item.FIO, r(2, 0, 2));
     if (hash2(seed, roll2, 711) < 1 / 3) add(Item.OLHO_ARANHA, 1);
+    return out;
+  }
+  if (isHyena(kind)) {
+    add(Item.CARNE_HIENA, r(5, 1, 2));
     return out;
   }
   if (isCritter(kind)) return out;
@@ -9797,6 +9809,10 @@ var AMBIENT = {
   // teto de aranhas vivas na sala (eram 8)
   caveSpiderShare: 0.35,
   // fração das aranhas que são da caverna
+  hyenaCap: 3,
+  // hienas por jogador (a 48 m; ADR 0255), só no salão e no labirinto
+  hyenaTotal: 8,
+  hyenaChance: 0.5,
   squirrelCap: 4,
   // esquilos por jogador (a 48 m; ADR 0255)
   squirrelTotal: 12,
@@ -9917,6 +9933,16 @@ function tickAmbient(list, players, vol, night, rng, counter, dt, st) {
           born++;
           fish++;
         }
+        break;
+      }
+    }
+    if (vol.gen.inHall && list.reduce((n, f) => n + (f.kind === "hiena" ? 1 : 0), 0) < AMBIENT.hyenaTotal && list.reduce((n, f) => n + (f.kind === "hiena" && Math.hypot(f.body.x - p.x, f.body.z - p.z) <= AMBIENT.count ? 1 : 0), 0) < AMBIENT.hyenaCap && rng() < AMBIENT.hyenaChance) {
+      for (let t = 0; t < AMBIENT.caveTries; t++) {
+        const a = rng() * Math.PI * 2, r = AMBIENT.near + rng() * (AMBIENT.far - AMBIENT.near), x = Math.floor(p.x + Math.cos(a) * r), z = Math.floor(p.z + Math.sin(a) * r);
+        const y = findSpiderSpot(vol, x, z, p.y, 15);
+        if (y === null) continue;
+        list.push(spawn(counter, "hiena", x + 0.5, y, z + 0.5, rng));
+        born++;
         break;
       }
     }
