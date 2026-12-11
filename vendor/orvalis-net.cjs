@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.357.0 (3411b78) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.358.0 (b4b6ee6) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -752,13 +752,19 @@ var MAX_AIR = 15;
 var MAX_HEALTH_CAP = 30;
 var AIR_RECOVERY_PER_S = MAX_AIR / 2;
 var SHIELD_MAX = 10;
-var newVitals = () => ({ health: MAX_HEALTH, maxHealth: MAX_HEALTH, hunger: MAX_HUNGER, maxHunger: MAX_HUNGER, saturation: 5, exhaustion: 0, air: MAX_AIR, maxAir: MAX_AIR, regenTimer: 0, starveTimer: 0, drownTimer: 0, shield: SHIELD_MAX, shieldTimer: 0 });
+var newVitals = () => ({ health: MAX_HEALTH, maxHealth: MAX_HEALTH, hunger: MAX_HUNGER, maxHunger: MAX_HUNGER, saturation: 5, exhaustion: 0, air: MAX_AIR, maxAir: MAX_AIR, regenTimer: 0, starveTimer: 0, drownTimer: 0, shield: SHIELD_MAX, shieldTimer: 0, poison: 0, poisonTimer: 0 });
 var isDead = (v) => v.health <= 0;
 function eat(v, food) {
   if (v.hunger >= v.maxHunger) return false;
   v.hunger = Math.min(v.maxHunger, v.hunger + food.hunger);
   v.saturation = Math.min(v.hunger, v.saturation + food.saturation);
   return true;
+}
+function applyPoison(v, seconds) {
+  if (seconds > 0) {
+    if (v.poison <= 0) v.poisonTimer = 0;
+    v.poison = Math.max(v.poison, seconds);
+  }
 }
 function revive(v) {
   Object.assign(v, newVitals());
@@ -1114,6 +1120,8 @@ var FOOD = {
   [Item.FRANGO_ASSADO]: { hunger: 6, saturation: 7.2 },
   [Item.BETERRABA]: { hunger: 1, saturation: 1.2 },
   [Item.FATIA_MELANCIA]: { hunger: 2, saturation: 1.2 },
+  [Item.OLHO_ARANHA]: { hunger: 2, saturation: 3.2 },
+  // Olho de Aranha: Wiki fome 2, saturação 3,2 (ADR 0254)
   [Item.BACALHAU_CRU]: { hunger: 2, saturation: 0.4 },
   [Item.SALMAO_CRU]: { hunger: 2, saturation: 0.4 },
   [Item.BACALHAU_ASSADO]: { hunger: 5, saturation: 6 },
@@ -1123,6 +1131,8 @@ var FOOD = {
   [Item.COGUMELO_VERMELHO]: MUSHROOM_FOOD,
   [Item.COGUMELO_AZUL]: MUSHROOM_FOOD
 };
+var FOOD_POISON_S = { [Item.OLHO_ARANHA]: 5 };
+var poisonOf = (item) => FOOD_POISON_S[item] ?? 0;
 var foodOf = (item) => FOOD[item] ?? null;
 var TIER_LEVEL = { wood: 0, rock: 1, copper: 1, iron: 2, gold: 0, diamond: 3 };
 var TOOLS = {
@@ -1490,6 +1500,8 @@ var RECIPES = [
   { id: "carvao-betula", name: "Carv\xE3o Vegetal (tora de b\xE9tula)", group: "materiais", result: { item: Item.CARVAO_VEGETAL, count: 1 }, ingredients: [{ item: Item.LOG_BIRCH, count: 1 }], station: "furnace", world: "orvalis" },
   { id: "linha-la", name: "Linha (da l\xE3)", group: "materiais", result: { item: Item.LINHA, count: 4 }, ingredients: [{ item: Item.LA, count: 1 }], station: "personal", world: "orvalis" },
   // o inverso da receita da Wiki (4 fios = 1 lã); sem aranhas, a lã é a fonte (ADR 0134)
+  { id: "linha-fio", name: "Linha (do fio)", group: "materiais", result: { item: Item.LINHA, count: 1 }, ingredients: [{ item: Item.FIO, count: 1 }], station: "personal", world: "orvalis" },
+  // ADR 0254: o Fio das aranhas vira Linha (1:1; a Wiki trata fio e linha como a mesma coisa)
   { id: "vara-pesca", name: "Vara de Pesca", group: "ferramentas", result: { item: Item.VARA_PESCA, count: 1 }, ingredients: [{ item: Item.HASTE, count: 3 }, { item: Item.LINHA, count: 2 }], station: "workbench", world: "orvalis" },
   { id: "alga-seca", name: "Alga Seca", group: "materiais", result: { item: Item.ALGA_SECA, count: 1 }, ingredients: [{ item: Item.ALGA, count: 1 }], station: "furnace", world: "orvalis" },
   // Wiki: a alga assada vira alga seca (ADR 0135)
@@ -4505,7 +4517,12 @@ function eatFromSlot(s, slot) {
   const food = stack ? foodOf(stack.item) : null;
   if (!stack || !food) return { ok: false };
   if (!eat(s.vitals, food)) return { ok: false, msg: "Sem fome agora" };
+  const poison = poisonOf(stack.item);
   s.inventory.consume(slot);
+  if (poison > 0) {
+    applyPoison(s.vitals, poison);
+    return { ok: true, msg: "Voc\xEA foi envenenado" };
+  }
   return { ok: true };
 }
 function furnaceAt(s, x, y, z) {
@@ -10141,7 +10158,7 @@ var TitanRoom = class {
     }
     if (!!v.fishing !== !!fishBefore || v.fishing?.phase !== fishBefore?.phase) out.push(this.bobberMsg(p));
     this.dirty = true;
-    return [{ to: p.id, msg: { t: "applied", seq, ok: r.ok, ...r.ok && a.k === "eat" ? { fed: { hunger: v.vitals.hunger, saturation: v.vitals.saturation } } : {}, ...r.msg ? { msg: r.msg } : {}, ...r.open !== void 0 ? { open: r.open } : {}, ...r.hit && r.hit.damage > 0 ? { hit: { d: Math.round(r.hit.damage * 10) / 10, ...r.hit.crit ? { c: 1 } : {}, ...r.hit.dead ? { k: 1 } : {} } } : {}, bag: v.inventory.toData() } }, ...out, ...this.flush()];
+    return [{ to: p.id, msg: { t: "applied", seq, ok: r.ok, ...r.ok && a.k === "eat" ? { fed: { hunger: v.vitals.hunger, saturation: v.vitals.saturation, ...v.vitals.poison > 0 ? { poison: v.vitals.poison } : {} } } : {}, ...r.msg ? { msg: r.msg } : {}, ...r.open !== void 0 ? { open: r.open } : {}, ...r.hit && r.hit.damage > 0 ? { hit: { d: Math.round(r.hit.damage * 10) / 10, ...r.hit.crit ? { c: 1 } : {}, ...r.hit.dead ? { k: 1 } : {} } } : {}, bag: v.inventory.toData() } }, ...out, ...this.flush()];
   }
   // ---- A vila (ADR 0210) ----
   /** Depois de um jogador pôr bloco: o que é obra dentro da vila vira alvo do Tomé, e o NPC mais perto corre a avisar (no máximo 1 aviso por `warnCooldownS` por jogador). */
