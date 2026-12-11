@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.355.0 (b193c3b) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.356.0 (cefdb12) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -9499,20 +9499,20 @@ var AMBIENT = {
   everyS: 2,
   birdCap: 4,
   // passarinhos por jogador (a 48 m)
-  batCap: 3,
-  // morcegos por jogador (a 48 m)
+  batCap: 6,
+  // morcegos por jogador (a 48 m; ADR 0252: eram 3)
   snakeCap: 3,
   // cobras por jogador (a 48 m; ADR 0238)
   snakeTotal: 8,
   // teto de cobras vivas na sala
-  spiderCap: 3,
-  // aranhas por jogador (a 48 m; ADR 0249)
-  spiderTotal: 8,
-  // teto de aranhas vivas na sala
+  spiderCap: 6,
+  // aranhas por jogador (a 48 m; ADR 0249; eram 3 na ADR 0252)
+  spiderTotal: 16,
+  // teto de aranhas vivas na sala (eram 8)
   caveSpiderShare: 0.35,
   // fração das aranhas que são da caverna
-  total: 24,
-  // teto de voadores vivos na sala
+  total: 32,
+  // teto de voadores vivos na sala (eram 24)
   near: 10,
   far: 30,
   // anel de nascimento (m)
@@ -9521,10 +9521,18 @@ var AMBIENT = {
   despawn: 56,
   // some depois disto, de todos os jogadores
   birdChance: 0.6,
-  batChance: 0.35,
+  batChance: 0.7,
   snakeChance: 0.25,
-  spiderChance: 0.3,
-  tries: 6
+  spiderChance: 0.7,
+  tries: 6,
+  caveTries: 16,
+  // sorteios de lugar para morcego e aranha: o salão e o labirinto são estreitos perto de quem joga (ADR 0252)
+  villageMargin: 3
+  // os voadores não nascem nem ficam dentro do muro da vila + esta folga (m)
+};
+var inVillage2 = (vol, x, z) => {
+  const v = vol.gen.village;
+  return !!v && x >= v.x0 - AMBIENT.villageMargin && x <= v.x1 + AMBIENT.villageMargin && z >= v.z0 - AMBIENT.villageMargin && z <= v.z1 + AMBIENT.villageMargin;
 };
 function tickAmbient(list, players, vol, night, rng, counter, dt, st) {
   st.acc += dt;
@@ -9534,6 +9542,10 @@ function tickAmbient(list, players, vol, night, rng, counter, dt, st) {
     const f = list[i];
     if (!isAmbient(f.kind)) continue;
     if (f.kind === "rainha" && f.gone) st.queenWait = QUEEN.respawnS;
+    if (isFlyer(f.kind) && inVillage2(vol, f.body.x, f.body.z)) {
+      list.splice(i, 1);
+      continue;
+    }
     if (f.gone || !players.some((p) => Math.hypot(f.body.x - p.x, f.body.z - p.z) <= AMBIENT.despawn)) list.splice(i, 1);
   }
   let born = 0;
@@ -9560,7 +9572,7 @@ function tickAmbient(list, players, vol, night, rng, counter, dt, st) {
       }
     }
     if (vol.gen.inHall && spiders < AMBIENT.spiderTotal && list.reduce((n, f) => n + (isSpider(f.kind) && Math.hypot(f.body.x - p.x, f.body.z - p.z) <= AMBIENT.count ? 1 : 0), 0) < AMBIENT.spiderCap && rng() < AMBIENT.spiderChance) {
-      for (let t = 0; t < AMBIENT.tries; t++) {
+      for (let t = 0; t < AMBIENT.caveTries; t++) {
         const a = rng() * Math.PI * 2, r = AMBIENT.near + rng() * (AMBIENT.far - AMBIENT.near), x = Math.floor(p.x + Math.cos(a) * r), z = Math.floor(p.z + Math.sin(a) * r);
         const y = findSpiderSpot(vol, x, z, p.y);
         if (y === null) continue;
@@ -9576,7 +9588,7 @@ function tickAmbient(list, players, vol, night, rng, counter, dt, st) {
       for (let t = 0; t < AMBIENT.tries; t++) {
         const a = rng() * Math.PI * 2, r = AMBIENT.near + rng() * (AMBIENT.far - AMBIENT.near);
         const perch = findLeafPerch(vol, p.x + Math.cos(a) * r, p.y, p.z + Math.sin(a) * r, 4);
-        if (!perch) continue;
+        if (!perch || inVillage2(vol, perch.x, perch.z)) continue;
         list.push(spawn(counter, "passaro", perch.x, perch.y + 1.5, perch.z, rng));
         born++;
         total++;
@@ -9584,7 +9596,7 @@ function tickAmbient(list, players, vol, night, rng, counter, dt, st) {
       }
     }
     if (around("morcego") < AMBIENT.batCap && rng() < AMBIENT.batChance) {
-      for (let t = 0; t < AMBIENT.tries + 2; t++) {
+      for (let t = 0; t < AMBIENT.caveTries; t++) {
         const a = rng() * Math.PI * 2, r = 6 + rng() * (AMBIENT.far - 6), x = Math.floor(p.x + Math.cos(a) * r), z = Math.floor(p.z + Math.sin(a) * r);
         for (let y = Math.floor(p.y) + 12; y >= Math.floor(p.y) - 12; y--) {
           if (!isBatRoost(vol, x, y, z)) continue;
