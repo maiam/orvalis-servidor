@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.358.0 (b4b6ee6) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.359.0 (f5294c3) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -805,6 +805,8 @@ var KILL_XP = {
   // rainha: ADR 0251; aranhas: Wiki, 5 de XP (ADR 0249)
   morcego: { xp: 6, level: 2 },
   passaro: { xp: 2, level: 1 },
+  salmao: { xp: 2, level: 1 },
+  // salmão: ADR 0255
   porco: { xp: 3, level: 1 },
   vaca: { xp: 3, level: 1 },
   ovelha: { xp: 3, level: 1 },
@@ -2642,6 +2644,139 @@ function findSpiderSpot(vol, x, z, y0) {
   return null;
 }
 
+// src/titan/aquatic.ts
+var isFish = (k3) => k3 === "salmao";
+var FISH = {
+  salmao: { hp: 3, width: 0.6, height: 0.5, swim: 1.4, flee: 3.4, shy: 5, wander: 5 },
+  // m/s e m
+  dryS: 4,
+  // segundos fora d'água até sumir (a Wiki: o salmão sufoca)
+  fall: 12,
+  // gravidade fora d'água (m/s²)
+  pauseS: 1.2,
+  // pausa média entre destinos
+  schoolMax: 5,
+  // membros do cardume por nascimento (a Wiki: grupos de 1 a 5)
+  spawnDepth: 2
+  // profundidade mínima de água para nascer (células)
+};
+var faunaYaw4 = (dx, dz) => Math.atan2(-dx, -dz);
+var wet = (vol, x, y, z) => isLiquidCell(vol.get(Math.floor(x), Math.floor(y), Math.floor(z)));
+function pickGoal3(f, vol, r0) {
+  const k0 = Math.floor(f.clock * 0.37) + 1;
+  for (let i = 0; i < 8; i++) {
+    const a = hash2(f.seed, k0 + i * 31, 11) * Math.PI * 2, r = r0 * (0.3 + 0.7 * hash2(f.seed, k0 + i * 31, 23));
+    const x = f.home.x + Math.cos(a) * r, z = f.home.z + Math.sin(a) * r, y = f.body.y + (hash2(f.seed, k0 + i * 31, 37) - 0.5) * 3;
+    if (wet(vol, x, y + 0.25, z)) return { x, y, z };
+  }
+  return null;
+}
+function stepFish(f, vol, dt, env) {
+  const K = FISH.salmao, b = f.body, pl = env.player;
+  f.clock += dt;
+  f.t += dt;
+  f.hurt += dt;
+  if (f.baby) f.baby = false;
+  const inWater = wet(vol, b.x, b.y + K.height / 2, b.z);
+  b.inLiquid = inWater;
+  if (!inWater) {
+    f.lost = (f.lost ?? 0) + dt;
+    if (f.lost > FISH.dryS) f.gone = true;
+    b.vy -= FISH.fall * dt;
+    const ny = b.y + b.vy * dt;
+    let land = null;
+    for (let cy2 = Math.floor(b.y); cy2 >= Math.floor(ny) && land === null; cy2--) if (isSolid(vol.get(Math.floor(b.x), cy2, Math.floor(b.z)))) land = cy2 + 1;
+    if (land !== null) {
+      b.y = Math.max(ny, land);
+      b.vy = 0;
+    } else b.y = ny;
+    return { moving: false };
+  }
+  f.lost = 0;
+  b.vy = 0;
+  let dx = 0, dy = 0, dz = 0, mps = 0;
+  const near = pl ? Math.hypot(b.x - pl.x, b.y - pl.y, b.z - pl.z) : Infinity;
+  if (f.phase === "panic") {
+    if (f.t >= 4) {
+      f.phase = "wander";
+      f.home = { x: b.x, z: b.z };
+      f.goal = { x: b.x, z: b.z };
+      f.gy = b.y;
+      f.pause = 0.5;
+      f.t = 0;
+    } else {
+      dx = b.x - f.from.x;
+      dz = b.z - f.from.z;
+      mps = K.flee;
+    }
+  } else if (near < K.shy) {
+    dx = b.x - pl.x;
+    dy = (b.y - pl.y) * 0.4;
+    dz = b.z - pl.z;
+    mps = K.flee;
+    f.home = { x: b.x, z: b.z };
+    f.pause = 0;
+  } else if (f.pause > 0) f.pause -= dt;
+  else {
+    const gy = f.gy ?? b.y;
+    if (Math.hypot(b.x - f.goal.x, b.z - f.goal.z) < 0.4 && Math.abs(b.y - gy) < 0.4 || f.stuck > 5) {
+      f.pause = FISH.pauseS * (0.5 + hash2(f.seed, Math.floor(f.clock), 5));
+      f.stuck = 0;
+      const g = pickGoal3(f, vol, K.wander);
+      if (g) {
+        f.goal = { x: g.x, z: g.z };
+        f.gy = g.y;
+      }
+    } else {
+      dx = f.goal.x - b.x;
+      dy = gy - b.y;
+      dz = f.goal.z - b.z;
+      mps = K.swim;
+      f.stuck += dt;
+    }
+  }
+  const d = Math.hypot(dx, dy, dz);
+  if (d < 1e-6 || mps <= 0) return { moving: false };
+  const sx = dx / d * mps * dt, sy = dy / d * mps * dt, sz = dz / d * mps * dt;
+  if (Math.hypot(dx, dz) > 1e-6) f.yaw = faunaYaw4(dx, dz);
+  let moved = false;
+  const cy = K.height / 2;
+  if (wet(vol, b.x + sx, b.y + cy, b.z)) {
+    b.x += sx;
+    moved = true;
+  }
+  if (wet(vol, b.x, b.y + cy, b.z + sz)) {
+    b.z += sz;
+    moved = true;
+  }
+  if (wet(vol, b.x, b.y + sy, b.z) && wet(vol, b.x, b.y + sy + K.height, b.z)) {
+    b.y += sy;
+    moved = true;
+  }
+  if (!moved) f.stuck += dt;
+  if (b.kx || b.kz) {
+    const kx = (b.kx ?? 0) * dt, kz = (b.kz ?? 0) * dt;
+    if (wet(vol, b.x + kx, b.y + cy, b.z)) b.x += kx;
+    if (wet(vol, b.x, b.y + cy, b.z + kz)) b.z += kz;
+    const dec = Math.pow(KNOCK_DECAY, dt);
+    b.kx = (b.kx ?? 0) * dec;
+    b.kz = (b.kz ?? 0) * dec;
+    if (Math.abs(b.kx) < 0.05) b.kx = 0;
+    if (Math.abs(b.kz) < 0.05) b.kz = 0;
+  }
+  return { moving: moved };
+}
+function findWaterSpot(vol, x, z, y0, minDepth, below) {
+  for (let y = Math.floor(y0) + 12; y >= Math.floor(y0) - 12; y--) {
+    if (!isLiquidCell(vol.get(x, y, z))) continue;
+    if (isLiquidCell(vol.get(x, y + 1, z))) return null;
+    let depth = 0;
+    while (isLiquidCell(vol.get(x, y - depth, z)) && depth < 64) depth++;
+    return depth >= minDepth ? y - Math.min(below, depth - 1) : null;
+  }
+  return null;
+}
+
 // src/titan/fauna.ts
 var FAUNA_KINDS = {
   porco: { name: "Porco", hp: 10, width: 0.9, height: 0.9, walk: 1.3, panic: 1.25, weight: 10 },
@@ -2657,6 +2792,8 @@ var FAUNA_KINDS = {
   // Aranhas (ADR 0249, Wiki): ambiente das profundezas da Costa (`spider.ts`); vida e caixa da Wiki
   aranha: { name: "Aranha", hp: SPIDER.aranha.hp, width: SPIDER.aranha.width, height: SPIDER.aranha.height, walk: SPIDER.walk, panic: 1, weight: 0 },
   aranhaCaverna: { name: "Aranha-da-caverna", hp: SPIDER.aranhaCaverna.hp, width: SPIDER.aranhaCaverna.width, height: SPIDER.aranhaCaverna.height, walk: SPIDER.walk, panic: 1, weight: 0 },
+  salmao: { name: "Salm\xE3o", hp: FISH.salmao.hp, width: FISH.salmao.width, height: FISH.salmao.height, walk: FISH.salmao.swim, panic: 1, weight: 0 },
+  // ADR 0255: peixe ambiente (`aquatic.ts`); vida da Wiki
   rainha: { name: "Rainha das Aranhas", hp: QUEEN.hp, width: QUEEN.width, height: QUEEN.height, walk: SPIDER.walk, panic: 1, weight: 0 }
   // ADR 0251: chefe da câmara do labirinto
 };
@@ -2668,7 +2805,7 @@ var GROUP_CHANCE_V3 = 0.4;
 var groupChanceFor = (version) => version >= 4 ? GROUP_CHANCE : GROUP_CHANCE_V3;
 var PANIC_S = 5;
 var BAT_RAGE_S = 10;
-var isAmbient = (k3) => isFlyer(k3) || isSnake(k3) || isSpider(k3);
+var isAmbient = (k3) => isFlyer(k3) || isSnake(k3) || isSpider(k3) || isFish(k3);
 var revides = (k3) => k3 === "morcego" || isSnake(k3) || isSpider(k3);
 var biteOf = (k3) => k3 === "rainha" ? { damage: QUEEN.damage, hurt: "rainha", msg: "A Rainha das Aranhas te mordeu." } : isSpider(k3) ? { damage: SPIDER.damage, hurt: "aranha", msg: k3 === "aranha" ? "A aranha te mordeu." : "A aranha-da-caverna te mordeu." } : isSnake(k3) ? { damage: SNAKE.damage, hurt: "cobra", msg: "A cobra te mordeu." } : { damage: FLYER.morcego.damage, hurt: "morcego", msg: "O morcego te mordeu." };
 var WALK_REF3 = 4.3;
@@ -2692,6 +2829,7 @@ var BREED_FOOD = {
   aranha: [],
   aranhaCaverna: [],
   rainha: [],
+  salmao: [],
   // voadores e a cobra não cruzam (Wiki: morcego não se reproduz; ADR 0206)
   galinha: [Item.SEMENTE_TRIGO, Item.SEMENTE_BETERRABA, Item.SEMENTE_ABOBORA, Item.SEMENTE_MELANCIA]
   // Wiki: sementes de trigo, beterraba, abóbora e melancia (ADR 0160, Fase 4)
@@ -2725,13 +2863,13 @@ function faunaSpecs(g) {
   for (const f of g.farmFauna ?? []) out.push({ id: f.id, kind: f.kind, x: f.x, y: f.y, z: f.z });
   return out;
 }
-var faunaYaw4 = (dx, dz) => Math.atan2(-dx, -dz);
+var faunaYaw5 = (dx, dz) => Math.atan2(-dx, -dz);
 function newFauna(sp, seed) {
   const hx = sp.x + 0.5, hz = sp.z + 0.5, salt = [...sp.id].reduce((a, ch) => Math.imul(a, 31) + ch.charCodeAt(0) >>> 0, 7);
   return { id: sp.id, kind: sp.kind, body: newBody(hx, sp.y, hz), yaw: hash2(seed, salt, 3) * Math.PI * 2, phase: "wander", t: 0, home: { x: hx, z: hz }, goal: { x: hx, z: hz }, pause: 0.5 + 2 * hash2(seed, salt, 4), stuck: 0, hp: FAUNA_KINDS[sp.kind].hp, hurt: 99, from: { x: hx, z: hz }, clock: 0, seed: (seed >>> 0) + salt >>> 0, baby: false, grow: 0, love: 0, rest: 0 };
 }
 var newFaunaFromSpecs = (specs, seed) => specs.map((sp) => newFauna(sp, seed));
-function pickGoal3(f, vol) {
+function pickGoal4(f, vol) {
   const k0 = Math.floor(f.clock * 0.37) + 1, y = Math.floor(f.body.y + 0.01);
   for (let i = 0; i < 8; i++) {
     const a = hash2(f.seed, k0 + i * 31, 11) * Math.PI * 2, r = WANDER_RADIUS * (0.3 + 0.7 * hash2(f.seed, k0 + i * 31, 23));
@@ -2744,6 +2882,7 @@ function stepFauna(f, vol, dt, env) {
   if (isFlyer(f.kind)) return stepFlyer(f, vol, dt, env ?? { night: false, player: null });
   if (isSnake(f.kind)) return stepSnake(f, vol, dt, env ?? { night: false, player: null });
   if (isSpider(f.kind)) return stepSpider(f, vol, dt, env ?? { night: false, player: null });
+  if (isFish(f.kind)) return stepFish(f, vol, dt, env ?? { night: false, player: null });
   const K = FAUNA_KINDS[f.kind];
   f.clock += dt;
   f.t += dt;
@@ -2766,7 +2905,7 @@ function stepFauna(f, vol, dt, env) {
     dirX = dx / d;
     dirZ = dz / d;
     speed = mps / WALK_REF3;
-    f.yaw = faunaYaw4(dirX, dirZ);
+    f.yaw = faunaYaw5(dirX, dirZ);
   };
   if (f.phase === "panic") {
     if (f.t >= PANIC_S) {
@@ -2783,7 +2922,7 @@ function stepFauna(f, vol, dt, env) {
     f.stuck = 0;
   } else if (Math.hypot(b.x - f.goal.x, b.z - f.goal.z) < 0.4 || f.stuck > 5) {
     f.pause = 1.5 + 3 * hash2(f.seed, Math.floor(f.clock), 5);
-    f.goal = pickGoal3(f, vol);
+    f.goal = pickGoal4(f, vol);
     f.stuck = 0;
   } else {
     walkTo(f.goal.x, f.goal.z, K.walk);
@@ -2846,6 +2985,10 @@ function faunaLoot(kind, seed, roll2, baby = false) {
   if (isSpider(kind)) {
     add(Item.FIO, r(2, 0, 2));
     if (hash2(seed, roll2, 711) < 1 / 3) add(Item.OLHO_ARANHA, 1);
+    return out;
+  }
+  if (kind === "salmao") {
+    add(Item.SALMAO_CRU, 1);
     return out;
   }
   if (kind === "passaro") {
@@ -2990,7 +3133,7 @@ var WALK_REF4 = 4.3;
 function newGrunho(sp, seed) {
   const hx = sp.x + 0.5, hz = sp.z + 0.5, cx = sp.campX + 0.5, cz = sp.campZ + 0.5;
   const salt = [...sp.id].reduce((a, ch) => Math.imul(a, 31) + ch.charCodeAt(0) >>> 0, 7);
-  return { id: sp.id, camp: { x: cx, z: cz }, body: newBody(hx, sp.y, hz), yaw: faunaYaw4(cx - hx, cz - hz), phase: "wander", t: 0, home: { x: hx, z: hz }, goal: { x: hx, z: hz }, pause: 0.5 + 2 * hash2(seed, salt, 7), stuck: 0, hp: GRUNHO.hp, hurt: 99, cooldown: 0, swing: -1, hitDone: false, target: null, deadFor: 0, clock: hash2(seed, salt, 5) * 10, seed: salt };
+  return { id: sp.id, camp: { x: cx, z: cz }, body: newBody(hx, sp.y, hz), yaw: faunaYaw5(cx - hx, cz - hz), phase: "wander", t: 0, home: { x: hx, z: hz }, goal: { x: hx, z: hz }, pause: 0.5 + 2 * hash2(seed, salt, 7), stuck: 0, hp: GRUNHO.hp, hurt: 99, cooldown: 0, swing: -1, hitDone: false, target: null, deadFor: 0, clock: hash2(seed, salt, 5) * 10, seed: salt };
 }
 var grunhoSpecs = (g) => (g.camps ?? []).flatMap((c) => c.slots.map((s, i) => ({ id: `g:${c.id}:${i}`, x: s.x, y: s.y, z: s.z, campX: c.x, campZ: c.z })));
 var newGrunhosFromSpecs = (specs, seed) => specs.map((sp) => newGrunho(sp, seed));
@@ -3027,10 +3170,10 @@ function stepGrunho(g, vol, dt, targets) {
     dirX = dx / d;
     dirZ = dz / d;
     speed = mps / WALK_REF4;
-    g.yaw = faunaYaw4(dirX, dirZ);
+    g.yaw = faunaYaw5(dirX, dirZ);
   };
   const face = (tx, tz) => {
-    if (Math.hypot(tx - b.x, tz - b.z) > 1e-6) g.yaw = faunaYaw4(tx - b.x, tz - b.z);
+    if (Math.hypot(tx - b.x, tz - b.z) > 1e-6) g.yaw = faunaYaw5(tx - b.x, tz - b.z);
   };
   if (g.swing >= 0) {
     g.swing += dt;
@@ -3296,7 +3439,7 @@ function creatureSpecs(g) {
 var newFromSpec = (sp, seed) => newFarejador(sp.kind, sp, seed, sp.id);
 var dist = (ax, az, bx, bz) => Math.hypot(ax - bx, az - bz);
 var facingYaw = (dx, dz) => Math.atan2(dz, -dx);
-function pickGoal4(f, vol) {
+function pickGoal5(f, vol) {
   const k0 = Math.floor(f.clock * 0.37) + 1, y = Math.floor(f.body.y + 0.01);
   for (let i = 0; i < 8; i++) {
     const a = hash2(f.seed, k0 + i * 31, 11) * Math.PI * 2, r = FAREJADOR.wanderRadius * (0.3 + 0.7 * hash2(f.seed, k0 + i * 31, 23));
@@ -3343,7 +3486,7 @@ function stepFarejador(f, vol, player, dt) {
       f.stuck = 0;
     } else if (dist(b.x, b.z, f.goal.x, f.goal.z) < 0.4 || f.stuck > 5) {
       f.pause = 1 + 2 * hash2(f.seed, Math.floor(f.clock), 5);
-      f.goal = pickGoal4(f, vol);
+      f.goal = pickGoal5(f, vol);
       f.stuck = 0;
     } else {
       walkTo(f.goal.x, f.goal.z, K.walk);
@@ -3916,8 +4059,8 @@ function stepDrops(s, dt) {
       }
       const state = fx ?? { delay: 0, age: 0 };
       if (!fx) s.dropFx.set(d.id, state);
-      const wet = isLiquidCell(s.volume.get(d.x, Math.floor(fy + EPS3), d.z));
-      const vy = Math.min(wet ? LIQUID_TERMINAL : DROP_TERMINAL, (state.vy ?? 0) + (wet ? LIQUID_GRAVITY : DROP_GRAVITY) * h);
+      const wet2 = isLiquidCell(s.volume.get(d.x, Math.floor(fy + EPS3), d.z));
+      const vy = Math.min(wet2 ? LIQUID_TERMINAL : DROP_TERMINAL, (state.vy ?? 0) + (wet2 ? LIQUID_GRAVITY : DROP_GRAVITY) * h);
       fy -= vy * h;
       if (fy <= ry + EPS3) {
         fy = ry;
@@ -5564,7 +5707,7 @@ function newNpc(sp, seed, frac) {
   const def = NPCS[sp.def];
   if (!def) throw new Error(`NPC desconhecido: ${sp.def}`);
   const first = sp.route[0];
-  const n = { id: sp.id, def, body: newBody(sp.x, sp.y, sp.z), yaw: first ? faunaYaw4(first.faceX - sp.x, first.faceZ - sp.z) : 0, phase: "walk", t: 0, route: sp.route, stop: 0, stuck: 0, clock: 0, seed: Math.floor(hash2(seed, sp.id.length * 131 + sp.id.charCodeAt(0), 61) * 4294967296), mode: "work", at: sp.workVia ?? "", path: [], workVia: sp.workVia, graph: sp.graph, meet: sp.meet, home: sp.home, prevPhase: "walk", doorOpen: false, bag: kitBag(def), farm: sp.farm, feed: sp.feed };
+  const n = { id: sp.id, def, body: newBody(sp.x, sp.y, sp.z), yaw: first ? faunaYaw5(first.faceX - sp.x, first.faceZ - sp.z) : 0, phase: "walk", t: 0, route: sp.route, stop: 0, stuck: 0, clock: 0, seed: Math.floor(hash2(seed, sp.id.length * 131 + sp.id.charCodeAt(0), 61) * 4294967296), mode: "work", at: sp.workVia ?? "", path: [], workVia: sp.workVia, graph: sp.graph, meet: sp.meet, home: sp.home, prevPhase: "walk", doorOpen: false, bag: kitBag(def), farm: sp.farm, feed: sp.feed };
   if (frac !== void 0 && sp.home && npcBlock(frac) === "sleep") lieDown(n);
   return n;
 }
@@ -5686,7 +5829,7 @@ function stepNpc(n, vol, dt, ctx = {}) {
       n.t = 0;
     } else {
       n.t -= dt;
-      turnToward(n, faunaYaw4(near.x - b.x, near.z - b.z), dt);
+      turnToward(n, faunaYaw5(near.x - b.x, near.z - b.z), dt);
       stepBody(vol, b, { dirX: 0, dirZ: 0, jump: false }, dt);
       return { moving: false };
     }
@@ -5702,7 +5845,7 @@ function stepNpc(n, vol, dt, ctx = {}) {
       dirX = dx / d;
       dirZ = dz / d;
       speed = n.def.walk / WALK_REF5;
-      n.yaw = faunaYaw4(dirX, dirZ);
+      n.yaw = faunaYaw5(dirX, dirZ);
     }
     return d;
   };
@@ -5726,7 +5869,7 @@ function stepNpc(n, vol, dt, ctx = {}) {
     }
   } else if (n.mode === "meet" && n.meet) {
     n.phase = n.phase === "talk" ? "talk" : "meet";
-    turnToward(n, faunaYaw4(n.meet.faceX - b.x, n.meet.faceZ - b.z), dt);
+    turnToward(n, faunaYaw5(n.meet.faceX - b.x, n.meet.faceZ - b.z), dt);
   } else {
     if (n.mode === "work" && (n.farm || n.feed) && ctx.farm) {
       const r = ctx.farm(n, dt);
@@ -5738,7 +5881,7 @@ function stepNpc(n, vol, dt, ctx = {}) {
       return { moving: false };
     }
     if (n.phase === "work") {
-      n.yaw = faunaYaw4(st.faceX - b.x, st.faceZ - b.z);
+      n.yaw = faunaYaw5(st.faceX - b.x, st.faceZ - b.z);
       if (n.t >= st.workS) {
         n.stop = (n.stop + 1) % n.route.length;
         n.phase = "walk";
@@ -5773,7 +5916,7 @@ function stepErrand(n, vol, dt, ctx) {
     e.arrived = false;
     e.t = 0;
     if (d0 >= ARRIVE) {
-      n.yaw = faunaYaw4(dx0 / d0, dz0 / d0);
+      n.yaw = faunaYaw5(dx0 / d0, dz0 / d0);
       stepBody(vol, b, { dirX: dx0 / d0 * sp, dirZ: dz0 / d0 * sp, jump: false }, dt);
     } else stepBody(vol, b, { dirX: 0, dirZ: 0, jump: false }, dt);
     n.stuck = Math.hypot(b.vx, b.vz) < 0.05 ? n.stuck + dt : 0;
@@ -5789,7 +5932,7 @@ function stepErrand(n, vol, dt, ctx) {
     e.arrived = true;
     e.t += dt;
     n.phase = e.kind === "break" ? "work" : "talk";
-    n.yaw = faunaYaw4(e.kind === "break" && e.cell ? e.cell.x + 0.5 - b.x : dx, e.kind === "break" && e.cell ? e.cell.z + 0.5 - b.z : dz);
+    n.yaw = faunaYaw5(e.kind === "break" && e.cell ? e.cell.x + 0.5 - b.x : dx, e.kind === "break" && e.cell ? e.cell.z + 0.5 - b.z : dz);
     stepBody(vol, b, { dirX: 0, dirZ: 0, jump: false }, dt);
     return { moving: false };
   }
@@ -5797,7 +5940,7 @@ function stepErrand(n, vol, dt, ctx) {
   e.arrived = false;
   e.t = 0;
   const speed = n.def.walk / WALK_REF5 * (e.kind === "warn" ? VILLA.runMul : 1.4);
-  n.yaw = faunaYaw4(dx / d, dz / d);
+  n.yaw = faunaYaw5(dx / d, dz / d);
   stepBody(vol, b, { dirX: dx / d * speed, dirZ: dz / d * speed, jump: false }, dt);
   return { moving: Math.hypot(b.vx, b.vz) > 0.05 };
 }
@@ -6026,7 +6169,7 @@ function stepFeed(w, n, dt, touch) {
       return null;
     } else {
       n.phase = "walk";
-      n.yaw = faunaYaw4(dx / d, dz / d);
+      n.yaw = faunaYaw5(dx / d, dz / d);
       const sp = n.def.walk / WALK_REF5;
       stepBody(w.volume, b, { dirX: dx / d * sp, dirZ: dz / d * sp, jump: false }, dt);
       return { moving: Math.hypot(b.vx, b.vz) > 0.05 };
@@ -6035,7 +6178,7 @@ function stepFeed(w, n, dt, touch) {
   const f = a.fi !== void 0 ? w.fauna[a.fi] : void 0;
   n.phase = "work";
   a.t += dt;
-  if (f) n.yaw = faunaYaw4(f.body.x - b.x, f.body.z - b.z);
+  if (f) n.yaw = faunaYaw5(f.body.x - b.x, f.body.z - b.z);
   if (a.t < REACH_WORK) return idle(w, n, dt);
   let ok = false;
   if (f && f.kind === a.sp && Math.hypot(f.body.x - b.x, f.body.z - b.z) <= feed.reach + 1) {
@@ -6281,14 +6424,14 @@ function stepFarm(w, n, dt, touch) {
       return null;
     } else {
       n.phase = "walk";
-      n.yaw = faunaYaw4(dx / d, dz / d);
+      n.yaw = faunaYaw5(dx / d, dz / d);
       const sp = n.def.walk / WALK_REF5;
       stepBody(w.volume, b, { dirX: dx / d * sp, dirZ: dz / d * sp, jump: false }, dt);
       return { moving: Math.hypot(b.vx, b.vz) > 0.05 };
     }
   }
   n.phase = "work";
-  n.yaw = faunaYaw4(dx, dz);
+  n.yaw = faunaYaw5(dx, dz);
   a.t += dt;
   if (a.t < WORK_S) return idle2(w, n, dt);
   const x = Math.floor(a.tx), z = Math.floor(a.tz);
@@ -9403,11 +9546,11 @@ function tickCrops(s, dt, rng, near) {
     if (Math.hypot(c.x + 0.5 - near.x, c.z + 0.5 - near.z) > CROP_SIM_RADIUS || rng() >= pTick) continue;
     const kindAt = (dx, dz) => soilKindFor(c.species, s.volume.get(c.x + dx, c.y - 1, c.z + dz));
     if (isGarden(c.species)) {
-      const below = s.volume.get(c.x, c.y - 1, c.z), wet = isHydrated(s.volume, c.x, c.y - 1, c.z) || isRaining(s) && skyOpenAbove(s, c.x, c.y - 1, c.z);
-      if (below === T.FARMLAND_DRY && wet) {
+      const below = s.volume.get(c.x, c.y - 1, c.z), wet2 = isHydrated(s.volume, c.x, c.y - 1, c.z) || isRaining(s) && skyOpenAbove(s, c.x, c.y - 1, c.z);
+      if (below === T.FARMLAND_DRY && wet2) {
         s.volume.set(c.x, c.y - 1, c.z, T.FARMLAND_WET);
         changed = true;
-      } else if (below === T.FARMLAND_WET && !wet) {
+      } else if (below === T.FARMLAND_WET && !wet2) {
         s.volume.set(c.x, c.y - 1, c.z, T.FARMLAND_DRY);
         changed = true;
       }
@@ -9561,6 +9704,11 @@ var AMBIENT = {
   // teto de aranhas vivas na sala (eram 8)
   caveSpiderShare: 0.35,
   // fração das aranhas que são da caverna
+  fishCap: 8,
+  // peixes por jogador (a 48 m; ADR 0255)
+  fishTotal: 24,
+  // teto de peixes vivos na sala
+  fishChance: 0.5,
   total: 32,
   // teto de voadores vivos na sala (eram 24)
   near: 10,
@@ -9598,7 +9746,7 @@ function tickAmbient(list, players, vol, night, rng, counter, dt, st) {
     }
     if (f.gone || !players.some((p) => Math.hypot(f.body.x - p.x, f.body.z - p.z) <= AMBIENT.despawn)) list.splice(i, 1);
   }
-  let born = 0;
+  let born = 0, fish = list.reduce((n, f) => n + (isFish(f.kind) ? 1 : 0), 0);
   st.queenWait = Math.max(0, (st.queenWait ?? 0) - AMBIENT.everyS);
   const qs = vol.gen.queen;
   if (qs && st.queenWait <= 0 && !list.some((f) => f.kind === "rainha")) {
@@ -9629,6 +9777,21 @@ function tickAmbient(list, players, vol, night, rng, counter, dt, st) {
         list.push(spawn(counter, rng() < AMBIENT.caveSpiderShare ? "aranhaCaverna" : "aranha", x + 0.5, y, z + 0.5, rng));
         born++;
         spiders++;
+        break;
+      }
+    }
+    if (fish < AMBIENT.fishTotal && list.reduce((n, f) => n + (isFish(f.kind) ? 1 : 0), 0) < AMBIENT.fishCap && rng() < AMBIENT.fishChance) {
+      for (let t = 0; t < AMBIENT.tries; t++) {
+        const a = rng() * Math.PI * 2, r = AMBIENT.near + rng() * (AMBIENT.far - AMBIENT.near), x = Math.floor(p.x + Math.cos(a) * r), z = Math.floor(p.z + Math.sin(a) * r);
+        if (inVillage2(vol, x, z) || findWaterSpot(vol, x, z, p.y, FISH.spawnDepth, 1) === null) continue;
+        const n = Math.min(1 + Math.floor(rng() * FISH.schoolMax), AMBIENT.fishCap - list.reduce((c, f) => c + (isFish(f.kind) && Math.hypot(f.body.x - p.x, f.body.z - p.z) <= AMBIENT.count ? 1 : 0), 0));
+        for (let i = 0; i < n && fish < AMBIENT.fishTotal; i++) {
+          const sx = x + Math.floor((rng() - 0.5) * 5), sz = z + Math.floor((rng() - 0.5) * 5), y = findWaterSpot(vol, sx, sz, p.y, FISH.spawnDepth, 1);
+          if (y === null) continue;
+          list.push(spawn(counter, "salmao", sx + 0.5, y + 0.1, sz + 0.5, rng));
+          born++;
+          fish++;
+        }
         break;
       }
     }
@@ -9678,7 +9841,7 @@ function spawn(counter, kind, x, y, z, rng) {
 }
 
 // src/net/titan/protocol.ts
-var TITAN_PROTOCOL_VERSION = 23;
+var TITAN_PROTOCOL_VERSION = 24;
 var TITAN_MAX_PLAYERS = 10;
 var TITAN_NAME_MIN = 2;
 var TITAN_NAME_MAX = 16;
