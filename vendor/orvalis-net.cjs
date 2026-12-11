@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.359.0 (f5294c3) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.360.0 (657113f) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -2777,6 +2777,91 @@ function findWaterSpot(vol, x, z, y0, minDepth, below) {
   return null;
 }
 
+// src/titan/critters.ts
+var isCritter = (k3) => k3 === "esquilo" || k3 === "gato";
+var CRITTER = {
+  esquilo: { hp: 4, width: 0.4, height: 0.5, walk: 1.2, flee: 3.6, shy: 4, wander: 7 },
+  // m/s e m (adaptação; sem Wiki)
+  gato: { hp: 10, width: 0.6, height: 0.7, walk: 1.1, flee: 3.6, shy: 7, wander: 7 },
+  // vida e caixa da Wiki (Cat); foge a 7 blocos
+  panicS: 4,
+  // segundos de fuga depois de um golpe
+  skyMax: 14
+  // floresta: luz do céu no chão ≤ 14 (copa por cima), como a cobra
+};
+var WALK_REF3 = 4.3;
+var faunaYaw5 = (dx, dz) => Math.atan2(-dx, -dz);
+var inBox = (b, x, z) => x >= b.x0 && x <= b.x1 + 1 && z >= b.z0 && z <= b.z1 + 1;
+var leash = (f, vol) => f.kind === "gato" ? vol.gen.village ?? null : null;
+var clampTo = (b, x, z) => ({ x: Math.min(Math.max(x, b.x0 + 0.5), b.x1 + 0.5), z: Math.min(Math.max(z, b.z0 + 0.5), b.z1 + 0.5) });
+function pickGoal4(f, vol) {
+  const K = CRITTER[f.kind], box = leash(f, vol), k0 = Math.floor(f.clock * 0.37) + 1, y = Math.floor(f.body.y + 0.01);
+  for (let i = 0; i < 8; i++) {
+    const a = hash2(f.seed, k0 + i * 31, 11) * Math.PI * 2, r = K.wander * (0.3 + 0.7 * hash2(f.seed, k0 + i * 31, 23));
+    const x = f.home.x + Math.cos(a) * r, z = f.home.z + Math.sin(a) * r, cx = Math.floor(x), cz = Math.floor(z);
+    if (box && !inBox(box, x, z)) continue;
+    const below = vol.get(cx, y - 1, cz);
+    if (isSolid(below) && !isLiquidCell(below) && vol.get(cx, y, cz) === T.AIR && vol.get(cx, y + 1, cz) === T.AIR) return { x, z };
+  }
+  return { x: f.body.x, z: f.body.z };
+}
+function stepCritter(f, vol, dt, env) {
+  const K = CRITTER[f.kind], b = f.body, pl = env.player, box = leash(f, vol);
+  f.clock += dt;
+  f.t += dt;
+  f.hurt += dt;
+  if (f.baby) f.baby = false;
+  let dirX = 0, dirZ = 0, speed = 0;
+  const walkTo = (tx, tz, mps) => {
+    if (box) {
+      const c = clampTo(box, tx, tz);
+      tx = c.x;
+      tz = c.z;
+    }
+    const dx = tx - b.x, dz = tz - b.z, d = Math.hypot(dx, dz);
+    if (d < 0.05) return;
+    dirX = dx / d;
+    dirZ = dz / d;
+    speed = mps / WALK_REF3;
+    f.yaw = faunaYaw5(dirX, dirZ);
+  };
+  if (f.phase === "panic") {
+    if (f.t >= CRITTER.panicS) {
+      f.home = { x: b.x, z: b.z };
+      f.pause = 0.8;
+      f.phase = "wander";
+      f.t = 0;
+    } else walkTo(b.x + (b.x - f.from.x) * 4, b.z + (b.z - f.from.z) * 4, K.flee);
+  } else if (pl && Math.hypot(b.x - pl.x, b.z - pl.z) < K.shy && Math.abs(b.y - pl.y) < 3) {
+    walkTo(b.x + (b.x - pl.x) * 4, b.z + (b.z - pl.z) * 4, K.flee);
+    f.home = { x: b.x, z: b.z };
+    f.pause = 0;
+  } else if (f.pause > 0) {
+    f.pause -= dt;
+    f.stuck = 0;
+  } else if (Math.hypot(b.x - f.goal.x, b.z - f.goal.z) < 0.4 || f.stuck > 5) {
+    f.pause = 1.5 + 3 * hash2(f.seed, Math.floor(f.clock), 5);
+    f.goal = pickGoal4(f, vol);
+    f.stuck = 0;
+  } else {
+    walkTo(f.goal.x, f.goal.z, K.walk);
+    f.stuck += dt;
+  }
+  const jump = speed > 0 && Math.hypot(b.vx, b.vz) < 0.05 && b.onGround && f.stuck > 1.5;
+  stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump }, dt);
+  return { moving: speed > 0 && Math.hypot(b.vx, b.vz) > 0.05 };
+}
+function findCritterSpot(vol, x, z, y0, anySky) {
+  for (let y = Math.floor(y0) + 12; y >= Math.floor(y0) - 12; y--) {
+    const below = vol.get(x, y - 1, z);
+    if (!isSolid(below) || isLiquidCell(below)) continue;
+    if (below !== T.GRASS && !anySky) continue;
+    if (vol.get(x, y, z) !== T.AIR || vol.get(x, y + 1, z) !== T.AIR) return null;
+    return anySky || vol.skyLight(x, y, z) <= CRITTER.skyMax ? y : null;
+  }
+  return null;
+}
+
 // src/titan/fauna.ts
 var FAUNA_KINDS = {
   porco: { name: "Porco", hp: 10, width: 0.9, height: 0.9, walk: 1.3, panic: 1.25, weight: 10 },
@@ -2794,6 +2879,10 @@ var FAUNA_KINDS = {
   aranhaCaverna: { name: "Aranha-da-caverna", hp: SPIDER.aranhaCaverna.hp, width: SPIDER.aranhaCaverna.width, height: SPIDER.aranhaCaverna.height, walk: SPIDER.walk, panic: 1, weight: 0 },
   salmao: { name: "Salm\xE3o", hp: FISH.salmao.hp, width: FISH.salmao.width, height: FISH.salmao.height, walk: FISH.salmao.swim, panic: 1, weight: 0 },
   // ADR 0255: peixe ambiente (`aquatic.ts`); vida da Wiki
+  esquilo: { name: "Esquilo", hp: CRITTER.esquilo.hp, width: CRITTER.esquilo.width, height: CRITTER.esquilo.height, walk: CRITTER.esquilo.walk, panic: 1, weight: 0 },
+  // ADR 0255: ambiente de floresta e vila (`critters.ts`)
+  gato: { name: "Gato", hp: CRITTER.gato.hp, width: CRITTER.gato.width, height: CRITTER.gato.height, walk: CRITTER.gato.walk, panic: 1, weight: 0 },
+  // ADR 0255: só na vila; vida e caixa da Wiki
   rainha: { name: "Rainha das Aranhas", hp: QUEEN.hp, width: QUEEN.width, height: QUEEN.height, walk: SPIDER.walk, panic: 1, weight: 0 }
   // ADR 0251: chefe da câmara do labirinto
 };
@@ -2805,10 +2894,10 @@ var GROUP_CHANCE_V3 = 0.4;
 var groupChanceFor = (version) => version >= 4 ? GROUP_CHANCE : GROUP_CHANCE_V3;
 var PANIC_S = 5;
 var BAT_RAGE_S = 10;
-var isAmbient = (k3) => isFlyer(k3) || isSnake(k3) || isSpider(k3) || isFish(k3);
+var isAmbient = (k3) => isFlyer(k3) || isSnake(k3) || isSpider(k3) || isFish(k3) || isCritter(k3);
 var revides = (k3) => k3 === "morcego" || isSnake(k3) || isSpider(k3);
 var biteOf = (k3) => k3 === "rainha" ? { damage: QUEEN.damage, hurt: "rainha", msg: "A Rainha das Aranhas te mordeu." } : isSpider(k3) ? { damage: SPIDER.damage, hurt: "aranha", msg: k3 === "aranha" ? "A aranha te mordeu." : "A aranha-da-caverna te mordeu." } : isSnake(k3) ? { damage: SNAKE.damage, hurt: "cobra", msg: "A cobra te mordeu." } : { damage: FLYER.morcego.damage, hurt: "morcego", msg: "O morcego te mordeu." };
-var WALK_REF3 = 4.3;
+var WALK_REF4 = 4.3;
 var WANDER_RADIUS = 6;
 var SPAWN_MIN_Y = 64;
 var LOVE_S = 30;
@@ -2830,6 +2919,8 @@ var BREED_FOOD = {
   aranhaCaverna: [],
   rainha: [],
   salmao: [],
+  esquilo: [],
+  gato: [],
   // voadores e a cobra não cruzam (Wiki: morcego não se reproduz; ADR 0206)
   galinha: [Item.SEMENTE_TRIGO, Item.SEMENTE_BETERRABA, Item.SEMENTE_ABOBORA, Item.SEMENTE_MELANCIA]
   // Wiki: sementes de trigo, beterraba, abóbora e melancia (ADR 0160, Fase 4)
@@ -2863,13 +2954,13 @@ function faunaSpecs(g) {
   for (const f of g.farmFauna ?? []) out.push({ id: f.id, kind: f.kind, x: f.x, y: f.y, z: f.z });
   return out;
 }
-var faunaYaw5 = (dx, dz) => Math.atan2(-dx, -dz);
+var faunaYaw6 = (dx, dz) => Math.atan2(-dx, -dz);
 function newFauna(sp, seed) {
   const hx = sp.x + 0.5, hz = sp.z + 0.5, salt = [...sp.id].reduce((a, ch) => Math.imul(a, 31) + ch.charCodeAt(0) >>> 0, 7);
   return { id: sp.id, kind: sp.kind, body: newBody(hx, sp.y, hz), yaw: hash2(seed, salt, 3) * Math.PI * 2, phase: "wander", t: 0, home: { x: hx, z: hz }, goal: { x: hx, z: hz }, pause: 0.5 + 2 * hash2(seed, salt, 4), stuck: 0, hp: FAUNA_KINDS[sp.kind].hp, hurt: 99, from: { x: hx, z: hz }, clock: 0, seed: (seed >>> 0) + salt >>> 0, baby: false, grow: 0, love: 0, rest: 0 };
 }
 var newFaunaFromSpecs = (specs, seed) => specs.map((sp) => newFauna(sp, seed));
-function pickGoal4(f, vol) {
+function pickGoal5(f, vol) {
   const k0 = Math.floor(f.clock * 0.37) + 1, y = Math.floor(f.body.y + 0.01);
   for (let i = 0; i < 8; i++) {
     const a = hash2(f.seed, k0 + i * 31, 11) * Math.PI * 2, r = WANDER_RADIUS * (0.3 + 0.7 * hash2(f.seed, k0 + i * 31, 23));
@@ -2882,6 +2973,7 @@ function stepFauna(f, vol, dt, env) {
   if (isFlyer(f.kind)) return stepFlyer(f, vol, dt, env ?? { night: false, player: null });
   if (isSnake(f.kind)) return stepSnake(f, vol, dt, env ?? { night: false, player: null });
   if (isSpider(f.kind)) return stepSpider(f, vol, dt, env ?? { night: false, player: null });
+  if (isCritter(f.kind)) return stepCritter(f, vol, dt, env ?? { night: false, player: null });
   if (isFish(f.kind)) return stepFish(f, vol, dt, env ?? { night: false, player: null });
   const K = FAUNA_KINDS[f.kind];
   f.clock += dt;
@@ -2904,8 +2996,8 @@ function stepFauna(f, vol, dt, env) {
     if (d < 1e-6) return;
     dirX = dx / d;
     dirZ = dz / d;
-    speed = mps / WALK_REF3;
-    f.yaw = faunaYaw5(dirX, dirZ);
+    speed = mps / WALK_REF4;
+    f.yaw = faunaYaw6(dirX, dirZ);
   };
   if (f.phase === "panic") {
     if (f.t >= PANIC_S) {
@@ -2922,7 +3014,7 @@ function stepFauna(f, vol, dt, env) {
     f.stuck = 0;
   } else if (Math.hypot(b.x - f.goal.x, b.z - f.goal.z) < 0.4 || f.stuck > 5) {
     f.pause = 1.5 + 3 * hash2(f.seed, Math.floor(f.clock), 5);
-    f.goal = pickGoal4(f, vol);
+    f.goal = pickGoal5(f, vol);
     f.stuck = 0;
   } else {
     walkTo(f.goal.x, f.goal.z, K.walk);
@@ -2987,6 +3079,7 @@ function faunaLoot(kind, seed, roll2, baby = false) {
     if (hash2(seed, roll2, 711) < 1 / 3) add(Item.OLHO_ARANHA, 1);
     return out;
   }
+  if (isCritter(kind)) return out;
   if (kind === "salmao") {
     add(Item.SALMAO_CRU, 1);
     return out;
@@ -3129,11 +3222,11 @@ var GRUNHO = {
   lungeTrigger: 3.5,
   lungeKnock: 1.8
 };
-var WALK_REF4 = 4.3;
+var WALK_REF5 = 4.3;
 function newGrunho(sp, seed) {
   const hx = sp.x + 0.5, hz = sp.z + 0.5, cx = sp.campX + 0.5, cz = sp.campZ + 0.5;
   const salt = [...sp.id].reduce((a, ch) => Math.imul(a, 31) + ch.charCodeAt(0) >>> 0, 7);
-  return { id: sp.id, camp: { x: cx, z: cz }, body: newBody(hx, sp.y, hz), yaw: faunaYaw5(cx - hx, cz - hz), phase: "wander", t: 0, home: { x: hx, z: hz }, goal: { x: hx, z: hz }, pause: 0.5 + 2 * hash2(seed, salt, 7), stuck: 0, hp: GRUNHO.hp, hurt: 99, cooldown: 0, swing: -1, hitDone: false, target: null, deadFor: 0, clock: hash2(seed, salt, 5) * 10, seed: salt };
+  return { id: sp.id, camp: { x: cx, z: cz }, body: newBody(hx, sp.y, hz), yaw: faunaYaw6(cx - hx, cz - hz), phase: "wander", t: 0, home: { x: hx, z: hz }, goal: { x: hx, z: hz }, pause: 0.5 + 2 * hash2(seed, salt, 7), stuck: 0, hp: GRUNHO.hp, hurt: 99, cooldown: 0, swing: -1, hitDone: false, target: null, deadFor: 0, clock: hash2(seed, salt, 5) * 10, seed: salt };
 }
 var grunhoSpecs = (g) => (g.camps ?? []).flatMap((c) => c.slots.map((s, i) => ({ id: `g:${c.id}:${i}`, x: s.x, y: s.y, z: s.z, campX: c.x, campZ: c.z })));
 var newGrunhosFromSpecs = (specs, seed) => specs.map((sp) => newGrunho(sp, seed));
@@ -3169,11 +3262,11 @@ function stepGrunho(g, vol, dt, targets) {
     if (d < 1e-6) return;
     dirX = dx / d;
     dirZ = dz / d;
-    speed = mps / WALK_REF4;
-    g.yaw = faunaYaw5(dirX, dirZ);
+    speed = mps / WALK_REF5;
+    g.yaw = faunaYaw6(dirX, dirZ);
   };
   const face = (tx, tz) => {
-    if (Math.hypot(tx - b.x, tz - b.z) > 1e-6) g.yaw = faunaYaw5(tx - b.x, tz - b.z);
+    if (Math.hypot(tx - b.x, tz - b.z) > 1e-6) g.yaw = faunaYaw6(tx - b.x, tz - b.z);
   };
   if (g.swing >= 0) {
     g.swing += dt;
@@ -3439,7 +3532,7 @@ function creatureSpecs(g) {
 var newFromSpec = (sp, seed) => newFarejador(sp.kind, sp, seed, sp.id);
 var dist = (ax, az, bx, bz) => Math.hypot(ax - bx, az - bz);
 var facingYaw = (dx, dz) => Math.atan2(dz, -dx);
-function pickGoal5(f, vol) {
+function pickGoal6(f, vol) {
   const k0 = Math.floor(f.clock * 0.37) + 1, y = Math.floor(f.body.y + 0.01);
   for (let i = 0; i < 8; i++) {
     const a = hash2(f.seed, k0 + i * 31, 11) * Math.PI * 2, r = FAREJADOR.wanderRadius * (0.3 + 0.7 * hash2(f.seed, k0 + i * 31, 23));
@@ -3486,7 +3579,7 @@ function stepFarejador(f, vol, player, dt) {
       f.stuck = 0;
     } else if (dist(b.x, b.z, f.goal.x, f.goal.z) < 0.4 || f.stuck > 5) {
       f.pause = 1 + 2 * hash2(f.seed, Math.floor(f.clock), 5);
-      f.goal = pickGoal5(f, vol);
+      f.goal = pickGoal6(f, vol);
       f.stuck = 0;
     } else {
       walkTo(f.goal.x, f.goal.z, K.walk);
@@ -5691,7 +5784,7 @@ var NPCS = {
     // ADR 0210: a espada da ronda e o material para repô-la
   }
 };
-var WALK_REF5 = 4.3;
+var WALK_REF6 = 4.3;
 var STUCK_S = 6;
 var ARRIVE = 0.25;
 var HOE_CYCLE_S = 1.6;
@@ -5707,7 +5800,7 @@ function newNpc(sp, seed, frac) {
   const def = NPCS[sp.def];
   if (!def) throw new Error(`NPC desconhecido: ${sp.def}`);
   const first = sp.route[0];
-  const n = { id: sp.id, def, body: newBody(sp.x, sp.y, sp.z), yaw: first ? faunaYaw5(first.faceX - sp.x, first.faceZ - sp.z) : 0, phase: "walk", t: 0, route: sp.route, stop: 0, stuck: 0, clock: 0, seed: Math.floor(hash2(seed, sp.id.length * 131 + sp.id.charCodeAt(0), 61) * 4294967296), mode: "work", at: sp.workVia ?? "", path: [], workVia: sp.workVia, graph: sp.graph, meet: sp.meet, home: sp.home, prevPhase: "walk", doorOpen: false, bag: kitBag(def), farm: sp.farm, feed: sp.feed };
+  const n = { id: sp.id, def, body: newBody(sp.x, sp.y, sp.z), yaw: first ? faunaYaw6(first.faceX - sp.x, first.faceZ - sp.z) : 0, phase: "walk", t: 0, route: sp.route, stop: 0, stuck: 0, clock: 0, seed: Math.floor(hash2(seed, sp.id.length * 131 + sp.id.charCodeAt(0), 61) * 4294967296), mode: "work", at: sp.workVia ?? "", path: [], workVia: sp.workVia, graph: sp.graph, meet: sp.meet, home: sp.home, prevPhase: "walk", doorOpen: false, bag: kitBag(def), farm: sp.farm, feed: sp.feed };
   if (frac !== void 0 && sp.home && npcBlock(frac) === "sleep") lieDown(n);
   return n;
 }
@@ -5829,7 +5922,7 @@ function stepNpc(n, vol, dt, ctx = {}) {
       n.t = 0;
     } else {
       n.t -= dt;
-      turnToward(n, faunaYaw5(near.x - b.x, near.z - b.z), dt);
+      turnToward(n, faunaYaw6(near.x - b.x, near.z - b.z), dt);
       stepBody(vol, b, { dirX: 0, dirZ: 0, jump: false }, dt);
       return { moving: false };
     }
@@ -5844,8 +5937,8 @@ function stepNpc(n, vol, dt, ctx = {}) {
     if (d >= ARRIVE) {
       dirX = dx / d;
       dirZ = dz / d;
-      speed = n.def.walk / WALK_REF5;
-      n.yaw = faunaYaw5(dirX, dirZ);
+      speed = n.def.walk / WALK_REF6;
+      n.yaw = faunaYaw6(dirX, dirZ);
     }
     return d;
   };
@@ -5869,7 +5962,7 @@ function stepNpc(n, vol, dt, ctx = {}) {
     }
   } else if (n.mode === "meet" && n.meet) {
     n.phase = n.phase === "talk" ? "talk" : "meet";
-    turnToward(n, faunaYaw5(n.meet.faceX - b.x, n.meet.faceZ - b.z), dt);
+    turnToward(n, faunaYaw6(n.meet.faceX - b.x, n.meet.faceZ - b.z), dt);
   } else {
     if (n.mode === "work" && (n.farm || n.feed) && ctx.farm) {
       const r = ctx.farm(n, dt);
@@ -5881,7 +5974,7 @@ function stepNpc(n, vol, dt, ctx = {}) {
       return { moving: false };
     }
     if (n.phase === "work") {
-      n.yaw = faunaYaw5(st.faceX - b.x, st.faceZ - b.z);
+      n.yaw = faunaYaw6(st.faceX - b.x, st.faceZ - b.z);
       if (n.t >= st.workS) {
         n.stop = (n.stop + 1) % n.route.length;
         n.phase = "walk";
@@ -5911,12 +6004,12 @@ function stepErrand(n, vol, dt, ctx) {
   e.waited += dt;
   if (!e.planned) planErrand(n, vol, e);
   if (n.path.length) {
-    const p = n.path[0], dx0 = p.x - b.x, dz0 = p.z - b.z, d0 = Math.hypot(dx0, dz0), sp = n.def.walk / WALK_REF5 * (e.kind === "warn" ? VILLA.runMul : 1.4);
+    const p = n.path[0], dx0 = p.x - b.x, dz0 = p.z - b.z, d0 = Math.hypot(dx0, dz0), sp = n.def.walk / WALK_REF6 * (e.kind === "warn" ? VILLA.runMul : 1.4);
     n.phase = "walk";
     e.arrived = false;
     e.t = 0;
     if (d0 >= ARRIVE) {
-      n.yaw = faunaYaw5(dx0 / d0, dz0 / d0);
+      n.yaw = faunaYaw6(dx0 / d0, dz0 / d0);
       stepBody(vol, b, { dirX: dx0 / d0 * sp, dirZ: dz0 / d0 * sp, jump: false }, dt);
     } else stepBody(vol, b, { dirX: 0, dirZ: 0, jump: false }, dt);
     n.stuck = Math.hypot(b.vx, b.vz) < 0.05 ? n.stuck + dt : 0;
@@ -5932,15 +6025,15 @@ function stepErrand(n, vol, dt, ctx) {
     e.arrived = true;
     e.t += dt;
     n.phase = e.kind === "break" ? "work" : "talk";
-    n.yaw = faunaYaw5(e.kind === "break" && e.cell ? e.cell.x + 0.5 - b.x : dx, e.kind === "break" && e.cell ? e.cell.z + 0.5 - b.z : dz);
+    n.yaw = faunaYaw6(e.kind === "break" && e.cell ? e.cell.x + 0.5 - b.x : dx, e.kind === "break" && e.cell ? e.cell.z + 0.5 - b.z : dz);
     stepBody(vol, b, { dirX: 0, dirZ: 0, jump: false }, dt);
     return { moving: false };
   }
   n.phase = "walk";
   e.arrived = false;
   e.t = 0;
-  const speed = n.def.walk / WALK_REF5 * (e.kind === "warn" ? VILLA.runMul : 1.4);
-  n.yaw = faunaYaw5(dx / d, dz / d);
+  const speed = n.def.walk / WALK_REF6 * (e.kind === "warn" ? VILLA.runMul : 1.4);
+  n.yaw = faunaYaw6(dx / d, dz / d);
   stepBody(vol, b, { dirX: dx / d * speed, dirZ: dz / d * speed, jump: false }, dt);
   return { moving: Math.hypot(b.vx, b.vz) > 0.05 };
 }
@@ -5992,7 +6085,7 @@ var REACH_WORK = FEED_CYCLE_S;
 var IDLE_S = 3;
 var MAX_WALK_S = 45;
 var TAKE = 6;
-var inBox = (b, x, z, pad = 0.5) => x >= b[0] - pad && x <= b[2] + 1 + pad && z >= b[1] - pad && z <= b[3] + 1 + pad;
+var inBox2 = (b, x, z, pad = 0.5) => x >= b[0] - pad && x <= b[2] + 1 + pad && z >= b[1] - pad && z <= b[3] + 1 + pad;
 var foodTotal = (src, kind) => BREED_FOOD[kind].reduce((n, item) => n + src.total(item), 0);
 var chestTotals = (w, feed) => {
   const c = chestAt(w, feed.chest.x, feed.chest.y, feed.chest.z);
@@ -6020,7 +6113,7 @@ function senseFeed(w, n, feed) {
     ready[k3] = [];
   }
   for (const a of w.fauna) {
-    if (a.hp <= 0 || !FEED_SPECIES.includes(a.kind) || !feed.pens.some((p) => inBox(p, a.body.x, a.body.z))) continue;
+    if (a.hp <= 0 || !FEED_SPECIES.includes(a.kind) || !feed.pens.some((p) => inBox2(p, a.body.x, a.body.z))) continue;
     f[`n_${a.kind}`]++;
     if (a.baby) continue;
     if (a.love > 0) f[`l_${a.kind}`]++;
@@ -6031,7 +6124,7 @@ function senseFeed(w, n, feed) {
   }
   for (const k3 of FEED_SPECIES) {
     const d = (a, b) => Math.hypot(a.body.x - b.body.x, a.body.z - b.body.z), near = MATE_RANGE - 1;
-    const lover = w.fauna.find((a) => a.kind === k3 && !a.baby && a.love > 0 && a.hp > 0 && feed.pens.some((p) => inBox(p, a.body.x, a.body.z)));
+    const lover = w.fauna.find((a) => a.kind === k3 && !a.baby && a.love > 0 && a.hp > 0 && feed.pens.some((p) => inBox2(p, a.body.x, a.body.z)));
     ready[k3] = lover ? ready[k3].filter((a) => d(a, lover) <= near) : ready[k3].filter((a) => ready[k3].some((b) => b !== a && d(a, b) <= near));
     f[`e_${k3}`] = ready[k3].length;
   }
@@ -6169,8 +6262,8 @@ function stepFeed(w, n, dt, touch) {
       return null;
     } else {
       n.phase = "walk";
-      n.yaw = faunaYaw5(dx / d, dz / d);
-      const sp = n.def.walk / WALK_REF5;
+      n.yaw = faunaYaw6(dx / d, dz / d);
+      const sp = n.def.walk / WALK_REF6;
       stepBody(w.volume, b, { dirX: dx / d * sp, dirZ: dz / d * sp, jump: false }, dt);
       return { moving: Math.hypot(b.vx, b.vz) > 0.05 };
     }
@@ -6178,7 +6271,7 @@ function stepFeed(w, n, dt, touch) {
   const f = a.fi !== void 0 ? w.fauna[a.fi] : void 0;
   n.phase = "work";
   a.t += dt;
-  if (f) n.yaw = faunaYaw5(f.body.x - b.x, f.body.z - b.z);
+  if (f) n.yaw = faunaYaw6(f.body.x - b.x, f.body.z - b.z);
   if (a.t < REACH_WORK) return idle(w, n, dt);
   let ok = false;
   if (f && f.kind === a.sp && Math.hypot(f.body.x - b.x, f.body.z - b.z) <= feed.reach + 1) {
@@ -6424,14 +6517,14 @@ function stepFarm(w, n, dt, touch) {
       return null;
     } else {
       n.phase = "walk";
-      n.yaw = faunaYaw5(dx / d, dz / d);
-      const sp = n.def.walk / WALK_REF5;
+      n.yaw = faunaYaw6(dx / d, dz / d);
+      const sp = n.def.walk / WALK_REF6;
       stepBody(w.volume, b, { dirX: dx / d * sp, dirZ: dz / d * sp, jump: false }, dt);
       return { moving: Math.hypot(b.vx, b.vz) > 0.05 };
     }
   }
   n.phase = "work";
-  n.yaw = faunaYaw5(dx, dz);
+  n.yaw = faunaYaw6(dx, dz);
   a.t += dt;
   if (a.t < WORK_S) return idle2(w, n, dt);
   const x = Math.floor(a.tx), z = Math.floor(a.tz);
@@ -9704,6 +9797,15 @@ var AMBIENT = {
   // teto de aranhas vivas na sala (eram 8)
   caveSpiderShare: 0.35,
   // fração das aranhas que são da caverna
+  squirrelCap: 4,
+  // esquilos por jogador (a 48 m; ADR 0255)
+  squirrelTotal: 12,
+  squirrelChance: 0.3,
+  catTotal: 3,
+  // gatos vivos na sala (só na vila)
+  catChance: 0.2,
+  catRange: 40,
+  // o gato nasce na vila quando alguém está a esta distância dela (m)
   fishCap: 8,
   // peixes por jogador (a 48 m; ADR 0255)
   fishTotal: 24,
@@ -9777,6 +9879,29 @@ function tickAmbient(list, players, vol, night, rng, counter, dt, st) {
         list.push(spawn(counter, rng() < AMBIENT.caveSpiderShare ? "aranhaCaverna" : "aranha", x + 0.5, y, z + 0.5, rng));
         born++;
         spiders++;
+        break;
+      }
+    }
+    const sq = list.reduce((n, f) => n + (f.kind === "esquilo" ? 1 : 0), 0);
+    if (sq < AMBIENT.squirrelTotal && list.reduce((n, f) => n + (f.kind === "esquilo" && Math.hypot(f.body.x - p.x, f.body.z - p.z) <= AMBIENT.count ? 1 : 0), 0) < AMBIENT.squirrelCap && rng() < AMBIENT.squirrelChance) {
+      for (let t = 0; t < AMBIENT.tries; t++) {
+        const a = rng() * Math.PI * 2, r = AMBIENT.near + rng() * (AMBIENT.far - AMBIENT.near), x = Math.floor(p.x + Math.cos(a) * r), z = Math.floor(p.z + Math.sin(a) * r);
+        const y = findCritterSpot(vol, x, z, p.y, inVillage2(vol, x, z));
+        if (y === null) continue;
+        list.push(spawn(counter, "esquilo", x + 0.5, y, z + 0.5, rng));
+        born++;
+        break;
+      }
+    }
+    const vil = vol.gen.village;
+    if (vil && rng() < AMBIENT.catChance && list.reduce((n, f) => n + (f.kind === "gato" ? 1 : 0), 0) < AMBIENT.catTotal && Math.hypot(p.x - (vil.x0 + vil.x1) / 2, p.z - (vil.z0 + vil.z1) / 2) <= AMBIENT.catRange + (vil.x1 - vil.x0) / 2) {
+      for (let t = 0; t < AMBIENT.caveTries; t++) {
+        const x = vil.x0 + Math.floor(rng() * (vil.x1 - vil.x0 + 1)), z = vil.z0 + Math.floor(rng() * (vil.z1 - vil.z0 + 1));
+        if (Math.hypot(x - p.x, z - p.z) > AMBIENT.count || Math.hypot(x - p.x, z - p.z) < AMBIENT.near) continue;
+        const y = findCritterSpot(vol, x, z, p.y, true);
+        if (y === null) continue;
+        list.push(spawn(counter, "gato", x + 0.5, y, z + 0.5, rng));
+        born++;
         break;
       }
     }
