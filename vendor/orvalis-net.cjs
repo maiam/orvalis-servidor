@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.363.0 (a6cbfac) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.364.0 (d58784e) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -2843,6 +2843,19 @@ function findWaterSpot(vol, x, z, y0, minDepth, below) {
 
 // src/titan/critters.ts
 var isCritter = (k3) => k3 === "esquilo" || k3 === "gato";
+var TAME = { chance: 1 / 3, follow: 12, stay: 2.2, run: 1.6, walk: 1.5, fish: [108] };
+var isTamed = (f) => f.kind === "gato" && f.owner !== void 0;
+var canTame = (f, item) => !!f && f.kind === "gato" && f.owner === void 0 && !!item && TAME.fish.includes(item);
+var canPet = (f, owner) => !!f && isTamed(f) && f.owner === owner;
+function tryTame(f, owner, roll2) {
+  if (f.kind !== "gato" || f.owner !== void 0) return false;
+  if (roll2 >= TAME.chance) return false;
+  f.owner = owner;
+  f.sit = false;
+  f.phase = "wander";
+  f.pause = 0;
+  return true;
+}
 var CRITTER = {
   esquilo: { hp: 4, width: 0.4, height: 0.5, walk: 1.2, flee: 3.6, shy: 4, wander: 7 },
   // m/s e m (adaptação; sem Wiki)
@@ -2856,7 +2869,7 @@ var CRITTER = {
 var WALK_REF3 = 4.3;
 var faunaYaw5 = (dx, dz) => Math.atan2(-dx, -dz);
 var inBox = (b, x, z) => x >= b.x0 && x <= b.x1 + 1 && z >= b.z0 && z <= b.z1 + 1;
-var leash = (f, vol) => f.kind === "gato" ? vol.gen.village ?? null : null;
+var leash = (f, vol) => f.kind === "gato" && f.owner === void 0 ? vol.gen.village ?? null : null;
 var clampTo = (b, x, z) => ({ x: Math.min(Math.max(x, b.x0 + 0.5), b.x1 + 0.5), z: Math.min(Math.max(z, b.z0 + 0.5), b.z1 + 0.5) });
 function pickGoal4(f, vol) {
   const K = CRITTER[f.kind], box = leash(f, vol), k0 = Math.floor(f.clock * 0.37) + 1, y = Math.floor(f.body.y + 0.01);
@@ -2889,6 +2902,22 @@ function stepCritter(f, vol, dt, env) {
     speed = mps / WALK_REF3;
     f.yaw = faunaYaw5(dirX, dirZ);
   };
+  if (f.owner !== void 0) {
+    if (f.sit) {
+      stepBody(vol, b, { dirX: 0, dirZ: 0, jump: false }, dt);
+      return { moving: false };
+    }
+    if (pl) {
+      const d = Math.hypot(pl.x - b.x, pl.z - b.z);
+      if (d > TAME.stay && Math.abs(b.y - pl.y) < 6) {
+        walkTo(pl.x, pl.z, d > 5 ? TAME.run * K.walk * 2 : TAME.walk * K.walk);
+        f.stuck += dt;
+      } else f.stuck = 0;
+    }
+    const jump2 = speed > 0 && Math.hypot(b.vx, b.vz) < 0.05 && b.onGround && f.stuck > 1.5;
+    stepBody(vol, b, { dirX: dirX * speed, dirZ: dirZ * speed, jump: jump2 }, dt);
+    return { moving: speed > 0 && Math.hypot(b.vx, b.vz) > 0.05 };
+  }
   if (f.phase === "panic") {
     if (f.t >= CRITTER.panicS) {
       f.home = { x: b.x, z: b.z };
@@ -3238,7 +3267,7 @@ function tickBreeding(list, counter) {
   return born;
 }
 var r2 = (n) => Math.round(n * 100) / 100;
-var faunaToData = (list) => list.filter((f) => !isAmbient(f.kind)).map((f) => ({ id: f.id, k: f.kind, x: r2(f.body.x), y: r2(f.body.y), z: r2(f.body.z), hp: f.hp, ...f.baby ? { b: 1, g: r2(f.grow) } : {}, ...f.rest > 0 ? { r: r2(f.rest) } : {} }));
+var faunaToData = (list) => list.filter((f) => !isAmbient(f.kind) || f.kind === "gato" && f.owner !== void 0).map((f) => ({ id: f.id, k: f.kind, x: r2(f.body.x), y: r2(f.body.y), z: r2(f.body.z), hp: f.hp, ...f.baby ? { b: 1, g: r2(f.grow) } : {}, ...f.rest > 0 ? { r: r2(f.rest) } : {}, ...f.kind === "gato" && f.owner !== void 0 ? { o: 1, ...f.sit ? { s: 1 } : {} } : {} }));
 function faunaFromData(raw, seed, inRegion2) {
   if (!Array.isArray(raw)) return null;
   const out = [], ids = /* @__PURE__ */ new Set(), num3 = (v) => typeof v === "number" && Number.isFinite(v);
@@ -3254,6 +3283,10 @@ function faunaFromData(raw, seed, inRegion2) {
       f.grow = num3(d.g) ? Math.min(GROW_S, Math.max(1, d.g)) : GROW_S;
     }
     f.hp = num3(d.hp) ? Math.min(maxHp(f), Math.max(1, Math.round(d.hp))) : maxHp(f);
+    if (d.k === "gato" && d.o === 1) {
+      f.owner = "eu";
+      if (d.s === 1) f.sit = true;
+    } else if (isAmbient(d.k)) continue;
     if (num3(d.r)) f.rest = Math.min(BREED_COOLDOWN_S, Math.max(0, d.r));
     ids.add(d.id);
     out.push(f);
@@ -6618,9 +6651,14 @@ function stepFarm(w, n, dt, touch) {
 }
 
 // src/titan/faunaFeed.ts
-function feedFaunaFromSlot(s, index) {
+function feedFaunaFromSlot(s, index, owner = "eu", roll2 = Math.random) {
   const f = s.fauna[index], stack = s.inventory.get(s.selected);
   if (!f || !stack) return { ok: false, consumed: false };
+  if (canTame(f, stack.item)) {
+    s.inventory.consume(s.selected);
+    s.metaRev++;
+    return tryTame(f, owner, roll2()) ? { ok: true, consumed: true, msg: "O gato agora \xE9 seu" } : { ok: true, consumed: true, msg: "O gato come o peixe e desconfia" };
+  }
   const r = feedFauna(f, stack.item);
   const name = FAUNA_KINDS[f.kind].name;
   if (!r.ok) return { ok: false, consumed: false, msg: r.reason === "love" ? `${name} j\xE1 est\xE1 em amor` : r.reason === "rest" ? `${name} ainda descansa` : void 0 };
@@ -6636,6 +6674,13 @@ function milkFaunaFromSlot(s, index) {
   s.metaRev++;
   if (maxDurability(stack.item) !== null && s.inventory.damage(s.selected, 1)?.broken) return { ok: true, consumed: true, msg: "Balde de Madeira quebrou" };
   return { ok: true, consumed: true, msg: "Balde com leite" };
+}
+function petCat(s, index, owner = "eu") {
+  const f = s.fauna[index];
+  if (!f || !canPet(f, owner)) return { ok: false, consumed: false };
+  f.sit = !f.sit;
+  s.metaRev++;
+  return { ok: true, consumed: false, msg: f.sit ? "O gato sentou" : "O gato levantou" };
 }
 
 // src/world/noise.ts
@@ -9934,6 +9979,7 @@ function tickAmbient(list, players, vol, night, rng, counter, dt, st) {
       list.splice(i, 1);
       continue;
     }
+    if (f.kind === "gato" && f.owner !== void 0) continue;
     if (f.gone || !players.some((p) => Math.hypot(f.body.x - p.x, f.body.z - p.z) <= AMBIENT.despawn)) list.splice(i, 1);
   }
   let born = 0, fish = list.reduce((n, f) => n + (f.kind === "salmao" ? 1 : 0), 0);
@@ -9982,7 +10028,7 @@ function tickAmbient(list, players, vol, night, rng, counter, dt, st) {
       }
     }
     const vil = vol.gen.village;
-    if (vil && rng() < AMBIENT.catChance && list.reduce((n, f) => n + (f.kind === "gato" ? 1 : 0), 0) < AMBIENT.catTotal && Math.hypot(p.x - (vil.x0 + vil.x1) / 2, p.z - (vil.z0 + vil.z1) / 2) <= AMBIENT.catRange + (vil.x1 - vil.x0) / 2) {
+    if (vil && rng() < AMBIENT.catChance && list.reduce((n, f) => n + (f.kind === "gato" && f.owner === void 0 ? 1 : 0), 0) < AMBIENT.catTotal && Math.hypot(p.x - (vil.x0 + vil.x1) / 2, p.z - (vil.z0 + vil.z1) / 2) <= AMBIENT.catRange + (vil.x1 - vil.x0) / 2) {
       for (let t = 0; t < AMBIENT.caveTries; t++) {
         const x = vil.x0 + Math.floor(rng() * (vil.x1 - vil.x0 + 1)), z = vil.z0 + Math.floor(rng() * (vil.z1 - vil.z0 + 1));
         if (Math.hypot(x - p.x, z - p.z) > AMBIENT.count || Math.hypot(x - p.x, z - p.z) < AMBIENT.near) continue;
@@ -10075,7 +10121,7 @@ function spawn(counter, kind, x, y, z, rng) {
 }
 
 // src/net/titan/protocol.ts
-var TITAN_PROTOCOL_VERSION = 24;
+var TITAN_PROTOCOL_VERSION = 25;
 var TITAN_MAX_PLAYERS = 10;
 var TITAN_NAME_MIN = 2;
 var TITAN_NAME_MAX = 16;
@@ -10775,13 +10821,13 @@ var TitanRoom = class {
     if (!this.world.fauna.some((e) => e.id === id)) return { ok: false };
     const hit = this.faunaNear(p, id);
     if (!hit) return { ok: false, msg: "Longe demais" };
-    const r = p.view.inventory.get(p.view.selected)?.item === Item.BALDE_MADEIRA ? milkFaunaFromSlot(p.view, hit.idx) : feedFaunaFromSlot(p.view, hit.idx);
+    const me = String(p.id), r = canPet(hit.f, me) ? petCat(p.view, hit.idx, me) : p.view.inventory.get(p.view.selected)?.item === Item.BALDE_MADEIRA ? milkFaunaFromSlot(p.view, hit.idx) : feedFaunaFromSlot(p.view, hit.idx, me, this.rand);
     this.sinceFauna = TITAN_FAUNA_EVERY;
     return { ok: r.ok, ...r.msg ? { msg: r.msg } : {} };
   }
-  wireFauna(f) {
+  wireFauna(f, viewer) {
     const r22 = (v) => Math.round(v * 100) / 100;
-    return { id: f.id, k: f.kind, x: r22(f.body.x), y: r22(f.body.y), z: r22(f.body.z), yaw: r22(f.yaw), ph: f.phase, b: f.baby ? 1 : 0, hp: f.hp, l: f.love > 0 ? 1 : 0, m: this.faunaMoving.get(f.id) ? 1 : 0, hu: Math.round(Math.min(f.hurt, 9) * 10) / 10, c: r22(f.clock) };
+    return { id: f.id, k: f.kind, x: r22(f.body.x), y: r22(f.body.y), z: r22(f.body.z), yaw: r22(f.yaw), ph: f.phase, b: f.baby ? 1 : 0, hp: f.hp, l: f.love > 0 ? 1 : 0, m: this.faunaMoving.get(f.id) ? 1 : 0, hu: Math.round(Math.min(f.hurt, 9) * 10) / 10, c: r22(f.clock), ...f.owner !== void 0 ? { o: f.owner === viewer ? 1 : 2, ...f.sit ? { s: 1 } : {} } : {} };
   }
   /** Morte: só vale com a vida zerada no último `state`; solta as pilhas, renasce e manda o renascer. */
   die(p, out) {
@@ -10881,6 +10927,10 @@ var TitanRoom = class {
       if (ev === "bite") out.push(this.bobberMsg(p, "bite"));
       else if (ev === "lost") out.push(this.bobberMsg(p, "lost"));
     }
+    for (const f of w.fauna) if (f.owner !== void 0 && !list.some((q) => String(q.id) === f.owner)) {
+      f.owner = void 0;
+      f.sit = false;
+    }
     const night = isNightTime(w.time);
     if (list.length && this.kind === "orvalis" && tickAmbient(w.fauna, list.map((p) => ({ x: p.view.body.x, y: p.view.body.y, z: p.view.body.z })), w.volume, night, this.rand, this.ambientCounter, dt, this.ambientState)) this.sinceFauna = TITAN_FAUNA_EVERY;
     if (list.length && w.fauna.length) {
@@ -10895,7 +10945,7 @@ var TitanRoom = class {
         }
         if (f.phase === "wander" && nd > TITAN_FAUNA_SIM_RADIUS) continue;
         const ev = stepFauna(f, w.volume, dt, isAmbient(f.kind) ? { night, player: (() => {
-          const t = (f.target ? list.find((q) => String(q.id) === f.target) : null) ?? np;
+          const t = (f.owner ?? f.target ? list.find((q) => String(q.id) === (f.owner ?? f.target)) : null) ?? np;
           return t ? { x: t.view.body.x, y: t.view.body.y, z: t.view.body.z } : null;
         })() } : void 0);
         this.faunaMoving.set(f.id, ev.moving);
@@ -10963,7 +11013,7 @@ var TitanRoom = class {
       this.sinceFauna = 0;
       for (const p of list) {
         const near = w.fauna.map((f) => ({ f, d: Math.hypot(f.body.x - p.view.body.x, f.body.z - p.view.body.z) })).filter((e) => e.d <= TITAN_FAUNA_SHOW_RADIUS).sort((a, b) => a.d - b.d).slice(0, TITAN_FAUNA_SHOW_MAX);
-        out.push({ to: p.id, msg: { t: "fauna", list: near.map((e) => this.wireFauna(e.f)) } });
+        out.push({ to: p.id, msg: { t: "fauna", list: near.map((e) => this.wireFauna(e.f, String(p.id))) } });
       }
     }
     this.sinceCreatures += dt;
