@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.356.0 (cefdb12) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.357.0 (3411b78) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -177,8 +177,8 @@ var REGION_V6 = { min: -64, max: 64 };
 var regionFor = (generatorVersion) => generatorVersion >= 6 ? REGION_V6 : REGION_LEGACY;
 var REGION_MIN = REGION_LEGACY.min;
 var REGION_MAX = REGION_LEGACY.max;
-var T = { AIR: 0, SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, LAKE: 5, BEDROCK: 6, LANTERN: 7, VEIN_ROCK: 8, VEIN_FROST: 9, WORKBENCH: 10, EMBER: 11, SLAB: 12, WORKBENCH_90: 13, WORKBENCH_180: 14, WORKBENCH_270: 15, SLAB_TOP: 16, SLAB_DOUBLE: 17, MARCO: 18, MARCO_90: 19, MARCO_180: 20, MARCO_270: 21, PAINEL: 22, PAINEL_Z: 23, VEIN_COPPER: 24, BRAZIER: 25, BRAZIER_LIT: 26, CARAPACE: 27, EMBER_VEIN: 28, EMBER_BLOCK: 29, MAT: 30, LADDER: 31, LADDER_90: 32, LADDER_180: 33, LADDER_270: 34, CHEST: 35, CHEST_90: 36, CHEST_180: 37, CHEST_270: 38, BED: 39, BED_90: 40, BED_180: 41, BED_270: 42, BED_HEAD: 43, BED_HEAD_90: 44, BED_HEAD_180: 45, BED_HEAD_270: 46, REED_BLOCK: 47, REED_SLAB: 48, REED_SLAB_TOP: 49, REED_STAIR: 50, REED_STAIR_90: 51, REED_STAIR_180: 52, REED_STAIR_270: 53, REED_CHAIR: 54, REED_CHAIR_90: 55, REED_CHAIR_180: 56, REED_CHAIR_270: 57, DOOR: 58, DOOR_LAST: 89, GRASS: 90, DIRT: 91, STONE: 92, BEACH: 93, LOG_OAK: 94, LEAVES_OAK: 95, LOG_CHERRY: 96, LEAVES_CHERRY: 97, LOG_BIRCH: 98, LEAVES_BIRCH: 99, PLANKS_OAK: 100, PLANKS_CHERRY: 101, PLANKS_BIRCH: 102, CARPENTRY: 103, CARPENTRY_90: 104, CARPENTRY_180: 105, CARPENTRY_270: 106, STONE_SMOOTH: 107, STONE_BRICK: 108, STONE_SLAB: 109, STONE_SLAB_TOP: 110, STONE_STAIR: 111, STONE_STAIR_90: 112, STONE_STAIR_180: 113, STONE_STAIR_270: 114, STONE_WALL: 115, STONE_WALL_LAST: 130, FARMLAND_DRY: 131, FARMLAND_WET: 132, PATH: 133, DIRT_INFERTILE: 134, CLAY_BLOCK: 135, BRICK_BLOCK: 136, FURNACE: 137, FURNACE_90: 138, FURNACE_180: 139, FURNACE_270: 140, FURNACE_LIT: 141, FURNACE_LIT_90: 142, FURNACE_LIT_180: 143, FURNACE_LIT_270: 144, TORCH: 145, TORCH_WALL: 146, TORCH_WALL_90: 147, TORCH_WALL_180: 148, TORCH_WALL_270: 149, COAL_ORE: 150, COAL_BLOCK: 151, MELON: 152, PUMPKIN: 153, SEAGRASS: 154, SEAGRASS_TALL: 155, SEAGRASS_TALL_TOP: 156, KELP: 157, KELP_TOP: 158, DRIED_KELP_BLOCK: 159, CORAL: 160, CORAL_FAN: 170, CORAL_BLOCK: 180, SLAB_OAK: 190, SLAB_OAK_TOP: 191, SLAB_CHERRY: 192, SLAB_CHERRY_TOP: 193, SLAB_BIRCH: 194, SLAB_BIRCH_TOP: 195, STAIR_OAK: 196, STAIR_OAK_270: 199, STAIR_CHERRY: 200, STAIR_BIRCH: 204, STAIR_BIRCH_270: 207, FENCE_OAK: 208, FENCE_BIRCH_LAST: 255, GATE_OAK: 256, GATE_BIRCH_LAST: 279, DOOR_WOOD: 280, DOOR_WOOD_LAST: 375, TRAPDOOR: 376, TRAPDOOR_LAST: 423, CAMPFIRE: 424, GLASS: 425, OBED: 426, OBED_LAST: 441, OCHEST: 442, OCHEST_LAST: 445, OBED_CHERRY: 446, OBED_CHERRY_LAST: 461, OBED_BIRCH: 462, OBED_BIRCH_LAST: 477, OCHEST_CHERRY: 478, OCHEST_CHERRY_LAST: 481, OCHEST_BIRCH: 482, OCHEST_BIRCH_LAST: 485, SAPLING_OAK: 486, SAPLING_CHERRY: 487, SAPLING_BIRCH: 488, COPPER_ORE: 489, IRON_ORE: 490, GOLD_ORE: 491, DIAMOND_ORE: 492, IRON_BLOCK: 493, GOLD_BLOCK: 494, COPPER_BLOCK: 495, DIAMOND_BLOCK: 496, RAW_IRON_BLOCK: 497, RAW_GOLD_BLOCK: 498, RAW_COPPER_BLOCK: 499, MUSHROOM_RED: 500, MUSHROOM_BLUE: 501 };
-var T_MAX = T.MUSHROOM_BLUE;
+var T = { AIR: 0, SAND: 1, DAMP_SAND: 2, DARK_ROCK: 3, FROST: 4, LAKE: 5, BEDROCK: 6, LANTERN: 7, VEIN_ROCK: 8, VEIN_FROST: 9, WORKBENCH: 10, EMBER: 11, SLAB: 12, WORKBENCH_90: 13, WORKBENCH_180: 14, WORKBENCH_270: 15, SLAB_TOP: 16, SLAB_DOUBLE: 17, MARCO: 18, MARCO_90: 19, MARCO_180: 20, MARCO_270: 21, PAINEL: 22, PAINEL_Z: 23, VEIN_COPPER: 24, BRAZIER: 25, BRAZIER_LIT: 26, CARAPACE: 27, EMBER_VEIN: 28, EMBER_BLOCK: 29, MAT: 30, LADDER: 31, LADDER_90: 32, LADDER_180: 33, LADDER_270: 34, CHEST: 35, CHEST_90: 36, CHEST_180: 37, CHEST_270: 38, BED: 39, BED_90: 40, BED_180: 41, BED_270: 42, BED_HEAD: 43, BED_HEAD_90: 44, BED_HEAD_180: 45, BED_HEAD_270: 46, REED_BLOCK: 47, REED_SLAB: 48, REED_SLAB_TOP: 49, REED_STAIR: 50, REED_STAIR_90: 51, REED_STAIR_180: 52, REED_STAIR_270: 53, REED_CHAIR: 54, REED_CHAIR_90: 55, REED_CHAIR_180: 56, REED_CHAIR_270: 57, DOOR: 58, DOOR_LAST: 89, GRASS: 90, DIRT: 91, STONE: 92, BEACH: 93, LOG_OAK: 94, LEAVES_OAK: 95, LOG_CHERRY: 96, LEAVES_CHERRY: 97, LOG_BIRCH: 98, LEAVES_BIRCH: 99, PLANKS_OAK: 100, PLANKS_CHERRY: 101, PLANKS_BIRCH: 102, CARPENTRY: 103, CARPENTRY_90: 104, CARPENTRY_180: 105, CARPENTRY_270: 106, STONE_SMOOTH: 107, STONE_BRICK: 108, STONE_SLAB: 109, STONE_SLAB_TOP: 110, STONE_STAIR: 111, STONE_STAIR_90: 112, STONE_STAIR_180: 113, STONE_STAIR_270: 114, STONE_WALL: 115, STONE_WALL_LAST: 130, FARMLAND_DRY: 131, FARMLAND_WET: 132, PATH: 133, DIRT_INFERTILE: 134, CLAY_BLOCK: 135, BRICK_BLOCK: 136, FURNACE: 137, FURNACE_90: 138, FURNACE_180: 139, FURNACE_270: 140, FURNACE_LIT: 141, FURNACE_LIT_90: 142, FURNACE_LIT_180: 143, FURNACE_LIT_270: 144, TORCH: 145, TORCH_WALL: 146, TORCH_WALL_90: 147, TORCH_WALL_180: 148, TORCH_WALL_270: 149, COAL_ORE: 150, COAL_BLOCK: 151, MELON: 152, PUMPKIN: 153, SEAGRASS: 154, SEAGRASS_TALL: 155, SEAGRASS_TALL_TOP: 156, KELP: 157, KELP_TOP: 158, DRIED_KELP_BLOCK: 159, CORAL: 160, CORAL_FAN: 170, CORAL_BLOCK: 180, SLAB_OAK: 190, SLAB_OAK_TOP: 191, SLAB_CHERRY: 192, SLAB_CHERRY_TOP: 193, SLAB_BIRCH: 194, SLAB_BIRCH_TOP: 195, STAIR_OAK: 196, STAIR_OAK_270: 199, STAIR_CHERRY: 200, STAIR_BIRCH: 204, STAIR_BIRCH_270: 207, FENCE_OAK: 208, FENCE_BIRCH_LAST: 255, GATE_OAK: 256, GATE_BIRCH_LAST: 279, DOOR_WOOD: 280, DOOR_WOOD_LAST: 375, TRAPDOOR: 376, TRAPDOOR_LAST: 423, CAMPFIRE: 424, GLASS: 425, OBED: 426, OBED_LAST: 441, OCHEST: 442, OCHEST_LAST: 445, OBED_CHERRY: 446, OBED_CHERRY_LAST: 461, OBED_BIRCH: 462, OBED_BIRCH_LAST: 477, OCHEST_CHERRY: 478, OCHEST_CHERRY_LAST: 481, OCHEST_BIRCH: 482, OCHEST_BIRCH_LAST: 485, SAPLING_OAK: 486, SAPLING_CHERRY: 487, SAPLING_BIRCH: 488, COPPER_ORE: 489, IRON_ORE: 490, GOLD_ORE: 491, DIAMOND_ORE: 492, IRON_BLOCK: 493, GOLD_BLOCK: 494, COPPER_BLOCK: 495, DIAMOND_BLOCK: 496, RAW_IRON_BLOCK: 497, RAW_GOLD_BLOCK: 498, RAW_COPPER_BLOCK: 499, MUSHROOM_RED: 500, MUSHROOM_BLUE: 501, COBWEB: 502 };
+var T_MAX = T.COBWEB;
 var BLOCK_NAMES = { 1: "Areia ocre", 2: "Areia \xFAmida", 3: "Rocha escura", 4: "Gelo fosco", 5: "Lago escuro", 6: "Rocha-m\xE3e", 7: "Lanterna da margem", 8: "Rocha com veio", 9: "Gelo com veio", 10: "Mesa de Trabalho", 11: "Brasa de \xE2mbar", 12: "Laje de rocha", 13: "Mesa de Trabalho", 14: "Mesa de Trabalho", 15: "Mesa de Trabalho", 16: "Laje de rocha", 17: "Laje dupla de rocha", 18: "Marco de Margem", 19: "Marco de Margem", 20: "Marco de Margem", 21: "Marco de Margem", 22: "Painel de Junco", 23: "Painel de Junco", 24: "Veio de Cobre de Duna", 25: "Braseiro de Rocha", 26: "Braseiro de Rocha (aceso)", 27: "Revestimento de Carapa\xE7a", 28: "Veio de \xC2mbar", 29: "Bloco de \xC2mbar Compactado", 30: "Esteira de Junco", 31: "Escada de Junco", 32: "Escada de Junco", 33: "Escada de Junco", 34: "Escada de Junco", 35: "Ba\xFA de Rocha e Junco", 36: "Ba\xFA de Rocha e Junco", 37: "Ba\xFA de Rocha e Junco", 38: "Ba\xFA de Rocha e Junco", 39: "Cama de Junco", 40: "Cama de Junco", 41: "Cama de Junco", 42: "Cama de Junco", 43: "Cama de Junco", 44: "Cama de Junco", 45: "Cama de Junco", 46: "Cama de Junco", 47: "Bloco de Junco", 48: "Laje de Junco", 49: "Laje de Junco", 50: "Degrau de Junco", 51: "Degrau de Junco", 52: "Degrau de Junco", 53: "Degrau de Junco", 54: "Cadeira de Junco", 55: "Cadeira de Junco", 56: "Cadeira de Junco", 57: "Cadeira de Junco" };
 for (let id = T.DOOR; id <= T.DOOR_LAST; id++) BLOCK_NAMES[id] = "Porta de Junco";
 for (let t = 0; t < 4; t++) {
@@ -204,6 +204,7 @@ BLOCK_NAMES[T.RAW_GOLD_BLOCK] = "Bloco de Ouro Bruto";
 BLOCK_NAMES[T.RAW_COPPER_BLOCK] = "Bloco de Cobre Bruto";
 BLOCK_NAMES[T.COAL_ORE] = "Min\xE9rio de Carv\xE3o";
 BLOCK_NAMES[T.COAL_BLOCK] = "Bloco de Carv\xE3o";
+BLOCK_NAMES[T.COBWEB] = "Teia";
 BLOCK_NAMES[T.MUSHROOM_RED] = "Cogumelo Vermelho";
 BLOCK_NAMES[T.MUSHROOM_BLUE] = "Cogumelo Azul";
 BLOCK_NAMES[T.SAPLING_OAK] = "Muda de Carvalho";
@@ -248,6 +249,7 @@ var isSapling = (id) => id >= T.SAPLING_OAK && id <= T.SAPLING_BIRCH;
 var saplingSoil = (id) => id === T.GRASS || id === T.DIRT;
 var isMushroom = (id) => id === T.MUSHROOM_RED || id === T.MUSHROOM_BLUE;
 var mushroomSoil = (id) => blocksLight(id);
+var isCobweb = (id) => id === T.COBWEB;
 var isSmallPlant = (id) => isSapling(id) || isMushroom(id);
 var isTorch = (id) => id >= T.TORCH && id <= T.TORCH_WALL_270;
 var isCampfire = (id) => id === T.CAMPFIRE;
@@ -275,8 +277,8 @@ var coralBase = (id) => isCoralPlant(id) ? T.CORAL : isCoralFan(id) ? T.CORAL_FA
 var isCoralLive = (id) => isCoral(id) && id - coralBase(id) < 5;
 var deadCoral = (id) => isCoralLive(id) ? id + 5 : id;
 var isLiquidCell = (id) => id === T.LAKE || isWaterPlant(id);
-var isSolid = (id) => id !== T.AIR && id !== T.LAKE && !isWaterPlant(id) && id !== T.LANTERN && !isMarco(id) && id !== T.MAT && !isLadder(id) && !isTorch(id) && !isCampfire(id) && !isSmallPlant(id) && !isGateOpen(id);
-var isTarget = (id) => isSolid(id) || isWaterPlant(id) || id === T.LANTERN || isMarco(id) || id === T.MAT || isLadder(id) || isTorch(id) || isCampfire(id) || isSmallPlant(id) || isGateOpen(id);
+var isSolid = (id) => id !== T.AIR && id !== T.LAKE && !isWaterPlant(id) && id !== T.LANTERN && !isMarco(id) && id !== T.MAT && !isLadder(id) && !isTorch(id) && !isCampfire(id) && !isSmallPlant(id) && !isCobweb(id) && !isGateOpen(id);
+var isTarget = (id) => isSolid(id) || isWaterPlant(id) || id === T.LANTERN || isMarco(id) || id === T.MAT || isLadder(id) || isTorch(id) || isCampfire(id) || isSmallPlant(id) || isCobweb(id) || isGateOpen(id);
 var blocksLight = (id) => isFull(id) && !isLeaves(id) && !isGlass(id);
 var isOccupied = isTarget;
 var blockHeight = (id) => blockSpan(id)[1];
@@ -498,6 +500,7 @@ function modelOf(id) {
   if (isDoor(id) && !isDoorUpper(id)) return { kind: doorFamily(id) === 0 ? "porta" : WOOD_DOOR_KINDS[doorFamily(id) - 1], turn: doorBits(id) & 15 };
   if (isCoralPlant(id)) return { kind: CORAL_KINDS[id - T.CORAL], turn: 0 };
   if (isCoralFan(id)) return { kind: CORAL_KINDS[10 + id - T.CORAL_FAN], turn: 0 };
+  if (isCobweb(id)) return { kind: "teia", turn: 0 };
   if (isMushroom(id)) return { kind: id === T.MUSHROOM_RED ? "cogumeloVermelho" : "cogumeloAzul", turn: 0 };
   if (isSapling(id)) return { kind: ["mudaCarvalho", "mudaCerejeira", "mudaBetula"][id - T.SAPLING_OAK], turn: 0 };
   if (id === T.SEAGRASS) return { kind: "ervaMarinha", turn: 0 };
@@ -1905,6 +1908,11 @@ var JUMP_SPEED = Math.sqrt(2 * GRAVITY * 1.2522);
 var WALK_SPEED = 4.317;
 var SPRINT_FACTOR = 1.3;
 var SWIM_SPRINT_FACTOR = 0.9;
+var COBWEB_SLOW = 0.25;
+function inCobweb(v, x, y, z) {
+  const cx = Math.floor(x), cz = Math.floor(z);
+  return isCobweb(v.get(cx, Math.floor(y + 0.2), cz)) || isCobweb(v.get(cx, Math.floor(y + 0.9), cz));
+}
 var SWIM_FACTOR = 2.2 / 4.317;
 var TERMINAL = 20;
 var CLIMB_UP = 2.35;
@@ -2070,6 +2078,11 @@ function stepOnce(v, b, input, dt) {
     const grounded = b.onGround;
     b.vy = Math.max(b.vy - GRAVITY * dt, -TERMINAL);
     if (input.jump && grounded) b.vy = JUMP_SPEED;
+  }
+  if (inCobweb(v, b.x, b.y, b.z)) {
+    b.vx *= COBWEB_SLOW;
+    b.vz *= COBWEB_SLOW;
+    b.vy *= b.vy < 0 ? COBWEB_SLOW : 0.5;
   }
   const wasGrounded = b.onGround && !b.inLiquid;
   const blockedX = moveAxis(v, b, "x", b.vx * dt);
@@ -4605,6 +4618,7 @@ function breakOrCollectBlock(s, hit) {
   if (hit.item) return collectItem(s, hit.item);
   const { x, y, z } = hit;
   if (!s.volume.breakable(x, y, z)) return { ok: false };
+  if (isCobweb(s.volume.get(x, y, z))) return s.volume.remove(x, y, z) ? { ok: true } : { ok: false };
   if (isBed(s.volume.get(x, y, z))) return breakBed(s, x, y, z);
   if (isDoor(s.volume.get(x, y, z))) return breakDoor(s, x, y, z);
   if (isCopperVein(s.volume.get(x, y, z))) {
@@ -5240,6 +5254,7 @@ setH(1, T.PUMPKIN);
 setH(3, T.COAL_ORE, T.COPPER_ORE, T.IRON_ORE, T.GOLD_ORE, T.DIAMOND_ORE);
 setH(5, T.COAL_BLOCK, T.IRON_BLOCK, T.DIAMOND_BLOCK, T.RAW_IRON_BLOCK, T.RAW_GOLD_BLOCK, T.RAW_COPPER_BLOCK);
 setH(3, T.GOLD_BLOCK, T.COPPER_BLOCK);
+setH(4, T.COBWEB);
 setH(0.3, T.GLASS);
 setH(2, T.CAMPFIRE);
 setH(0, T.TORCH, T.TORCH_WALL, T.TORCH_WALL_90, T.TORCH_WALL_180, T.TORCH_WALL_270);
@@ -5267,6 +5282,7 @@ function blockToolOf(block) {
   if (WOOD_CLASS.has(block) || block === T.MELON || block === T.PUMPKIN) return "axe";
   if (isCoralBlock(block)) return "pick";
   if (SOIL_CLASS.has(block)) return "shovel";
+  if (block === T.COBWEB) return "sword";
   if (isLeaves(block)) return "hoe";
   return null;
 }
@@ -7316,7 +7332,9 @@ var CAVE = {
   /** Espiral funda (v121, ADR 0250): a mesma escada segue além da porta do salão até `deepBottom` (o piso do labirinto). */
   deepBottom: -40,
   /** Fim das tochas: uma a cada 1/`torchTurn` de volta. */
-  torchTurn: 5
+  torchTurn: 5,
+  /** Teias no teto do salão (v123, ADR 0253): chance por coluna e, nos cantos (coluna vizinha sem salão ou com teto mais baixo), uma maior. */
+  web: { open: 0.012, corner: 0.12 }
 };
 var N = 128;
 var MIN = -64;
@@ -7327,7 +7345,7 @@ var smooth2 = (t) => {
   return u * u * (3 - 2 * u);
 };
 var n01 = (n, x, z) => Math.min(1, Math.max(0, 0.5 + 0.5 * n.noise2(x, z) / 0.75));
-function buildCave(seed, topAt, pools = false, deep = false) {
+function buildCave(seed, topAt, pools = false, deep = false, webs = false) {
   const { tower: t } = CAVE;
   const nF = new Noise((seed ^ 1374496523) >>> 0), nH = new Noise((seed ^ 739982445) >>> 0), nM = new Noise((seed ^ 1779033703) >>> 0), nP = new Noise((seed ^ 1013904242) >>> 0), nQ = new Noise((seed ^ 528734635) >>> 0);
   const level = new Int16Array(N * N).fill(CAVE.water), floor = new Int16Array(N * N).fill(0), ceil = new Int16Array(N * N).fill(-1), has = new Uint8Array(N * N);
@@ -7403,6 +7421,12 @@ function buildCave(seed, topAt, pools = false, deep = false) {
     torches.push({ x, y, z, id: wallTorchId(xDom ? dx > 0 ? 3 : 1 : dz > 0 ? 2 : 0) });
   }
   const torchAt = new Map(torches.map((c) => [`${c.x},${c.y},${c.z}`, c.id]));
+  const isWeb = (x, y, z) => {
+    const i = idx(x, z);
+    if (y !== ceil[i] || y <= level[i] || Math.abs(x - t.x) <= t.rWall + 2 && Math.abs(z - t.z) <= t.rWall + 2) return false;
+    const corner = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dz]) => !inGrid(x + dx, z + dz) || !has[idx(x + dx, z + dz)] || ceil[idx(x + dx, z + dz)] < y);
+    return hash2(seed ^ 32283, x, z) < (corner ? CAVE.web.corner : CAVE.web.open);
+  };
   const yLo = Math.min(CAVE.floorBase - CAVE.floorAmp - 1 - CAVE.pool.depth, bottom), yHi = t.top + t.height;
   return {
     torches,
@@ -7412,7 +7436,7 @@ function buildCave(seed, topAt, pools = false, deep = false) {
       const tc = torchAt.get(`${x},${y},${z}`);
       if (tc) return tc;
       if (Math.abs(x - t.x) <= t.rWall + 2 && Math.abs(z - t.z) <= t.rWall + 2 && carvedHere(x, y, z)) return T.AIR;
-      if (inGrid(x, z) && has[idx(x, z)] && y >= floor[idx(x, z)] && y <= ceil[idx(x, z)]) return y <= level[idx(x, z)] ? T.LAKE : T.AIR;
+      if (inGrid(x, z) && has[idx(x, z)] && y >= floor[idx(x, z)] && y <= ceil[idx(x, z)]) return y <= level[idx(x, z)] ? T.LAKE : webs && isWeb(x, y, z) ? T.COBWEB : T.AIR;
       return -1;
     }
   };
@@ -7436,13 +7460,15 @@ var MAZE = {
   rooms: 3,
   entranceChance: 0.35,
   torchChance: 0.1,
-  chamberNodes: 3
+  chamberNodes: 3,
   // a câmara da Rainha ocupa 3 × 3 nós (11 × 11 blocos)
+  /** Teias no teto (v123, ADR 0253): chance por coluna de corredor, e nos cantos (coluna com parede ao lado). */
+  web: { open: 0.025, corner: 0.18 }
 };
 var K_MAZE = 0;
 var K_HUB = 1;
 var K_CHAMBER = 2;
-function buildMaze(seed, hubX, hubZ) {
+function buildMaze(seed, hubX, hubZ, webs = false) {
   const M = MAZE, { nx, nz, pitch } = M, N2 = nx * nz, s0 = (seed ^ 1835104869) >>> 0;
   const rnd = (a, b = 0) => hash2(s0, a, b);
   const nid = (i, j) => j * nx + i, inG = (i, j) => i >= 0 && j >= 0 && i < nx && j < nz;
@@ -7593,6 +7619,12 @@ function buildMaze(seed, hubX, hubZ) {
       if (!inChamber(px, pz) && tryTorch(px, pz, wx, wz)) break;
     }
   }
+  const isWeb = (x, y, z) => {
+    if (y !== M.floor + M.height - 1 || colHeight(x, z) !== M.height || inChamber(x, z) || rOf(x, z) <= M.hubR) return false;
+    if (torches.some((t) => t.x === x && t.z === z)) return false;
+    const corner = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dz]) => !carved(x + dx, y, z + dz));
+    return hash2(s0 ^ 32282, x, z) < (corner ? M.web.corner : M.web.open);
+  };
   return {
     torches,
     chamber,
@@ -7603,7 +7635,8 @@ function buildMaze(seed, hubX, hubZ) {
     blockAt(x, y, z) {
       if (y < M.floor || y >= M.floor + M.chamberHeight) return -1;
       for (const t of torches) if (t.x === x && t.y === y && t.z === z) return t.id;
-      return carved(x, y, z) ? 0 : -1;
+      if (!carved(x, y, z)) return -1;
+      return webs && isWeb(x, y, z) ? T.COBWEB : 0;
     }
   };
 }
@@ -7996,7 +8029,7 @@ var OrvalisGenerator = class {
     });
   }
 };
-var COSTA_GENERATOR_VERSION = 122;
+var COSTA_GENERATOR_VERSION = 123;
 var COSTA_LEGACY_VERSION = 100;
 var COSTA_BUILDS = COSTA_PLAN.bases.map((b, i) => ({ ...COSTA_BUILDINGS[i], caixa: b.caixa }));
 var COSTA_CAMP_SITES = [{ id: "oeste", x: -38, z: 4 }, { id: "sudoeste", x: -32, z: 28 }, { id: "nordeste", x: 35, z: -10 }, { id: "sudeste", x: 37, z: 26 }];
@@ -8136,11 +8169,11 @@ var CostaGenerator = class extends OrvalisGenerator {
   /** A grande caverna (v119, ADR 0248): salão por mapa de altura sob a ilha, ligado à antecâmara por uma escada em espiral. */
   caveCache = null;
   get cave() {
-    return this.caveCache ??= buildCave(this.seed, (x, z) => costaIn(x, z) ? COSTA_H[costaIdx(x, z)] : 0, this.version >= 120, this.version >= 121);
+    return this.caveCache ??= buildCave(this.seed, (x, z) => costaIn(x, z) ? COSTA_H[costaIdx(x, z)] : 0, this.version >= 120, this.version >= 121, this.version >= 123);
   }
   mazeCache;
   get maze() {
-    return this.mazeCache ??= buildMaze(this.seed, 7.5, -35.5);
+    return this.mazeCache ??= buildMaze(this.seed, 7.5, -35.5, this.version >= 123);
   }
   get hasMaze() {
     return this.version >= 121;
@@ -8969,7 +9002,7 @@ var TitanVolume = class _TitanVolume {
   }
   // ---- Luz de lanterna ----
   /** Modelos 3D colocados (mesa, Marco de Margem, Painel de Junco): o renderer desenha uma instância por célula; `modelVersion` muda a cada peça posta, retirada ou carregada. */
-  models = { cogumeloVermelho: /* @__PURE__ */ new Map(), cogumeloAzul: /* @__PURE__ */ new Map(), mudaCarvalho: /* @__PURE__ */ new Map(), mudaCerejeira: /* @__PURE__ */ new Map(), mudaBetula: /* @__PURE__ */ new Map(), workbench: /* @__PURE__ */ new Map(), marco: /* @__PURE__ */ new Map(), painel: /* @__PURE__ */ new Map(), escada: /* @__PURE__ */ new Map(), bau: /* @__PURE__ */ new Map(), bauO: /* @__PURE__ */ new Map(), bauC: /* @__PURE__ */ new Map(), bauB: /* @__PURE__ */ new Map(), cama: /* @__PURE__ */ new Map(), camaPalha: /* @__PURE__ */ new Map(), camaBranca: /* @__PURE__ */ new Map(), camaPalhaCerejeira: /* @__PURE__ */ new Map(), camaBrancaCerejeira: /* @__PURE__ */ new Map(), camaPalhaBetula: /* @__PURE__ */ new Map(), camaBrancaBetula: /* @__PURE__ */ new Map(), braseiro: /* @__PURE__ */ new Map(), braseiroAceso: /* @__PURE__ */ new Map(), degrau: /* @__PURE__ */ new Map(), degrauPedra: /* @__PURE__ */ new Map(), cadeira: /* @__PURE__ */ new Map(), porta: /* @__PURE__ */ new Map(), tocha: /* @__PURE__ */ new Map(), tochaParede: /* @__PURE__ */ new Map(), fogueira: /* @__PURE__ */ new Map(), ervaMarinha: /* @__PURE__ */ new Map(), ervaAlta: /* @__PURE__ */ new Map(), ervaAltaTopo: /* @__PURE__ */ new Map(), alga: /* @__PURE__ */ new Map(), algaTopo: /* @__PURE__ */ new Map(), ...Object.fromEntries(CORAL_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_STAIR_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])), ...Object.fromEntries(FENCE_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_DOOR_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])), ...Object.fromEntries(TRAPDOOR_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])), ...Object.fromEntries(GATE_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])), ...Object.fromEntries(MURETA_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])) };
+  models = { cogumeloVermelho: /* @__PURE__ */ new Map(), cogumeloAzul: /* @__PURE__ */ new Map(), teia: /* @__PURE__ */ new Map(), mudaCarvalho: /* @__PURE__ */ new Map(), mudaCerejeira: /* @__PURE__ */ new Map(), mudaBetula: /* @__PURE__ */ new Map(), workbench: /* @__PURE__ */ new Map(), marco: /* @__PURE__ */ new Map(), painel: /* @__PURE__ */ new Map(), escada: /* @__PURE__ */ new Map(), bau: /* @__PURE__ */ new Map(), bauO: /* @__PURE__ */ new Map(), bauC: /* @__PURE__ */ new Map(), bauB: /* @__PURE__ */ new Map(), cama: /* @__PURE__ */ new Map(), camaPalha: /* @__PURE__ */ new Map(), camaBranca: /* @__PURE__ */ new Map(), camaPalhaCerejeira: /* @__PURE__ */ new Map(), camaBrancaCerejeira: /* @__PURE__ */ new Map(), camaPalhaBetula: /* @__PURE__ */ new Map(), camaBrancaBetula: /* @__PURE__ */ new Map(), braseiro: /* @__PURE__ */ new Map(), braseiroAceso: /* @__PURE__ */ new Map(), degrau: /* @__PURE__ */ new Map(), degrauPedra: /* @__PURE__ */ new Map(), cadeira: /* @__PURE__ */ new Map(), porta: /* @__PURE__ */ new Map(), tocha: /* @__PURE__ */ new Map(), tochaParede: /* @__PURE__ */ new Map(), fogueira: /* @__PURE__ */ new Map(), ervaMarinha: /* @__PURE__ */ new Map(), ervaAlta: /* @__PURE__ */ new Map(), ervaAltaTopo: /* @__PURE__ */ new Map(), alga: /* @__PURE__ */ new Map(), algaTopo: /* @__PURE__ */ new Map(), ...Object.fromEntries(CORAL_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_STAIR_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])), ...Object.fromEntries(FENCE_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])), ...Object.fromEntries(WOOD_DOOR_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])), ...Object.fromEntries(TRAPDOOR_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])), ...Object.fromEntries(GATE_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])), ...Object.fromEntries(MURETA_KINDS.map((k3) => [k3, /* @__PURE__ */ new Map()])) };
   modelVersion = 0;
   /** Cada peça: `[x, y, z, giro]` (giro 0–3 em quartos de volta ao redor de Y; o painel usa 0 = ao longo de X e 1 = ao longo de Z). */
   /** Registra um modelo que vem do **gerador** (a flora marinha, ADR 0135), descoberto quando a seção é malhada: os modelos editados entram por `set` e pelo carregamento; os da base, só aqui. Idempotente. */
