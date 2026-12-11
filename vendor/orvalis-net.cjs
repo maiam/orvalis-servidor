@@ -1,4 +1,4 @@
-// Gerado por mundoblocos-2d v0.365.0 (b38ee6f) — npm run build:net. NÃO EDITE: atualize pelo jogo.
+// Gerado por mundoblocos-2d v0.366.0 (095ed4d) — npm run build:net. NÃO EDITE: atualize pelo jogo.
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -902,6 +902,7 @@ function giftFor(roll2) {
   }
   return CAT_GIFT.table[0].item;
 }
+var CAT_MAX_PER_OWNER = 4;
 var isTamed = (f) => f.kind === "gato" && f.owner !== void 0;
 var canTame = (f, item) => !!f && f.kind === "gato" && f.owner === void 0 && !!item && TAME.fish.includes(item);
 var canPet = (f, owner) => !!f && isTamed(f) && f.owner === owner;
@@ -924,6 +925,7 @@ var CRITTER = {
   skyMax: 14
   // floresta: luz do céu no chão ≤ 14 (copa por cima), como a cobra
 };
+var FAUNA_KINDS_HP = (f) => CRITTER[f.kind].hp;
 var WALK_REF = 4.3;
 var faunaYaw = (dx, dz) => Math.atan2(-dx, -dz);
 var inBox = (b, x, z) => x >= b.x0 && x <= b.x1 + 1 && z >= b.z0 && z <= b.z1 + 1;
@@ -945,7 +947,16 @@ function stepCritter(f, vol, dt, env) {
   f.clock += dt;
   f.t += dt;
   f.hurt += dt;
-  if (f.baby) f.baby = false;
+  if (f.love > 0) f.love = Math.max(0, f.love - dt);
+  if (f.rest > 0) f.rest = Math.max(0, f.rest - dt);
+  if (f.baby) {
+    f.grow -= dt;
+    if (f.grow <= 0) {
+      f.baby = false;
+      f.grow = 0;
+      f.hp = FAUNA_KINDS_HP(f);
+    }
+  }
   let dirX = 0, dirZ = 0, speed = 0;
   const walkTo = (tx, tz, mps) => {
     if (box) {
@@ -965,7 +976,8 @@ function stepCritter(f, vol, dt, env) {
       stepBody(vol, b, { dirX: 0, dirZ: 0, jump: false }, dt);
       return { moving: false };
     }
-    if (pl) {
+    if (f.love > 0 && (f.goal.x !== b.x || f.goal.z !== b.z) && Math.hypot(b.x - f.goal.x, b.z - f.goal.z) > 0.5) walkTo(f.goal.x, f.goal.z, TAME.walk * K.walk);
+    else if (pl) {
       const d = Math.hypot(pl.x - b.x, pl.z - b.z);
       if (d > TAME.follow) {
         for (let i = 0; i < TAME.teleportTries; i++) {
@@ -2801,6 +2813,9 @@ function findSpiderSpot(vol, x, z, y0, lightMax = SPIDER.spawnLightMax) {
 var isFish = (k3) => k3 === "salmao" || k3 === "tubarao";
 var isShark = (k3) => k3 === "tubarao";
 var SHARK = {
+  seaRadius: 12,
+  seaMin: 7,
+  // só no mar (ADR 0259): água aberta num raio de 12 m em pelo menos 7 de 8 direções (lago pequeno não conta)
   hp: QUEEN.hp,
   width: 1.2,
   height: 1,
@@ -2979,6 +2994,14 @@ function findWaterSpot(vol, x, z, y0, minDepth, below) {
   }
   return null;
 }
+function isOpenSea(vol, x, y, z) {
+  let n = 0;
+  for (let i = 0; i < 8; i++) {
+    const a = i / 8 * Math.PI * 2;
+    if (isLiquidCell(vol.get(Math.floor(x + Math.cos(a) * SHARK.seaRadius), y, Math.floor(z + Math.sin(a) * SHARK.seaRadius)))) n++;
+  }
+  return n >= SHARK.seaMin;
+}
 
 // src/titan/fauna.ts
 var FAUNA_KINDS = {
@@ -3042,10 +3065,10 @@ var BREED_FOOD = {
   rainha: [],
   salmao: [],
   esquilo: [],
-  gato: [],
+  gato: [Item.SALMAO_CRU],
   hiena: [],
   tubarao: [],
-  // voadores e a cobra não cruzam (Wiki: morcego não se reproduz; ADR 0206)
+  // o gato cruza só domesticado e do mesmo dono, com salmão cru (ADR 0259); voadores e a cobra não cruzam (Wiki: morcego não se reproduz; ADR 0206)
   galinha: [Item.SEMENTE_TRIGO, Item.SEMENTE_BETERRABA, Item.SEMENTE_ABOBORA, Item.SEMENTE_MELANCIA]
   // Wiki: sementes de trigo, beterraba, abóbora e melancia (ADR 0160, Fase 4)
 };
@@ -3243,6 +3266,7 @@ function newBaby(a, b, n) {
   f.baby = true;
   f.grow = GROW_S;
   f.hp = maxHp(f);
+  if (a.kind === "gato") f.owner = a.owner;
   return f;
 }
 function feedFauna(f, item) {
@@ -3262,10 +3286,11 @@ function tickBreeding(list, counter) {
   for (const a of list) {
     if (a.baby || a.love <= 0 || a.phase === "panic") continue;
     let mate = null;
-    for (const b of list) if (b !== a && !b.baby && b.kind === a.kind && b.love > 0 && b.phase !== "panic" && Math.abs(b.body.y - a.body.y) < 2 && (!mate || dist3(a, b) < dist3(a, mate))) mate = b;
+    for (const b of list) if (b !== a && !b.baby && b.kind === a.kind && (a.kind !== "gato" || a.owner !== void 0 && a.owner === b.owner) && b.love > 0 && b.phase !== "panic" && Math.abs(b.body.y - a.body.y) < 2 && (!mate || dist3(a, b) < dist3(a, mate))) mate = b;
     if (!mate || dist3(a, mate) > MATE_RANGE) continue;
     if (dist3(a, mate) <= MATE_TOUCH) {
       if (list.length + born.length >= MAX_FAUNA) continue;
+      if (a.kind === "gato" && list.reduce((n, c) => n + (c.kind === "gato" && c.owner === a.owner ? 1 : 0), 0) + born.filter((c) => c.kind === "gato" && c.owner === a.owner).length >= CAT_MAX_PER_OWNER) continue;
       const baby = newBaby(a, mate, counter.n++);
       a.love = 0;
       mate.love = 0;
@@ -6695,6 +6720,7 @@ function feedFaunaFromSlot(s, index, owner = "eu", roll2 = Math.random) {
     s.metaRev++;
     return tryTame(f, owner, roll2()) ? { ok: true, consumed: true, msg: "O gato agora \xE9 seu" } : { ok: true, consumed: true, msg: "O gato come o peixe e desconfia" };
   }
+  if (f.kind === "gato" && !canPet(f, owner)) return { ok: false, consumed: false, msg: f.owner === void 0 ? void 0 : "Esse gato tem dono" };
   const r = feedFauna(f, stack.item);
   const name = FAUNA_KINDS[f.kind].name;
   if (!r.ok) return { ok: false, consumed: false, msg: r.reason === "love" ? `${name} j\xE1 est\xE1 em amor` : r.reason === "rest" ? `${name} ainda descansa` : void 0 };
@@ -10080,7 +10106,7 @@ function tickAmbient(list, players, vol, night, rng, counter, dt, st) {
         const a = rng() * Math.PI * 2, r = AMBIENT.sharkNear + rng() * (AMBIENT.far - AMBIENT.sharkNear), x = Math.floor(p.x + Math.cos(a) * r), z = Math.floor(p.z + Math.sin(a) * r);
         if (inVillage2(vol, x, z)) continue;
         const y = findWaterSpot(vol, x, z, p.y, SHARK.spawnDepth, 2);
-        if (y === null) continue;
+        if (y === null || !isOpenSea(vol, x, y, z)) continue;
         list.push(spawn(counter, "tubarao", x + 0.5, y + 0.1, z + 0.5, rng));
         born++;
         break;
@@ -10859,7 +10885,7 @@ var TitanRoom = class {
     if (!this.world.fauna.some((e) => e.id === id)) return { ok: false };
     const hit = this.faunaNear(p, id);
     if (!hit) return { ok: false, msg: "Longe demais" };
-    const me = p.name.toLowerCase(), r = canPet(hit.f, me) ? petCat(p.view, hit.idx, me) : p.view.inventory.get(p.view.selected)?.item === Item.BALDE_MADEIRA ? milkFaunaFromSlot(p.view, hit.idx) : feedFaunaFromSlot(p.view, hit.idx, me, this.rand);
+    const me = p.name.toLowerCase(), r = canPet(hit.f, me) && !isBreedFood(hit.f.kind, p.view.inventory.get(p.view.selected)?.item) ? petCat(p.view, hit.idx, me) : p.view.inventory.get(p.view.selected)?.item === Item.BALDE_MADEIRA ? milkFaunaFromSlot(p.view, hit.idx) : feedFaunaFromSlot(p.view, hit.idx, me, this.rand);
     this.sinceFauna = TITAN_FAUNA_EVERY;
     return { ok: r.ok, ...r.msg ? { msg: r.msg } : {} };
   }
